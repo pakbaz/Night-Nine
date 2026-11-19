@@ -27,6 +27,8 @@ NIGHT_NINE_SAVE_DIR="$(mktemp -d)" godot --headless --path game --audio-driver D
 
 The test opens the normal campaign, follows each room through its departure, completes the available story, reloads a completed save and opens the notebook.
 
+In the complete release, run `godot --headless --path game --script res://qa/test_physical_navigation.gd` to check obstacle and door geometry. For a visual check of walking poses and conversations, choose empty directories for `NIGHT_NINE_SAVE_DIR` and `NIGHT_NINE_QA_DIR`, then run `godot --path game --script res://qa/test_social_staging.gd`. You can inspect the captured frames in your QA directory.
+
 ## Publication
 
 You can play the official release for free. The Night Nine contributors license original game code under GNU AGPL version 3 only (`AGPL-3.0-only`), and original story, artwork, music, audio and book content under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC-BY-NC-SA-4.0`). Everyone may download, clone, share and adapt under the same open licenses; private closed forks and commercial sales are not permitted without permission. [Code license (AGPLv3)](LICENSE) · [Media license (CC BY-NC-SA 4.0)](LICENSE-MEDIA) · [Media terms](MEDIA.md) · [Third-party notices](game/LICENSES.txt)
