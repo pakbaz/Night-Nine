@@ -39,7 +39,7 @@ Some creators renamed their voices after casting. The voice IDs and samples are 
 
 - ElevenLabs account: Creator plan, active, 0 of 128,995 monthly characters used, 1 of 30 voice slots used.
 - Model `eleven_v4` is available, and all 26 voices are verified for it: 24 shared library voices and 2 premade voices (Bill and Roger).
-- Each voice's current library sample has the same audio as the clip heard during casting. The listening page lives at `tmp/casting/confirm/` (local only).
+- Each voice's current library sample has the same audio as the clip heard during casting.
 - Access: the local ElevenLabs MCP server (`elevenlabs` in `~/.copilot/mcp-config.json`, started by `~/.copilot/bin/elevenlabs-mcp.sh` with the API key from the macOS Keychain service `elevenlabs-api-key`) supports `text_to_speech` with `model_id: eleven_v4`. The hosted server (`io-elevenlabs-mcp`, OAuth) is also configured.
 
 ## Before recording

@@ -110,6 +110,7 @@ def main():
             'duration_and_continuity_checks_passed':len(receipts),'generator':version,'generator_sha256':binary_hash,
             'manifest_sha256':sha(manifest),'visual_timing_reviews_completed':0,'production_facial_performance_complete':False,
             'cloud_credits':0,'uploads':False,'receipt_folders':sorted({cue_folder(take).relative_to(ROOT).as_posix() for take in takes.values()})}
+    (ROOT/'docs/verification').mkdir(parents=True,exist_ok=True)
     (ROOT/'docs/verification/lipsync-timing.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 if __name__=='__main__':main()

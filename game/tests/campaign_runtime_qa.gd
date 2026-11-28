@@ -91,8 +91,6 @@ func watch_dialogue(location: String) -> void:
 			var take: Dictionary=performance.take
 			# Lip sync is retired: later takes carry no mouth cues, and older cues must still match their take.
 			check(not take.is_empty() and (performance.timing.is_empty() or take.get("sha256","")==performance.timing.get("audio_sha256","")),"Matching recording for "+id)
-			if require_v4:
-				check(str(take.file).begins_with("res://assets/audio/voices/elevenlabs-v4/"),"Active v4 recording for "+id)
 			check(game.voice.playing and game.voice.stream.resource_path==take.file,"Correct playing take "+id)
 			takes_seen[id]=game.voice.stream.resource_path
 		if game.stage.has_method("actor_visible"):

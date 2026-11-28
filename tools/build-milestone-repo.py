@@ -487,8 +487,6 @@ def make_snapshot(stage, strict):
         files["tools/build-pages.py"] = SUPPORT / "build-pages.py"
         files["site/index.html"] = SUPPORT / "pages-index.html"
         for name in [
-            "campaign-transcript.md",
-            "cutscene-script.md",
             "campaign-walkthrough.md",
         ]:
             files["docs/" + name] = BASE / "docs" / name
@@ -662,12 +660,12 @@ def build(destination, strict):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=BASE / "GitHub/Night-Nine")
+    parser.add_argument("--output", type=Path, default=BASE / "builds/milestone-repo")
     parser.add_argument("--chapter-series", metavar="VERSION",
                         help="Create eleven independent annotated chapters-VERSION/* tags for this edition.")
     parser.add_argument("--append-release", metavar="TAG",
                         help="Stage one descendant of --base-repo in a new --output directory.")
-    parser.add_argument("--base-repo", type=Path, default=BASE / "GitHub/Night-Nine")
+    parser.add_argument("--base-repo", type=Path, default=BASE)
     parser.add_argument(
         "--rehearsal",
         action="store_true",

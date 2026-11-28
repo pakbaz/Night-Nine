@@ -24,3 +24,13 @@ mcp-config.json
 /assets/audio/lipsync-elevenlabs-v4-script-v2/
 /assets/audio/elevenlabs-v4-additions/inflight/
 /assets/audio/elevenlabs-v4-additions/batches/*/inflight/
+
+# Local only: original story sources, early notes and account records (never published)
+/private/
+# Local agent and editor state
+.claude/
+.impeccable/
+.vscode/
+.idea/
+# Test leftovers when a test runs without tools/test-campaign.sh
+/game/campaign-test-*/

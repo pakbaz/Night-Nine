@@ -13,19 +13,5 @@
       "verified": true
     }
   ],
-  "mac_editor_codesign": "codesign --verify --deep --strict passed with macOS certificate access",
-  "blender": {
-    "version": "5.2.4 LTS",
-    "build_hash": "cd5dc428cce1",
-    "platform": "macOS ARM64",
-    "source": "https://download.blender.org/release/Blender5.2/blender-5.2.4-macos-arm64.dmg",
-    "sha256": "e73d564f97061b2496ccc5a0bd738937d2d3d0acae23621a00bbc7534dfd135f",
-    "checksum_verified": true,
-    "mac_codesign_verified": true
-  },
-  "gltf_transform": {
-    "version": "4.5.1",
-    "installation": ".tools/asset-tools/node_modules/@gltf-transform/cli",
-    "use": "local mesh simplification"
-  }
+  "mac_editor_codesign": "codesign --verify --deep --strict passed with macOS certificate access"
 }

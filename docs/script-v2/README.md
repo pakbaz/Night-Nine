@@ -9,7 +9,7 @@ The base story is a pristine copy of the game content in `tools/script_v2/base/`
 ## Commands
 
 ```
-# Run from the Git checkout (GitHub/Night-Nine in the production workspace).
+# Run from the repository root.
 python3 tools/script_v2.py           # merge, validate, render docs/script-v2/
 python3 tools/script_v2.py --apply   # same, then write game/content/*.json (only if there are 0 errors)
 ```
@@ -31,7 +31,8 @@ After you record, replace or add takes, run `python3 tools/build-voice-levels.py
 | `tools/script_v2/02-ch02.json` to `09-ch09.json` | One chapter each. Interlude 1 is in `03`, Interlude 2 in `06`, the flashback in `08`. |
 | `tools/script_v2/10-ch10-epilogue.json` | Chapter 10, epilogue, one year later, after the credits, closing storybook. |
 | `tools/script_v2/11-character-art.json` | Scene-specific portrait selections, keyed by the existing speaker identities. |
-| `docs/story-walkthrough.md` | Complete spoiler-marked story walkthrough, puzzle solutions, clue support and final continuity review. |
+| `docs/story/` | Generated. The whole story and every conversation, one readable file per chapter. |
+| `docs/campaign-walkthrough.md` | Generated. The answer to every lead. |
 | `docs/script-v2/script.md` | Generated. The whole revised script in play order, for reading. |
 | `docs/script-v2/script.json` | Generated. The merged content, for tools and the engine. |
 | `docs/script-v2/recording-list.csv` | Generated. Every voiced line with speaker, voice, delivery and plan. |

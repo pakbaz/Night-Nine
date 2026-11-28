@@ -69,4 +69,4 @@ You can play the official release for free. The Night Nine contributors license 
 
 When publishing downloads, provide the matching complete corresponding source alongside the binaries. See [the Cloudflare publishing guide](PUBLISHING.md) for the build and deployment steps.
 
-The review site is a public preview, not a final release. The approved voice set and storybook narration are enabled; historical recordings remain preserved. [Complete story walkthrough (spoilers)](docs/story-walkthrough.md) · [Script and recording handoff](docs/script-v2/README.md)
+The review site is a public preview, not a final release. The approved voice set and storybook narration are enabled; historical recordings remain preserved. [The full story (spoilers)](docs/story/README.md) · [All documentation](docs/README.md)

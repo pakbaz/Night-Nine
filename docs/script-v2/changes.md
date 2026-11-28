@@ -232,7 +232,7 @@ Chapter 10 and after:
 - c10_report.survey background: "Ten nights ago" was wrong; the last ninth night was nine nights ago. It also says why she now has the key.
 - one_year and postcredits: `present` lists now include everyone who speaks.
 
-Follow-up review (story walkthrough, same day), details in `docs/story-walkthrough.md`:
+Follow-up review (story walkthrough, same day; that walkthrough is retired, see Git history):
 - i1_archive.reset case note 2: Gus's first kelp tray is now "eight days ago, on Monday", matching June's list in c3_house.rules.
 - c8_rig.path.03 and the c8_rig note: Rook's copy reports the team's location without forgetting; by the script's rule he only starts to forget in Chapter 9.
 - c9_choir.truth lead line, prompt, background, hint 3 and note: Steve presents his notebook list, not a reel, because Rook kept his tapes in Chapter 4.

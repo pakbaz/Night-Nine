@@ -1,6 +1,6 @@
 # ElevenLabs v4 production pipeline
 
-Status: all 873 audio IDs have been generated and structurally validated. Automated QA passes 829; playback remains disabled while 44 takes require listening review.
+Status: voice playback is enabled. The sections below are dated production notes. For the current state, check that the `missing` list in `game/content/voice-manifest.json` is empty.
 
 ## Frozen production
 
@@ -150,7 +150,7 @@ Open `manual-review.html` in a browser beside its `masters/` directory to listen
 
 Final activation requires a truthful review receipt for every remaining held ID. No unresolved mismatch or ambiguity is auto-accepted.
 
-The additional native story-flow rerun also remains blocked by timing failures in both tested renderers. See the voice-staging follow-up in `docs/play-report-2026-11-20.md`. Passing the audio-file checks does not make the complete voiced game release-ready.
+At the time, the additional native story-flow rerun was blocked by timing failures in both tested renderers. Passing the audio-file checks does not make the complete voiced game release-ready.
 
 ## November 21 automatic retakes
 

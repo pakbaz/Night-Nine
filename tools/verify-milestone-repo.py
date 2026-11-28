@@ -297,7 +297,7 @@ def validate_checkout(repo, tag, bin, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", type=Path, default=BASE / "GitHub/Night-Nine")
+    parser.add_argument("--repo", type=Path, default=BASE)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--tag", action="append")
     parser.add_argument(
