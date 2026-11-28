@@ -305,7 +305,7 @@
                 "Same words, said a new way",
                 "Different words"
               ],
-              "feedback": "Steve winces. “Start with the ident. Dad cut one clean station mark onto both cassettes.”",
+              "feedback": "Steve winces. “Start with the ident. My own twelve-second station mark is on both cassettes.”",
               "answer": 0
             },
             {
@@ -370,7 +370,7 @@
             "compare"
           ],
           "goal": "Rule out the most boring explanation first.",
-          "background": "Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape can carry a ghost of an earlier recording.",
+          "background": "Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape, or a fault in the recorder, can carry a ghost of an earlier recording.",
           "lead": [
             "c1_flat.out.02",
             "steve|Let’s not panic yet. Let’s make a list."
@@ -670,6 +670,7 @@
           },
           {
             "topic": "Her whistle",
+            "until": "whistle",
             "lines": [
               "steve|You still whistle for him every Sunday?",
               "iris|Every Sunday. Two notes. He always comes.",
@@ -719,6 +720,7 @@
         "lyle_copy": [
           {
             "topic": "The boys’ game",
+            "after": "c1_pier.door.01",
             "lines": [
               "steve|Who’s pitching first today?",
               "lyle_copy|My oldest, then his brother. I’ll be in the stands for every inning.",
@@ -1167,7 +1169,7 @@
           "rows": [
             {
               "label": "Selector before touching the pad",
-              "feedback": "Sorry, wrong switch. I need the stair bulb on so I can see the pad, but the motor off so it will take my thumbprint.",
+              "feedback": "Sorry, wrong switch. I need the stair bulb on so I can see the pad, but the motor off so it will hold my thumb press.",
               "options": [
                 "NORMAL",
                 "OFF",
@@ -1177,7 +1179,7 @@
             },
             {
               "label": "At the thumb pad",
-              "feedback": "The light went out when I lifted my thumb. The pad doesn't remember a tap.",
+              "feedback": "The pad’s ready light went out when I lifted my thumb. It doesn't remember a tap.",
               "options": [
                 "Tap and let go",
                 "Press and keep pressure",

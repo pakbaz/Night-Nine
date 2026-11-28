@@ -61,7 +61,7 @@
           "lines": [
             "c9_gallery.talk.01",
             "c9_gallery.talk.02",
-            {"new": "steve|She was still furious—at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go.", "delivery": "narration"}
+            {"new": "steve|She was still furious—at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go.", "display_text": "She was still furious, at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go.", "delivery": "narration"}
           ],
           "finding": "steve|I told Nora the truth about the thirteen months: I was afraid that if I wanted something, I’d lose it too. She told me to keep talking."
         },
@@ -177,6 +177,7 @@
         "calder": [
           {
             "topic": "The visitor slip",
+            "after": "c9_gallery.antenna.lead.02",
             "lines": [
               "calder|I took this slip from a sleeping man in a very nice suit.",
               "steve|Is that strictly legal, Sheriff Calder?",
@@ -195,7 +196,7 @@
             "topic": "Her copy",
             "lines": [
               "steve|Where is your copy now, June?",
-              "calder|Gone. I was never in one of these beds, so she had nothing to sync to. By Tuesday night she had forgotten where she worked.",
+              "calder|Gone. I was never in one of these beds, and she never went back to the ship after I got out. By Wednesday night she had forgotten where she worked.",
               "calder|Gus saw her walk up the beach road. Nobody has seen her since."
             ]
           }
@@ -213,6 +214,7 @@
       }
     },
     "c9_wake": {
+      "place": "The Gallery, deeper rows",
       "when": "Friday, November 9, before dawn",
       "present": ["steve", "nora", "frank", "helen", "calder", "rook", "agnes_original", "pell"],
       "coach": "Some leads here are Nora’s. Press Q to switch between Steve and Nora.",
@@ -225,9 +227,9 @@
       ],
       "context": [
         "steve|Row nine. Mom and Dad, side by side, the way they always slept. I’d brought every sound I had.",
-        "steve|Iris stayed near Nora’s bed with Lyle and Dale, to look after the newly awake. Pell and Biscuit held the service hatch behind us."
+        "steve|Iris stayed near Nora’s bed to watch for the patrol. Lyle and Dale took the service aisle. Pell and Biscuit held the hatch behind us."
       ],
-      "intro": [{"id": "c9_wake.in.01", "text": "Dale and Lyle kept the service route open. Tell me who to wake first."}, "c9_wake.in.02"],
+      "intro": [{"id": "c9_wake.in.01", "text": "Dale and Lyle are keeping the service route clear. Tell me who to wake first."}, "c9_wake.in.02"],
       "delete": [],
       "task_order": ["frank", "helen", "rook", "agnes"],
       "tasks": {
@@ -366,7 +368,7 @@
           {
             "topic": "The service route",
             "lines": [
-              "nora|Dale and Lyle kept this aisle open with a mop handle and a lot of shouting.",
+              "nora|Dale and Lyle are holding that aisle with a mop handle and a lot of shouting.",
               "steve|All that shouting? I can believe that.",
               "nora|Mostly Dale. He shouts like a man who has met a lot of dogs."
             ]

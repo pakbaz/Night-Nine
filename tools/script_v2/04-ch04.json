@@ -187,6 +187,7 @@
           {
             "topic": "Adrian",
             "after": "record",
+            "until": "match",
             "lines": [
               "calder|Adrian and I worked a case together twenty years ago. He argued with everyone, including me.",
               "steve|He hasn’t argued with anybody since he got here.",
@@ -197,6 +198,7 @@
         "rook_copy": [
           {
             "topic": "The safe house",
+            "until": "match",
             "lines": [
               "steve|Nice place. Does the Bureau own it?",
               "rook_copy|It does. Every room is exactly as the file describes. I checked them all twice.",
@@ -206,6 +208,7 @@
           },
           {
             "topic": "Coffee",
+            "until": "match",
             "lines": [
               "steve|June says you take your coffee black.",
               "rook_copy|I take it however the house makes it.",

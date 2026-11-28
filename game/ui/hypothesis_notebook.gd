@@ -18,7 +18,7 @@ const CROSS_REACTIONS := {
 	"grief": "Steve, in the margin: Missing them changes what I fear. It does not change what the recorder caught.",
 	"just_agnes": "Steve, in the margin: I want this to be true. Wanting it is not evidence."
 }
-const AGNES_ACKNOWLEDGMENT := "Steve, in the margin: At the booth, Agnes caught me rereading this page. She only smiled. Took you long enough, Steven."
+const AGNES_ACKNOWLEDGMENT := "Steve, in the margin: On the pier, Agnes caught me rereading this page. She only smiled. Took you long enough, Steven."
 
 func _ready() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL

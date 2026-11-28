@@ -263,7 +263,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Rule out the most boring explanation first.
 
-**What Steve knows:** Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape can carry a ghost of an earlier recording.
+**What Steve knows:** Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape, or a fault in the recorder, can carry a ghost of an earlier recording.
 
 **Prompt:** Steve says “one, two” twice onto the blue cassette, and a chair squeaks only during the second pass. On playback the squeak is there once, and nothing of Saturday plays underneath. Which explanation can he cross out?
 
@@ -356,7 +356,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Sheriff June Calder**: He asked for every Sunday off this summer. For his boys’ games. **NEW** `c1_pier.talk.calder.2.02`
 - **Sheriff June Calder**: Since early summer he’s been my best deputy. Never late once. I keep waiting for the catch. **NEW** `c1_pier.talk.calder.2.03`
 
-**The boys’ game** · Lyle Boone
+**The boys’ game** · Lyle Boone · after `c1_pier.door.01`
 - **Steve Mercer**: Who’s pitching first today? **NEW** `c1_pier.talk.lyle_copy.1.01`
 - **Lyle Boone**: My oldest, then his brother. I’ll be in the stands for every inning. **NEW** `c1_pier.talk.lyle_copy.1.02`
 - **Steve Mercer**: You sound sure. **NEW** `c1_pier.talk.lyle_copy.1.03`
@@ -1204,7 +1204,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: What’s wrong with the tuna one? **NEW** `c3_house.talk.calder.3.03`
 - **Sheriff June Calder**: Potato chips on top. I have standards, even in a crisis. **NEW** `c3_house.talk.calder.3.04`
 
-**Her list** · Sheriff June Calder · after `c3_house.crossword`
+**Her list** · Sheriff June Calder · after `c3_house.out.01`
 - **Steve Mercer**: How long have you kept that list, June? **NEW** `c3_house.talk.calder.4.01`
 - **Sheriff June Calder**: Since last fall. The town got nicer, and nobody could tell me why. **NEW** `c3_house.talk.calder.4.02`
 - **Sheriff June Calder**: In my job, when everybody suddenly behaves, you start counting. **NEW** `c3_house.talk.calder.4.03`
@@ -1226,13 +1226,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: With the girl from the bakery counter? **NEW** `c3_house.talk.carmen.3.03`
 - **Carmen Reyes**: Now he brings home day-old bread every night. We are drowning in bread. **NEW** `c3_house.talk.carmen.3.04`
 
-**The weather** · Dale Kittredge
+**The weather** · Dale Kittredge · after `c3_house.mail.lead.01`
 - **Steve Mercer**: Cold out there this morning, Dale? **NEW** `c3_house.talk.pell.1.01`
 - **Dale Kittredge**: Eleven degrees at eight o’clock. Wind from the west at nine knots. **NEW** `c3_house.talk.pell.1.02`
 - **Steve Mercer**: I only meant, is it cold. **NEW** `c3_house.talk.pell.1.03`
 - **Dale Kittredge**: It is within the normal range for October. **NEW** `c3_house.talk.pell.1.04`
 
-**Letters for my parents** · Dale Kittredge
+**Letters for my parents** · Dale Kittredge · after `c3_house.mail.lead.01`
 - **Steve Mercer**: You still bring letters for my parents, Dale. **NEW** `c3_house.talk.pell.2.01`
 - **Dale Kittredge**: Every item goes to its address. That is the procedure. **NEW** `c3_house.talk.pell.2.02`
 - **Steve Mercer**: They’ve been gone for eighteen months. **NEW** `c3_house.talk.pell.2.03`
@@ -2518,7 +2518,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Stephen**: In a glass tank, last Friday. Cold, wet, with the index at sixty-one. A very tall man gave me a crew pass, an earpiece and a job. **NEW** `c5_station.out.06`
 - **Stephen**: Find the man with my face. Find Mom’s notebook. Report in every single night. **NEW** `c5_station.out.07`
 - **Steve Mercer**: Carmen saw you at the market. **NEW** `c5_station.out.08`
-- **Stephen**: She hugged me and said I looked well. I didn’t know why that made me want to cry. After that I watched June’s house all week. Today I followed you up the path to Dad’s shack. Twice. **NEW** `c5_station.out.09`
+- **Stephen**: She hugged me and said I looked well. I didn’t know why that made me want to cry. After that I watched June’s house all week. When the posters went up today, I knew where you’d hide. I came up the path to Dad’s shack. Twice. **NEW** `c5_station.out.09`
 - **Stephen**: Then I heard you through the shack window. The good stuff, the station library. So I came here first, and waited for you in the dark. **NEW** `c5_station.out.10`
 - *Steve Mercer: Then the earpiece in his hand clicked. I knew that voice. It was the one on the ship’s intercom, the one that opened my chair.* **NEW** `c5_station.out.11`
 - **Prefect Saren** (radio) [small and clear, from the earpiece in Stephen’s hand]: Hunter. You missed your report. Where is the original? **NEW** `c5_station.out.12`
@@ -3041,7 +3041,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Prompt:** Where should Nora store her message for Steve?
 
 - Slot A: broadcasts to every bed now. *Wrong:* Every sleeper, and every guard, would hear it right now.
-- ✓ Slot B: waits on Bed Three’s terminal until someone presses PLAY
+- ✓ Slot B: waits on the Gallery intercom until someone presses PLAY
 - Slot C: clears when the watch changes. *Wrong:* It would be gone by the next watch, and Steve could come on any watch.
 
 **Hints:**
@@ -3069,7 +3069,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Nora Reyes** [shouting across the aisle]: Lyle! Dale! The chute. Go! **NEW** `i2_nora.out.07`
 - *Nora Reyes: Lyle pulled Dale into the wash chute, and the hatch slammed behind them. I was too slow.* **NEW** `i2_nora.out.08`
 - *Nora Reyes: The crew thought my bed had failed. They carried me to a bed they could watch and fastened glowing bands around my wrists.* **NEW** `i2_nora.out.09`
-- *Nora Reyes: I couldn’t move. But I could still hear. And my message was still waiting in Slot B.* **NEW** `i2_nora.out.10`
+- *Nora Reyes: I couldn’t move. But I could still hear. Every terminal in the Gallery shares the same intercom, so my message was still waiting in Slot B.* **NEW** `i2_nora.out.10`
 
 **Next:** Chapter 7 (c7_gate).
 
@@ -3112,7 +3112,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: Dad used to say fog makes every sound feel closer. **NEW** `c7_gate.talk.stephen.1.03`
 - **Stephen**: He said it on the boat, every summer. I remember that one. I think I do. **NEW** `c7_gate.talk.stephen.1.04`
 
-**Breakfast** · Stephen
+**Breakfast** · Stephen · after `c7_gate.badge`
 - **Stephen**: I had two croissants from Gus this morning. He gave me a third one for free. **NEW** `c7_gate.talk.stephen.2.01`
 - **Steve Mercer**: He knows you’re not me, Stephen. He just likes you better. **NEW** `c7_gate.talk.stephen.2.02`
 - **Stephen**: He said the poster doesn’t do me justice. He’s right, you know. **NEW** `c7_gate.talk.stephen.2.03`
@@ -3271,7 +3271,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Chapter 7: Every speaker at once (`c7_swap`)
 
-**Where:** Accord ceremony · **When:** Wednesday, November 7, 11:50 to noon · **Present:** Steve Mercer, Stephen, Sheriff June Calder, Rook’s copy, President Elena Ward, Dr. Lin Wen, Dr. Evelyn Shaw
+**Where:** Accord ceremony · **When:** Wednesday, November 7, 11:54 to noon · **Present:** Steve Mercer, Stephen, Sheriff June Calder, Rook’s copy, President Elena Ward, Dr. Lin Wen, Dr. Evelyn Shaw
 
 **Objective:** Find the real President, then make every copy on the site give itself away.
 
@@ -3286,13 +3286,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Opening
 - *Steve Mercer: Every ninth night, when the bay sounds that tone, every copy near Bellwether walks to the water. Dad taped it.* **NEW** `c7_swap.ctx.01`
 - *Steve Mercer: If it played on every speaker at once, every copy on the site would answer it at once. In front of everybody.* **NEW** `c7_swap.ctx.02`
-- *Steve Mercer: At ten to twelve, the earpiece in Stephen’s hand stopped asking him for reports. It asked for me, by name.* **NEW** `c7_swap.ctx.03`
+- *Steve Mercer: At eleven fifty-five, the earpiece in Stephen’s hand stopped asking him for reports. It asked for me, by name.* **NEW** `c7_swap.ctx.03`
 - **Prefect Saren** (radio) [through Stephen’s earpiece, which Stephen holds out to Steve]: Your parents’ records are in good order, Mr. Mercer. So is mine. I have never been wrong on the record. Not on Tirel, and not here. `c7_swap.in.01`
 - **Steve Mercer**: What’s Tirel? **NEW** `c7_swap.in.02`
 - *Steve Mercer: He didn’t answer.* **NEW** `c7_swap.in.03`
 
 ### Small talk
-**The interview** · Stephen
+**The interview** · Stephen · after `c7_swap.map.lead.01`
 - **Steve Mercer**: What did the press ask you? **NEW** `c7_swap.talk.stephen.1.01`
 - **Stephen**: My favorite food. I said Sunday dinner at La Marea. Then I wasn’t sure whose memory that was. **NEW** `c7_swap.talk.stephen.1.02`
 - **Steve Mercer**: It belongs to both of us. It was a good answer. **NEW** `c7_swap.talk.stephen.1.03`
@@ -3429,7 +3429,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Departure
 - **Rook’s copy**: Is he awake? The other one? `c7_swap.out.01`
-- *Steve Mercer: Then Rook’s copy walked off into the fog. Nobody stopped him. Ward’s agents led the physician and the woman at the microphone away.* **NEW** `c7_swap.out.06`
+- *Steve Mercer: In the confusion, Rook’s copy slipped off into the fog. Ward’s agents led the physician and the woman at the microphone away.* **NEW** `c7_swap.out.06`
 - *Steve Mercer: An hour later, in a locked room under the array, the President of the United States thanked me.* **NEW** `c7_swap.out.04`
 - **President Elena Ward**: Thank you, Mr. Mercer. June’s letter says their Prefect wants our space-fold engine. **REV** `c7_swap.out.02`
 - **Dr. Lin Wen** [seeing the notebook in Steve’s hand]: Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she? **REV** `c7_gate.out.01`
@@ -3837,7 +3837,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Small talk
 **The balcony flowers** · Iris
-- **Steve Mercer**: Did you water the balcony flowers before we left? **NEW** `c8_rig.talk.iris.1.01`
+- **Steve Mercer**: Have you checked on the balcony flowers? **NEW** `c8_rig.talk.iris.1.01`
 - **Iris**: This morning. The irises have two new buds. I counted them. **NEW** `c8_rig.talk.iris.1.02`
 - **Steve Mercer**: Nora always forgot to water them. They nearly died twice. **NEW** `c8_rig.talk.iris.1.03`
 - **Iris**: Then I’ll keep them alive until she’s home. That’s something I can do. **NEW** `c8_rig.talk.iris.1.04`
@@ -4070,7 +4070,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Stephen**: Frank. Dad. I check it every few minutes. I hate that I have to. **NEW** `c9_gallery.talk.stephen.1.02`
 - **Steve Mercer**: Then I’ll check it with you. Every few minutes. **NEW** `c9_gallery.talk.stephen.1.03`
 
-**The visitor slip** · Sheriff June Calder
+**The visitor slip** · Sheriff June Calder · after `c9_gallery.antenna.lead.02`
 - **Sheriff June Calder**: I took this slip from a sleeping man in a very nice suit. **NEW** `c9_gallery.talk.calder.1.01`
 - **Steve Mercer**: Is that strictly legal, Sheriff Calder? **NEW** `c9_gallery.talk.calder.1.02`
 - **Sheriff June Calder**: I’ll write myself a ticket when we get home. **NEW** `c9_gallery.talk.calder.1.03`
@@ -4082,7 +4082,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Her copy** · Sheriff June Calder
 - **Steve Mercer**: Where is your copy now, June? **NEW** `c9_gallery.talk.calder.3.01`
-- **Sheriff June Calder**: Gone. I was never in one of these beds, so she had nothing to sync to. By Tuesday night she had forgotten where she worked. **NEW** `c9_gallery.talk.calder.3.02`
+- **Sheriff June Calder**: Gone. I was never in one of these beds, and she never went back to the ship after I got out. By Wednesday night she had forgotten where she worked. **NEW** `c9_gallery.talk.calder.3.02`
 - **Sheriff June Calder**: Gus saw her walk up the beach road. Nobody has seen her since. **NEW** `c9_gallery.talk.calder.3.03`
 
 **The attendant’s offer** · Veyri attendant
@@ -4136,7 +4136,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **On success:**
 - **Steve Mercer**: I was afraid that if I wanted something, I would lose it too. That doesn’t excuse leaving you alone. `c9_gallery.talk.01`
 - **Nora Reyes**: Then keep talking. We have a lot to do. `c9_gallery.talk.02`
-- *Steve Mercer: She was still furious—at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go.* **NEW** `c9_gallery.talk.03`
+- *Steve Mercer: She was still furious, at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go. *(spoken: She was still furious—at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go.)** **NEW** `c9_gallery.talk.03`
 
 **Finding:**
 - *Steve Mercer: I told Nora the truth about the thirteen months: I was afraid that if I wanted something, I’d lose it too. She told me to keep talking.* **NEW** `c9_gallery.talk.find`
@@ -4191,7 +4191,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Chapter 9: Sounds worth waking for (`c9_wake`)
 
-**Where:** The Gallery, row nine · **When:** Friday, November 9, before dawn · **Present:** Steve Mercer, Nora Reyes, Frank Mercer, Helen Mercer, Sheriff June Calder, Adrian Rook, Mrs. Penhallow, row three, Pell
+**Where:** The Gallery, deeper rows · **When:** Friday, November 9, before dawn · **Present:** Steve Mercer, Nora Reyes, Frank Mercer, Helen Mercer, Sheriff June Calder, Adrian Rook, Mrs. Penhallow, row three, Pell
 
 **Objective:** Wake each sleeper with a sound that matters to them.
 
@@ -4207,13 +4207,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Opening
 - *Steve Mercer: Row nine. Mom and Dad, side by side, the way they always slept. I’d brought every sound I had.* **NEW** `c9_wake.ctx.01`
-- *Steve Mercer: Iris stayed near Nora’s bed with Lyle and Dale, to look after the newly awake. Pell and Biscuit held the service hatch behind us.* **NEW** `c9_wake.ctx.02`
-- **Nora Reyes**: Dale and Lyle kept the service route open. Tell me who to wake first. **REV** `c9_wake.in.01`
+- *Steve Mercer: Iris stayed near Nora’s bed to watch for the patrol. Lyle and Dale took the service aisle. Pell and Biscuit held the hatch behind us.* **NEW** `c9_wake.ctx.02`
+- **Nora Reyes**: Dale and Lyle are keeping the service route clear. Tell me who to wake first. **REV** `c9_wake.in.01`
 - **Steve Mercer**: I brought the sounds. I think they can hear us. `c9_wake.in.02`
 
 ### Small talk
 **The service route** · Nora Reyes
-- **Nora Reyes**: Dale and Lyle kept this aisle open with a mop handle and a lot of shouting. **NEW** `c9_wake.talk.nora.1.01`
+- **Nora Reyes**: Dale and Lyle are holding that aisle with a mop handle and a lot of shouting. **NEW** `c9_wake.talk.nora.1.01`
 - **Steve Mercer**: All that shouting? I can believe that. **NEW** `c9_wake.talk.nora.1.02`
 - **Nora Reyes**: Mostly Dale. He shouts like a man who has met a lot of dogs. **NEW** `c9_wake.talk.nora.1.03`
 
@@ -4840,7 +4840,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Get Wen and Shaw onto one cue sheet.
 
-**What Steve knows:** Shaw’s lamps show when the harbor has answered. Wen’s grid crew can raise the load on the next beat. Nine years ago they faked rival tests. Tonight they share one console.
+**What Steve knows:** Shaw’s lamps show when the harbor has answered. Wen’s grid crew can raise the load on the next beat. Nine years ago they faked rival tests. Tonight they share one cue sheet.
 
 **Prompt:** Shaw sees the harbor. Wen follows Shaw.
 
@@ -5017,7 +5017,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Mateo Reyes**: Saren is on the pier. He’s going for the tower. `c10_live.out.01`
 - **Prefect Saren** (radio): Mr. Mercer. Turn it off, or I will come up that tower and finish your scan on air. **NEW** `c10_live.out.05`
 - **Steve Mercer**: You’re on air now, Prefect. Your whole fleet is listening. Say that again. **NEW** `c10_live.out.06`
-- *Steve Mercer: The town stood on the pier in his way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. Stephen. And two hundred copies who had decided where they lived.* **NEW** `c10_live.out.07`
+- *Steve Mercer: Stephen ran out the door before I could stop him. The town stood on the pier in Saren’s way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. And two hundred copies who had decided where they lived.* **NEW** `c10_live.out.07`
 - **Carmen Reyes**: Then he can go through us. `c10_live.out.02`
 - **Pell**: Biscuit and I have chosen our route. `c10_live.out.03`
 - **Carmen Reyes**: He’s sitting down. Mateo is sitting on him. **NEW** `c10_live.out.08`
@@ -5163,7 +5163,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Epilogue: A place to live (`epilogue`)
 
-**Where:** Bellwether, after sunrise · **Present:** Steve Mercer, Iris, Nora Reyes, Carmen Reyes, Lyle Boone, Pell, Dale Kittredge, Gus Albano, Agnes Penhallow, original, Agnes (shore echo), Adrian Rook, Rook’s copy, Helen Mercer, Lyle’s copy
+**Where:** Bellwether, the next morning · **Present:** Steve Mercer, Iris, Nora Reyes, Carmen Reyes, Lyle Boone, Pell, Dale Kittredge, Gus Albano, Agnes Penhallow, original, Agnes (shore echo), Adrian Rook, Rook’s copy, Helen Mercer, Lyle’s copy
 
 **Chapter card:** Epilogue, *A Place to Live* · The ship is gone. Bellwether wakes up to a different town.
 
@@ -5174,7 +5174,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 > Implementation: All three tasks stay non-graded beats.
 
 ### Opening
-- **Iris**: The Choir gave me a face of my own before it left. It will take getting used to. **REV** `epilogue.in.02`
+- **Iris**: Before it left, the Choir let me choose a face of my own. It will take getting used to. **REV** `epilogue.in.02`
 - **Nora Reyes**: Thank you for helping us. I haven’t forgiven the kidnapping. `epilogue.in.03`
 - **Carmen Reyes**: Dinner is still at six. `epilogue.in.04`
 
@@ -5234,7 +5234,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: What are you going to do instead, Dale? **NEW** `epilogue.talk.dale.1.02`
 - **Dale Kittredge**: Sleep in a real bed. A warm one. Then go fishing. **NEW** `epilogue.talk.dale.1.03`
 
-**The kelp croissant** · Gus Albano
+**The kelp croissant** · Gus Albano · after `epilogue.neighbors`
 - **Gus Albano**: Try it, Steve. It’s green, but it’s honest. **NEW** `epilogue.talk.gus.1.01`
 - **Steve Mercer**: Gus, this is actually really good. **NEW** `epilogue.talk.gus.1.02`
 - **Gus Albano**: Don’t tell anyone. I have a reputation for plain bread. **NEW** `epilogue.talk.gus.1.03`

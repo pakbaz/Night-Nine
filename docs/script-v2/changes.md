@@ -348,3 +348,15 @@ A third playthrough asked for three things. Action scenes should be shown, not o
 | When was June's case with Rook? | Twenty years ago, in Chapters 3, 4 and 9. | `c3_archive.out.11` |
 
 28 new or reworded lines are recorded (ElevenLabs v4, checked by local transcripts). The transcript checker now treats "cancelling" and "canceling" as the same word. `c8_beach.second.find` keeps its first wording and its human-approved take; the new fact is a separate line, `c8_beach.second.03`. 21 pictures are new or repainted: the ship room, three ship layers and seven ship stills, the Gallery guard layer and two Gallery stills, and stills for the jail (three), the gate (one) and the Choir (three).
+
+## (l) November 28 revision: full-story continuity audit and Interlude 2 capture
+
+Two full read-throughs of the script, small talk, puzzle text and notebook fixed the remaining plot and timeline gaps across all chapters:
+
+- **Interlude 2 to Chapter 9:** Interlude 2 now ends with the guard returning with two crew members. Lyle and Dale drop into the north wash chute, and the crew move Nora to a watched bed with glowing link bands (two new stills: `i2_nora-caught`, `i2_nora-link-bed`). The Chapter 9 bed layer now shows Nora awake and banded at matching scale. Every Gallery terminal shares the intercom, so Slot B plays at her watched bed; Lyle and Dale climb out of the wash shaft when it plays and hold the service aisle during `c9_wake`.
+- **Copy rules and fates:** June’s copy comes out of the tank on Monday morning (four days after her scan), then forgets and wanders off by Wednesday night because June was never in a bed. Stephen forgets for the same reason. Iris wore a crew-made fleece while Steve kept Nora’s real one. Before leaving, the Choir lets Iris choose a face of her own, and its farewell broadcast plays as the ship rises in `c10_report` instead of after sunrise.
+- **Timeline, knowledge and movement:** Steve reacts to Lyle returning up the intake tunnel after walking into the bay; June’s Monday radio call moves from 06:10 to 07:10; Stephen explains how he found Dad’s shack; Chapter 7 moves strictly forward from 11:54 to 11:55; Stephen runs out of the KBWR booth before appearing on the pier; Helen hears Wick from the KBWR cutaway; Rook is consistently in bed 41B; the KBWR tower ran alone since September; the Choir counts nine hundred years; Ward, Wen and Iris only state what they could know.
+- **Small talk, labels and on-screen text:** Eight small-talk topics now wait for their reveal or close when a character leaves or is exposed; speaker labels update right on each reveal; on-screen titles and the tape workbench no longer spoil later names; `c1_flat`, `c1_escape`, `c10_town`, `c10_live` and the notebook margin match the current scenes.
+
+54 new or rewritten lines are recorded through `tools/voice_additions.py` (ElevenLabs v4). `tools/script_v2.py --apply` also generates the readable story pages under `docs/story/`.
+

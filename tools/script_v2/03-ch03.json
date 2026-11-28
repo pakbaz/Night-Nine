@@ -298,7 +298,7 @@
           },
           {
             "topic": "Her list",
-            "after": "crossword",
+            "after": "c3_house.out.01",
             "lines": [
               "steve|How long have you kept that list, June?",
               "calder|Since last fall. The town got nicer, and nobody could tell me why.",
@@ -309,6 +309,7 @@
         "carmen": [
           {
             "topic": "Nora",
+            "until": "crossword",
             "lines": [
               "steve|How is Nora doing, Carmen? Really?",
               "carmen|Calm. So calm. She agrees with me about everything now.",
@@ -318,6 +319,7 @@
           },
           {
             "topic": "The man at the market",
+            "until": "crossword",
             "lines": [
               "steve|The man at the market, Carmen. What did he say to you?",
               "carmen|That the tomatoes looked lovely. You never say lovely, Steve. Not once in four years.",
@@ -326,6 +328,7 @@
           },
           {
             "topic": "The casserole",
+            "until": "crossword",
             "lines": [
               "steve|What did you bring us, Carmen?",
               "carmen|Chicken tinga. Rafa made it, so it is too sweet. He is still in love.",
@@ -337,6 +340,7 @@
         "pell": [
           {
             "topic": "The weather",
+            "after": "c3_house.mail.lead.01",
             "lines": [
               "steve|Cold out there this morning, Dale?",
               "pell|Eleven degrees at eight o’clock. Wind from the west at nine knots.",
@@ -346,6 +350,7 @@
           },
           {
             "topic": "Letters for my parents",
+            "after": "c3_house.mail.lead.01",
             "lines": [
               "steve|You still bring letters for my parents, Dale.",
               "pell|Every item goes to its address. That is the procedure.",

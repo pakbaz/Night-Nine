@@ -148,6 +148,71 @@ class StoryRuntimeSourceTests(unittest.TestCase):
                 self.assertEqual(path.read_text(), (committed / path.name).read_text(),
                                  f'Run python3 tools/script_v2.py --apply to refresh docs/story/{path.name}')
 
+    def test_round2_story_and_dialogue_consistency(self):
+        lines = self.content['lines']
+        scenes = {scene['id']: scene for scene in self.content['scenes']}
+        tasks = {task['id']: task for scene in self.content['scenes'] for task in scene['tasks']}
+        talk = {topic['id']: topic for scene in self.content['scenes'] for topic in scene.get('talk', [])}
+
+        # R1: Lyle and Dale hold the aisle now; no "newly awake" before anyone else wakes.
+        self.assertNotIn('newly awake', lines['c9_wake.ctx.02']['text'].lower())
+        self.assertIn('are keeping', lines['c9_wake.in.01']['text'].lower())
+        self.assertIn('are holding', lines['c9_wake.talk.nora.1.01']['text'].lower())
+
+        # R2: Slot B works from the watched bed because every Gallery terminal shares the intercom.
+        self.assertIn('shares the same intercom', lines['i2_nora.out.10']['text'].lower())
+        self.assertIn('Gallery intercom', tasks['i2_nora.message']['options'][1])
+
+        # R3: Stephen leaves the KBWR booth before appearing on the pier.
+        self.assertIn('ran out the door', lines['c10_live.out.07']['text'].lower())
+
+        # R4: Chapter 7 clock moves forward from 11:54 to 11:55.
+        self.assertIn('eleven fifty-five', lines['c7_swap.ctx.03']['text'].lower())
+        self.assertIn('11:54', scenes['c7_swap']['when'])
+
+        # R5 & R6: Puzzle feedback matches the story rules.
+        self.assertNotIn('only Orchard has its radio on', tasks['c10_live.first']['puzzle']['cues'][0]['wrong'])
+        self.assertNotIn('Dad cut', tasks['c1_flat.compare']['puzzle']['rows'][0]['feedback'])
+
+        # R7: Epilogue Iris aligns with choosing her own face.
+        self.assertIn('let me choose a face', lines['epilogue.in.02']['text'].lower())
+
+        # R8, R9, R10, R21: Story movement and timing consistency.
+        self.assertNotIn('followed you up the path', lines['c5_station.out.09']['text'].lower())
+        self.assertNotIn('before we left', lines['c8_rig.talk.iris.1.01']['text'].lower())
+        self.assertIn('Wednesday night', lines['c9_gallery.talk.calder.3.02']['text'])
+        self.assertIn('In the confusion', lines['c7_swap.out.06']['text'])
+
+        # R11: Small-talk topics wait for their reveal and close when obsolete.
+        self.assertEqual(talk['c7_swap.talk.stephen.1']['after'], 'c7_swap.map.lead.01')
+        self.assertEqual(talk['c3_house.talk.calder.4']['after'], 'c3_house.out.01')
+        self.assertEqual(talk['c1_pier.talk.lyle_copy.1']['after'], 'c1_pier.door.01')
+        self.assertEqual(talk['c1_pier.talk.iris.3'].get('until'), 'c1_pier.whistle')
+        for tid in ('c4_safe.talk.rook_copy.1', 'c4_safe.talk.rook_copy.2', 'c4_safe.talk.calder.3'):
+            self.assertEqual(talk[tid].get('until'), 'c4_safe.match', tid)
+        for tid in ('c3_house.talk.carmen.1', 'c3_house.talk.carmen.2', 'c3_house.talk.carmen.3'):
+            self.assertEqual(talk[tid].get('until'), 'c3_house.crossword', tid)
+        for tid in ('c3_house.talk.pell.1', 'c3_house.talk.pell.2'):
+            self.assertEqual(talk[tid]['after'], 'c3_house.mail.lead.01', tid)
+        self.assertEqual(talk['c7_gate.talk.stephen.2']['after'], 'c7_gate.badge')
+        self.assertEqual(talk['c9_gallery.talk.calder.1']['after'], 'c9_gallery.antenna.lead.02')
+        self.assertEqual(talk['epilogue.talk.gus.1']['after'], 'epilogue.neighbors')
+
+        # R12, R13, R14, R15, R17a, R18a, R19, R20: On-screen text, staging, and style.
+        notebook_gd = (script_v2.ROOT / 'game/ui/hypothesis_notebook.gd').read_text()
+        self.assertIn('On the pier, Agnes caught me', notebook_gd)
+        self.assertNotIn('At the booth, Agnes', notebook_gd)
+        self.assertNotIn('share one console', tasks['c10_town.console']['background'])
+        self.assertNotIn('IRIS', tasks['c6_iris.takes']['puzzle']['workbench_title'])
+        self.assertIn('c10_report.out.03', self.staging['c10_report']['cutaway']['lines'])
+        shown_talk03 = lines['c9_gallery.talk.03'].get('display_text') or lines['c9_gallery.talk.03']['text']
+        self.assertNotIn('—', shown_talk03)
+        self.assertEqual(scenes['c9_wake']['place'], 'The Gallery, deeper rows')
+        self.assertEqual(scenes['epilogue']['place'], 'Bellwether, the next morning')
+        self.assertNotIn('thumbprint', tasks['c1_escape.power']['puzzle']['rows'][0]['feedback'])
+        self.assertIn('ready light', tasks['c1_escape.power']['puzzle']['rows'][1]['feedback'])
+        self.assertIn('recorder', tasks['c1_flat.control']['background'])
+
 
 if __name__ == '__main__':
     unittest.main()

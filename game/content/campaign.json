@@ -572,7 +572,7 @@
                   "Same words, said a new way",
                   "Different words"
                 ],
-                "feedback": "Steve winces. “Start with the ident. Dad cut one clean station mark onto both cassettes.”"
+                "feedback": "Steve winces. “Start with the ident. My own twelve-second station mark is on both cassettes.”"
               },
               {
                 "label": "AutoRick",
@@ -659,7 +659,7 @@
             "A ghost of Saturday would sound like Saturday. Did anything from Saturday play under the test?"
           ],
           "goal": "Rule out the most boring explanation first.",
-          "background": "Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape can carry a ghost of an earlier recording.",
+          "background": "Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape, or a fault in the recorder, can carry a ghost of an earlier recording.",
           "difficulty": 2,
           "type": "choice",
           "wrong": {
@@ -1064,7 +1064,8 @@
             "c1_pier.talk.iris.3.02",
             "c1_pier.talk.iris.3.03",
             "c1_pier.talk.iris.3.04"
-          ]
+          ],
+          "until": "c1_pier.whistle"
         },
         {
           "id": "c1_pier.talk.agnes.1",
@@ -1116,7 +1117,7 @@
           "id": "c1_pier.talk.lyle_copy.1",
           "speaker": "lyle_copy",
           "topic": "The boys’ game",
-          "after": "",
+          "after": "c1_pier.door.01",
           "lines": [
             "c1_pier.talk.lyle_copy.1.01",
             "c1_pier.talk.lyle_copy.1.02",
@@ -1738,7 +1739,7 @@
                   "OFF",
                   "SERVICE"
                 ],
-                "feedback": "Sorry, wrong switch. I need the stair bulb on so I can see the pad, but the motor off so it will take my thumbprint."
+                "feedback": "Sorry, wrong switch. I need the stair bulb on so I can see the pad, but the motor off so it will hold my thumb press."
               },
               {
                 "label": "At the thumb pad",
@@ -1747,7 +1748,7 @@
                   "Press and keep pressure",
                   "Rest a hand beside it"
                 ],
-                "feedback": "The light went out when I lifted my thumb. The pad doesn't remember a tap."
+                "feedback": "The pad’s ready light went out when I lifted my thumb. It doesn't remember a tap."
               },
               {
                 "label": "While the pad is still pressed",
@@ -3081,7 +3082,7 @@
           "id": "c3_house.talk.calder.4",
           "speaker": "calder",
           "topic": "Her list",
-          "after": "c3_house.crossword",
+          "after": "c3_house.out.01",
           "lines": [
             "c3_house.talk.calder.4.01",
             "c3_house.talk.calder.4.02",
@@ -3098,7 +3099,8 @@
             "c3_house.talk.carmen.1.02",
             "c3_house.talk.carmen.1.03",
             "c3_house.talk.carmen.1.04"
-          ]
+          ],
+          "until": "c3_house.crossword"
         },
         {
           "id": "c3_house.talk.carmen.2",
@@ -3109,7 +3111,8 @@
             "c3_house.talk.carmen.2.01",
             "c3_house.talk.carmen.2.02",
             "c3_house.talk.carmen.2.03"
-          ]
+          ],
+          "until": "c3_house.crossword"
         },
         {
           "id": "c3_house.talk.carmen.3",
@@ -3121,13 +3124,14 @@
             "c3_house.talk.carmen.3.02",
             "c3_house.talk.carmen.3.03",
             "c3_house.talk.carmen.3.04"
-          ]
+          ],
+          "until": "c3_house.crossword"
         },
         {
           "id": "c3_house.talk.pell.1",
           "speaker": "pell",
           "topic": "The weather",
-          "after": "",
+          "after": "c3_house.mail.lead.01",
           "lines": [
             "c3_house.talk.pell.1.01",
             "c3_house.talk.pell.1.02",
@@ -3139,7 +3143,7 @@
           "id": "c3_house.talk.pell.2",
           "speaker": "pell",
           "topic": "Letters for my parents",
-          "after": "",
+          "after": "c3_house.mail.lead.01",
           "lines": [
             "c3_house.talk.pell.2.01",
             "c3_house.talk.pell.2.02",
@@ -4460,7 +4464,8 @@
             "c4_safe.talk.calder.3.01",
             "c4_safe.talk.calder.3.02",
             "c4_safe.talk.calder.3.03"
-          ]
+          ],
+          "until": "c4_safe.match"
         },
         {
           "id": "c4_safe.talk.rook_copy.1",
@@ -4472,7 +4477,8 @@
             "c4_safe.talk.rook_copy.1.02",
             "c4_safe.talk.rook_copy.1.03",
             "c4_safe.talk.rook_copy.1.04"
-          ]
+          ],
+          "until": "c4_safe.match"
         },
         {
           "id": "c4_safe.talk.rook_copy.2",
@@ -4484,7 +4490,8 @@
             "c4_safe.talk.rook_copy.2.02",
             "c4_safe.talk.rook_copy.2.03",
             "c4_safe.talk.rook_copy.2.04"
-          ]
+          ],
+          "until": "c4_safe.match"
         }
       ],
       "recap": [
@@ -5925,7 +5932,7 @@
               1
             ],
             "presentation": "tape_alignment",
-            "workbench_title": "DAD’S RECORDER  /  IRIS’S TWO TAKES",
+            "workbench_title": "DAD’S RECORDER  /  TWO TAKES",
             "label_a": "First reading",
             "label_b": "Second reading",
             "expected_offset": 0.0,
@@ -6676,7 +6683,7 @@
           "prompt": "Where should Nora store her message for Steve?",
           "options": [
             "Slot A: broadcasts to every bed now",
-            "Slot B: waits on Bed Three’s terminal until someone presses PLAY",
+            "Slot B: waits on the Gallery intercom until someone presses PLAY",
             "Slot C: clears when the watch changes"
           ],
           "answer": 1,
@@ -7100,7 +7107,7 @@
           "id": "c7_gate.talk.stephen.2",
           "speaker": "stephen",
           "topic": "Breakfast",
-          "after": "",
+          "after": "c7_gate.badge",
           "lines": [
             "c7_gate.talk.stephen.2.01",
             "c7_gate.talk.stephen.2.02",
@@ -7479,7 +7486,7 @@
           "direction": "Move toward the active interaction."
         }
       ],
-      "when": "Wednesday, November 7, 11:50 to noon",
+      "when": "Wednesday, November 7, 11:54 to noon",
       "present": [
         "steve",
         "stephen",
@@ -7501,7 +7508,7 @@
           "id": "c7_swap.talk.stephen.1",
           "speaker": "stephen",
           "topic": "The interview",
-          "after": "",
+          "after": "c7_swap.map.lead.01",
           "lines": [
             "c7_swap.talk.stephen.1.01",
             "c7_swap.talk.stephen.1.02",
@@ -9084,7 +9091,7 @@
           "id": "c9_gallery.talk.calder.1",
           "speaker": "calder",
           "topic": "The visitor slip",
-          "after": "",
+          "after": "c9_gallery.antenna.lead.02",
           "lines": [
             "c9_gallery.talk.calder.1.01",
             "c9_gallery.talk.calder.1.02",
@@ -9134,7 +9141,7 @@
       "id": "c9_wake",
       "chapter": "Chapter 9",
       "title": "Sounds worth waking for",
-      "place": "The Gallery, row nine",
+      "place": "The Gallery, deeper rows",
       "style": "gallery",
       "actors": [
         "steve",
@@ -10349,7 +10356,7 @@
             "Put Shaw’s lamp mark on the cue sheet."
           ],
           "goal": "Get Wen and Shaw onto one cue sheet.",
-          "background": "Shaw’s lamps show when the harbor has answered. Wen’s grid crew can raise the load on the next beat. Nine years ago they faked rival tests. Tonight they share one console.",
+          "background": "Shaw’s lamps show when the harbor has answered. Wen’s grid crew can raise the load on the next beat. Nine years ago they faked rival tests. Tonight they share one cue sheet.",
           "difficulty": 1,
           "type": "beat",
           "lead": [],
@@ -10599,7 +10606,7 @@
               {
                 "lamp": "ON AIR · two steady rehearsal lamps at Pier",
                 "send": "Orchard",
-                "wrong": "Pier watches Orchard; only Orchard has its radio on."
+                "wrong": "Pier watches Orchard; Orchard starts on your cue."
               },
               {
                 "pending": "Orchard is flashing. Still no change at Pier.",
@@ -11153,7 +11160,7 @@
       "id": "epilogue",
       "chapter": "Epilogue",
       "title": "A place to live",
-      "place": "Bellwether, after sunrise",
+      "place": "Bellwether, the next morning",
       "style": "street",
       "actors": [
         "steve"
@@ -11424,7 +11431,7 @@
           "id": "epilogue.talk.gus.1",
           "speaker": "gus",
           "topic": "The kelp croissant",
-          "after": "",
+          "after": "epilogue.neighbors",
           "lines": [
             "epilogue.talk.gus.1.01",
             "epilogue.talk.gus.1.02",
@@ -17820,7 +17827,7 @@
     "c5_station.out.09": {
       "id": "c5_station.out.09",
       "speaker": "stephen",
-      "text": "She hugged me and said I looked well. I didn’t know why that made me want to cry. After that I watched June’s house all week. Today I followed you up the path to Dad’s shack. Twice.",
+      "text": "She hugged me and said I looked well. I didn’t know why that made me want to cry. After that I watched June’s house all week. When the posters went up today, I knew where you’d hide. I came up the path to Dad’s shack. Twice.",
       "audio": "c5_station.out.09",
       "display": "Stephen",
       "display_speaker": "Stephen"
@@ -19306,7 +19313,7 @@
     "i2_nora.out.10": {
       "id": "i2_nora.out.10",
       "speaker": "nora",
-      "text": "I couldn’t move. But I could still hear. And my message was still waiting in Slot B.",
+      "text": "I couldn’t move. But I could still hear. Every terminal in the Gallery shares the same intercom, so my message was still waiting in Slot B.",
       "audio": "i2_nora.out.10",
       "delivery": "narration",
       "display": "Nora Reyes",
@@ -19941,7 +19948,7 @@
     "c7_swap.ctx.03": {
       "id": "c7_swap.ctx.03",
       "speaker": "steve",
-      "text": "At ten to twelve, the earpiece in Stephen’s hand stopped asking him for reports. It asked for me, by name.",
+      "text": "At eleven fifty-five, the earpiece in Stephen’s hand stopped asking him for reports. It asked for me, by name.",
       "audio": "c7_swap.ctx.03",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -20353,7 +20360,7 @@
     "c7_swap.out.06": {
       "id": "c7_swap.out.06",
       "speaker": "steve",
-      "text": "Then Rook’s copy walked off into the fog. Nobody stopped him. Ward’s agents led the physician and the woman at the microphone away.",
+      "text": "In the confusion, Rook’s copy slipped off into the fog. Ward’s agents led the physician and the woman at the microphone away.",
       "audio": "c7_swap.out.06",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -21538,7 +21545,7 @@
     "c8_rig.talk.iris.1.01": {
       "id": "c8_rig.talk.iris.1.01",
       "speaker": "steve",
-      "text": "Did you water the balcony flowers before we left?",
+      "text": "Have you checked on the balcony flowers?",
       "audio": "c8_rig.talk.iris.1.01",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
@@ -21947,6 +21954,7 @@
       "text": "She was still furious—at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go.",
       "audio": "c9_gallery.talk.03",
       "delivery": "narration",
+      "display_text": "She was still furious, at the ship, at me, at the stranger who had worn her face. But she grabbed my sleeve and didn’t let go.",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
@@ -22235,7 +22243,7 @@
     "c9_gallery.talk.calder.3.02": {
       "id": "c9_gallery.talk.calder.3.02",
       "speaker": "calder",
-      "text": "Gone. I was never in one of these beds, so she had nothing to sync to. By Tuesday night she had forgotten where she worked.",
+      "text": "Gone. I was never in one of these beds, and she never went back to the ship after I got out. By Wednesday night she had forgotten where she worked.",
       "audio": "c9_gallery.talk.calder.3.02",
       "display": "Sheriff June Calder",
       "display_speaker": "Sheriff June Calder"
@@ -22370,7 +22378,7 @@
     "c9_wake.ctx.02": {
       "id": "c9_wake.ctx.02",
       "speaker": "steve",
-      "text": "Iris stayed near Nora’s bed with Lyle and Dale, to look after the newly awake. Pell and Biscuit held the service hatch behind us.",
+      "text": "Iris stayed near Nora’s bed to watch for the patrol. Lyle and Dale took the service aisle. Pell and Biscuit held the hatch behind us.",
       "audio": "c9_wake.ctx.02",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -22379,7 +22387,7 @@
     "c9_wake.in.01": {
       "id": "c9_wake.in.01",
       "speaker": "nora",
-      "text": "Dale and Lyle kept the service route open. Tell me who to wake first.",
+      "text": "Dale and Lyle are keeping the service route clear. Tell me who to wake first.",
       "audio": "c9_wake.in.01",
       "display": "Nora Reyes",
       "display_speaker": "Nora Reyes"
@@ -22626,7 +22634,7 @@
     "c9_wake.talk.nora.1.01": {
       "id": "c9_wake.talk.nora.1.01",
       "speaker": "nora",
-      "text": "Dale and Lyle kept this aisle open with a mop handle and a lot of shouting.",
+      "text": "Dale and Lyle are holding that aisle with a mop handle and a lot of shouting.",
       "audio": "c9_wake.talk.nora.1.01",
       "display": "Nora Reyes",
       "display_speaker": "Nora Reyes"
@@ -24413,7 +24421,7 @@
     "c10_live.out.07": {
       "id": "c10_live.out.07",
       "speaker": "steve",
-      "text": "The town stood on the pier in his way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. Stephen. And two hundred copies who had decided where they lived.",
+      "text": "Stephen ran out the door before I could stop him. The town stood on the pier in Saren’s way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. And two hundred copies who had decided where they lived.",
       "audio": "c10_live.out.07",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -24711,7 +24719,7 @@
     "epilogue.in.02": {
       "id": "epilogue.in.02",
       "speaker": "iris",
-      "text": "The Choir gave me a face of my own before it left. It will take getting used to.",
+      "text": "Before it left, the Choir let me choose a face of my own. It will take getting used to.",
       "audio": "epilogue.in.02",
       "display": "Iris",
       "display_speaker": "Iris"

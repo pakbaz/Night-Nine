@@ -320,9 +320,8 @@ func run() -> void:
 			"The Chapter 1 pier has a clickable " + name_in_scene)
 		if id == "lyle_copy":
 			var lyle_lead := button_with_text("Deputy Lyle")
-			var lyle_talk := button_with_text("The boys’ game")
-			check(lyle_lead != null and lyle_talk != null,
-				"Clicking Lyle Boone merges his Deputy Lyle lead with his small talk")
+			check(lyle_lead != null and button_with_text("The boys’ game") == null,
+				"Clicking Lyle Boone offers his Deputy Lyle lead before his boys’ game comes up")
 			# Opening the Deputy Lyle lead shows Lyle (not Agnes) alongside the dialogue prompt.
 			game._inspect_on_arrival("c1_pier.door")
 			await process_frame
@@ -337,7 +336,15 @@ func run() -> void:
 				"Agnes does not appear on the left during Deputy Lyle's dialogue prompt")
 			check(game.stage.actors.has("lyle_copy") and game.stage.actors.lyle_copy.visible,
 				"Lyle Boone stays on screen during his own dialogue prompt")
+			game.root.get_node("InteractionPanel").hide()
+			game.selected_task = ""
 			game.stage.set_focus(-1)
+			game._process(.001)
+			await process_frame
+			click_person("lyle_copy")
+			await process_frame
+			check(button_with_text("Deputy Lyle") != null and button_with_text("The boys’ game") != null,
+				"Clicking Lyle Boone merges his Deputy Lyle lead with his small talk")
 		game.root.get_node("InteractionPanel").hide()
 	game._process(.001)
 	var pier_object: Button = game.hotspots[0]

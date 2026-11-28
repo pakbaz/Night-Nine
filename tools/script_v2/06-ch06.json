@@ -157,7 +157,7 @@
           ],
           "prompt": "Steve gives her the recorder and asks for the same words twice. What can he put in his notebook?",
           "instruction": "Line up “I stayed” at the start, then compare the silence inside each reading.",
-          "workbench_title": "DAD’S RECORDER  /  IRIS’S TWO TAKES",
+          "workbench_title": "DAD’S RECORDER  /  TWO TAKES",
           "label_a": "First reading",
           "label_b": "Second reading",
           "expected_offset": 0.0,
@@ -763,7 +763,7 @@
           "prompt": "Where should Nora store her message for Steve?",
           "options": [
             "Slot A: broadcasts to every bed now",
-            "Slot B: waits on Bed Three’s terminal until someone presses PLAY",
+            "Slot B: waits on the Gallery intercom until someone presses PLAY",
             "Slot C: clears when the watch changes"
           ],
           "answer": 1,
@@ -812,7 +812,7 @@
           "delivery": "narration"
         },
         {
-          "new": "nora|I couldn’t move. But I could still hear. And my message was still waiting in Slot B.",
+          "new": "nora|I couldn’t move. But I could still hear. Every terminal in the Gallery shares the same intercom, so my message was still waiting in Slot B.",
           "delivery": "narration"
         }
       ],

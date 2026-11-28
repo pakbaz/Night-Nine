@@ -398,7 +398,7 @@
           "title": "Wen and Shaw",
           "requires": [],
           "goal": "Get Wen and Shaw onto one cue sheet.",
-          "background": "Shaw’s lamps show when the harbor has answered. Wen’s grid crew can raise the load on the next beat. Nine years ago they faked rival tests. Tonight they share one console.",
+          "background": "Shaw’s lamps show when the harbor has answered. Wen’s grid crew can raise the load on the next beat. Nine years ago they faked rival tests. Tonight they share one cue sheet.",
           "prompt": "Shaw sees the harbor. Wen follows Shaw.",
           "options": [
             "Put Shaw’s lamp mark on the cue sheet"
@@ -636,7 +636,7 @@
           "desk": {
             "channels": ["Pier","Orchard","Shaw"],
             "cues": [
-              {"lamp":"ON AIR · two steady rehearsal lamps at Pier", "send":"Orchard", "wrong":"Pier watches Orchard; only Orchard has its radio on."},
+              {"lamp":"ON AIR · two steady rehearsal lamps at Pier", "send":"Orchard", "wrong":"Pier watches Orchard; Orchard starts on your cue."},
               {"pending":"Orchard is flashing. Still no change at Pier.", "wait":1.5, "lamp":"RETURN · fresh flash at Pier", "send":"Shaw", "wrong":"Shaw’s crew is waiting for the fresh Pier reply."}
             ]
           },
@@ -745,7 +745,7 @@
         },
         "steve|You’re on air now, Prefect. Your whole fleet is listening. Say that again.",
         {
-          "new": "steve|The town stood on the pier in his way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. Stephen. And two hundred copies who had decided where they lived.",
+          "new": "steve|Stephen ran out the door before I could stop him. The town stood on the pier in Saren’s way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. And two hundred copies who had decided where they lived.",
           "delivery": "narration"
         },
         "c10_live.out.02",
@@ -960,6 +960,7 @@
       "next": "Epilogue (epilogue)."
     },
     "epilogue": {
+      "place": "Bellwether, the next morning",
       "present": [
         "steve",
         "iris",
@@ -977,7 +978,7 @@
         "lyle_copy"
       ],
       "intro": [
-        {"id": "epilogue.in.02", "text": "The Choir gave me a face of my own before it left. It will take getting used to."},
+        {"id": "epilogue.in.02", "text": "Before it left, the Choir let me choose a face of my own. It will take getting used to."},
         "epilogue.in.03",
         "epilogue.in.04"
       ],
@@ -1113,6 +1114,7 @@
         "gus": [
           {
             "topic": "The kelp croissant",
+            "after": "neighbors",
             "lines": [
               "gus|Try it, Steve. It’s green, but it’s honest.",
               "steve|Gus, this is actually really good.",
