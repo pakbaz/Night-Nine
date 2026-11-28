@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c6_iris.recap.03",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "1a468e9d95c106d33bc2efc7235f1fdc1d847c29fb58dd9084220730f8ab5689",
+  "expected": "And she told me about June. They scanned her at the safe house and locked her in her own cell. Her copy came out of the tank this morning and took over the Sheriff’s office.",
+  "recognized": "and she told me about June. They scanned her at the safe house and locked her in her own cell. Her copy came out of the tank this morning and took over the sheriff's office.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.24,
+  "sample_rate": 48000,
+  "peak": 0.372100830078125,
+  "rms": 0.03923398024991441,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

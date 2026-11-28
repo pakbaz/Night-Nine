@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "c10_town.in.10",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "85d012a46059e63235c0e5e3aa09b5f0b8930a2a53e78e6f43ed0e9c813be03d",
+  "expected": "That city was our home, on Veyr. Our star went dark. This is the last wind that ever blew through those streets.",
+  "recognized": "That city was our home, on Veyr. Our star went dark. This is the last wind that ever blew through those streets.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.88,
+  "sample_rate": 48000,
+  "peak": 0.314788818359375,
+  "rms": 0.03702808366603305,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null,
+  "local_recognized": "that city was our home on ver our star went dark this is the last wind that ever blew through those streets",
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c10_town.in.10.json",
+    "sha256": "b72d27aca7fe47c9f305a606dda062234034076d7919a48397ea889d2f631bf8",
+    "model": "scribe_v3",
+    "word_edits": 0,
+    "listening_reviewed": false
+  }
+}

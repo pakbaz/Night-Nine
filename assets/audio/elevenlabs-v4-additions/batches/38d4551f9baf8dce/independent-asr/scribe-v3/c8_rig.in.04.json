@@ -1,0 +1,515 @@
+{
+  "audio_id": "c8_rig.in.04",
+  "audio_sha256": "fe37d6bf52076533c0b155c017fda6f45746c4330abc68139a2561fa390bc224",
+  "file": "assets/audio/elevenlabs-v4-additions/masters/c8_rig.in.04.attempt-1.wav",
+  "production_plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "Before you decide. Every sleeper you wake cuts one of us loose, and that one starts to forget. Stephen is forgetting already. Steve was never in a bed, so Stephen has nothing to sync to.",
+  "recognized": "Before you decide, every sleeper you wake cuts one of us loose, and that one starts to forget. Steven is forgetting already. Steve was never in a bed, so Steven has nothing to sync to.",
+  "word_edits": 0,
+  "request_id": null,
+  "trace_id": "ca5f8b3e0ec8531f2151bc1c0dd151bf",
+  "character_cost": "4",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "Before you decide, every sleeper you wake cuts one of us loose, and that one starts to forget. Steven is forgetting already. Steve was never in a bed, so Steven has nothing to sync to.",
+    "words": [
+      {
+        "text": "Before",
+        "start": 0.08,
+        "end": 0.44,
+        "type": "word",
+        "logprob": -0.004336833953857422
+      },
+      {
+        "text": " ",
+        "start": 0.44,
+        "end": 0.5,
+        "type": "spacing",
+        "logprob": -8.106198947643861e-06
+      },
+      {
+        "text": "you",
+        "start": 0.5,
+        "end": 0.58,
+        "type": "word",
+        "logprob": -8.106198947643861e-06
+      },
+      {
+        "text": " ",
+        "start": 0.58,
+        "end": 0.62,
+        "type": "spacing",
+        "logprob": -1.3589766240329482e-05
+      },
+      {
+        "text": "decide,",
+        "start": 0.62,
+        "end": 1.12,
+        "type": "word",
+        "logprob": -0.00025824971661287624
+      },
+      {
+        "text": " ",
+        "start": 1.12,
+        "end": 1.76,
+        "type": "spacing",
+        "logprob": -6.425174069590867e-05
+      },
+      {
+        "text": "every",
+        "start": 1.76,
+        "end": 2.0,
+        "type": "word",
+        "logprob": -6.425174069590867e-05
+      },
+      {
+        "text": " ",
+        "start": 2.0,
+        "end": 2.14,
+        "type": "spacing",
+        "logprob": -0.002795837353914976
+      },
+      {
+        "text": "sleeper",
+        "start": 2.14,
+        "end": 2.46,
+        "type": "word",
+        "logprob": -0.002795837353914976
+      },
+      {
+        "text": " ",
+        "start": 2.46,
+        "end": 2.56,
+        "type": "spacing",
+        "logprob": -4.529942543740617e-06
+      },
+      {
+        "text": "you",
+        "start": 2.56,
+        "end": 2.66,
+        "type": "word",
+        "logprob": -4.529942543740617e-06
+      },
+      {
+        "text": " ",
+        "start": 2.66,
+        "end": 2.74,
+        "type": "spacing",
+        "logprob": -0.0001656871900195256
+      },
+      {
+        "text": "wake",
+        "start": 2.74,
+        "end": 2.98,
+        "type": "word",
+        "logprob": -0.0001656871900195256
+      },
+      {
+        "text": " ",
+        "start": 2.98,
+        "end": 3.18,
+        "type": "spacing",
+        "logprob": -5.9602869441732764e-05
+      },
+      {
+        "text": "cuts",
+        "start": 3.18,
+        "end": 3.46,
+        "type": "word",
+        "logprob": -5.9602869441732764e-05
+      },
+      {
+        "text": " ",
+        "start": 3.46,
+        "end": 3.52,
+        "type": "spacing",
+        "logprob": -6.6756979322235566e-06
+      },
+      {
+        "text": "one",
+        "start": 3.52,
+        "end": 3.62,
+        "type": "word",
+        "logprob": -6.6756979322235566e-06
+      },
+      {
+        "text": " ",
+        "start": 3.62,
+        "end": 3.66,
+        "type": "spacing",
+        "logprob": -1.1920928244535389e-07
+      },
+      {
+        "text": "of",
+        "start": 3.66,
+        "end": 3.72,
+        "type": "word",
+        "logprob": -1.1920928244535389e-07
+      },
+      {
+        "text": " ",
+        "start": 3.72,
+        "end": 3.76,
+        "type": "spacing",
+        "logprob": -4.410734163684538e-06
+      },
+      {
+        "text": "us",
+        "start": 3.76,
+        "end": 3.9,
+        "type": "word",
+        "logprob": -4.410734163684538e-06
+      },
+      {
+        "text": " ",
+        "start": 3.9,
+        "end": 3.98,
+        "type": "spacing",
+        "logprob": -3.71926071238704e-05
+      },
+      {
+        "text": "loose,",
+        "start": 3.98,
+        "end": 4.28,
+        "type": "word",
+        "logprob": -0.0004162102377449628
+      },
+      {
+        "text": " ",
+        "start": 4.28,
+        "end": 4.66,
+        "type": "spacing",
+        "logprob": -1.1920922133867862e-06
+      },
+      {
+        "text": "and",
+        "start": 4.66,
+        "end": 4.8,
+        "type": "word",
+        "logprob": -1.1920922133867862e-06
+      },
+      {
+        "text": " ",
+        "start": 4.8,
+        "end": 4.88,
+        "type": "spacing",
+        "logprob": -9.536738616588991e-07
+      },
+      {
+        "text": "that",
+        "start": 4.88,
+        "end": 5.06,
+        "type": "word",
+        "logprob": -9.536738616588991e-07
+      },
+      {
+        "text": " ",
+        "start": 5.06,
+        "end": 5.12,
+        "type": "spacing",
+        "logprob": -3.576272320060525e-06
+      },
+      {
+        "text": "one",
+        "start": 5.12,
+        "end": 5.28,
+        "type": "word",
+        "logprob": -3.576272320060525e-06
+      },
+      {
+        "text": " ",
+        "start": 5.28,
+        "end": 5.42,
+        "type": "spacing",
+        "logprob": -3.3378546504536644e-06
+      },
+      {
+        "text": "starts",
+        "start": 5.42,
+        "end": 5.68,
+        "type": "word",
+        "logprob": -3.3378546504536644e-06
+      },
+      {
+        "text": " ",
+        "start": 5.68,
+        "end": 5.72,
+        "type": "spacing",
+        "logprob": 0.0
+      },
+      {
+        "text": "to",
+        "start": 5.72,
+        "end": 5.8,
+        "type": "word",
+        "logprob": 0.0
+      },
+      {
+        "text": " ",
+        "start": 5.8,
+        "end": 5.84,
+        "type": "spacing",
+        "logprob": -0.0004966217675246298
+      },
+      {
+        "text": "forget.",
+        "start": 5.84,
+        "end": 6.26,
+        "type": "word",
+        "logprob": -0.00042834946985489557
+      },
+      {
+        "text": " ",
+        "start": 6.26,
+        "end": 6.92,
+        "type": "spacing",
+        "logprob": -0.016494812443852425
+      },
+      {
+        "text": "Steven",
+        "start": 6.92,
+        "end": 7.32,
+        "type": "word",
+        "logprob": -0.016494812443852425
+      },
+      {
+        "text": " ",
+        "start": 7.32,
+        "end": 7.36,
+        "type": "spacing",
+        "logprob": -3.0397906812140718e-05
+      },
+      {
+        "text": "is",
+        "start": 7.36,
+        "end": 7.46,
+        "type": "word",
+        "logprob": -3.0397906812140718e-05
+      },
+      {
+        "text": " ",
+        "start": 7.46,
+        "end": 7.52,
+        "type": "spacing",
+        "logprob": -0.00011193125828867778
+      },
+      {
+        "text": "forgetting",
+        "start": 7.52,
+        "end": 8.0,
+        "type": "word",
+        "logprob": -0.00011193125828867778
+      },
+      {
+        "text": " ",
+        "start": 8.0,
+        "end": 8.08,
+        "type": "spacing",
+        "logprob": -3.135155202471651e-05
+      },
+      {
+        "text": "already.",
+        "start": 8.08,
+        "end": 8.52,
+        "type": "word",
+        "logprob": -3.158996287311311e-05
+      },
+      {
+        "text": " ",
+        "start": 8.52,
+        "end": 8.52,
+        "type": "spacing",
+        "logprob": -0.0001573438785271719
+      },
+      {
+        "text": "Steve",
+        "start": 9.22,
+        "end": 9.48,
+        "type": "word",
+        "logprob": -0.0001573438785271719
+      },
+      {
+        "text": " ",
+        "start": 9.48,
+        "end": 9.54,
+        "type": "spacing",
+        "logprob": -4.291525328881107e-06
+      },
+      {
+        "text": "was",
+        "start": 9.54,
+        "end": 9.7,
+        "type": "word",
+        "logprob": -4.291525328881107e-06
+      },
+      {
+        "text": " ",
+        "start": 9.7,
+        "end": 9.8,
+        "type": "spacing",
+        "logprob": -1.4662635294371285e-05
+      },
+      {
+        "text": "never",
+        "start": 9.8,
+        "end": 10.06,
+        "type": "word",
+        "logprob": -1.4662635294371285e-05
+      },
+      {
+        "text": " ",
+        "start": 10.06,
+        "end": 10.1,
+        "type": "spacing",
+        "logprob": -1.0728830375228426e-06
+      },
+      {
+        "text": "in",
+        "start": 10.1,
+        "end": 10.18,
+        "type": "word",
+        "logprob": -1.0728830375228426e-06
+      },
+      {
+        "text": " ",
+        "start": 10.18,
+        "end": 10.2,
+        "type": "spacing",
+        "logprob": -5.960462772236497e-07
+      },
+      {
+        "text": "a",
+        "start": 10.2,
+        "end": 10.26,
+        "type": "word",
+        "logprob": -5.960462772236497e-07
+      },
+      {
+        "text": " ",
+        "start": 10.26,
+        "end": 10.34,
+        "type": "spacing",
+        "logprob": -3.361645576660521e-05
+      },
+      {
+        "text": "bed,",
+        "start": 10.34,
+        "end": 10.6,
+        "type": "word",
+        "logprob": -7.92977070886991e-05
+      },
+      {
+        "text": " ",
+        "start": 10.6,
+        "end": 10.96,
+        "type": "spacing",
+        "logprob": -1.4305104514278355e-06
+      },
+      {
+        "text": "so",
+        "start": 10.96,
+        "end": 11.12,
+        "type": "word",
+        "logprob": -1.4305104514278355e-06
+      },
+      {
+        "text": " ",
+        "start": 11.12,
+        "end": 11.2,
+        "type": "spacing",
+        "logprob": -0.0005016260547563434
+      },
+      {
+        "text": "Steven",
+        "start": 11.2,
+        "end": 11.54,
+        "type": "word",
+        "logprob": -0.0005016260547563434
+      },
+      {
+        "text": " ",
+        "start": 11.54,
+        "end": 11.6,
+        "type": "spacing",
+        "logprob": -3.4570634852570947e-06
+      },
+      {
+        "text": "has",
+        "start": 11.6,
+        "end": 11.78,
+        "type": "word",
+        "logprob": -3.4570634852570947e-06
+      },
+      {
+        "text": " ",
+        "start": 11.78,
+        "end": 11.88,
+        "type": "spacing",
+        "logprob": -1.2040065485052764e-05
+      },
+      {
+        "text": "nothing",
+        "start": 11.88,
+        "end": 12.16,
+        "type": "word",
+        "logprob": -1.2040065485052764e-05
+      },
+      {
+        "text": " ",
+        "start": 12.16,
+        "end": 12.22,
+        "type": "spacing",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": "to",
+        "start": 12.22,
+        "end": 12.32,
+        "type": "word",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": " ",
+        "start": 12.32,
+        "end": 12.38,
+        "type": "spacing",
+        "logprob": -0.1581721007823944
+      },
+      {
+        "text": "sync",
+        "start": 12.38,
+        "end": 12.58,
+        "type": "word",
+        "logprob": -0.1581721007823944
+      },
+      {
+        "text": " ",
+        "start": 12.58,
+        "end": 12.64,
+        "type": "spacing",
+        "logprob": -5.960462772236497e-07
+      },
+      {
+        "text": "to.",
+        "start": 12.64,
+        "end": 12.84,
+        "type": "word",
+        "logprob": -7.497429991569031e-05
+      }
+    ],
+    "transcription_id": "EYVeZ30COh1vZcnOeXsO",
+    "audio_duration_secs": 13.28
+  },
+  "listening_reviewed": false
+}

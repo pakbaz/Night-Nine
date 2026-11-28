@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "c10_town.in.04",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "76836be24f8e7c7994c485dbec9cf08cf7175338aebce0b95ee510a4fa791d39",
+  "expected": "Mrs. Penhallow came down the pier with her bait bucket. Nobody had told her where we were.",
+  "recognized": "Mrs. Penhallow came down the pier with her bait bucket. Nobody had told her where we were.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.6,
+  "sample_rate": 48000,
+  "peak": 0.289459228515625,
+  "rms": 0.03963843756685036,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null,
+  "local_recognized": "Mrs. Penhalo came down the pier with her bait bucket. Nobody had told her where we were.",
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c10_town.in.04.json",
+    "sha256": "dc3516320b97616156e2b6d44a38009d4c3b4258ec2d7b4d3f924ac2959d55c9",
+    "model": "scribe_v3",
+    "word_edits": 0,
+    "listening_reviewed": false
+  }
+}

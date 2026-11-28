@@ -1,0 +1,263 @@
+{
+  "audio_id": "c10_town.in.04",
+  "audio_sha256": "76836be24f8e7c7994c485dbec9cf08cf7175338aebce0b95ee510a4fa791d39",
+  "file": "assets/audio/elevenlabs-v4-additions/masters/c10_town.in.04.attempt-1.wav",
+  "production_plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "Mrs. Penhallow came down the pier with her bait bucket. Nobody had told her where we were.",
+  "recognized": "Mrs. Penhallow came down the pier with her bait bucket. Nobody had told her where we were.",
+  "word_edits": 0,
+  "request_id": null,
+  "trace_id": "0c1114450795eced3ca580a4e81eedba",
+  "character_cost": "2",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "Mrs. Penhallow came down the pier with her bait bucket. Nobody had told her where we were.",
+    "words": [
+      {
+        "text": "Mrs.",
+        "start": 0.04,
+        "end": 0.32,
+        "type": "word",
+        "logprob": -0.00018478277479516692
+      },
+      {
+        "text": " ",
+        "start": 0.32,
+        "end": 0.44,
+        "type": "spacing",
+        "logprob": -0.16133375465869904
+      },
+      {
+        "text": "Penhallow",
+        "start": 0.44,
+        "end": 1.04,
+        "type": "word",
+        "logprob": -0.0720148077299301
+      },
+      {
+        "text": " ",
+        "start": 1.04,
+        "end": 1.18,
+        "type": "spacing",
+        "logprob": -9.417489309271332e-06
+      },
+      {
+        "text": "came",
+        "start": 1.18,
+        "end": 1.38,
+        "type": "word",
+        "logprob": -9.417489309271332e-06
+      },
+      {
+        "text": " ",
+        "start": 1.38,
+        "end": 1.44,
+        "type": "spacing",
+        "logprob": -1.5497195136049413e-06
+      },
+      {
+        "text": "down",
+        "start": 1.44,
+        "end": 1.62,
+        "type": "word",
+        "logprob": -1.5497195136049413e-06
+      },
+      {
+        "text": " ",
+        "start": 1.62,
+        "end": 1.64,
+        "type": "spacing",
+        "logprob": -1.4305104514278355e-06
+      },
+      {
+        "text": "the",
+        "start": 1.66,
+        "end": 1.76,
+        "type": "word",
+        "logprob": -1.4305104514278355e-06
+      },
+      {
+        "text": " ",
+        "start": 1.76,
+        "end": 1.82,
+        "type": "spacing",
+        "logprob": -0.0008033862104639411
+      },
+      {
+        "text": "pier",
+        "start": 1.82,
+        "end": 2.14,
+        "type": "word",
+        "logprob": -0.0008033862104639411
+      },
+      {
+        "text": " ",
+        "start": 2.14,
+        "end": 2.2,
+        "type": "spacing",
+        "logprob": -1.1920922133867862e-06
+      },
+      {
+        "text": "with",
+        "start": 2.2,
+        "end": 2.32,
+        "type": "word",
+        "logprob": -1.1920922133867862e-06
+      },
+      {
+        "text": " ",
+        "start": 2.32,
+        "end": 2.36,
+        "type": "spacing",
+        "logprob": -9.536738616588991e-07
+      },
+      {
+        "text": "her",
+        "start": 2.36,
+        "end": 2.5,
+        "type": "word",
+        "logprob": -9.536738616588991e-07
+      },
+      {
+        "text": " ",
+        "start": 2.5,
+        "end": 2.54,
+        "type": "spacing",
+        "logprob": -0.00013159839727450162
+      },
+      {
+        "text": "bait",
+        "start": 2.54,
+        "end": 2.76,
+        "type": "word",
+        "logprob": -0.00013159839727450162
+      },
+      {
+        "text": " ",
+        "start": 2.76,
+        "end": 2.82,
+        "type": "spacing",
+        "logprob": -4.565611743601039e-05
+      },
+      {
+        "text": "bucket.",
+        "start": 2.82,
+        "end": 3.18,
+        "type": "word",
+        "logprob": -4.6694889793538353e-05
+      },
+      {
+        "text": " ",
+        "start": 3.18,
+        "end": 3.52,
+        "type": "spacing",
+        "logprob": -2.8490614567999728e-05
+      },
+      {
+        "text": "Nobody",
+        "start": 3.52,
+        "end": 3.86,
+        "type": "word",
+        "logprob": -2.8490614567999728e-05
+      },
+      {
+        "text": " ",
+        "start": 3.86,
+        "end": 3.9,
+        "type": "spacing",
+        "logprob": -3.6954811548639555e-06
+      },
+      {
+        "text": "had",
+        "start": 3.9,
+        "end": 4.04,
+        "type": "word",
+        "logprob": -3.6954811548639555e-06
+      },
+      {
+        "text": " ",
+        "start": 4.04,
+        "end": 4.1,
+        "type": "spacing",
+        "logprob": -9.417489309271332e-06
+      },
+      {
+        "text": "told",
+        "start": 4.1,
+        "end": 4.38,
+        "type": "word",
+        "logprob": -9.417489309271332e-06
+      },
+      {
+        "text": " ",
+        "start": 4.38,
+        "end": 4.42,
+        "type": "spacing",
+        "logprob": -7.152555099310121e-07
+      },
+      {
+        "text": "her",
+        "start": 4.42,
+        "end": 4.58,
+        "type": "word",
+        "logprob": -7.152555099310121e-07
+      },
+      {
+        "text": " ",
+        "start": 4.58,
+        "end": 4.64,
+        "type": "spacing",
+        "logprob": -5.602820692729438e-06
+      },
+      {
+        "text": "where",
+        "start": 4.64,
+        "end": 4.78,
+        "type": "word",
+        "logprob": -5.602820692729438e-06
+      },
+      {
+        "text": " ",
+        "start": 4.78,
+        "end": 4.82,
+        "type": "spacing",
+        "logprob": -2.3841830625315197e-06
+      },
+      {
+        "text": "we",
+        "start": 4.82,
+        "end": 4.94,
+        "type": "word",
+        "logprob": -2.3841830625315197e-06
+      },
+      {
+        "text": " ",
+        "start": 4.94,
+        "end": 5.0,
+        "type": "spacing",
+        "logprob": -5.602820692729438e-06
+      },
+      {
+        "text": "were.",
+        "start": 5.0,
+        "end": 5.3,
+        "type": "word",
+        "logprob": -1.4590948921977542e-05
+      }
+    ],
+    "transcription_id": "5IhZ5yLcaQTkcp6TRRVL",
+    "audio_duration_secs": 5.6
+  },
+  "listening_reviewed": false
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "epilogue.in.02",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "9b8ba305df0b64a780b8381a5193f972291aa864075ffca9bf19546db8d1dd8d",
+  "expected": "Before it left, the Choir let me choose a face of my own. It will take getting used to.",
+  "recognized": "Before it left, the choir let me choose a face of my own. It will take getting used to.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.6,
+  "sample_rate": 48000,
+  "peak": 0.430694580078125,
+  "rms": 0.05182336769735166,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

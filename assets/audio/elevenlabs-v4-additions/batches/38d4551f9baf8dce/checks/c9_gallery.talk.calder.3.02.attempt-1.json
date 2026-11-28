@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_gallery.talk.calder.3.02",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "f69511c4c5ece53df2ecd3f1b936f7e99cf45c8b0579705902f3fd8e93baf69e",
+  "expected": "Gone. I was never in one of these beds, and she never went back to the ship after I got out. By Wednesday night she had forgotten where she worked.",
+  "recognized": "Gone, I was never in one of these beds, and she never went back to the ship after I got out. By Wednesday night, she had forgotten where she worked.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.28,
+  "sample_rate": 48000,
+  "peak": 0.452667236328125,
+  "rms": 0.06741040015729484,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

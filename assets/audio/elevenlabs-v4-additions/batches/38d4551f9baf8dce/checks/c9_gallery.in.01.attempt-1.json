@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_gallery.in.01",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "a31805779bdf6828941b780999698c8f99329fed65b96056b68a37e547439974",
+  "expected": "Steve? And you. You walked out of the north wing wearing my face. Five months on this ship, Steve. And thirteen months before that, when you barely said a word.",
+  "recognized": "Steve? And you, you walked out of the north wing wearing my face. Five months on this ship, Steve, and 13 months before that when you barely said a word.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 11.28,
+  "sample_rate": 48000,
+  "peak": 0.655670166015625,
+  "rms": 0.060415513196626754,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

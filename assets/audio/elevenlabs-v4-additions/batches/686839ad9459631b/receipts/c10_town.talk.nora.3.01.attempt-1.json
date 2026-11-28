@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "audio_id": "c10_town.talk.nora.3.01",
+  "attempt": 1,
+  "voice_id": "m8AHWg36LJTQWKmfeGVv",
+  "model_id": "eleven_v4",
+  "text_sha256": "7996f9515c80c1a69be88de458a10c74e1e6d1281196828a036914c456da6167",
+  "synthesis_text_sha256": "7996f9515c80c1a69be88de458a10c74e1e6d1281196828a036914c456da6167",
+  "request_id": "It4v2UeGp5cwRPzXxQrs",
+  "trace_id": "ee8dcc1d424e8a102f848c09a86a2df8",
+  "character_cost": 24,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "3c3549537e64fbd5e07d6bff8c62db66f4a0892ee4e9cbfc18b65384117ab5ef",
+  "response_bytes": 95964,
+  "seed": 3610382444
+}

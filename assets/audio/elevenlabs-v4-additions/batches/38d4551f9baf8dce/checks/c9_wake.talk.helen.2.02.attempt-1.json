@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_wake.talk.helen.2.02",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "a6021091cb42de1865998f396f13a1279005682b878688a61521d7270bb58467",
+  "expected": "She’s been fighting this ship since Monday, Mom.",
+  "recognized": "She's been fighting this ship since Monday, Mom.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 2.96,
+  "sample_rate": 48000,
+  "peak": 0.2344970703125,
+  "rms": 0.03631044529217721,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "i2_nora.out.09",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "b2dfd1b97f1bd437739884152c52b460498598812b146df7fe11718c63c4b618",
+  "expected": "The crew thought my bed had failed. They carried me to a bed they could watch and fastened glowing bands around my wrists.",
+  "recognized": "The crew thought my bed had failed. They carried me to a bed they could watch and fastened glowing bands around my wrists.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 7.36,
+  "sample_rate": 48000,
+  "peak": 0.6300048828125,
+  "rms": 0.05955854427973525,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c2_aquarium.out.07",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "32d359810960d8cb89feea32081a468f6c0e7f6becb641c84c340af1d821e808",
+  "expected": "Lyle? I just watched you walk into the bay.",
+  "recognized": "Lyle, I just watched you walk into the bay.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 2.88,
+  "sample_rate": 48000,
+  "peak": 0.31036376953125,
+  "rms": 0.03552489398289502,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

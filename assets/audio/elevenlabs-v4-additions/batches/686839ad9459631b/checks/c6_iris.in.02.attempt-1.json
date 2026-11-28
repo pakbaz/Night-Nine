@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c6_iris.in.02",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "549df8f57638ee7b9ec086c953b0c3cd05f1ed44a900bff81302be3d3a0456b7",
+  "expected": "I sent the message about Rook. No capitals, the way Nora texts. I knew the crew had copied him, and I saw you with June at the boathouse. Please listen before you decide what I am.",
+  "recognized": "I sent the message about Rook. No capitals, the way Nora texts. I knew the crew had copied him, and I saw you with June at the boathouse. Please listen before you decide what I am.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 12.32,
+  "sample_rate": 48000,
+  "peak": 0.550201416015625,
+  "rms": 0.0552315370853894,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

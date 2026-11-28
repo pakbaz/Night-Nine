@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_town.talk.nora.2.01",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "dbe6095eaee938ae91ebde8421c0fe9ff17f7d2a0ac8c03a507b3693d35ad525",
+  "expected": "Yesterday I was strapped to a bed under the bay. Today I’m running a town.",
+  "recognized": "Yesterday, I was strapped to a bed under the bay. Today, I'm running a town.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.2,
+  "sample_rate": 48000,
+  "peak": 0.55517578125,
+  "rms": 0.06765993982061869,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

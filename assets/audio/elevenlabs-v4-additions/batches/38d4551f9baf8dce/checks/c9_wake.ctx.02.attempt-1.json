@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_wake.ctx.02",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "d64679b5008b7e11867cb3faded2c413e71c977542dfa181a46564891f004155",
+  "expected": "Iris stayed near Nora’s bed to watch for the patrol. Lyle and Dale took the service aisle. Pell and Biscuit held the hatch behind us.",
+  "recognized": "Iris stayed near Nora's bed to watch for the patrol. Lyle and Dale took the service aisle. Pell and Biscuit held the hatch behind us.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.16,
+  "sample_rate": 48000,
+  "peak": 0.465087890625,
+  "rms": 0.0401971775034796,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

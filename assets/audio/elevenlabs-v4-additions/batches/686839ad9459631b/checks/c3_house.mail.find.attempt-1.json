@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c3_house.mail.find",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "129249428d82ba5f0a0c7cbcf9ca91be062bef69ba0f1c8dffb83b06bad668a4",
+  "expected": "Dale had my letters bundled for June’s house at 08:04. The post office didn’t know until 08:12. The private channel log says only Lyle took June’s call at ten past seven. He told Dale.",
+  "recognized": "Dale had my letters bundled for June's house at 08.04. The post office didn't know until 08.12. The private channel log says only Lyle took June's call at 10 past 7. He told Dale.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 13.68,
+  "sample_rate": 48000,
+  "peak": 0.42059326171875,
+  "rms": 0.04161026706914524,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

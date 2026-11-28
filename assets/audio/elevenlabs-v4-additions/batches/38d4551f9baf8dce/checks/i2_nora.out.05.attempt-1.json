@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "i2_nora.out.05",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "fa13f3f09aafe1fc3cc4c9752d433098d72fde8b0fbb0190ecffbd3e6582cf13",
+  "expected": "Then the north bulkhead hissed open. The guard was back, with two more crew.",
+  "recognized": "Then the north bulkhead hissed open. The guard was back with two more crew.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.76,
+  "sample_rate": 48000,
+  "peak": 0.529815673828125,
+  "rms": 0.06333724969036576,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

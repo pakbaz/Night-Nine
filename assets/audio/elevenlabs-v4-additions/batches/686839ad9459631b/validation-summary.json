@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "passed": [
+    "c10_station.ctx.02",
+    "c10_town.talk.nora.2.01",
+    "c10_town.talk.nora.3.01",
+    "c1_pier.talk.iris.1.03",
+    "c2_aquarium.out.05",
+    "c2_aquarium.out.07",
+    "c2_aquarium.recap.01",
+    "c2_ship.in.07",
+    "c3_house.mail.04",
+    "c3_house.mail.find",
+    "c4_safe.talk.calder.1.02",
+    "c4_safe.talk.rook_copy.2.01",
+    "c6_iris.hold.04",
+    "c6_iris.in.02",
+    "c6_iris.recap.03"
+  ],
+  "retake_required": {
+    "c10_station.recap.01": "asr_mismatch",
+    "c10_town.in.04": "asr_mismatch",
+    "c10_town.in.10": "asr_mismatch"
+  }
+}

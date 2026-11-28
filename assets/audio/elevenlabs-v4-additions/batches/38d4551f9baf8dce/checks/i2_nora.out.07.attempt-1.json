@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "i2_nora.out.07",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "192476a603f9ad6af939eb0c47c54d798a18ae1932c2494b5155fdb24394a902",
+  "expected": "Lyle! Dale! The chute. Go!",
+  "recognized": "Lyle, Dale, the chute, go!",
+  "local_recognized": "Lyle! Dale! The shoot! Go!",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 3.04,
+  "sample_rate": 48000,
+  "peak": 0.371826171875,
+  "rms": 0.05688898560528414,
+  "level_match_gain_db": -4.989285380145248,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/i2_nora.out.07.json",
+    "sha256": "47fd324d2699e3cd49f87814b6f87b52652a7edfb35de313a633d7fa3c25d1c6",
+    "model": "scribe_v3",
+    "word_edits": 0,
+    "listening_reviewed": false
+  },
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

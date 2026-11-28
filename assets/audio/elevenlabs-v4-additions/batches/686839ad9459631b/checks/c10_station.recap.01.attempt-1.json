@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "c10_station.recap.01",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "7135eb4d68290c67722f65f6e7a2d3f1823aebc1858731954cf57a38281687d7",
+  "expected": "KBWR is live again, and the tower that carried the ship’s signals since September will carry ours: Elm into Return C.",
+  "recognized": "KBWR is live again, and the tower that carried the ship's signals since September will carry ours. Elm into return sea.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.4,
+  "sample_rate": 48000,
+  "peak": 0.341796875,
+  "rms": 0.04370299351687266,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.045454545454545456,
+  "status": "retake_required",
+  "failure_reason": "asr_mismatch",
+  "local_recognized": "KBWR is live again, and the tower that carried the ship's signals since September will carry ours. Elm into return sea.",
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c10_station.recap.01.json",
+    "sha256": "4809fbcf09e45e7d35965bde79c75d99cbb748ae95768b261887022ef8743c78",
+    "model": "scribe_v3",
+    "word_edits": 1,
+    "listening_reviewed": false
+  }
+}

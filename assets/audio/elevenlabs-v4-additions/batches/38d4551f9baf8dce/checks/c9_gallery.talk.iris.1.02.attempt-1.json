@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "audio_id": "c9_gallery.talk.iris.1.02",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "87d063beafd925015a9f4c2d446e1a05461574e0fa2586680e6e5880ffcb65a5",
+  "expected": "You don’t have to thank me, Nora. I was Veyri on an assignment. I didn’t choose your face. The crew made me a fleece like yours, and I wore it until tonight. Steve kept your real one.",
+  "recognized": "You don't have to thank me, Nora. I was very on an assignment. I didn't choose your face. The crew made me a fleece like yours, and I wore it until tonight. Steve kept your real one.",
+  "local_recognized": "You don't have to thank me, Nora. I was very on an assignment. I didn't choose your face. The crew made me a fleece like yours, and I wore it until tonight. Steve kept your real one.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 11.52,
+  "sample_rate": 48000,
+  "peak": 0.599884033203125,
+  "rms": 0.05475640757259463,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.02564102564102564,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c9_gallery.talk.iris.1.02.json",
+    "sha256": "aa4a43967c3e452eba3072161a0a314b5b06f201074afe66023d721766c3641c",
+    "model": "scribe_v3",
+    "word_edits": 1,
+    "listening_reviewed": false
+  },
+  "status": "manual_review_passed",
+  "failure_reason": null,
+  "manual_review_note": "Both local Whisper and independent Scribe v3 matched every word verbatim except the invented species proper noun Veyri (spelled very), matching prior batch 48fb2d6b33e357f1."
+}

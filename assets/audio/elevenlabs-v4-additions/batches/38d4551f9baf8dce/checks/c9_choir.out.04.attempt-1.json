@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.out.04",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "3f6109aa67046a4ee08247553ef92383ed1c1663f0461bc1d9add53fa5bcc8d0",
+  "expected": "Mateo just radioed from the pier. Something enormous came out of the sky.",
+  "recognized": "Mateo just radioed from the pier. Something enormous came out of the sky.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.28,
+  "sample_rate": 48000,
+  "peak": 0.516204833984375,
+  "rms": 0.08363580303917767,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

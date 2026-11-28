@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_gallery.out.08",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "88114a319b21771b2f409fe72400c4c98a67d4ee282ea13c251f8fffb4e63d8b",
+  "expected": "Down the hall, a hatch in the north wash shaft banged open. Lyle and Dale climbed out. They had hidden in there since Monday night.",
+  "recognized": "Down the hall, a hatch in the north wash shaft banged open. Lyle and Dale climbed out. They had hidden in there since Monday night.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.56,
+  "sample_rate": 48000,
+  "peak": 0.47686767578125,
+  "rms": 0.0429793480244214,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

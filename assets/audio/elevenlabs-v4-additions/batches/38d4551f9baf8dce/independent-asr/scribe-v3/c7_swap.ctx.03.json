@@ -1,0 +1,277 @@
+{
+  "audio_id": "c7_swap.ctx.03",
+  "audio_sha256": "a394e28a8345f5762c5982d5d438d3a84b976dec23a58639e9541851efcdcf13",
+  "file": "assets/audio/elevenlabs-v4-additions/masters/c7_swap.ctx.03.attempt-1.wav",
+  "production_plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "At eleven fifty-five, the earpiece in Stephen’s hand stopped asking him for reports. It asked for me, by name.",
+  "recognized": "At 11:55, the earpiece in Steven's hand stopped asking him for reports. It asked for me by name.",
+  "word_edits": 2,
+  "request_id": null,
+  "trace_id": "d635515620f8a45d2858cf4452b69eb8",
+  "character_cost": "3",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "At 11:55, the earpiece in Steven's hand stopped asking him for reports. It asked for me by name.",
+    "words": [
+      {
+        "text": "At",
+        "start": 0.04,
+        "end": 0.12,
+        "type": "word",
+        "logprob": -6.508615479106084e-05
+      },
+      {
+        "text": " ",
+        "start": 0.12,
+        "end": 0.16,
+        "type": "spacing",
+        "logprob": -6.079655122448457e-06
+      },
+      {
+        "text": "11:55,",
+        "start": 0.16,
+        "end": 1.42,
+        "type": "word",
+        "logprob": -7.119973588487483e-05
+      },
+      {
+        "text": " ",
+        "start": 1.42,
+        "end": 1.58,
+        "type": "spacing",
+        "logprob": -1.4305104514278355e-06
+      },
+      {
+        "text": "the",
+        "start": 1.58,
+        "end": 1.68,
+        "type": "word",
+        "logprob": -1.4305104514278355e-06
+      },
+      {
+        "text": " ",
+        "start": 1.68,
+        "end": 1.74,
+        "type": "spacing",
+        "logprob": -1.9550132492440753e-05
+      },
+      {
+        "text": "earpiece",
+        "start": 1.74,
+        "end": 2.18,
+        "type": "word",
+        "logprob": -7.894297664279293e-05
+      },
+      {
+        "text": " ",
+        "start": 2.18,
+        "end": 2.22,
+        "type": "spacing",
+        "logprob": -1.5497195136049413e-06
+      },
+      {
+        "text": "in",
+        "start": 2.22,
+        "end": 2.34,
+        "type": "word",
+        "logprob": -1.5497195136049413e-06
+      },
+      {
+        "text": " ",
+        "start": 2.34,
+        "end": 2.42,
+        "type": "spacing",
+        "logprob": -0.20715393126010895
+      },
+      {
+        "text": "Steven's",
+        "start": 2.42,
+        "end": 2.82,
+        "type": "word",
+        "logprob": -0.15537301801209935
+      },
+      {
+        "text": " ",
+        "start": 2.82,
+        "end": 2.9,
+        "type": "spacing",
+        "logprob": -7.033323527139146e-06
+      },
+      {
+        "text": "hand",
+        "start": 2.9,
+        "end": 3.26,
+        "type": "word",
+        "logprob": -7.033323527139146e-06
+      },
+      {
+        "text": " ",
+        "start": 3.26,
+        "end": 3.5,
+        "type": "spacing",
+        "logprob": -2.95634672511369e-05
+      },
+      {
+        "text": "stopped",
+        "start": 3.5,
+        "end": 3.82,
+        "type": "word",
+        "logprob": -2.95634672511369e-05
+      },
+      {
+        "text": " ",
+        "start": 3.82,
+        "end": 3.92,
+        "type": "spacing",
+        "logprob": -7.033323527139146e-06
+      },
+      {
+        "text": "asking",
+        "start": 3.94,
+        "end": 4.26,
+        "type": "word",
+        "logprob": -7.033323527139146e-06
+      },
+      {
+        "text": " ",
+        "start": 4.26,
+        "end": 4.3,
+        "type": "spacing",
+        "logprob": -3.814689989667386e-06
+      },
+      {
+        "text": "him",
+        "start": 4.3,
+        "end": 4.48,
+        "type": "word",
+        "logprob": -3.814689989667386e-06
+      },
+      {
+        "text": " ",
+        "start": 4.48,
+        "end": 4.54,
+        "type": "spacing",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": "for",
+        "start": 4.54,
+        "end": 4.64,
+        "type": "word",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": " ",
+        "start": 4.64,
+        "end": 4.7,
+        "type": "spacing",
+        "logprob": -5.8412379075889476e-06
+      },
+      {
+        "text": "reports.",
+        "start": 4.7,
+        "end": 5.32,
+        "type": "word",
+        "logprob": -7.54247806753483e-05
+      },
+      {
+        "text": " ",
+        "start": 5.32,
+        "end": 5.72,
+        "type": "spacing",
+        "logprob": -3.099436753473128e-06
+      },
+      {
+        "text": "It",
+        "start": 5.72,
+        "end": 5.8,
+        "type": "word",
+        "logprob": -3.099436753473128e-06
+      },
+      {
+        "text": " ",
+        "start": 5.8,
+        "end": 5.9,
+        "type": "spacing",
+        "logprob": -9.775113539944869e-06
+      },
+      {
+        "text": "asked",
+        "start": 5.9,
+        "end": 6.16,
+        "type": "word",
+        "logprob": -9.775113539944869e-06
+      },
+      {
+        "text": " ",
+        "start": 6.16,
+        "end": 6.22,
+        "type": "spacing",
+        "logprob": -3.576278118089249e-07
+      },
+      {
+        "text": "for",
+        "start": 6.22,
+        "end": 6.36,
+        "type": "word",
+        "logprob": -3.576278118089249e-07
+      },
+      {
+        "text": " ",
+        "start": 6.36,
+        "end": 6.46,
+        "type": "spacing",
+        "logprob": -2.145764938177308e-06
+      },
+      {
+        "text": "me",
+        "start": 6.46,
+        "end": 6.76,
+        "type": "word",
+        "logprob": -2.145764938177308e-06
+      },
+      {
+        "text": " ",
+        "start": 6.76,
+        "end": 7.06,
+        "type": "spacing",
+        "logprob": -0.06200828775763512
+      },
+      {
+        "text": "by",
+        "start": 7.06,
+        "end": 7.24,
+        "type": "word",
+        "logprob": -0.06200828775763512
+      },
+      {
+        "text": " ",
+        "start": 7.24,
+        "end": 7.34,
+        "type": "spacing",
+        "logprob": -5.006777428206988e-06
+      },
+      {
+        "text": "name.",
+        "start": 7.34,
+        "end": 7.76,
+        "type": "word",
+        "logprob": -1.2588306708494201e-05
+      }
+    ],
+    "transcription_id": "PdhtwcrKcQHJRVDDjF9u",
+    "audio_duration_secs": 8.32
+  },
+  "listening_reviewed": false
+}

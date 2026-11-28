@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "i2_nora.out.08",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "60dac32aac362eae033d431c1b925f95cf42146c9b7c4c9037405f33ef16c453",
+  "expected": "Lyle pulled Dale into the wash chute, and the hatch slammed behind them. I was too slow.",
+  "recognized": "Lyle pulled Dale into the wash chute and the hatch slammed behind them. I was too slow.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.4,
+  "sample_rate": 48000,
+  "peak": 0.593963623046875,
+  "rms": 0.05866490228270069,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

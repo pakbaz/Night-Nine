@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c1_pier.talk.iris.1.03",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "d842287f7b9ce2a01a0e93db85839c4aa794749bbb72510267968215fd88107e",
+  "expected": "You bottle-fed him in your old bathtub. For three weeks.",
+  "recognized": "You bottle fed him in your old bathtub for three weeks.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 4.48,
+  "sample_rate": 48000,
+  "peak": 0.4371337890625,
+  "rms": 0.039984396689581085,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

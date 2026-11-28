@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_live.out.07",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "acf7b35f660389835f0b0351a16581701b27d3adc54e71a26132f35af977028f",
+  "expected": "Stephen ran out the door before I could stop him. The town stood on the pier in Saren’s way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. And two hundred copies who had decided where they lived.",
+  "recognized": "Steven ran out the door before I could stop him. The town stood on the pier in Saren's Way. June. The Reyes brothers. Carmen with a ladle. Pell with biscuit. And 200 copies who had decided where they lived.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 14.0,
+  "sample_rate": 48000,
+  "peak": 0.369171142578125,
+  "rms": 0.04208342384209038,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,95 @@
+{
+  "audio_id": "i2_nora.out.07",
+  "audio_sha256": "192476a603f9ad6af939eb0c47c54d798a18ae1932c2494b5155fdb24394a902",
+  "file": "assets/audio/elevenlabs-v4-additions/masters/i2_nora.out.07.attempt-1.wav",
+  "production_plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "Lyle! Dale! The chute. Go!",
+  "recognized": "Lyle, Dale, the chute, go!",
+  "word_edits": 0,
+  "request_id": null,
+  "trace_id": "e03b4b8e9567c0b9ae3c8de349c3e9d1",
+  "character_cost": "1",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "Lyle, Dale, the chute, go!",
+    "words": [
+      {
+        "text": "Lyle,",
+        "start": 0.08,
+        "end": 0.46,
+        "type": "word",
+        "logprob": -0.014491653442382813
+      },
+      {
+        "text": " ",
+        "start": 0.46,
+        "end": 0.8,
+        "type": "spacing",
+        "logprob": -0.0008334023877978325
+      },
+      {
+        "text": "Dale,",
+        "start": 0.8,
+        "end": 1.16,
+        "type": "word",
+        "logprob": -0.0007101808965671808
+      },
+      {
+        "text": " ",
+        "start": 1.16,
+        "end": 1.58,
+        "type": "spacing",
+        "logprob": -4.017272294731811e-05
+      },
+      {
+        "text": "the",
+        "start": 1.58,
+        "end": 1.68,
+        "type": "word",
+        "logprob": -4.017272294731811e-05
+      },
+      {
+        "text": " ",
+        "start": 1.68,
+        "end": 1.76,
+        "type": "spacing",
+        "logprob": -0.06288843601942062
+      },
+      {
+        "text": "chute,",
+        "start": 1.76,
+        "end": 2.08,
+        "type": "word",
+        "logprob": -0.05695951202263435
+      },
+      {
+        "text": " ",
+        "start": 2.08,
+        "end": 2.48,
+        "type": "spacing",
+        "logprob": -6.151010165922344e-05
+      },
+      {
+        "text": "go!",
+        "start": 2.48,
+        "end": 2.76,
+        "type": "word",
+        "logprob": -0.19209094716158384
+      }
+    ],
+    "transcription_id": "Nwwr2eq707v8C7Vvg9bp",
+    "audio_duration_secs": 3.04
+  },
+  "listening_reviewed": false
+}

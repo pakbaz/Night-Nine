@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c4_safe.talk.calder.1.02",
+  "attempt": 1,
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "wav_sha256": "7b9aec689bdddfb5e834bfa3a114efda4a8e84a724bff636315b929947a59dec",
+  "expected": "My neighbor has the key. I told Dale nothing. He stops by with the mail twice a day anyway.",
+  "recognized": "My neighbor has the key. I told Dale nothing. He stops by with the mail twice a day anyway.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.4,
+  "sample_rate": 48000,
+  "peak": 0.472442626953125,
+  "rms": 0.05458108820211519,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "686839ad9459631b21abc33e495e547f9efdbdd40de977e6d4587b7fd30997e3",
+  "audio_id": "c4_safe.talk.rook_copy.2.01",
+  "attempt": 1,
+  "voice_id": "vveagfomyMCJLZsOPRP2",
+  "model_id": "eleven_v4",
+  "text_sha256": "c28ef531e78c92a1168c7b7812b07293e7003ad1b155974096569b56afd0f025",
+  "synthesis_text_sha256": "c28ef531e78c92a1168c7b7812b07293e7003ad1b155974096569b56afd0f025",
+  "request_id": "3jghJEbHFV63tdgQAXVu",
+  "trace_id": "0af9c5f61e81e26eb2bd81dda5578528",
+  "character_cost": 16,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "a5d00857c5fd6c9e67a70cdc568dbf6df47a6bec2a610ba4221767e6f0c6d7b1",
+  "response_bytes": 58975,
+  "seed": 3632984164
+}

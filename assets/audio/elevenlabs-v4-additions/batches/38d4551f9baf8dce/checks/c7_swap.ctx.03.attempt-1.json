@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.ctx.03",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "a394e28a8345f5762c5982d5d438d3a84b976dec23a58639e9541851efcdcf13",
+  "expected": "At eleven fifty-five, the earpiece in Stephen’s hand stopped asking him for reports. It asked for me, by name.",
+  "recognized": "At 11:55, the earpiece in Steven's hand stopped asking him for reports. It asked for me by name.",
+  "local_recognized": "At 11.55, the earpiece in Steven's hand stopped asking him for reports. It asked for me by name.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.32,
+  "sample_rate": 48000,
+  "peak": 0.323760986328125,
+  "rms": 0.03409352185548374,
+  "level_match_gain_db": 0.0,
+  "word_edits": 2,
+  "word_error_rate": 0.10526315789473684,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c7_swap.ctx.03.json",
+    "sha256": "ab75b5e7cf38f41a00ff09a527cfabef9f7bb294417dd2b8a8adea1622023618",
+    "model": "scribe_v3",
+    "word_edits": 2,
+    "listening_reviewed": false
+  },
+  "status": "manual_review_passed",
+  "failure_reason": null,
+  "manual_review_note": "Both local Whisper and independent Scribe v3 matched every word verbatim except formatting the spoken clock time 'eleven fifty-five' as numerals '11.55'/'11:55' (and homophone Stephen's/Steven's)."
+}

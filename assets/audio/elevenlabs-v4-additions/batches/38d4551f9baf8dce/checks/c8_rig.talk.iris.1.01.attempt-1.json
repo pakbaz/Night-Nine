@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_rig.talk.iris.1.01",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "b1b54b8530f5527e1dabf8559d90b839b33ab6092344494a5d71c1b2a920e4a4",
+  "expected": "Have you checked on the balcony flowers?",
+  "recognized": "Have you checked on the balcony flowers?",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 2.24,
+  "sample_rate": 48000,
+  "peak": 0.324127197265625,
+  "rms": 0.039400220795334,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_gallery.ctx.01",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "6635c3d780266d64d61c88d14ff001cef4708fa0e002bc025c0b09ae5e761aa3",
+  "expected": "The third ninth night. The crew had pumped out the intake tunnel since I flooded it. Iris tripped a false ballast leak at the outer airlock to pull the watch out of the Gallery, and we slipped in, soaked to the knees.",
+  "recognized": "The third, ninth night. The crew had pumped out the intake tunnel since I flooded it. Iris tripped a false ballast leak at the outer airlock to pull the watch out of the gallery, and we slipped in, soaked to the knees.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 12.72,
+  "sample_rate": 48000,
+  "peak": 0.605010986328125,
+  "rms": 0.03891149353138077,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

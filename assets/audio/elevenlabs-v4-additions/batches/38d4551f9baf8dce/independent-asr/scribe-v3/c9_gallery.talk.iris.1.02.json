@@ -1,0 +1,543 @@
+{
+  "audio_id": "c9_gallery.talk.iris.1.02",
+  "audio_sha256": "87d063beafd925015a9f4c2d446e1a05461574e0fa2586680e6e5880ffcb65a5",
+  "file": "assets/audio/elevenlabs-v4-additions/masters/c9_gallery.talk.iris.1.02.attempt-1.wav",
+  "production_plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "You don’t have to thank me, Nora. I was Veyri on an assignment. I didn’t choose your face. The crew made me a fleece like yours, and I wore it until tonight. Steve kept your real one.",
+  "recognized": "You don't have to thank me, Nora. I was very on an assignment. I didn't choose your face. The crew made me a fleece like yours, and I wore it until tonight. Steve kept your real one.",
+  "word_edits": 1,
+  "request_id": null,
+  "trace_id": "a3cba06bde3be77becf7cdff4a68116e",
+  "character_cost": "4",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "You don't have to thank me, Nora. I was very on an assignment. I didn't choose your face. The crew made me a fleece like yours, and I wore it until tonight. Steve kept your real one.",
+    "words": [
+      {
+        "text": "You",
+        "start": 0.1,
+        "end": 0.16,
+        "type": "word",
+        "logprob": -8.34461570775602e-06
+      },
+      {
+        "text": " ",
+        "start": 0.16,
+        "end": 0.2,
+        "type": "spacing",
+        "logprob": -2.861018856492592e-06
+      },
+      {
+        "text": "don't",
+        "start": 0.2,
+        "end": 0.36,
+        "type": "word",
+        "logprob": -3.943092913232249e-05
+      },
+      {
+        "text": " ",
+        "start": 0.36,
+        "end": 0.42,
+        "type": "spacing",
+        "logprob": -5.483612312673358e-06
+      },
+      {
+        "text": "have",
+        "start": 0.42,
+        "end": 0.56,
+        "type": "word",
+        "logprob": -5.483612312673358e-06
+      },
+      {
+        "text": " ",
+        "start": 0.56,
+        "end": 0.62,
+        "type": "spacing",
+        "logprob": 0.0
+      },
+      {
+        "text": "to",
+        "start": 0.62,
+        "end": 0.74,
+        "type": "word",
+        "logprob": 0.0
+      },
+      {
+        "text": " ",
+        "start": 0.74,
+        "end": 0.8,
+        "type": "spacing",
+        "logprob": -2.098061486321967e-05
+      },
+      {
+        "text": "thank",
+        "start": 0.8,
+        "end": 1.06,
+        "type": "word",
+        "logprob": -2.098061486321967e-05
+      },
+      {
+        "text": " ",
+        "start": 1.06,
+        "end": 1.1,
+        "type": "spacing",
+        "logprob": -1.311301275563892e-06
+      },
+      {
+        "text": "me,",
+        "start": 1.1,
+        "end": 1.2,
+        "type": "word",
+        "logprob": -5.08623573599228e-06
+      },
+      {
+        "text": " ",
+        "start": 1.2,
+        "end": 1.28,
+        "type": "spacing",
+        "logprob": -0.0009976415894925594
+      },
+      {
+        "text": "Nora.",
+        "start": 1.28,
+        "end": 1.6,
+        "type": "word",
+        "logprob": -0.0008024524428037694
+      },
+      {
+        "text": " ",
+        "start": 1.6,
+        "end": 2.1,
+        "type": "spacing",
+        "logprob": -1.1920922133867862e-06
+      },
+      {
+        "text": "I",
+        "start": 2.1,
+        "end": 2.14,
+        "type": "word",
+        "logprob": -1.1920922133867862e-06
+      },
+      {
+        "text": " ",
+        "start": 2.14,
+        "end": 2.2,
+        "type": "spacing",
+        "logprob": -4.887569048150908e-06
+      },
+      {
+        "text": "was",
+        "start": 2.2,
+        "end": 2.36,
+        "type": "word",
+        "logprob": -4.887569048150908e-06
+      },
+      {
+        "text": " ",
+        "start": 2.36,
+        "end": 2.44,
+        "type": "spacing",
+        "logprob": -0.16067320108413696
+      },
+      {
+        "text": "very",
+        "start": 2.46,
+        "end": 2.82,
+        "type": "word",
+        "logprob": -0.16067320108413696
+      },
+      {
+        "text": " ",
+        "start": 2.82,
+        "end": 2.9,
+        "type": "spacing",
+        "logprob": -0.00030596344731748104
+      },
+      {
+        "text": "on",
+        "start": 2.9,
+        "end": 2.98,
+        "type": "word",
+        "logprob": -0.00030596344731748104
+      },
+      {
+        "text": " ",
+        "start": 2.98,
+        "end": 3.0,
+        "type": "spacing",
+        "logprob": -1.7881233361549675e-05
+      },
+      {
+        "text": "an",
+        "start": 3.0,
+        "end": 3.08,
+        "type": "word",
+        "logprob": -1.7881233361549675e-05
+      },
+      {
+        "text": " ",
+        "start": 3.08,
+        "end": 3.12,
+        "type": "spacing",
+        "logprob": -3.4689302992774174e-05
+      },
+      {
+        "text": "assignment.",
+        "start": 3.12,
+        "end": 3.7,
+        "type": "word",
+        "logprob": -3.958741912025619e-05
+      },
+      {
+        "text": " ",
+        "start": 3.7,
+        "end": 4.22,
+        "type": "spacing",
+        "logprob": -2.264974000354414e-06
+      },
+      {
+        "text": "I",
+        "start": 4.22,
+        "end": 4.26,
+        "type": "word",
+        "logprob": -2.264974000354414e-06
+      },
+      {
+        "text": " ",
+        "start": 4.26,
+        "end": 4.28,
+        "type": "spacing",
+        "logprob": -2.0265558760002023e-06
+      },
+      {
+        "text": "didn't",
+        "start": 4.28,
+        "end": 4.52,
+        "type": "word",
+        "logprob": -2.781544594654406e-06
+      },
+      {
+        "text": " ",
+        "start": 4.52,
+        "end": 4.62,
+        "type": "spacing",
+        "logprob": -1.3947389561508317e-05
+      },
+      {
+        "text": "choose",
+        "start": 4.62,
+        "end": 4.9,
+        "type": "word",
+        "logprob": -1.3947389561508317e-05
+      },
+      {
+        "text": " ",
+        "start": 4.9,
+        "end": 4.94,
+        "type": "spacing",
+        "logprob": -3.576272320060525e-06
+      },
+      {
+        "text": "your",
+        "start": 4.94,
+        "end": 5.06,
+        "type": "word",
+        "logprob": -3.576272320060525e-06
+      },
+      {
+        "text": " ",
+        "start": 5.06,
+        "end": 5.14,
+        "type": "spacing",
+        "logprob": -8.22540732769994e-06
+      },
+      {
+        "text": "face.",
+        "start": 5.14,
+        "end": 5.52,
+        "type": "word",
+        "logprob": -7.93930712461588e-06
+      },
+      {
+        "text": " ",
+        "start": 5.52,
+        "end": 5.98,
+        "type": "spacing",
+        "logprob": -2.0265558760002023e-06
+      },
+      {
+        "text": "The",
+        "start": 5.98,
+        "end": 6.08,
+        "type": "word",
+        "logprob": -2.0265558760002023e-06
+      },
+      {
+        "text": " ",
+        "start": 6.08,
+        "end": 6.14,
+        "type": "spacing",
+        "logprob": -1.6212332411669195e-05
+      },
+      {
+        "text": "crew",
+        "start": 6.14,
+        "end": 6.4,
+        "type": "word",
+        "logprob": -1.6212332411669195e-05
+      },
+      {
+        "text": " ",
+        "start": 6.4,
+        "end": 6.48,
+        "type": "spacing",
+        "logprob": -3.3378546504536644e-06
+      },
+      {
+        "text": "made",
+        "start": 6.48,
+        "end": 6.64,
+        "type": "word",
+        "logprob": -3.3378546504536644e-06
+      },
+      {
+        "text": " ",
+        "start": 6.64,
+        "end": 6.68,
+        "type": "spacing",
+        "logprob": -7.152555099310121e-07
+      },
+      {
+        "text": "me",
+        "start": 6.68,
+        "end": 6.76,
+        "type": "word",
+        "logprob": -7.152555099310121e-07
+      },
+      {
+        "text": " ",
+        "start": 6.76,
+        "end": 6.8,
+        "type": "spacing",
+        "logprob": -3.576278118089249e-07
+      },
+      {
+        "text": "a",
+        "start": 6.82,
+        "end": 6.9,
+        "type": "word",
+        "logprob": -3.576278118089249e-07
+      },
+      {
+        "text": " ",
+        "start": 6.9,
+        "end": 6.98,
+        "type": "spacing",
+        "logprob": -5.221230458118953e-05
+      },
+      {
+        "text": "fleece",
+        "start": 6.98,
+        "end": 7.26,
+        "type": "word",
+        "logprob": -5.221230458118953e-05
+      },
+      {
+        "text": " ",
+        "start": 7.26,
+        "end": 7.32,
+        "type": "spacing",
+        "logprob": -4.935142715112306e-05
+      },
+      {
+        "text": "like",
+        "start": 7.32,
+        "end": 7.52,
+        "type": "word",
+        "logprob": -4.935142715112306e-05
+      },
+      {
+        "text": " ",
+        "start": 7.52,
+        "end": 7.58,
+        "type": "spacing",
+        "logprob": -7.629365427419543e-06
+      },
+      {
+        "text": "yours,",
+        "start": 7.58,
+        "end": 7.88,
+        "type": "word",
+        "logprob": -0.0012752072798321024
+      },
+      {
+        "text": " ",
+        "start": 7.88,
+        "end": 8.06,
+        "type": "spacing",
+        "logprob": -1.311301275563892e-06
+      },
+      {
+        "text": "and",
+        "start": 8.06,
+        "end": 8.14,
+        "type": "word",
+        "logprob": -1.311301275563892e-06
+      },
+      {
+        "text": " ",
+        "start": 8.14,
+        "end": 8.22,
+        "type": "spacing",
+        "logprob": -8.344646857949556e-07
+      },
+      {
+        "text": "I",
+        "start": 8.22,
+        "end": 8.3,
+        "type": "word",
+        "logprob": -8.344646857949556e-07
+      },
+      {
+        "text": " ",
+        "start": 8.3,
+        "end": 8.36,
+        "type": "spacing",
+        "logprob": -1.1920858014491387e-05
+      },
+      {
+        "text": "wore",
+        "start": 8.36,
+        "end": 8.52,
+        "type": "word",
+        "logprob": -1.1920858014491387e-05
+      },
+      {
+        "text": " ",
+        "start": 8.52,
+        "end": 8.56,
+        "type": "spacing",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": "it",
+        "start": 8.56,
+        "end": 8.66,
+        "type": "word",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": " ",
+        "start": 8.66,
+        "end": 8.7,
+        "type": "spacing",
+        "logprob": -8.106198947643861e-06
+      },
+      {
+        "text": "until",
+        "start": 8.7,
+        "end": 8.96,
+        "type": "word",
+        "logprob": -8.106198947643861e-06
+      },
+      {
+        "text": " ",
+        "start": 8.96,
+        "end": 9.0,
+        "type": "spacing",
+        "logprob": -8.702239938429557e-06
+      },
+      {
+        "text": "tonight.",
+        "start": 9.0,
+        "end": 9.38,
+        "type": "word",
+        "logprob": -7.927383933292731e-06
+      },
+      {
+        "text": " ",
+        "start": 9.38,
+        "end": 9.94,
+        "type": "spacing",
+        "logprob": -2.658331868587993e-05
+      },
+      {
+        "text": "Steve",
+        "start": 9.94,
+        "end": 10.22,
+        "type": "word",
+        "logprob": -2.658331868587993e-05
+      },
+      {
+        "text": " ",
+        "start": 10.22,
+        "end": 10.32,
+        "type": "spacing",
+        "logprob": -6.079655122448457e-06
+      },
+      {
+        "text": "kept",
+        "start": 10.32,
+        "end": 10.48,
+        "type": "word",
+        "logprob": -6.079655122448457e-06
+      },
+      {
+        "text": " ",
+        "start": 10.48,
+        "end": 10.52,
+        "type": "spacing",
+        "logprob": -2.50339189733495e-06
+      },
+      {
+        "text": "your",
+        "start": 10.54,
+        "end": 10.64,
+        "type": "word",
+        "logprob": -2.50339189733495e-06
+      },
+      {
+        "text": " ",
+        "start": 10.64,
+        "end": 10.68,
+        "type": "spacing",
+        "logprob": -9.179073458653875e-06
+      },
+      {
+        "text": "real",
+        "start": 10.68,
+        "end": 10.86,
+        "type": "word",
+        "logprob": -9.179073458653875e-06
+      },
+      {
+        "text": " ",
+        "start": 10.86,
+        "end": 10.94,
+        "type": "spacing",
+        "logprob": -5.8412379075889476e-06
+      },
+      {
+        "text": "one.",
+        "start": 10.94,
+        "end": 11.1,
+        "type": "word",
+        "logprob": -1.0371123380537028e-05
+      }
+    ],
+    "transcription_id": "xAP4YPRw1t6VV8ZR6twI",
+    "audio_duration_secs": 11.52
+  },
+  "listening_reviewed": false
+}

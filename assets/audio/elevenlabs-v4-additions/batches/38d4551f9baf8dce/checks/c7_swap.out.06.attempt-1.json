@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.out.06",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "70e595f9f86e209e19902c5f8e5a3e6d01a36d7a5aa1c65aa18b1a1fedb06d6b",
+  "expected": "In the confusion, Rook’s copy slipped off into the fog. Ward’s agents led the physician and the woman at the microphone away.",
+  "recognized": "In the confusion, Rook's copy slipped off into the fog. Ward's agents led the physician and the woman at the microphone away.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.08,
+  "sample_rate": 48000,
+  "peak": 0.330810546875,
+  "rms": 0.03920686021616525,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

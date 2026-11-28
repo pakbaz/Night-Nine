@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_rig.path.lead.03",
+  "attempt": 1,
+  "plan_sha256": "38d4551f9baf8dce1b33fae2abf79c04e4c22e060e1956bacbd56299f86d9479",
+  "wav_sha256": "d1d160b31893a629fdaeddeb27a8345add9dbd5b3ecf0ba5e05713b9aba316d3",
+  "expected": "The fleet trusts nothing its own ship did not measure. I was crew. I know.",
+  "recognized": "The fleet trusts nothing its own ship did not measure. I was crew, I know.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.92,
+  "sample_rate": 48000,
+  "peak": 0.47113037109375,
+  "rms": 0.052100097828658806,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}
