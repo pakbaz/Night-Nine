@@ -15,7 +15,7 @@ The production script, with line ids, puzzles and revision notes, is [script-v2/
 - [Chapter 5](06-chapter-5.md): Wanted: Steve Mercer · Two of him
 - [Chapter 6](07-chapter-6.md): Iris · Two Sheriffs
 - [Interlude 2](08-interlude-2.md): Nobody is coming to fix this
-- [Chapter 7](09-chapter-7.md): The President’s Other Appointment · Fourteen turn toward the sea
+- [Chapter 7](09-chapter-7.md): The President’s Other Appointment · Every speaker at once
 - [Chapter 8](10-chapter-8.md): A careful translation · The Biggest Lie on Earth · An offer on the shore · A show that happens once
 - [Chapter 9](11-chapter-9.md): The Long Patience · Sounds worth waking for · A record that changes
 - [Chapter 10](12-chapter-10.md): Good Morning, Bellwether · Everybody has a part · One new take · Go around
@@ -89,7 +89,7 @@ So I went down to the beach. In Bellwether, that’s where you go when you can�
 
 ### Chapter 2: The Aquarium Is Closed
 
-The north wing is no repair job. It’s a holding station, with cots, Nora’s real coat, and her voice on a tape from May.
+The north wing is no repair job. It’s a holding station, with cots, Nora’s real fleece, and her voice on a tape from May.
 Nora was here, whistling for help. I didn’t hear her for five months.
 
 ### Chapter 2: Sixty-one percent
@@ -143,7 +143,7 @@ And the man with my face had a sixty-one-percent memory index, but his last stab
 
 I came to the pier expecting a trap. Instead she gave me a test I could repeat and a warning I could check.
 June first. Then the President.
-And she told me about June. They scanned her at the safe house. Her copy has run the Sheriff’s office since Friday, and the real June is locked in her own cell until the ninth night.
+And she told me about June. They scanned her at the safe house and locked her in her own cell. Her copy came out of the tank this morning and took over the Sheriff’s office.
 She also told me who could get us inside: the mail carrier. The spare key to June’s cell went back through the post. “He isn’t Dale,” she said. “But he loves June’s dog.”
 
 ### Chapter 6: Two Sheriffs
@@ -163,7 +163,7 @@ We were in. Stephen as a loyal asset, Pell as the mail, and me at the sound desk
 Ward signed for Pell’s letter at 11:54, with a fresh bandage on her left wrist. The public ceremony starts at 11:58.
 June and Iris were already inside, in hairnets, somewhere near the service tunnel. Iris knew the crew’s routes. She used to walk them.
 
-### Chapter 7: Fourteen turn toward the sea
+### Chapter 7: Every speaker at once
 
 Fourteen copies turned toward the sea at once, in front of everyone who mattered. The real President was in a service tunnel, with a bandaged wrist and June Calder.
 Iris told me later that the tone pulled at her too. She held on to June’s sleeve and counted Sunday dinners until it passed. Beside me, Stephen gripped the desk with both hands and did not turn.
@@ -203,7 +203,7 @@ Tirel hid. All seven worlds hid. The Veyri have spent nine hundred years afraid 
 
 ### Chapter 10: Good Morning, Bellwether
 
-KBWR is live again, and the tower that carried the ship’s signals for a year will carry ours: Elm into Return C.
+KBWR is live again, and the tower that carried the ship’s signals since September will carry ours: Elm into Return C.
 Dad’s club is relaying the cues. Marsh at Sentinel Point, Gull down the coast, and then anyone on Earth with a radio.
 
 ### Chapter 10: Everybody has a part

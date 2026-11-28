@@ -130,10 +130,11 @@
             "instruction": "Use the screens and the papers in the drawer to answer each question.",
             "evidence": [
               "Feeds 1, 2 and 4 show the same attendant limping past every forty seconds, coughing on the same step.",
-              "On feed 3, a frosted bed cracks open and seals again, and nobody walks past.",
+              "On feed 3, the glass lid of a bed cracks open and seals again, and nobody walks past.",
               "The bed nearest the camera on feed 3 is tagged 41B.",
               "The roster in the drawer says: Bed 41B, Adrian Rook, FBI.",
-              "A transfer sheet with both governments’ seals says: Bed 42B, President Ward, signing day."
+              "A transfer sheet with both governments’ seals says: Bed 42B, President Ward, signing day.",
+              "The placements list starts: Walt Prior, county planner. Taken after the May permit. Placed in Washington in June."
             ],
             "stages": [
               {"mode": "match", "prompt": "Put one card on each question.",
@@ -160,9 +161,9 @@
         "steve|I had to tell June. Rook had made sure I couldn’t just walk down the hall and do it."
       ],
       "outro": [
-        {"new": "rook_copy|June will sit with my team in the east wing tonight. You’ll be more comfortable in the west.", "direction": "kindly, at the office door"},
-        "rook_copy|And Steve. The notebook. Anything at all you remember.",
-        "rook_copy|At five o’clock a van takes you down to Bellwether. You’ll be processed at the Sheriff’s office. It’s only paperwork.",
+        {"new": "rook_copy|June will sit with my team in the east wing tonight. You’ll be more comfortable in the west.", "direction": "kindly, at the office door", "display": "Rook’s copy"},
+        {"new": "rook_copy|And Steve. The notebook. Anything at all you remember.", "display": "Rook’s copy"},
+        {"new": "rook_copy|At five o’clock a van takes you down to Bellwether. You’ll be processed at the Sheriff’s office. It’s only paperwork.", "display": "Rook’s copy"},
         {"new": "steve|Bellwether. Where the ship is. I had a feeling I would never get as far as the paperwork.", "delivery": "narration"}
       ],
       "talk": {
@@ -171,7 +172,7 @@
             "topic": "Biscuit",
             "lines": [
               "steve|Who is looking after Biscuit while you’re up here?",
-              "calder|Dale. He comes by twice a day with the mail anyway.",
+              "calder|My neighbor has the key. I told Dale nothing. He stops by with the mail twice a day anyway.",
               "calder|She likes him better than me. He never forgets the treats."
             ]
           },
@@ -206,7 +207,7 @@
           {
             "topic": "Coffee",
             "lines": [
-              "steve|June says you take your coffee with three sugars.",
+              "steve|June says you take your coffee black.",
               "rook_copy|I take it however the house makes it.",
               "steve|That isn’t really an answer.",
               "rook_copy|It’s a very good answer. It never disappoints anyone."
@@ -314,7 +315,7 @@
             "instruction": "Build the route Steve can see from the van, then place the catch actions. Which blind bend should he wait for so he can slip out unseen?",
             "evidence": [
               "From the front cab, the escort releases the travel catch when the driver radios ‘slowing for gravel’, and sets it again at the next stop.",
-              "Driver’s route card: depot, water tower, rail underpass, gravel bend (slow), weighbridge (stop), highway.",
+              "Driver’s route card: depot, water tower, brick bridge over the canal, rail underpass, gravel bend (slow), weighbridge (stop), highway.",
               "Through the window Steve sees a white tank on legs, then a dark steel ceiling, then the driver reaches for the radio.",
               "At the blind gravel bend both agents watch the road ahead; the right side drops into a soft fern ditch, while the left side is rock."
             ],

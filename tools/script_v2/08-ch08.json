@@ -225,7 +225,7 @@
           "title": "The last page",
           "requires": ["notebook"],
           "goal": "Find the sound Helen copied onto her last page.",
-          "background": "Helen’s last page is not shorthand. It is three pencil strokes copied from one of Frank’s hydrophone reels: two joined strokes climbing, a gap, then one long stroke lower than both.",
+          "background": "Helen’s last pages are not shorthand. Pages 4, 9 and 12 hold pencil strokes copied from Frank’s hydrophone reels. Page 12, the last, has three: two joined strokes climbing, a gap, then one long stroke lower than both.",
           "lead": [
             "wen|Beside it she wrote: “From Frank’s tapes. I cannot read it, but I know a language when I hear one.”",
             "wen|Three strokes. The second joins the first and climbs higher. Then a gap. Then a long stroke, lower than both.",
@@ -257,7 +257,7 @@
         "c8_lab.out.01",
         "shaw|Smart woman. Who is she?",
         {"new": "steve|When I turned round, she was gone.", "delivery": "narration"},
-        {"id": "c8_lab.out.02", "text": "Midnight tomorrow, Madam President. The ninth night. The engine, or the scan resumes.", "delivery": "broadcast", "direction": "from every screen and radio in the county"},
+        {"id": "c8_lab.out.02", "text": "Midnight tomorrow, Madam President. The ninth night. The engine, or the scan resumes.", "delivery": "broadcast", "direction": "from every screen and radio in the county", "cue": ""},
         {"new": "saren|And Mr. Mercer. Come down to the beach at dawn. Alone.", "delivery": "broadcast"}
       ],
       "next": "The beach at dawn (c8_beach).",
@@ -438,7 +438,7 @@
       "notes": [
         "The source finding records the jack meanings for Chapter 10’s recall puzzle: Birch is Wen’s fixed tester, Elm is Shaw’s hand, Ash is the rehearsal loop.",
         "source loses its order stage and rig loses its route and order stages (C22).",
-        "Rook’s copy is heard on Frank’s radio (delivery radio). He is reporting the team’s location to Saren. He does not forget anything yet: copies only start to forget when they stop going below or when their originals wake (Chapter 9)."
+        "Rook’s copy is heard on the escort’s radio Steve took from the van (delivery radio). He is reporting the team’s location to Saren. He does not forget anything yet: copies only start to forget when they stop going below or when their originals wake (Chapter 9)."
       ],
       "context": [
         "steve|Back at Sentinel Point, I told them the plan. It had a lot of holes. Shaw filled most of them with gaffer tape."
@@ -446,7 +446,7 @@
       "intro": [
         "c8_rig.in.01",
         "c8_rig.in.02",
-        "iris|Before you decide. Every sleeper you wake cuts one of us loose, and that one starts to forget. Stephen too.",
+        "iris|Before you decide. Every sleeper you wake cuts one of us loose, and that one starts to forget. Stephen is forgetting already. Steve was never in a bed, so Stephen has nothing to sync to.",
         "steve|Then it isn’t my decision alone.",
         "c8_rig.in.03",
         "stephen|Seconded. I’ll write things on my hand.",
@@ -498,11 +498,11 @@
           "title": "Trust path",
           "requires": ["source"],
           "goal": "Get the show into the ship’s own measurements, and get the sleepers out.",
-          "background": "The fleet trusts only its own ship. A camera picture or numbers sent from shore prove nothing to them. And if the ship leaves, it takes three hundred sleepers with it.",
+          "background": "The fleet trusts only its own ship. A camera picture or numbers sent from shore prove nothing to them. And if the ship leaves, it takes three hundred and twelve sleepers with it.",
           "lead": [
             "wen|I ran a paper trial. Three receipts. Only one of them would convince me, if I were them.",
             "wen|The dock receipt says a camera saw the lamps. The mast receipt says the ship measured them. The shore receipt says the ship got our crew’s numbers.",
-            "wen|The fleet trusts nothing that its own ship did not measure.",
+            "iris|The fleet trusts nothing its own ship did not measure. I was crew. I know.",
             "stephen|My crew pass still opens the antenna passage. I checked. Twice. Cancelling it would put Saren’s mistake on the record.",
             "steve|And the sleepers are in the Gallery. Mom and Dad are in row nine."
           ],
@@ -521,7 +521,7 @@
           "lines": [
             "c8_rig.path.01",
             "c8_rig.path.02",
-            {"new": "rook_copy|Prefect, they’re at the Sentinel Point workshop. All of them. They’re building something.", "delivery": "radio", "direction": "on Frank’s radio, a channel he thinks is private"}
+            {"new": "rook_copy|Prefect, they’re at the Sentinel Point workshop. All of them. They’re building something.", "delivery": "radio", "direction": "on the escort’s radio Steve took from the van, a channel Rook’s copy thinks is private"}
           ],
           "finding": "steve|The fleet only trusts what its own ship measures, so the show has to go in through the ship’s antenna. Stephen’s pass opens the antenna passage. The rest of us go to the Gallery and wake everyone."
         },
@@ -647,13 +647,13 @@
             "lines": [
               "steve|How’s your wrist, Madam President?",
               "ward|Bandaged and famous. Half the country has seen it on television.",
-              "ward|My doctor wants to look at it. I said, not you, thank you."
+              "ward|A new doctor wants to look at it. I asked to see her paperwork first."
             ]
           },
           {
             "topic": "Bellwether",
             "lines": [
-              "ward|A week ago I had never heard of Bellwether. Now I won’t forget it.",
+              "ward|A month ago I had never heard of Bellwether. Now I won’t forget it.",
               "steve|Try Sunday dinner at La Marea before you leave. Carmen will feed you twice.",
               "ward|If we’re all still here on Sunday, I’ll book a table."
             ]

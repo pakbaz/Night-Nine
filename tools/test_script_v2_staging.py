@@ -250,7 +250,7 @@ class ScriptV2StagingTests(unittest.TestCase):
     def test_chapter_9_and_10_outfits_reunion_and_key_moment_stills(self):
         gallery, _, g_lines = self.scene('c9_gallery')
         self.assertIn('ballast', g_lines[gallery['context'][0]]['text'].lower())
-        self.assertIn('why does she have my face', g_lines['c9_gallery.in.01']['text'].lower())
+        self.assertIn('walked out of the north wing wearing my face', g_lines['c9_gallery.in.01']['text'].lower())
         self.assertIn('never personal', g_lines['c9_gallery.in.03']['text'].lower())
         self.assertEqual(self.staging['c9_gallery'].get('appearances', {}).get('iris'), 'iris_gallery')
         self.assert_stills('c9_gallery', {'c9_gallery.link.01': 'link-break', 'c9_gallery.link.find': 'link-break'})

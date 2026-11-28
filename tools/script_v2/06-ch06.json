@@ -18,7 +18,7 @@
           "kicker": "Chapter 6",
           "title": "Iris",
           "when": "Monday morning",
-          "goal": "Steve wants to free Calder and learn what the Veyri want."
+          "goal": "Steve wants to free Calder and learn what the ship wants."
         }
       },
       "coach": "Line the clocks up by the radio first. The meeting on the pier waits for Stephen’s sighting at the market.",
@@ -132,19 +132,19 @@
         "takes": {
           "type": "tape",
           "difficulty": 2,
-          "title": "Iris’s recorder test",
+          "title": "The recorder test",
           "requires": [
             "alibi"
           ],
           "goal": "Test her fairly, the way you tested Nora’s good morning.",
-          "background": "On Sunday the 21st, Nora’s good morning came out the same, breath for breath, twice. Rook’s “Sit tight, June” did too. A recording always repeats. A person never quite does.",
+          "background": "On Saturday the 20th and Sunday the 21st, Nora’s good morning came out the same, breath for breath. Rook’s “Sit tight, June” did too. A recording always repeats. A person never quite does.",
           "lead": [
             {
               "id": "c6_iris.in.02",
-              "text": "I sent the message about Rook. No capitals, the way Nora texts. Please listen before you decide what I am."
+              "text": "I sent the message about Rook. No capitals, the way Nora texts. I knew the crew had copied him, and I saw you with June at the boathouse. Please listen before you decide what I am."
             },
             "steve|You let me go on the balcony. And on the thirtieth you stopped at the waterline and walked home. I saw you.",
-            "iris|The first re-sync window passed while I was chasing you. I still escorted you below later, but the window had closed. The second time, I chose not to go.",
+            "iris|The first re-sync window passed while I was following you to the aquarium. I still escorted you below later, but the window had closed. The second time, I chose not to go.",
             "steve|Then say something for me. Twice. “I stayed because I wanted to.”",
             {
               "id": "c6_iris.takes.01",
@@ -203,7 +203,7 @@
             "takes"
           ],
           "goal": "Find out how copies far from the bay stay in step.",
-          "background": "Copies near the bay walk into the water on the ninth night. Rook’s copy lives and works far from the bay, and even at the safe house he was always on hold with ‘the Bureau’. On the thirtieth, after she turned back from the water, Iris phoned two different Halcyon offices at four minutes past midnight and taped both calls.",
+          "background": "Copies near the bay walk into the water on the ninth night. Rook’s copy lives and works far from the bay, and even at the safe house he was always on hold with ‘the Bureau’. On the thirtieth, after Nora’s copy turned back from the water, she phoned two different Halcyon offices at four minutes past midnight and taped both calls.",
           "lead": [
             "iris|You saw the ones near the bay go below. The ones far away call.",
             "iris|At four minutes past midnight on the thirtieth, I phoned two Halcyon offices from these payphones and taped both calls."
@@ -236,7 +236,7 @@
             "c6_iris.hold.01",
             "c6_iris.hold.02",
             "steve|Four minutes past midnight. That’s when the water lit up.",
-            "iris|Saren believes your mother wrote down how the engine works. A records officer told him so. I have never seen him want anything more.",
+            "iris|Saren has promised the fleet an engine. A records officer told him your mother wrote down how it works. I have never seen him want anything more.",
             "iris|And on Wednesday, at the signing, he means to put a copy of your President in her chair. Her own physician scanned her weeks ago."
           ],
           "finding": "steve|Both calls share the same eight bars of hold music, at the minute the water lit up. Copies near the bay go below; copies far away wait on hold. Saren wants Mom’s notebook, and on Wednesday he wants the President."
@@ -245,7 +245,7 @@
       "recap": [
         "steve|I came to the pier expecting a trap. Instead she gave me a test I could repeat and a warning I could check.",
         "steve|June first. Then the President.",
-        "steve|And she told me about June. They scanned her at the safe house. Her copy has run the Sheriff’s office since Friday, and the real June is locked in her own cell until the ninth night.",
+        "steve|And she told me about June. They scanned her at the safe house and locked her in her own cell. Her copy came out of the tank this morning and took over the Sheriff’s office.",
         "steve|She also told me who could get us inside: the mail carrier. The spare key to June’s cell went back through the post. “He isn’t Dale,” she said. “But he loves June’s dog.”"
       ],
       "outro": [
@@ -256,14 +256,14 @@
           "text": "Iris. After the flowers on the balcony."
         },
         {"new": "steve|She took a flat paper envelope out of her coat. Inside was one of the irises I knocked off the balcony on the ninth night, pressed flat.", "delivery": "narration", "cue": "pressed_flower"},
-        "iris|I picked it up after you ran. It is the first thing I ever kept that nobody told me to keep.",
-        "iris|I hid in the otter house from Tuesday until last night. If they catch me again, they will reset me, and I won’t remember any of this. Not even that I chose a name.",
-        {"new": "iris|Iris.", "direction": "quietly, to herself, trying the name on; a different reading from the first time"},
+        {"new": "iris|I picked it up after you ran. It is the first thing I ever kept that nobody told me to keep.", "display": "Iris"},
+        {"new": "iris|I hid in the otter house from Tuesday until last night. If they catch me again, they will reset me, and I won’t remember any of this. Not even that I chose a name.", "display": "Iris"},
+        {"new": "iris|Iris.", "direction": "quietly, to herself, trying the name on; a different reading from the first time", "display": "Iris"},
         {"new": "steve|It came out a little different the second time. Nothing a recording would ever do.", "delivery": "narration"},
-        {"new": "iris|Last night the crew found me. They took me below to be reset, and left me on a laundry cart in the Gallery while the shift bell rang."},
-        {"new": "iris|Nora was in the third bed. Lyle Boone and Dale were beside her. I set their beds to a slow wake. It is gentle, and it can be undone."},
-        {"new": "iris|It finishes tonight, so someone inside will be awake when you come. Then I rode out with the wash."},
-        {"new": "iris|Steve didn’t take me. I’ll say it where the whole market can hear."},
+        {"new": "iris|Last night the crew found me. They took me below to be reset, and left me on a laundry cart in the Gallery while the shift bell rang.", "display": "Iris"},
+        {"new": "iris|Nora was in the third bed. Lyle Boone and Dale were beside her. I set their beds to a slow wake. It is gentle, and it can be undone.", "display": "Iris"},
+        {"new": "iris|It finishes tonight, so someone inside will be awake when you come. Then I rode out with the wash.", "display": "Iris"},
+        {"new": "iris|Steve didn’t take me. I’ll say it where the whole market can hear.", "display": "Iris"},
         {"new": "steve|She said it at the fish stalls, in Nora’s coat, loud enough for half the market. An officer heard it too. By the time he reached for his radio, she was gone.", "delivery": "narration"}
       ],
       "talk": {
@@ -366,12 +366,12 @@
       ],
       "context": [
         "steve|The Sheriff’s office, just before four. Since Iris spoke up at the market, the search for Nora was over. June’s copy and Lyle’s copy were out on the harbor, calling the boats in.",
-        {"new": "steve|Stephen and Iris waited behind Gus’s bakery next door. I walked in the front door. Pell was sorting the afternoon mail.", "delivery": "narration"}
+        {"new": "steve|Stephen and Iris waited behind Gus’s bakery next door. I walked in the front door. The mail carrier was sorting the afternoon mail.", "delivery": "narration"}
       ],
       "intro": [
         {"new": "calder|All boats, stand down. Nora Reyes is safe. The search is closed.", "display": "June on the radio", "delivery": "radio", "direction": "over the front-desk radio, from the harbor"},
-        "c6_jail.in.01",
-        "c6_jail.in.02",
+        {"id": "c6_jail.in.01", "display": "Dale Kittredge?"},
+        {"id": "c6_jail.in.02", "display": "Dale Kittredge?"},
         {"id": "c6_jail.in.03", "speaker": "steve", "text": "Maybe we should put the dog in charge."},
         "pell|My name is Pell. Dale is asleep on the ship. I have worn his face for a year.",
         "pell|I have fed Biscuit twice a day since the Sheriff went away. If I report you properly, they will reset me, and I will not remember her."
@@ -401,7 +401,7 @@
           "board": {
             "instruction": "Follow the labels on the carbon and register strip. Finish with the handoff only the woman in cell two can receive.",
             "evidence": [
-              "Return carbon: ‘Destination JAIL · spare cell key · register 18.’ Pell files by destination, not by parcel status.",
+              "Return carbon: ‘Destination JAIL, desk clerk · spare cell key · register 18.’ Pell files by destination, not by parcel status.",
               "Register strip: slot 8 holds entries 15–16; slot 9 holds 17–18; slot 10 holds 19–20.",
               "June’s own crossword is in the jail pile. A marked square posted through cell two reaches the prisoner without going over the radio."
             ],
@@ -440,7 +440,7 @@
             "mail"
           ],
           "goal": "Check Iris’s story: which June is locked in cell two, and which one is out on the harbor?",
-          "background": "June’s rule: memories can’t prove who you are, so you check the paperwork. Iris says the crew scanned June at the safe house. Her copy runs the office, and the real June has been locked in cell two since Friday. Steve posted June’s crossword, with one square circled, into cell two and nowhere else. Whoever is in that cell has seen it. Anyone else has to guess.",
+          "background": "June’s rule: memories can’t prove who you are, so you check the paperwork. Iris says the crew scanned June at the safe house and locked her in cell two on Friday. Her copy came out of the tank this morning and now runs the office. Steve posted June’s crossword, with one square circled, into cell two and nowhere else. Whoever is in that cell has seen it. Anyone else has to guess.",
           "lead": [
             {
               "new": "calder|Mercer. That woman in cell two is a copy. Don’t you dare let her out.",
@@ -551,7 +551,8 @@
       "present": [
         "nora",
         "dale",
-        "lyle"
+        "lyle",
+        "guard"
       ],
       "coach": "You are Nora, awake on the ship. Organize the others at the pods first, then lure the guard into the north wash shaft to clear the aisle.",
       "objective": "Organize the pods, draw the guard off the aisle, open the deeper rows and leave Steve a message.",
@@ -666,7 +667,7 @@
             "nora|Only a north wash-chute jam pulls him through that archway, and the bulkhead locks behind him for a six-minute wash clear."
           ],
           "prompt": "Which alert draws the guard out of the Gallery, and what keeps the aisle clear while Nora works?",
-          "instruction": "Check the Gallery service slate. A shift bell makes the guard check the hall without leaving his post. A pod-lid warning brings him directly to Row Nine’s open beds. A north wash-chute jam pulls him through the archway into the laundry shaft, where the brass bulkhead seals automatically for a six-minute wash clear.",
+          "instruction": "Check the Gallery service slate. A shift bell makes the guard check the hall without leaving his post. A pod-lid warning brings him directly to our open beds. A north wash-chute jam pulls him through the archway into the laundry shaft, where the brass bulkhead seals automatically for a six-minute wash clear.",
           "rows": [
             {
               "label": "Trigger to pull the guard off post",
@@ -755,14 +756,14 @@
             "pump"
           ],
           "goal": "Leave a private message for Steve before scouting the deeper rows.",
-          "background": "The Gallery intercom has three message slots. If Steve comes at all, he might come on any watch. Only Steve should hear what Nora says.",
+          "background": "The Gallery intercom has three message slots. If Steve comes at all, he might come on any watch. The guards must not hear it before Steve does.",
           "lead": [
             "nora|If he comes. When he comes. He’ll come."
           ],
           "prompt": "Where should Nora store her message for Steve?",
           "options": [
             "Slot A: broadcasts to every bed now",
-            "Slot B: queued on Bed Three’s terminal for PLAY",
+            "Slot B: waits on Bed Three’s terminal until someone presses PLAY",
             "Slot C: clears when the watch changes"
           ],
           "answer": 1,
@@ -791,6 +792,27 @@
         "i2_nora.out.03",
         {
           "new": "nora|Under the frost, something opened one enormous eye. It looked at me. Then it closed again.",
+          "delivery": "narration"
+        },
+        {
+          "new": "nora|Then the north bulkhead hissed open. The guard was back, with two more crew.",
+          "delivery": "narration"
+        },
+        "guard|Bed fault in this row. Three sleepers are out of their beds. Please lie down.",
+        {
+          "new": "nora|Lyle! Dale! The chute. Go!",
+          "direction": "shouting across the aisle"
+        },
+        {
+          "new": "nora|Lyle pulled Dale into the wash chute, and the hatch slammed behind them. I was too slow.",
+          "delivery": "narration"
+        },
+        {
+          "new": "nora|The crew thought my bed had failed. They carried me to a bed they could watch and fastened glowing bands around my wrists.",
+          "delivery": "narration"
+        },
+        {
+          "new": "nora|I couldn’t move. But I could still hear. And my message was still waiting in Slot B.",
           "delivery": "narration"
         }
       ],
@@ -827,7 +849,7 @@
           {
             "topic": "His boys",
             "lines": [
-              "lyle|My boys have a game on Saturday. I’ve missed most of their games this year.",
+              "lyle|My boys have a game on Sunday. I’ve missed most of their games this year.",
               "nora|Then you’ll make the next one, Lyle.",
               "lyle|Every single one, when I get out of here. I swear it."
             ]

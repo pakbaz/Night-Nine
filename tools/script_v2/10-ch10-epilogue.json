@@ -36,7 +36,7 @@
       ],
       "context": [
         "steve|One hour. The rig was in pieces, and all over town the copies were forgetting.",
-        "steve|Then I remembered Halcyon’s tower. Every ninth night for a year it had talked to the ship, alone.",
+        "steve|Then I remembered Halcyon’s tower. Every ninth night since September, it had talked to the ship alone.",
         "steve|Six weeks after Halcyon fired me, I sat at my old desk and stopped waiting for somebody else to take the microphone."
       ],
       "intro": [
@@ -115,7 +115,7 @@
             "playlist"
           ],
           "goal": "Patch a live performance into the tower, on a return the fleet will trust.",
-          "background": "The KBWR tower already talks to the ship. Wen has wired the jacks the way she did at the rig, with the same names. At the rig, Birch was Wen’s fixed tester, Ash was Shaw’s rehearsal loop, and Elm followed Shaw’s hand, live. The fleet trusts only what its own ship measures.",
+          "background": "The KBWR tower already talks to the ship. Until tonight that line was locked under the Prefect’s seal, and the Choir has now opened every seal on the ship. Wen has wired the jacks the way she did at the rig, with the same names. At the rig, Birch was Wen’s fixed tester, Ash was Shaw’s rehearsal loop, and Elm followed Shaw’s hand, live. The fleet trusts only what its own ship measures.",
           "lead": [
             "wen|Same labels as the rig. You remember which is which, I hope.",
             "steve|Birch was your fixed tester. Ash was the old rehearsal loop. Elm followed Shaw’s hand.",
@@ -163,7 +163,7 @@
             "route"
           ],
           "goal": "Find the operator who can actually see Sentinel Point.",
-          "background": "Saren’s crew have jammed every official channel. Frank, in wet pajamas and the cardigan Steve put around him, is at the station’s emergency set. His Thursday club is on the air: Gull on the coast, Marsh out past Sentinel Point, and Cedar. Frank sent test signal three yesterday and test signal four today.",
+          "background": "Saren’s crew have jammed every official channel. Frank, in his damp boat clothes and the cardigan Steve put around him, is at the station’s emergency set. His Thursday club is on the air: Gull on the coast, Marsh out past Sentinel Point, and Cedar. The club sent test signal three yesterday, without Frank. Today Frank sends test signal four.",
           "lead": [
             "c10_station.out.01",
             "frank|The club sent signal three yesterday, without me. Today I’m sending signal four. Let’s see who keeps up.",
@@ -223,7 +223,7 @@
         }
       },
       "recap": [
-        "steve|KBWR is live again, and the tower that carried the ship’s signals for a year will carry ours: Elm into Return C.",
+        "steve|KBWR is live again, and the tower that carried the ship’s signals since September will carry ours: Elm into Return C.",
         "steve|Dad’s club is relaying the cues. Marsh at Sentinel Point, Gull down the coast, and then anyone on Earth with a radio."
       ],
       "outro": [
@@ -325,7 +325,7 @@
           "delivery": "broadcast"
         },
         {
-          "new": "steve|Mrs. Penhallow walked into the booth with her bait bucket. Nobody had told her where we were.",
+          "new": "steve|Mrs. Penhallow came down the pier with her bait bucket. Nobody had told her where we were.",
           "delivery": "narration"
         },
         "c10_town.out.01",
@@ -338,7 +338,7 @@
         "steve|You’re one of them. You’re the records officer Iris told me about.",
         "agnes|Part of her. The part that stayed for the people.",
         "agnes|On ninth nights I answered whatever shore phone rang. A few bars on the line kept my borrowed memories aligned. At the boathouse, you watched me do it.",
-        "agnes|That city was our home. Our star went dark. This is the last wind that ever blew through those streets."
+        "agnes|That city was our home, on Veyr. Our star went dark. This is the last wind that ever blew through those streets."
       ],
       "delete": [
         "c10_town.out.02"
@@ -479,7 +479,7 @@
           {
             "topic": "Back on her feet",
             "lines": [
-              "nora|Yesterday I was asleep under the bay. Today I’m running a town.",
+              "nora|Yesterday I was strapped to a bed under the bay. Today I’m running a town.",
               "steve|You were always running the town, Nor.",
               "nora|True. But now people are actually listening to me."
             ]
@@ -487,7 +487,7 @@
           {
             "topic": "Her phone",
             "lines": [
-              "nora|Iris called my brothers before I could. She knew every number by heart.",
+              "nora|Iris called my brothers before I could. From my phone.",
               "steve|She’s had your phone for five months.",
               "nora|I want that phone back. And she rearranged all my apps."
             ]
@@ -580,7 +580,8 @@
         "mateo",
         "carmen",
         "pell",
-        "saren"
+        "saren",
+        "calder"
       ],
       "objective": "Run the live show. Each cue waits for you, so take your time.",
       "changes": [
@@ -765,7 +766,8 @@
         "archivist",
         "agnes",
         "helen",
-        "steve"
+        "steve",
+        "choir"
       ],
       "objective": "Decide what the fleet will hear.",
       "changes": [
@@ -948,6 +950,11 @@
         {
           "new": "steve|The Vigil turned, and the fleet turned with it. At sunrise the Long Patience rose out of the bay, with Wick aboard. The whole coast watched it go. Somebody on the pier started to clap.",
           "delivery": "narration"
+        },
+        {
+          "id": "epilogue.in.01",
+          "delivery": "broadcast",
+          "direction": "on every radio in town, as the ship rises out of the bay"
         }
       ],
       "next": "Epilogue (epilogue)."
@@ -955,7 +962,6 @@
     "epilogue": {
       "present": [
         "steve",
-        "choir",
         "iris",
         "nora",
         "carmen",
@@ -969,6 +975,11 @@
         "rook_copy",
         "helen",
         "lyle_copy"
+      ],
+      "intro": [
+        {"id": "epilogue.in.02", "text": "The Choir gave me a face of my own before it left. It will take getting used to."},
+        "epilogue.in.03",
+        "epilogue.in.04"
       ],
       "changes": [
         "U-narration"

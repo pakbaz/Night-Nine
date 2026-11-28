@@ -2,7 +2,7 @@
 
 ## Totals
 
-{"lines_to_record": 1730, "characters_to_record": 124474, "new": 1338, "revised": 78, "moved": 20, "kept": 297, "uncast": []}
+{"lines_to_record": 1742, "characters_to_record": 125910, "new": 1350, "revised": 81, "moved": 21, "kept": 293, "uncast": []}
 
 ## Errors
 

@@ -320,7 +320,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Admiral** · Nora Reyes
 - **Steve Mercer**: How old is he now? **NEW** `c1_pier.talk.iris.1.01`
 - **Nora Reyes**: Nine. He weighs more than your car. **NEW** `c1_pier.talk.iris.1.02`
-- **Steve Mercer**: You bottle-fed him in our bathtub. For three weeks. **NEW** `c1_pier.talk.iris.1.03`
+- **Steve Mercer**: You bottle-fed him in your old bathtub. For three weeks. **NEW** `c1_pier.talk.iris.1.03`
 - **Nora Reyes**: I remember. It was a good bathtub. **NEW** `c1_pier.talk.iris.1.04`
 
 **The fish-shed line** · Nora Reyes
@@ -874,7 +874,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: The filter corridor plays a loop: the same bell and the same cough on the same beat. Nobody’s there. The pump corridor has real footsteps.* **NEW** `c2_aquarium.guard.find`
 
-### Lead 3: Nora’s coat and the intercom tape (`c2_aquarium.intercom`) · board · difficulty 2
+### Lead 3: Nora’s fleece and the intercom tape (`c2_aquarium.intercom`) · board · difficulty 2
 *Unlocks after:* c2_aquarium.guard
 
 **When the lead opens:**
@@ -917,13 +917,14 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve Mercer: The real Nora recorded this here on May 29. Someone else has been living her life with me for five months. Her whistle rises. The one Admiral ignored falls.* **NEW** `c2_aquarium.intercom.find`
 
 ### Scene complete
-- *Steve Mercer: The north wing is no repair job. It’s a holding station, with cots, Nora’s real coat, and her voice on a tape from May.* **NEW** `c2_aquarium.recap.01`
+- *Steve Mercer: The north wing is no repair job. It’s a holding station, with cots, Nora’s real fleece, and her voice on a tape from May.* **NEW** `c2_aquarium.recap.01`
 - *Steve Mercer: Nora was here, whistling for help. I didn’t hear her for five months.* **NEW** `c2_aquarium.recap.02`
 
 ### Departure
 - **Nora’s copy**: Steve. You shouldn’t be here. **NEW** `c2_aquarium.out.03`
 - **Lyle Boone**: Easy now, Steve. Nobody wants this to be hard. **NEW** `c2_aquarium.out.04`
-- **Lyle Boone**: The old intake is open. I have the service key. This way. **NEW** `c2_aquarium.out.05`
+- **Steve Mercer**: Lyle? I just watched you walk into the bay. **NEW** `c2_aquarium.out.07`
+- **Lyle Boone**: And I came back up the old intake. I have the service key. This way. **NEW** `c2_aquarium.out.05`
 - **Steve Mercer**: Where is she? Where’s Nora? **NEW** `c2_aquarium.out.06`
 
 **Next:** Through the old seawater intake tunnel, under the bay (c2_ship).
@@ -953,7 +954,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Ship attendant**: Would peaceful human hold music assist your experience? `c2_ship.in.02`
 - **Steve Mercer**: I’d prefer the exit. Does that come with music too? `c2_ship.in.03`
 - **Ship attendant**: “You are the author of your own story.” This is from a human book. Is it helping? **NEW** `c2_ship.in.06`
-- **Ship attendant**: The memory index opens with the oldest records. Binding runs separately. Here is your driving test. Congratulations. You passed. **NEW** `c2_ship.in.07`
+- **Ship attendant**: Welcome aboard the Long Patience. The memory index opens with the oldest records. Binding runs separately. Here is your driving test. Congratulations. You passed. **NEW** `c2_ship.in.07`
 
 ### Small talk
 **This place** · Nora’s copy
@@ -1321,14 +1322,14 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Find out how Dale knew Steve was staying here.
 
-**What Steve knows:** Steve arrived at dawn on Monday. At 06:10 June used the private car-to-station handset: ‘Bringing Mercer to my place. Tell nobody.’ The log shows Deputy Lyle Boone was the only person signed onto that channel, and he answered. Dale’s bag left the post office at 08:04 with Steve’s letters already bundled for June’s house. He signed for June’s door at 08:08. June phoned the post office about Steve’s mail at 08:12. Carmen heard from Nora at lunchtime.
+**What Steve knows:** Steve arrived at dawn on Monday. At 07:10 June used the private car-to-station handset: ‘Bringing Mercer to my place. Tell nobody.’ The log shows Deputy Lyle Boone was the only person signed onto that channel, and he answered. Dale’s bag left the post office at 08:04 with Steve’s letters already bundled for June’s house. He signed for June’s door at 08:08. June phoned the post office about Steve’s mail at 08:12. Carmen heard from Nora at lunchtime.
 
 **Prompt:** Somebody told Dale before his bag left at 08:04. Who could have?
 
 **Instruction:** Put the four records in time order, then identify the only person who could hand Steve’s location to Dale before the bag left.
 
 **Case notes:**
-1. June’s radio log: 06:10, ‘Bringing Mercer to my place. Tell nobody.’ Deputy Lyle Boone acknowledged.
+1. June’s radio log: 07:10, ‘Bringing Mercer to my place. Tell nobody.’ Deputy Lyle Boone acknowledged.
 2. Dispatch sheet: Dale’s bag left at 08:04 with Steve’s letters already bundled for June’s house.
 3. Door receipt: Dale signed at June’s house at 08:08.
 4. Post-office desk entry: June asked for Steve’s mail at 08:12. Carmen heard at lunchtime.
@@ -1344,15 +1345,15 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Hints:**
 1. Line up who knew Steve was here, and when each of them found out.
 2. Dale’s bag left at 08:04. Besides June, who knew before then?
-3. Think about June’s private handset call at 06:10. Who alone was signed onto the other end?
+3. Think about June’s private handset call at 07:10. Who alone was signed onto the other end?
 
 **On success:**
 - **Steve Mercer**: He had my mail sorted for your house before anyone told the post office I was here. **NEW** `c3_house.mail.03`
-- **Sheriff June Calder**: Lyle took my call at ten past six. **NEW** `c3_house.mail.04`
+- **Sheriff June Calder**: Lyle took my call at ten past seven. **NEW** `c3_house.mail.04`
 - **Sheriff June Calder**: Then nobody tells Lyle where we go next. Or Dale. **NEW** `c3_house.mail.05`
 
 **Finding:**
-- *Steve Mercer: Dale had my letters bundled for June’s house at 08:04. The post office didn’t know until 08:12. The private channel log says only Lyle took June’s call at ten past six. He told Dale.* **NEW** `c3_house.mail.find`
+- *Steve Mercer: Dale had my letters bundled for June’s house at 08:04. The post office didn’t know until 08:12. The private channel log says only Lyle took June’s call at ten past seven. He told Dale.* **NEW** `c3_house.mail.find`
 
 ### Scene complete
 - *Steve Mercer: June believes me. That makes one person.* **NEW** `c3_house.recap.01`
@@ -1443,9 +1444,9 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: And the newspaper column only says he looked tired. **NEW** `c3_archive.paper.lead.06`
 - **Sheriff June Calder**: The permit reopens the aquarium’s old seawater intake. The same tunnel they walked you down. **NEW** `c3_archive.paper.lead.07`
 
-**Goal:** Find out where Walt Prior really was on May 3.
+**Goal:** Check the paper behind Walt Prior’s entry, and find out who changed it.
 
-**What Steve knows:** Walt Prior is on June’s list. He moved to Washington in April. On May 3 a permit was signed in his name at the Town Hall counter. Paper made at the time is hard to change. Copies of paper, and computers, are easy.
+**What Steve knows:** June’s list says Walt Prior signed a permit at the Town Hall counter on May 3, while he testified in Washington. Tonight Steve can read the ledger, the transcript and the county computer himself. Paper made at the time is hard to change. Copies of paper, and computers, are easy.
 
 **Prompt:** Which records were made on the spot, and what do they prove?
 
@@ -1863,7 +1864,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Small talk
 **Biscuit** · Sheriff June Calder
 - **Steve Mercer**: Who is looking after Biscuit while you’re up here? **NEW** `c4_safe.talk.calder.1.01`
-- **Sheriff June Calder**: Dale. He comes by twice a day with the mail anyway. **NEW** `c4_safe.talk.calder.1.02`
+- **Sheriff June Calder**: My neighbor has the key. I told Dale nothing. He stops by with the mail twice a day anyway. **NEW** `c4_safe.talk.calder.1.02`
 - **Sheriff June Calder**: She likes him better than me. He never forgets the treats. **NEW** `c4_safe.talk.calder.1.03`
 
 **The Coast Range** · Sheriff June Calder
@@ -1883,7 +1884,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Adrian Rook**: I read everything, Steve. It saves time later. **NEW** `c4_safe.talk.rook_copy.1.04`
 
 **Coffee** · Adrian Rook
-- **Steve Mercer**: June says you take your coffee with three sugars. **NEW** `c4_safe.talk.rook_copy.2.01`
+- **Steve Mercer**: June says you take your coffee black. **NEW** `c4_safe.talk.rook_copy.2.01`
 - **Adrian Rook**: I take it however the house makes it. **NEW** `c4_safe.talk.rook_copy.2.02`
 - **Steve Mercer**: That isn’t really an answer. **NEW** `c4_safe.talk.rook_copy.2.03`
 - **Adrian Rook**: It’s a very good answer. It never disappoints anyone. **NEW** `c4_safe.talk.rook_copy.2.04`
@@ -1969,10 +1970,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Case notes:**
 1. Feeds 1, 2 and 4 show the same attendant limping past every forty seconds, coughing on the same step.
-2. On feed 3, a frosted bed cracks open and seals again, and nobody walks past.
+2. On feed 3, the glass lid of a bed cracks open and seals again, and nobody walks past.
 3. The bed nearest the camera on feed 3 is tagged 41B.
 4. The roster in the drawer says: Bed 41B, Adrian Rook, FBI.
 5. A transfer sheet with both governments’ seals says: Bed 42B, President Ward, signing day.
+6. The placements list starts: Walt Prior, county planner. Taken after the May permit. Placed in Washington in June.
 
 **Stage 1 (match):** Put one card on each question.
 - Cards: Feed 3, Feed 1, Adrian Rook, President Ward
@@ -1995,9 +1997,9 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve Mercer: I had to tell June. Rook had made sure I couldn’t just walk down the hall and do it.* **NEW** `c4_safe.recap.02`
 
 ### Departure
-- **Adrian Rook** [kindly, at the office door]: June will sit with my team in the east wing tonight. You’ll be more comfortable in the west. **NEW** `c4_safe.out.02`
-- **Adrian Rook**: And Steve. The notebook. Anything at all you remember. **NEW** `c4_safe.out.03`
-- **Adrian Rook**: At five o’clock a van takes you down to Bellwether. You’ll be processed at the Sheriff’s office. It’s only paperwork. **NEW** `c4_safe.out.04`
+- **Rook’s copy** [kindly, at the office door]: June will sit with my team in the east wing tonight. You’ll be more comfortable in the west. **NEW** `c4_safe.out.02`
+- **Rook’s copy**: And Steve. The notebook. Anything at all you remember. **NEW** `c4_safe.out.03`
+- **Rook’s copy**: At five o’clock a van takes you down to Bellwether. You’ll be processed at the Sheriff’s office. It’s only paperwork. **NEW** `c4_safe.out.04`
 - *Steve Mercer: Bellwether. Where the ship is. I had a feeling I would never get as far as the paperwork.* **NEW** `c4_safe.out.05`
 
 ## Chapter 4: Only honest (`c4_escape`)
@@ -2103,7 +2105,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Case notes:**
 1. From the front cab, the escort releases the travel catch when the driver radios ‘slowing for gravel’, and sets it again at the next stop.
-2. Driver’s route card: depot, water tower, rail underpass, gravel bend (slow), weighbridge (stop), highway.
+2. Driver’s route card: depot, water tower, brick bridge over the canal, rail underpass, gravel bend (slow), weighbridge (stop), highway.
 3. Through the window Steve sees a white tank on legs, then a dark steel ceiling, then the driver reaches for the radio.
 4. At the blind gravel bend both agents watch the road ahead; the right side drops into a soft fern ditch, while the left side is rock.
 
@@ -2296,7 +2298,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Prompt:** Play Frank’s first ninth-night reel and his last. What changed?
 
-**Recordings:** Frank’s first reel · March · Frank’s last reel · the day before the boat
+**Recordings:** Frank’s first reel · March · Frank’s last reel · nine nights before the boat
 
 - The same tone, just louder. *Wrong:* Listen past the volume. The last reel isn’t one sound.
 - ✓ Many voices holding one note
@@ -2539,7 +2541,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Where:** Bellwether, Gus’s bakery corner and the pier · **When:** Monday, November 5, morning · **Present:** Steve Mercer, Stephen, Nora’s copy, DJ AutoRick
 
-**Chapter card:** Chapter 6, *Iris* · Monday morning · Steve wants to free Calder and learn what the Veyri want.
+**Chapter card:** Chapter 6, *Iris* · Monday morning · Steve wants to free Calder and learn what the ship wants.
 
 **Objective:** Meet the stranger who warned you about Rook. Keep the town looking somewhere else.
 
@@ -2643,20 +2645,20 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: At 8:10 by the radio, Stephen stood beside his own wanted poster at Gus’s bread window while Gus fixed the smudge. The crowd and the cops ran up the lane to the bakery, leaving the pier quiet for my meeting.* **NEW** `c6_iris.alibi.find`
 
-### Lead 2: Iris’s recorder test (`c6_iris.takes`) · tape · difficulty 2 · played as Steve Mercer
+### Lead 2: The recorder test (`c6_iris.takes`) · tape · difficulty 2 · played as Steve Mercer
 *Unlocks after:* c6_iris.alibi
 
 **When the lead opens:**
-- **Nora’s copy**: I sent the message about Rook. No capitals, the way Nora texts. Please listen before you decide what I am. **REV** `c6_iris.in.02`
+- **Nora’s copy**: I sent the message about Rook. No capitals, the way Nora texts. I knew the crew had copied him, and I saw you with June at the boathouse. Please listen before you decide what I am. **REV** `c6_iris.in.02`
 - **Steve Mercer**: You let me go on the balcony. And on the thirtieth you stopped at the waterline and walked home. I saw you. **NEW** `c6_iris.takes.lead.01`
-- **Nora’s copy**: The first re-sync window passed while I was chasing you. I still escorted you below later, but the window had closed. The second time, I chose not to go. **NEW** `c6_iris.takes.lead.02`
+- **Nora’s copy**: The first re-sync window passed while I was following you to the aquarium. I still escorted you below later, but the window had closed. The second time, I chose not to go. **NEW** `c6_iris.takes.lead.02`
 - **Steve Mercer**: Then say something for me. Twice. “I stayed because I wanted to.” **NEW** `c6_iris.takes.lead.03`
 - **Nora’s copy** [first take, into the recorder]: I stayed because I wanted to. `c6_iris.takes.01`
 - **Nora’s copy** [second take; she pauses in a new place]: I stayed... because I wanted to. `c6_iris.takes.02`
 
 **Goal:** Test her fairly, the way you tested Nora’s good morning.
 
-**What Steve knows:** On Sunday the 21st, Nora’s good morning came out the same, breath for breath, twice. Rook’s “Sit tight, June” did too. A recording always repeats. A person never quite does.
+**What Steve knows:** On Saturday the 20th and Sunday the 21st, Nora’s good morning came out the same, breath for breath. Rook’s “Sit tight, June” did too. A recording always repeats. A person never quite does.
 
 **Prompt:** Steve gives her the recorder and asks for the same words twice. What can he put in his notebook?
 
@@ -2684,7 +2686,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Find out how copies far from the bay stay in step.
 
-**What Steve knows:** Copies near the bay walk into the water on the ninth night. Rook’s copy lives and works far from the bay, and even at the safe house he was always on hold with ‘the Bureau’. On the thirtieth, after she turned back from the water, Iris phoned two different Halcyon offices at four minutes past midnight and taped both calls.
+**What Steve knows:** Copies near the bay walk into the water on the ninth night. Rook’s copy lives and works far from the bay, and even at the safe house he was always on hold with ‘the Bureau’. On the thirtieth, after Nora’s copy turned back from the water, she phoned two different Halcyon offices at four minutes past midnight and taped both calls.
 
 **Prompt:** Neither call reached a person. Line up the two tapes. Which part matches exactly?
 
@@ -2703,7 +2705,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Nora’s copy**: The signal is inside the music. Near the bay we go below. Far away, we call. `c6_iris.hold.01`
 - **Steve Mercer**: Rook was never waiting for the Bureau. `c6_iris.hold.02`
 - **Steve Mercer**: Four minutes past midnight. That’s when the water lit up. **NEW** `c6_iris.hold.03`
-- **Nora’s copy**: Saren believes your mother wrote down how the engine works. A records officer told him so. I have never seen him want anything more. **NEW** `c6_iris.hold.04`
+- **Nora’s copy**: Saren has promised the fleet an engine. A records officer told him your mother wrote down how it works. I have never seen him want anything more. **NEW** `c6_iris.hold.04`
 - **Nora’s copy**: And on Wednesday, at the signing, he means to put a copy of your President in her chair. Her own physician scanned her weeks ago. **NEW** `c6_iris.hold.05`
 
 **Finding:**
@@ -2712,7 +2714,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Scene complete
 - *Steve Mercer: I came to the pier expecting a trap. Instead she gave me a test I could repeat and a warning I could check.* **NEW** `c6_iris.recap.01`
 - *Steve Mercer: June first. Then the President.* **NEW** `c6_iris.recap.02`
-- *Steve Mercer: And she told me about June. They scanned her at the safe house. Her copy has run the Sheriff’s office since Friday, and the real June is locked in her own cell until the ninth night.* **NEW** `c6_iris.recap.03`
+- *Steve Mercer: And she told me about June. They scanned her at the safe house and locked her in her own cell. Her copy came out of the tank this morning and took over the Sheriff’s office.* **NEW** `c6_iris.recap.03`
 - *Steve Mercer: She also told me who could get us inside: the mail carrier. The spare key to June’s cell went back through the post. “He isn’t Dale,” she said. “But he loves June’s dog.”* **NEW** `c6_iris.recap.04`
 
 ### Departure
@@ -2720,14 +2722,14 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: What should I call you? `c6_iris.out.02`
 - **Nora’s copy**: Iris. After the flowers on the balcony. **REV** `c6_iris.out.03`
 - *Steve Mercer: She took a flat paper envelope out of her coat. Inside was one of the irises I knocked off the balcony on the ninth night, pressed flat.* **NEW** `c6_iris.out.04`
-- **Nora’s copy**: I picked it up after you ran. It is the first thing I ever kept that nobody told me to keep. **NEW** `c6_iris.out.05`
-- **Nora’s copy**: I hid in the otter house from Tuesday until last night. If they catch me again, they will reset me, and I won’t remember any of this. Not even that I chose a name. **NEW** `c6_iris.out.06`
-- **Nora’s copy** [quietly, to herself, trying the name on; a different reading from the first time]: Iris. **NEW** `c6_iris.out.07`
+- **Iris**: I picked it up after you ran. It is the first thing I ever kept that nobody told me to keep. **NEW** `c6_iris.out.05`
+- **Iris**: I hid in the otter house from Tuesday until last night. If they catch me again, they will reset me, and I won’t remember any of this. Not even that I chose a name. **NEW** `c6_iris.out.06`
+- **Iris** [quietly, to herself, trying the name on; a different reading from the first time]: Iris. **NEW** `c6_iris.out.07`
 - *Steve Mercer: It came out a little different the second time. Nothing a recording would ever do.* **NEW** `c6_iris.out.08`
-- **Nora’s copy**: Last night the crew found me. They took me below to be reset, and left me on a laundry cart in the Gallery while the shift bell rang. **NEW** `c6_iris.out.09`
-- **Nora’s copy**: Nora was in the third bed. Lyle Boone and Dale were beside her. I set their beds to a slow wake. It is gentle, and it can be undone. **NEW** `c6_iris.out.10`
-- **Nora’s copy**: It finishes tonight, so someone inside will be awake when you come. Then I rode out with the wash. **NEW** `c6_iris.out.11`
-- **Nora’s copy**: Steve didn’t take me. I’ll say it where the whole market can hear. **NEW** `c6_iris.out.12`
+- **Iris**: Last night the crew found me. They took me below to be reset, and left me on a laundry cart in the Gallery while the shift bell rang. **NEW** `c6_iris.out.09`
+- **Iris**: Nora was in the third bed. Lyle Boone and Dale were beside her. I set their beds to a slow wake. It is gentle, and it can be undone. **NEW** `c6_iris.out.10`
+- **Iris**: It finishes tonight, so someone inside will be awake when you come. Then I rode out with the wash. **NEW** `c6_iris.out.11`
+- **Iris**: Steve didn’t take me. I’ll say it where the whole market can hear. **NEW** `c6_iris.out.12`
 - *Steve Mercer: She said it at the fish stalls, in Nora’s coat, loud enough for half the market. An officer heard it too. By the time he reached for his radio, she was gone.* **NEW** `c6_iris.out.13`
 
 ## Chapter 6: Two Sheriffs (`c6_jail`)
@@ -2750,10 +2752,10 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Opening
 - *Steve Mercer: The Sheriff’s office, just before four. Since Iris spoke up at the market, the search for Nora was over. June’s copy and Lyle’s copy were out on the harbor, calling the boats in.* **NEW** `c6_jail.ctx.01`
-- *Steve Mercer: Stephen and Iris waited behind Gus’s bakery next door. I walked in the front door. Pell was sorting the afternoon mail.* **NEW** `c6_jail.ctx.02`
+- *Steve Mercer: Stephen and Iris waited behind Gus’s bakery next door. I walked in the front door. The mail carrier was sorting the afternoon mail.* **NEW** `c6_jail.ctx.02`
 - **June on the radio** (radio) [over the front-desk radio, from the harbor]: All boats, stand down. Nora Reyes is safe. The search is closed. **NEW** `c6_jail.in.04`
-- **Pell**: I am required to report your location. `c6_jail.in.01`
-- **Pell**: Biscuit, Steve Mercer is here. My duty is complete. `c6_jail.in.02`
+- **Dale Kittredge?**: I am required to report your location. `c6_jail.in.01`
+- **Dale Kittredge?**: Biscuit, Steve Mercer is here. My duty is complete. `c6_jail.in.02`
 - **Steve Mercer**: Maybe we should put the dog in charge. **REV** `c6_jail.in.03`
 - **Pell**: My name is Pell. Dale is asleep on the ship. I have worn his face for a year. **NEW** `c6_jail.in.05`
 - **Pell**: I have fed Biscuit twice a day since the Sheriff went away. If I report you properly, they will reset me, and I will not remember her. **NEW** `c6_jail.in.06`
@@ -2793,7 +2795,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Instruction:** Follow the labels on the carbon and register strip. Finish with the handoff only the woman in cell two can receive.
 
 **Case notes:**
-1. Return carbon: ‘Destination JAIL · spare cell key · register 18.’ Pell files by destination, not by parcel status.
+1. Return carbon: ‘Destination JAIL, desk clerk · spare cell key · register 18.’ Pell files by destination, not by parcel status.
 2. Register strip: slot 8 holds entries 15–16; slot 9 holds 17–18; slot 10 holds 19–20.
 3. June’s own crossword is in the jail pile. A marked square posted through cell two reaches the prisoner without going over the radio.
 
@@ -2825,7 +2827,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Check Iris’s story: which June is locked in cell two, and which one is out on the harbor?
 
-**What Steve knows:** June’s rule: memories can’t prove who you are, so you check the paperwork. Iris says the crew scanned June at the safe house. Her copy runs the office, and the real June has been locked in cell two since Friday. Steve posted June’s crossword, with one square circled, into cell two and nowhere else. Whoever is in that cell has seen it. Anyone else has to guess.
+**What Steve knows:** June’s rule: memories can’t prove who you are, so you check the paperwork. Iris says the crew scanned June at the safe house and locked her in cell two on Friday. Her copy came out of the tank this morning and now runs the office. Steve posted June’s crossword, with one square circled, into cell two and nowhere else. Whoever is in that cell has seen it. Anyone else has to guess.
 
 **Prompt:** The June in cell two answers on a slip of paper. The June on the radio answers out loud. What should Steve ask about the square he personally circled, and whose answer should he accept?
 
@@ -2872,7 +2874,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Interlude 2: Nobody is coming to fix this (`i2_nora`)
 
-**Where:** The Gallery · **When:** Monday night, inside the Long Patience · **Present:** Nora Reyes, Dale Kittredge, Lyle Boone
+**Where:** The Gallery · **When:** Monday night, inside the Long Patience · **Present:** Nora Reyes, Dale Kittredge, Lyle Boone, Veyri attendant
 
 **Chapter card:** Interlude, *Nora* · Inside the Long Patience · Nora wakes up on the ship. Nobody is coming to fix this.
 
@@ -2922,7 +2924,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Dale Kittredge**: Mail carriers never forget a route, Nora. We only forget birthdays. **NEW** `i2_nora.talk.dale.3.03`
 
 **His boys** · Lyle Boone
-- **Lyle Boone**: My boys have a game on Saturday. I’ve missed most of their games this year. **NEW** `i2_nora.talk.lyle.1.01`
+- **Lyle Boone**: My boys have a game on Sunday. I’ve missed most of their games this year. **NEW** `i2_nora.talk.lyle.1.01`
 - **Nora Reyes**: Then you’ll make the next one, Lyle. **NEW** `i2_nora.talk.lyle.1.02`
 - **Lyle Boone**: Every single one, when I get out of here. I swear it. **NEW** `i2_nora.talk.lyle.1.03`
 
@@ -2982,7 +2984,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Prompt:** Which alert draws the guard out of the Gallery, and what keeps the aisle clear while Nora works?
 
-**Instruction:** Check the Gallery service slate. A shift bell makes the guard check the hall without leaving his post. A pod-lid warning brings him directly to Row Nine’s open beds. A north wash-chute jam pulls him through the archway into the laundry shaft, where the brass bulkhead seals automatically for a six-minute wash clear.
+**Instruction:** Check the Gallery service slate. A shift bell makes the guard check the hall without leaving his post. A pod-lid warning brings him directly to our open beds. A north wash-chute jam pulls him through the archway into the laundry shaft, where the brass bulkhead seals automatically for a six-minute wash clear.
 - Trigger to pull the guard off post: Shift bell chime / Pod-lid warning / ✓ North wash-chute jam
 - What keeps the aisle clear while Nora works: Sprinting past him down the aisle / ✓ The north bulkhead locking behind him for the wash clear / Closing our pod lids again
 
@@ -3034,12 +3036,12 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Leave a private message for Steve before scouting the deeper rows.
 
-**What Steve knows:** The Gallery intercom has three message slots. If Steve comes at all, he might come on any watch. Only Steve should hear what Nora says.
+**What Steve knows:** The Gallery intercom has three message slots. If Steve comes at all, he might come on any watch. The guards must not hear it before Steve does.
 
 **Prompt:** Where should Nora store her message for Steve?
 
 - Slot A: broadcasts to every bed now. *Wrong:* Every sleeper, and every guard, would hear it right now.
-- ✓ Slot B: queued on Bed Three’s terminal for PLAY
+- ✓ Slot B: waits on Bed Three’s terminal until someone presses PLAY
 - Slot C: clears when the watch changes. *Wrong:* It would be gone by the next watch, and Steve could come on any watch.
 
 **Hints:**
@@ -3062,6 +3064,12 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Nora Reyes**: Mrs. Penhallow? Row three. I should remember that. `i2_nora.out.02`
 - **Nora Reyes** *(sound: wick)*: And you, under the frost... you can hear me, can’t you? `i2_nora.out.03`
 - *Nora Reyes: Under the frost, something opened one enormous eye. It looked at me. Then it closed again.* **NEW** `i2_nora.out.04`
+- *Nora Reyes: Then the north bulkhead hissed open. The guard was back, with two more crew.* **NEW** `i2_nora.out.05`
+- **Veyri attendant**: Bed fault in this row. Three sleepers are out of their beds. Please lie down. **NEW** `i2_nora.out.06`
+- **Nora Reyes** [shouting across the aisle]: Lyle! Dale! The chute. Go! **NEW** `i2_nora.out.07`
+- *Nora Reyes: Lyle pulled Dale into the wash chute, and the hatch slammed behind them. I was too slow.* **NEW** `i2_nora.out.08`
+- *Nora Reyes: The crew thought my bed had failed. They carried me to a bed they could watch and fastened glowing bands around my wrists.* **NEW** `i2_nora.out.09`
+- *Nora Reyes: I couldn’t move. But I could still hear. And my message was still waiting in Slot B.* **NEW** `i2_nora.out.10`
 
 **Next:** Chapter 7 (c7_gate).
 
@@ -3159,7 +3167,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Get the sound truck, and Steve, through the gate.
 
-**What Steve knows:** Halcyon’s sound truck needs a crew to get in. Stephen still has a Halcyon crew pass. Steve has no pass, Dad’s tape of the ninth-night tone in his pocket, and his face on every wanted poster.
+**What Steve knows:** Halcyon’s sound truck needs a crew to get in. Stephen still has the crew pass the ship gave him. Halcyon works for the ship, so it scans as a Halcyon crew pass. Steve has no pass, Dad’s tape of the ninth-night tone in his pocket, and his face on every wanted poster.
 
 **Prompt:** Pick the gate window, the driver, and where Steve rides.
 
@@ -3261,9 +3269,9 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Next:** The ceremony (c7_swap).
 
-## Chapter 7: Fourteen turn toward the sea (`c7_swap`)
+## Chapter 7: Every speaker at once (`c7_swap`)
 
-**Where:** Accord ceremony · **When:** Wednesday, November 7, 11:54 to noon · **Present:** Steve Mercer, Stephen, Sheriff June Calder, Rook’s copy, President Elena Ward, Dr. Lin Wen, Dr. Evelyn Shaw
+**Where:** Accord ceremony · **When:** Wednesday, November 7, 11:50 to noon · **Present:** Steve Mercer, Stephen, Sheriff June Calder, Rook’s copy, President Elena Ward, Dr. Lin Wen, Dr. Evelyn Shaw
 
 **Objective:** Find the real President, then make every copy on the site give itself away.
 
@@ -3421,8 +3429,9 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Departure
 - **Rook’s copy**: Is he awake? The other one? `c7_swap.out.01`
+- *Steve Mercer: Then Rook’s copy walked off into the fog. Nobody stopped him. Ward’s agents led the physician and the woman at the microphone away.* **NEW** `c7_swap.out.06`
 - *Steve Mercer: An hour later, in a locked room under the array, the President of the United States thanked me.* **NEW** `c7_swap.out.04`
-- **President Elena Ward**: Thank you, Mr. Mercer. Their Prefect wants one thing from us by the ninth night. Our space-fold engine. **REV** `c7_swap.out.02`
+- **President Elena Ward**: Thank you, Mr. Mercer. June’s letter says their Prefect wants our space-fold engine. **REV** `c7_swap.out.02`
 - **Dr. Lin Wen** [seeing the notebook in Steve’s hand]: Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she? **REV** `c7_gate.out.01`
 - **Steve Mercer**: Asleep under the bay. Can you read it? **MOV** `c7_gate.out.02`
 - **Dr. Lin Wen**: This page... Madam President. He should hear it from us. **REV** `c7_gate.out.03`
@@ -3684,7 +3693,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Find the sound Helen copied onto her last page.
 
-**What Steve knows:** Helen’s last page is not shorthand. It is three pencil strokes copied from one of Frank’s hydrophone reels: two joined strokes climbing, a gap, then one long stroke lower than both.
+**What Steve knows:** Helen’s last pages are not shorthand. Pages 4, 9 and 12 hold pencil strokes copied from Frank’s hydrophone reels. Page 12, the last, has three: two joined strokes climbing, a gap, then one long stroke lower than both.
 
 **Prompt:** Which reel did Helen draw, and what can Steve honestly write down?
 
@@ -3713,7 +3722,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Agnes Penhallow**: A lie is only shameful when it’s lazy, Steven. `c8_lab.out.01`
 - **Dr. Evelyn Shaw**: Smart woman. Who is she? **NEW** `c8_lab.out.04`
 - *Steve Mercer: When I turned round, she was gone.* **NEW** `c8_lab.out.05`
-- **Prefect Saren** (broadcast) [from every screen and radio in the county] *(sound: ninth_night)*: Midnight tomorrow, Madam President. The ninth night. The engine, or the scan resumes. **REV** `c8_lab.out.02`
+- **Prefect Saren** (broadcast) [from every screen and radio in the county]: Midnight tomorrow, Madam President. The ninth night. The engine, or the scan resumes. **REV** `c8_lab.out.02`
 - **Prefect Saren** (broadcast): And Mr. Mercer. Come down to the beach at dawn. Alone. **NEW** `c8_lab.out.06`
 
 **Next:** The beach at dawn (c8_beach).
@@ -3814,13 +3823,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 > Implementation: source loses its order stage and rig loses its route and order stages (C22).
 
-> Implementation: Rook’s copy is heard on Frank’s radio (delivery radio). He is reporting the team’s location to Saren. He does not forget anything yet: copies only start to forget when they stop going below or when their originals wake (Chapter 9).
+> Implementation: Rook’s copy is heard on the escort’s radio Steve took from the van (delivery radio). He is reporting the team’s location to Saren. He does not forget anything yet: copies only start to forget when they stop going below or when their originals wake (Chapter 9).
 
 ### Opening
 - *Steve Mercer: Back at Sentinel Point, I told them the plan. It had a lot of holes. Shaw filled most of them with gaffer tape.* **NEW** `c8_rig.ctx.01`
 - **Dr. Evelyn Shaw**: You are a terrible liar. `c8_rig.in.01`
 - **Steve Mercer**: I know. That is why it has to be a show. `c8_rig.in.02`
-- **Iris**: Before you decide. Every sleeper you wake cuts one of us loose, and that one starts to forget. Stephen too. **NEW** `c8_rig.in.04`
+- **Iris**: Before you decide. Every sleeper you wake cuts one of us loose, and that one starts to forget. Stephen is forgetting already. Steve was never in a bed, so Stephen has nothing to sync to. **NEW** `c8_rig.in.04`
 - **Steve Mercer**: Then it isn’t my decision alone. **NEW** `c8_rig.in.05`
 - **Iris**: Wake them. Even if we start forgetting. I vote to do it. `c8_rig.in.03`
 - **Stephen**: Seconded. I’ll write things on my hand. **NEW** `c8_rig.in.06`
@@ -3867,10 +3876,10 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Her wrist** · President Elena Ward
 - **Steve Mercer**: How’s your wrist, Madam President? **NEW** `c8_rig.talk.ward.1.01`
 - **President Elena Ward**: Bandaged and famous. Half the country has seen it on television. **NEW** `c8_rig.talk.ward.1.02`
-- **President Elena Ward**: My doctor wants to look at it. I said, not you, thank you. **NEW** `c8_rig.talk.ward.1.03`
+- **President Elena Ward**: A new doctor wants to look at it. I asked to see her paperwork first. **NEW** `c8_rig.talk.ward.1.03`
 
 **Bellwether** · President Elena Ward
-- **President Elena Ward**: A week ago I had never heard of Bellwether. Now I won’t forget it. **NEW** `c8_rig.talk.ward.2.01`
+- **President Elena Ward**: A month ago I had never heard of Bellwether. Now I won’t forget it. **NEW** `c8_rig.talk.ward.2.01`
 - **Steve Mercer**: Try Sunday dinner at La Marea before you leave. Carmen will feed you twice. **NEW** `c8_rig.talk.ward.2.02`
 - **President Elena Ward**: If we’re all still here on Sunday, I’ll book a table. **NEW** `c8_rig.talk.ward.2.03`
 
@@ -3918,13 +3927,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **When the lead opens:**
 - **Dr. Lin Wen**: I ran a paper trial. Three receipts. Only one of them would convince me, if I were them. **NEW** `c8_rig.path.lead.01`
 - **Dr. Lin Wen**: The dock receipt says a camera saw the lamps. The mast receipt says the ship measured them. The shore receipt says the ship got our crew’s numbers. **NEW** `c8_rig.path.lead.02`
-- **Dr. Lin Wen**: The fleet trusts nothing that its own ship did not measure. **NEW** `c8_rig.path.lead.03`
+- **Iris**: The fleet trusts nothing its own ship did not measure. I was crew. I know. **NEW** `c8_rig.path.lead.03`
 - **Stephen**: My crew pass still opens the antenna passage. I checked. Twice. Cancelling it would put Saren’s mistake on the record. **NEW** `c8_rig.path.lead.04`
 - **Steve Mercer**: And the sleepers are in the Gallery. Mom and Dad are in row nine. **NEW** `c8_rig.path.lead.05`
 
 **Goal:** Get the show into the ship’s own measurements, and get the sleepers out.
 
-**What Steve knows:** The fleet trusts only its own ship. A camera picture or numbers sent from shore prove nothing to them. And if the ship leaves, it takes three hundred sleepers with it.
+**What Steve knows:** The fleet trusts only its own ship. A camera picture or numbers sent from shore prove nothing to them. And if the ship leaves, it takes three hundred and twelve sleepers with it.
 
 **Prompt:** Which receipt will the fleet accept, and who does what?
 
@@ -3941,7 +3950,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **On success:**
 - **Dr. Lin Wen**: The ship must measure the event. `c8_rig.path.01`
 - **Steve Mercer**: Then we take the rig to its antenna. `c8_rig.path.02`
-- **Rook’s copy** (radio) [on Frank’s radio, a channel he thinks is private]: Prefect, they’re at the Sentinel Point workshop. All of them. They’re building something. **NEW** `c8_rig.path.03`
+- **Rook’s copy** (radio) [on the escort’s radio Steve took from the van, a channel Rook’s copy thinks is private]: Prefect, they’re at the Sentinel Point workshop. All of them. They’re building something. **NEW** `c8_rig.path.03`
 
 **Finding:**
 - *Steve Mercer: The fleet only trusts what its own ship measures, so the show has to go in through the ship’s antenna. Stephen’s pass opens the antenna passage. The rest of us go to the Gallery and wake everyone.* **NEW** `c8_rig.path.find`
@@ -4005,7 +4014,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Chapter 9: The Long Patience (`c9_gallery`)
 
-**Where:** The Gallery · **When:** Thursday, November 8, night: the third ninth night · **Present:** Steve Mercer, Stephen, Nora Reyes, Iris, Sheriff June Calder, Veyri attendant
+**Where:** The Gallery · **When:** Friday, November 9, four in the morning: the end of the third ninth night · **Present:** Steve Mercer, Stephen, Nora Reyes, Iris, Sheriff June Calder, Veyri attendant, Pell
 
 **Chapter card:** Chapter 9, *The Long Patience* · The third ninth night · Steve wants to wake the sleepers and get the signal into the ship.
 
@@ -4020,11 +4029,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 > Implementation: Nora’s Slot B message (recorded in i2_nora) plays through every Gallery speaker when Steve presses PLAY.
 
 ### Opening
-- *Steve Mercer: The third ninth night. Iris tripped a false ballast leak at the outer airlock to pull the watch out of the Gallery, and we slipped in through the intake tunnel, soaked to the knees.* **NEW** `c9_gallery.ctx.01`
+- *Steve Mercer: The third ninth night. The crew had pumped out the intake tunnel since I flooded it. Iris tripped a false ballast leak at the outer airlock to pull the watch out of the Gallery, and we slipped in, soaked to the knees.* **NEW** `c9_gallery.ctx.01`
 - **Veyri attendant** (intercom): Automated desk. Unscheduled visitors detected. Security is currently dispatched to the outer airlock. Would you like to be scanned while you wait? **NEW** `c9_gallery.in.04`
 - **Steve Mercer**: Iris’s ballast decoy bought us ten minutes. Let’s not waste a second of it. **NEW** `c9_gallery.in.05`
 - **Stephen**: Ten minutes in an alien vault with my own face on a wanted poster. Easy. **NEW** `c9_gallery.in.06`
-- **Nora Reyes**: Steve? Wait—who is that? Why does she have my face?! Five months I’ve been locked in this box, and thirteen months before that when you barely said a word. **REV** `c9_gallery.in.01`
+- **Nora Reyes**: Steve? And you. You walked out of the north wing wearing my face. Five months on this ship, Steve. And thirteen months before that, when you barely said a word. **REV** `c9_gallery.in.01`
 - **Steve Mercer**: Nora, breathe. I’m here, and I’m so glad to hear you angry. Just give her ten seconds. **REV** `c9_gallery.in.02`
 - **Iris**: I know you have every right to hate me, Nora. It was never personal. I am Veyri. They built me from your record without asking either of us, and I can break the link right now so you get your life back. **REV** `c9_gallery.in.03`
 
@@ -4047,7 +4056,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Five months** · Iris · after `c9_gallery.link`
 - **Nora Reyes**: You lived my life for five months. My family, my job, my flat. I don’t know whether to hit you or thank you for waking me. **NEW** `c9_gallery.talk.iris.1.01`
-- **Iris**: You don’t have to thank me, Nora. I was Veyri on an assignment. I didn’t choose your face, and I stopped wearing your fleece the day I chose my own name. **NEW** `c9_gallery.talk.iris.1.02`
+- **Iris**: You don’t have to thank me, Nora. I was Veyri on an assignment. I didn’t choose your face. The crew made me a fleece like yours, and I wore it until tonight. Steve kept your real one. **NEW** `c9_gallery.talk.iris.1.02`
 - **Nora Reyes**: And what name is that? **NEW** `c9_gallery.talk.iris.1.03`
 - **Iris**: Iris. After the flowers on your balcony. That’s the only part I’m keeping. **NEW** `c9_gallery.talk.iris.1.04`
 
@@ -4071,6 +4080,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: We’ll find him, June. I promise. **NEW** `c9_gallery.talk.calder.2.02`
 - **Sheriff June Calder**: Good. He still owes me a coffee from twenty years ago. **NEW** `c9_gallery.talk.calder.2.03`
 
+**Her copy** · Sheriff June Calder
+- **Steve Mercer**: Where is your copy now, June? **NEW** `c9_gallery.talk.calder.3.01`
+- **Sheriff June Calder**: Gone. I was never in one of these beds, so she had nothing to sync to. By Tuesday night she had forgotten where she worked. **NEW** `c9_gallery.talk.calder.3.02`
+- **Sheriff June Calder**: Gus saw her walk up the beach road. Nobody has seen her since. **NEW** `c9_gallery.talk.calder.3.03`
+
 **The attendant’s offer** · Veyri attendant
 - **Veyri attendant**: Would you like to be scanned while you wait? **NEW** `c9_gallery.talk.guard.1.01`
 - **Steve Mercer**: Still no, thank you. Very kind of you to ask again. **NEW** `c9_gallery.talk.guard.1.02`
@@ -4084,7 +4098,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Let Iris decide, with all the facts.
 
-**What Steve knows:** Nora is awake but still tied to her bed by the link to her copy. Iris holds the release. As she eases it open, the gauge for her own memory drops. Every sleeper who wakes cuts a copy loose.
+**What Steve knows:** Since Monday night the crew has kept Nora in a watched bed, with glowing link bands on her wrists. The bands hold her to her copy. Iris holds the release. As she eases it open, the gauge for her own memory drops. Every sleeper who wakes cuts a copy loose.
 
 **Prompt:** Iris has already told Steve what she wants. The gauge is falling.
 
@@ -4139,7 +4153,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Get Stephen and the rig through the inner door, and make sure it really opened.
 
-**What Steve knows:** The rig has to reach the ship’s antenna. Only a crew pass opens the inner door, and Stephen has the only one. June has a visitor slip that gets her onto the observation deck. The door’s lamp can only be seen from that deck. Steve promised Nora he would stay by her bed.
+**What Steve knows:** The rig has to reach the ship’s antenna. Only a crew pass opens the inner door, and Stephen has the only one. June has a visitor slip that gets her onto the observation deck. She took it from a sleeping Halcyon executive who once toured the ship. The door’s lamp can only be seen from that deck. Steve promised Nora he would stay by her bed.
 
 **Prompt:** Who stands where, and when does Stephen go on?
 
@@ -4171,12 +4185,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: I think everyone heard that. `c9_gallery.out.04`
 - **Nora Reyes**: Good. Witnesses. `c9_gallery.out.05`
 - *Steve Mercer: Nora and Iris looked at each other. Neither of them knew what to say.* **NEW** `c9_gallery.out.07`
+- *Steve Mercer: Down the hall, a hatch in the north wash shaft banged open. Lyle and Dale climbed out. They had hidden in there since Monday night.* **NEW** `c9_gallery.out.08`
 
 **Next:** Row nine, and the beds around it (c9_wake).
 
 ## Chapter 9: Sounds worth waking for (`c9_wake`)
 
-**Where:** The Gallery, row nine · **Present:** Steve Mercer, Nora Reyes, Frank Mercer, Helen Mercer, Sheriff June Calder, Adrian Rook, Mrs. Penhallow, row three
+**Where:** The Gallery, row nine · **When:** Friday, November 9, before dawn · **Present:** Steve Mercer, Nora Reyes, Frank Mercer, Helen Mercer, Sheriff June Calder, Adrian Rook, Mrs. Penhallow, row three, Pell
 
 **Objective:** Wake each sleeper with a sound that matters to them.
 
@@ -4192,15 +4207,15 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Opening
 - *Steve Mercer: Row nine. Mom and Dad, side by side, the way they always slept. I’d brought every sound I had.* **NEW** `c9_wake.ctx.01`
-- *Steve Mercer: Iris stayed with the newly awake near Nora’s bed. Pell and Biscuit held the service hatch behind us.* **NEW** `c9_wake.ctx.02`
-- **Nora Reyes**: We’ve kept the service route open. Tell me who to wake first. `c9_wake.in.01`
+- *Steve Mercer: Iris stayed near Nora’s bed with Lyle and Dale, to look after the newly awake. Pell and Biscuit held the service hatch behind us.* **NEW** `c9_wake.ctx.02`
+- **Nora Reyes**: Dale and Lyle kept the service route open. Tell me who to wake first. **REV** `c9_wake.in.01`
 - **Steve Mercer**: I brought the sounds. I think they can hear us. `c9_wake.in.02`
 
 ### Small talk
 **The service route** · Nora Reyes
-- **Nora Reyes**: We kept this aisle open with a mop handle and a lot of shouting. **NEW** `c9_wake.talk.nora.1.01`
+- **Nora Reyes**: Dale and Lyle kept this aisle open with a mop handle and a lot of shouting. **NEW** `c9_wake.talk.nora.1.01`
 - **Steve Mercer**: All that shouting? I can believe that. **NEW** `c9_wake.talk.nora.1.02`
-- **Nora Reyes**: Mostly mine. Dale helped. He shouts like a man who has met a lot of dogs. **NEW** `c9_wake.talk.nora.1.03`
+- **Nora Reyes**: Mostly Dale. He shouts like a man who has met a lot of dogs. **NEW** `c9_wake.talk.nora.1.03`
 
 **Meeting his mom again** · Nora Reyes · after `c9_wake.helen`
 - **Nora Reyes**: Your mother just asked me if I’m eating enough. On a spaceship. **NEW** `c9_wake.talk.nora.2.01`
@@ -4226,7 +4241,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Nora** · Helen Mercer · after `c9_wake.helen`
 - **Helen Mercer**: Is that Nora? She looks so tired. **NEW** `c9_wake.talk.helen.2.01`
-- **Steve Mercer**: She ran this whole hall while you were asleep, Mom. **NEW** `c9_wake.talk.helen.2.02`
+- **Steve Mercer**: She’s been fighting this ship since Monday, Mom. **NEW** `c9_wake.talk.helen.2.02`
 - **Helen Mercer**: Then she has earned a proper dinner. I’ll talk to Carmen. **NEW** `c9_wake.talk.helen.2.03`
 
 **Adrian’s first words** · Sheriff June Calder · after `c9_wake.rook`
@@ -4312,7 +4327,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Lead 3: Adrian Rook’s bed (`c9_wake.rook`) · beat · difficulty 1 · played as Nora Reyes
 
 **When the lead opens:**
-- **Sheriff June Calder**: That’s Adrian in pod three. They took him straight out of bed. His copy walked off in his suit and badge. **NEW** `c9_wake.rook.lead.01`
+- **Sheriff June Calder**: That’s Adrian, in bed forty-one B. They took him straight out of bed. His copy walked off in his suit and badge. **NEW** `c9_wake.rook.lead.01`
 - **Steve Mercer**: The pod speaker is dead, June. None of my tapes can reach him. **NEW** `c9_wake.rook.lead.02`
 - **Sheriff June Calder**: Good. He never answered my voicemails anyway. Unlatch the glass and let me call him myself. **NEW** `c9_wake.rook.lead.03`
 
@@ -4322,12 +4337,12 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Prompt:** A recording cannot reach him through a dead speaker. Crack the seal so June can call him live.
 
-- ✓ Unlatch the pod so June can call him
+- ✓ Unlatch the bed so June can call him
 
 **Hints:**
 1. There is nothing to solve here.
 2. There is nothing to solve here.
-3. Unlatch the pod so June can call him.
+3. Unlatch the bed so June can call him.
 
 **On success:**
 - **Sheriff June Calder**: Adrian. It’s June. Come back to work. **REV** `c9_wake.rook.01`
@@ -4388,7 +4403,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Chapter 9: A record that changes (`c9_choir`)
 
-**Where:** The Choir and Row Zero · **Present:** Steve Mercer, Prefect Saren, The Choir, Nora Reyes, Helen Mercer, Frank Mercer, Sheriff June Calder
+**Where:** The Choir and Row Zero · **When:** Friday, November 9, before dawn · **Present:** Steve Mercer, Prefect Saren, The Choir, Nora Reyes, Helen Mercer, Frank Mercer, Sheriff June Calder, Stephen
 
 **Objective:** Show the Choir one record that changed. Then listen.
 
@@ -4405,13 +4420,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Opening
 - *Steve Mercer: They took the rig off Stephen and broke it over the rail. Then they took me.* **NEW** `c9_choir.in.04`
 - **Prefect Saren**: We will finish your scan. This time there will be no interruption. `c9_choir.in.01`
-- **Steve Mercer** [strapped into the scan chair, frightened]: The chair dragged every memory past me, but it wasn’t erasing them. Across the rail, Stephen stared at his hand. Frank. Dad. His link was failing, not mine. **NEW** `c9_choir.in.05`
+- **Steve Mercer** [strapped into the scan chair, frightened]: The chair dragged every memory past me, but it wasn’t erasing them. Across the rail, Stephen stared at his hand. Frank. Dad. He was the one losing them, not me. **NEW** `c9_choir.in.05`
 - **The Choir**: Stop. `c9_choir.in.02`
 - **Prefect Saren** [shocked and furious at the console]: You do not override a Prefect’s scan. The command seal is mine! **NEW** `c9_choir.in.06`
 - **The Choir** [resonant, absolute authority]: The Prefect commands the crew. The Choir holds the law above the Prefect. When a record contradicts the mission, your seal is suspended, Saren. Every mind in this hall is witness. **NEW** `c9_choir.in.07`
 - *Steve Mercer: The crystal column flared molten gold from floor to vault. The scan straps snapped open, the armed crew froze at their stations, and even Prefect Saren staggered back from the locked console.* **NEW** `c9_choir.in.08`
 - **Sheriff June Calder** [arriving with Helen, Frank and Nora, out of breath]: We followed you down from row nine. Every security bulkhead just unlocked. Nobody even tried to stop us. **NEW** `c9_choir.in.09`
-- **The Choir**: Four thousand years of unchanged records. Three hundred and twelve human lives. Show us one record that changed, and we will choose. **REV** `c9_choir.in.03`
+- **The Choir**: Nine hundred years of unchanged records. Three hundred and twelve human lives. Show us one record that changed, and we will choose. **REV** `c9_choir.in.03`
 
 ### Small talk
 **Three hundred people** · Nora Reyes · after `c9_choir.truth`
@@ -4444,7 +4459,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Show the Choir one record that changed and is still the same person.
 
-**What Steve knows:** The Choir is the ship’s memory. Every Veyri aboard is a copy of a copy, loaded from records that never change. For three years it has also held three hundred and twelve human lives. Steve has kept his list through all of it, with a date on everything.
+**What Steve knows:** The Choir is the ship’s memory. Every Veyri aboard is a copy of a copy, loaded from records that never change. Over three years it has also taken in three hundred and twelve human sleepers. Steve has kept his list through all of it, with a date on everything.
 
 **Prompt:** Which entries on Steve’s list show a record played back, and which shows a record that changed?
 
@@ -4472,7 +4487,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: Nora’s good morning and Rook’s line were recordings, played back. Iris chose her words twice, differently. The same voice that once replayed Nora now speaks for itself. The Choir heard a record change, and chose.* **NEW** `c9_choir.truth.find`
 
-### Lead 2: Row Zero: Wick (`c9_choir.wick`) · rows · difficulty 2
+### Lead 2: Row Zero (`c9_choir.wick`) · rows · difficulty 2
 *Unlocks after:* c9_choir.truth
 
 **When the lead opens:**
@@ -4511,7 +4526,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Read Dad’s note.
 
-**What Steve knows:** Frank takes a damp, folded note from his pajama pocket. He wrote it in the boat that night, addressed to Steve. Steve can make out ‘kiddo’, ‘boat’ and ‘bring your ears’.
+**What Steve knows:** Frank takes a damp, folded note from the shirt he wore in the boat. He wrote it that night, addressed to Steve. Steve can make out ‘kiddo’, ‘boat’ and ‘bring your ears’.
 
 **Prompt:** Dad is holding it out.
 
@@ -4537,7 +4552,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Frank Mercer**: You’d have been the third person in the Gallery, kiddo. Then who would have come for us? `c9_choir.out.01`
 - **Helen Mercer**: I should have told you what we were doing. `c9_choir.out.02`
 - **Steve Mercer**: We’re here now. All of us. `c9_choir.out.03`
-- **Sheriff June Calder** (radio): Something enormous just came out of the sky. We have one hour. `c9_choir.out.04`
+- **Sheriff June Calder**: Mateo just radioed from the pier. Something enormous came out of the sky. **REV** `c9_choir.out.04`
 - **The Choir**: The Vigil. It followed us here in silence, to check the Prefect’s word. His report goes out in one hour. **NEW** `c9_choir.out.05`
 - *Steve Mercer: The rig was in pieces. And all over town, the copies had begun to forget.* **NEW** `c9_choir.out.06`
 
@@ -4567,7 +4582,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Opening
 - *Steve Mercer: One hour. The rig was in pieces, and all over town the copies were forgetting.* **NEW** `c10_station.ctx.01`
-- *Steve Mercer: Then I remembered Halcyon’s tower. Every ninth night for a year it had talked to the ship, alone.* **NEW** `c10_station.ctx.02`
+- *Steve Mercer: Then I remembered Halcyon’s tower. Every ninth night since September, it had talked to the ship alone.* **NEW** `c10_station.ctx.02`
 - *Steve Mercer: Six weeks after Halcyon fired me, I sat at my old desk and stopped waiting for somebody else to take the microphone.* **NEW** `c10_station.ctx.03`
 - **Stephen**: The rig is in pieces. We need another way onto their antenna. **NEW** `c10_station.in.04`
 - **Steve Mercer**: We don’t need the rig. KBWR’s tower already talks to the ship. **NEW** `c10_station.in.05`
@@ -4653,7 +4668,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Patch a live performance into the tower, on a return the fleet will trust.
 
-**What Steve knows:** The KBWR tower already talks to the ship. Wen has wired the jacks the way she did at the rig, with the same names. At the rig, Birch was Wen’s fixed tester, Ash was Shaw’s rehearsal loop, and Elm followed Shaw’s hand, live. The fleet trusts only what its own ship measures.
+**What Steve knows:** The KBWR tower already talks to the ship. Until tonight that line was locked under the Prefect’s seal, and the Choir has now opened every seal on the ship. Wen has wired the jacks the way she did at the rig, with the same names. At the rig, Birch was Wen’s fixed tester, Ash was Shaw’s rehearsal loop, and Elm followed Shaw’s hand, live. The fleet trusts only what its own ship measures.
 
 **Prompt:** Which jack is the live source, and which return will the fleet accept?
 
@@ -4685,7 +4700,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Find the operator who can actually see Sentinel Point.
 
-**What Steve knows:** Saren’s crew have jammed every official channel. Frank, in wet pajamas and the cardigan Steve put around him, is at the station’s emergency set. His Thursday club is on the air: Gull on the coast, Marsh out past Sentinel Point, and Cedar. Frank sent test signal three yesterday and test signal four today.
+**What Steve knows:** Saren’s crew have jammed every official channel. Frank, in his damp boat clothes and the cardigan Steve put around him, is at the station’s emergency set. His Thursday club is on the air: Gull on the coast, Marsh out past Sentinel Point, and Cedar. The club sent test signal three yesterday, without Frank. Today Frank sends test signal four.
 
 **Prompt:** Who should confirm tonight’s changing cues?
 
@@ -4705,7 +4720,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve Mercer: The official line sent back yesterday’s test signal. Cedar can repeat a test number but can’t see the field. Marsh, out past Sentinel Point, answered with a fresh wind reading. Marsh is our eyes, and Gull carries the live-show cues down the coast.* **NEW** `c10_station.relay.find`
 
 ### Scene complete
-- *Steve Mercer: KBWR is live again, and the tower that carried the ship’s signals for a year will carry ours: Elm into Return C.* **NEW** `c10_station.recap.01`
+- *Steve Mercer: KBWR is live again, and the tower that carried the ship’s signals since September will carry ours: Elm into Return C.* **NEW** `c10_station.recap.01`
 - *Steve Mercer: Dad’s club is relaying the cues. Marsh at Sentinel Point, Gull down the coast, and then anyone on Earth with a radio.* **NEW** `c10_station.recap.02`
 
 ### Departure
@@ -4733,7 +4748,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Nora Reyes**: Carmen calls the restaurant list. Mateo calls the fire crews. Rafa calls everyone who owes him a favor. `c10_town.in.01`
 - **Carmen Reyes**: That is a long list. `c10_town.in.02`
 - **President Elena Ward** (broadcast): Listen to your local radio. Tonight, we need you to take part. `c10_town.in.03`
-- *Steve Mercer: Mrs. Penhallow walked into the booth with her bait bucket. Nobody had told her where we were.* **NEW** `c10_town.in.04`
+- *Steve Mercer: Mrs. Penhallow came down the pier with her bait bucket. Nobody had told her where we were.* **NEW** `c10_town.in.04`
 - **Agnes Penhallow**: I brought something in my bucket. **MOV** `c10_town.out.01`
 - **Agnes Penhallow**: Wind through the western towers. Last evening. Shore dub from the original take. **NEW** `c10_town.in.05`
 - **Steve Mercer**: Mrs. Penhallow, I have never heard you say anything that wasn’t about bait. **NEW** `c10_town.in.06`
@@ -4741,7 +4756,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: You’re one of them. You’re the records officer Iris told me about. **NEW** `c10_town.in.07`
 - **Agnes Penhallow**: Part of her. The part that stayed for the people. **NEW** `c10_town.in.08`
 - **Agnes Penhallow**: On ninth nights I answered whatever shore phone rang. A few bars on the line kept my borrowed memories aligned. At the boathouse, you watched me do it. **NEW** `c10_town.in.09`
-- **Agnes Penhallow**: That city was our home. Our star went dark. This is the last wind that ever blew through those streets. **NEW** `c10_town.in.10`
+- **Agnes Penhallow**: That city was our home, on Veyr. Our star went dark. This is the last wind that ever blew through those streets. **NEW** `c10_town.in.10`
 
 ### Small talk
 **The phone tree** · Nora Reyes
@@ -4750,12 +4765,12 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Nora Reyes**: Tabs at the restaurant. She’s calling in every single one tonight. **NEW** `c10_town.talk.nora.1.03`
 
 **Back on her feet** · Nora Reyes
-- **Nora Reyes**: Yesterday I was asleep under the bay. Today I’m running a town. **NEW** `c10_town.talk.nora.2.01`
+- **Nora Reyes**: Yesterday I was strapped to a bed under the bay. Today I’m running a town. **NEW** `c10_town.talk.nora.2.01`
 - **Steve Mercer**: You were always running the town, Nor. **NEW** `c10_town.talk.nora.2.02`
 - **Nora Reyes**: True. But now people are actually listening to me. **NEW** `c10_town.talk.nora.2.03`
 
 **Her phone** · Nora Reyes
-- **Nora Reyes**: Iris called my brothers before I could. She knew every number by heart. **NEW** `c10_town.talk.nora.3.01`
+- **Nora Reyes**: Iris called my brothers before I could. From my phone. **NEW** `c10_town.talk.nora.3.01`
 - **Steve Mercer**: She’s had your phone for five months. **NEW** `c10_town.talk.nora.3.02`
 - **Nora Reyes**: I want that phone back. And she rearranged all my apps. **NEW** `c10_town.talk.nora.3.03`
 
@@ -4884,7 +4899,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Chapter 10: One new take (`c10_live`)
 
-**Where:** KBWR and the whole coast · **Present:** Steve Mercer, Frank Mercer, Stephen, Nora Reyes, Dr. Evelyn Shaw, Dr. Lin Wen, Thursday club operator, The Choir, Mateo Reyes, Carmen Reyes, Pell, Prefect Saren
+**Where:** KBWR and the whole coast · **Present:** Steve Mercer, Frank Mercer, Stephen, Nora Reyes, Dr. Evelyn Shaw, Dr. Lin Wen, Thursday club operator, The Choir, Mateo Reyes, Carmen Reyes, Pell, Prefect Saren, Sheriff June Calder
 
 **Objective:** Run the live show. Each cue waits for you, so take your time.
 
@@ -5014,7 +5029,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Chapter 10: Go around (`c10_report`)
 
-**Where:** Ship antenna and KBWR open channel · **Present:** Prefect Saren, The Archivist, Agnes (shore echo), Helen Mercer, Steve Mercer
+**Where:** Ship antenna and KBWR open channel · **Present:** Prefect Saren, The Archivist, Agnes (shore echo), Helen Mercer, Steve Mercer, The Choir
 
 **Objective:** Decide what the fleet will hear.
 
@@ -5136,6 +5151,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: The Vigil is turning. `c10_report.out.04`
 - **DJ AutoRick** (broadcast): And now, the forecast for yesterday: sunny, with a chance of spaceships! **NEW** `c10_report.out.05`
 - *Steve Mercer: The Vigil turned, and the fleet turned with it. At sunrise the Long Patience rose out of the bay, with Wick aboard. The whole coast watched it go. Somebody on the pier started to clap.* **NEW** `c10_report.out.06`
+- **The Choir** (broadcast) [on every radio in town, as the ship rises out of the bay]: Your memories are yours now. You need no more re-syncs. **MOV** `epilogue.in.01`
 
 **Next:** Epilogue (epilogue).
 
@@ -5147,7 +5163,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Epilogue: A place to live (`epilogue`)
 
-**Where:** Bellwether, after sunrise · **Present:** Steve Mercer, The Choir, Iris, Nora Reyes, Carmen Reyes, Lyle Boone, Pell, Dale Kittredge, Gus Albano, Agnes Penhallow, original, Agnes (shore echo), Adrian Rook, Rook’s copy, Helen Mercer, Lyle’s copy
+**Where:** Bellwether, after sunrise · **Present:** Steve Mercer, Iris, Nora Reyes, Carmen Reyes, Lyle Boone, Pell, Dale Kittredge, Gus Albano, Agnes Penhallow, original, Agnes (shore echo), Adrian Rook, Rook’s copy, Helen Mercer, Lyle’s copy
 
 **Chapter card:** Epilogue, *A Place to Live* · The ship is gone. Bellwether wakes up to a different town.
 
@@ -5158,8 +5174,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 > Implementation: All three tasks stay non-graded beats.
 
 ### Opening
-- **The Choir**: Your memories are yours now. You need no more re-syncs. `epilogue.in.01`
-- **Iris**: A face of my own. It will take getting used to. `epilogue.in.02`
+- **Iris**: The Choir gave me a face of my own before it left. It will take getting used to. **REV** `epilogue.in.02`
 - **Nora Reyes**: Thank you for helping us. I haven’t forgiven the kidnapping. `epilogue.in.03`
 - **Carmen Reyes**: Dinner is still at six. `epilogue.in.04`
 

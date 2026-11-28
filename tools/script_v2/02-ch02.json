@@ -104,7 +104,7 @@
         },
         "intercom": {
           "difficulty": 2,
-          "title": "Nora’s coat and the intercom tape",
+          "title": "Nora’s fleece and the intercom tape",
           "goal": "Work out what Nora’s tape means.",
           "background": "Behind new plywood: holding rooms, cots and, on a hook, Nora’s real aquarium fleece with every enamel fish pin. In the pocket is a spool from the old intercom, dated May 29 in Nora’s handwriting. A loose duplicate in the drawer holds only her two whistle notes. Tonight is October 22.",
           "lead": [
@@ -171,13 +171,14 @@
         }
       },
       "recap": [
-        "steve|The north wing is no repair job. It’s a holding station, with cots, Nora’s real coat, and her voice on a tape from May.",
+        "steve|The north wing is no repair job. It’s a holding station, with cots, Nora’s real fleece, and her voice on a tape from May.",
         "steve|Nora was here, whistling for help. I didn’t hear her for five months."
       ],
       "outro": [
         "iris|Steve. You shouldn’t be here.",
         "lyle_copy|Easy now, Steve. Nobody wants this to be hard.",
-        "lyle_copy|The old intake is open. I have the service key. This way.",
+        {"new": "steve|Lyle? I just watched you walk into the bay.", "id": "c2_aquarium.out.07"},
+        "lyle_copy|And I came back up the old intake. I have the service key. This way.",
         "steve|Where is she? Where’s Nora?"
       ],
       "next": "Through the old seawater intake tunnel, under the bay (c2_ship)."
@@ -218,7 +219,7 @@
         "c2_ship.in.02",
         "c2_ship.in.03",
         "guard|“You are the author of your own story.” This is from a human book. Is it helping?",
-        "guard|The memory index opens with the oldest records. Binding runs separately. Here is your driving test. Congratulations. You passed."
+        "guard|Welcome aboard the Long Patience. The memory index opens with the oldest records. Binding runs separately. Here is your driving test. Congratulations. You passed."
       ],
       "task_order": [
         "command",

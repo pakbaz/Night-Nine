@@ -32,7 +32,7 @@
           "title": "The checkpoint",
           "requires": [],
           "goal": "Get the sound truck, and Steve, through the gate.",
-          "background": "Halcyon’s sound truck needs a crew to get in. Stephen still has a Halcyon crew pass. Steve has no pass, Dad’s tape of the ninth-night tone in his pocket, and his face on every wanted poster.",
+          "background": "Halcyon’s sound truck needs a crew to get in. Stephen still has the crew pass the ship gave him. Halcyon works for the ship, so it scans as a Halcyon crew pass. Steve has no pass, Dad’s tape of the ninth-night tone in his pocket, and his face on every wanted poster.",
           "lead": [
             "c7_gate.in.01",
             "steve|My face is on every poster in the county. So is yours.",
@@ -235,7 +235,8 @@
       }
     },
     "c7_swap": {
-      "when": "Wednesday, November 7, 11:54 to noon",
+      "title": "Every speaker at once",
+      "when": "Wednesday, November 7, 11:50 to noon",
       "departure_art": "res://assets/illustrated/campaign/stills/c7_swap-locked-room.webp",
       "present": ["steve", "stephen", "calder", "rook_copy", "ward", "wen", "shaw"],
       "objective": "Find the real President, then make every copy on the site give itself away.",
@@ -370,8 +371,9 @@
       ],
       "outro": [
         "c7_swap.out.01",
+        {"new": "steve|Then Rook’s copy walked off into the fog. Nobody stopped him. Ward’s agents led the physician and the woman at the microphone away.", "delivery": "narration", "id": "c7_swap.out.06"},
         {"new": "steve|An hour later, in a locked room under the array, the President of the United States thanked me.", "delivery": "narration"},
-        {"id": "c7_swap.out.02", "text": "Thank you, Mr. Mercer. Their Prefect wants one thing from us by the ninth night. Our space-fold engine."},
+        {"id": "c7_swap.out.02", "text": "Thank you, Mr. Mercer. June’s letter says their Prefect wants our space-fold engine."},
         {"id": "c7_gate.out.01", "text": "Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she?", "direction": "seeing the notebook in Steve’s hand"},
         "c7_gate.out.02",
         {"id": "c7_gate.out.03", "text": "This page... Madam President. He should hear it from us."},

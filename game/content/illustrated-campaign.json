@@ -1027,6 +1027,22 @@
           "i2_nora.out.03",
           "i2_nora.out.04"
         ]
+      },
+      {
+        "file": "res://assets/illustrated/campaign/stills/i2_nora-caught.webp",
+        "lines": [
+          "i2_nora.out.05",
+          "i2_nora.out.06",
+          "i2_nora.out.07",
+          "i2_nora.out.08"
+        ]
+      },
+      {
+        "file": "res://assets/illustrated/campaign/stills/i2_nora-link-bed.webp",
+        "lines": [
+          "i2_nora.out.09",
+          "i2_nora.out.10"
+        ]
       }
     ],
     "layers": [
@@ -1842,6 +1858,9 @@
       "c10_report.report": "c10_report.report"
     },
     "chapter_insert": true,
+    "off_camera_lines": [
+      "epilogue.in.01"
+    ],
     "stills": [
       {
         "file": "res://assets/illustrated/campaign/stills/c10_report-on-air.webp",
@@ -1854,7 +1873,8 @@
         "file": "res://assets/illustrated/campaign/stills/c10_report-departure.webp",
         "lines": [
           "c10_report.out.05",
-          "c10_report.out.06"
+          "c10_report.out.06",
+          "epilogue.in.01"
         ]
       }
     ],
@@ -1915,7 +1935,6 @@
       {
         "file": "res://assets/illustrated/campaign/stills/epilogue-new-face.webp",
         "lines": [
-          "epilogue.in.01",
           "epilogue.in.02",
           "epilogue.in.03",
           "epilogue.in.04",
@@ -1924,7 +1943,6 @@
       }
     ],
     "off_camera_lines": [
-      "epilogue.in.01",
       "epilogue.coffee.01"
     ]
   },

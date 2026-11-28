@@ -191,7 +191,7 @@
             "crossword"
           ],
           "goal": "Find out how Dale knew Steve was staying here.",
-          "background": "Steve arrived at dawn on Monday. At 06:10 June used the private car-to-station handset: ‘Bringing Mercer to my place. Tell nobody.’ The log shows Deputy Lyle Boone was the only person signed onto that channel, and he answered. Dale’s bag left the post office at 08:04 with Steve’s letters already bundled for June’s house. He signed for June’s door at 08:08. June phoned the post office about Steve’s mail at 08:12. Carmen heard from Nora at lunchtime.",
+          "background": "Steve arrived at dawn on Monday. At 07:10 June used the private car-to-station handset: ‘Bringing Mercer to my place. Tell nobody.’ The log shows Deputy Lyle Boone was the only person signed onto that channel, and he answered. Dale’s bag left the post office at 08:04 with Steve’s letters already bundled for June’s house. He signed for June’s door at 08:08. June phoned the post office about Steve’s mail at 08:12. Carmen heard from Nora at lunchtime.",
           "lead": [
             {
               "new": "pell|Good morning, Officer Biscuit.",
@@ -221,7 +221,7 @@
           "board": {
             "instruction": "Put the four records in time order, then identify the only person who could hand Steve’s location to Dale before the bag left.",
             "evidence": [
-              "June’s radio log: 06:10, ‘Bringing Mercer to my place. Tell nobody.’ Deputy Lyle Boone acknowledged.",
+              "June’s radio log: 07:10, ‘Bringing Mercer to my place. Tell nobody.’ Deputy Lyle Boone acknowledged.",
               "Dispatch sheet: Dale’s bag left at 08:04 with Steve’s letters already bundled for June’s house.",
               "Door receipt: Dale signed at June’s house at 08:08.",
               "Post-office desk entry: June asked for Steve’s mail at 08:12. Carmen heard at lunchtime."
@@ -247,14 +247,14 @@
           "hints": [
             "Line up who knew Steve was here, and when each of them found out.",
             "Dale’s bag left at 08:04. Besides June, who knew before then?",
-            "Think about June’s private handset call at 06:10. Who alone was signed onto the other end?"
+            "Think about June’s private handset call at 07:10. Who alone was signed onto the other end?"
           ],
           "lines": [
             "steve|He had my mail sorted for your house before anyone told the post office I was here.",
-            "calder|Lyle took my call at ten past six.",
+            "calder|Lyle took my call at ten past seven.",
             "calder|Then nobody tells Lyle where we go next. Or Dale."
           ],
-          "finding": "steve|Dale had my letters bundled for June’s house at 08:04. The post office didn’t know until 08:12. The private channel log says only Lyle took June’s call at ten past six. He told Dale."
+          "finding": "steve|Dale had my letters bundled for June’s house at 08:04. The post office didn’t know until 08:12. The private channel log says only Lyle took June’s call at ten past seven. He told Dale."
         }
       },
       "recap": [
@@ -405,8 +405,8 @@
           "difficulty": 2,
           "title": "Walt Prior’s permit",
           "requires": [],
-          "goal": "Find out where Walt Prior really was on May 3.",
-          "background": "Walt Prior is on June’s list. He moved to Washington in April. On May 3 a permit was signed in his name at the Town Hall counter. Paper made at the time is hard to change. Copies of paper, and computers, are easy.",
+          "goal": "Check the paper behind Walt Prior’s entry, and find out who changed it.",
+          "background": "June’s list says Walt Prior signed a permit at the Town Hall counter on May 3, while he testified in Washington. Tonight Steve can read the ledger, the transcript and the county computer himself. Paper made at the time is hard to change. Copies of paper, and computers, are easy.",
           "lead": [
             "calder|Walt Prior. County planner. I went to his going-away party in April. He cried into the punch.",
             "calder|The county computer says he signed this permit by fax from Washington. The clerk’s ledger says he signed it at her counter.",

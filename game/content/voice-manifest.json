@@ -1314,28 +1314,6 @@
       "text_hash": "5f5ce663592b7069",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
-    "c9_gallery.ctx.01": {
-      "id": "c9_gallery.ctx.01",
-      "text": "The third ninth night. Iris tripped a false ballast leak at the outer airlock to pull the watch out of the Gallery, and we slipped in through the intake tunnel, soaked to the knees.",
-      "text_hash": "64d13b9035d6589d",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_gallery.ctx.01.wav",
-      "sha256": "7f534604f21593c6e8479899566d13c7085a719e04bdb9b232aac9c7b1226835",
-      "seconds": 10.72,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.61993408203125,
-      "rms": 0.03836630894883786,
-      "provider": "ElevenLabs API",
-      "request_id": "HdYLzLQBa5NhRknFI1pt",
-      "plan_sha256": "48fb2d6b33e357f14a725688d35988e4c5c277b317e41072eb6099d97823dd4b",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/48fb2d6b33e357f1/checks/c9_gallery.ctx.01.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c7_swap.map.lead.01": {
       "id": "c7_swap.map.lead.01",
       "speaker": "stephen",
@@ -1806,28 +1784,6 @@
           ]
         }
       }
-    },
-    "c2_ship.in.07": {
-      "id": "c2_ship.in.07",
-      "text": "The memory index opens with the oldest records. Binding runs separately. Here is your driving test. Congratulations. You passed.",
-      "text_hash": "bbc6a0519fdb212b",
-      "speaker": "guard",
-      "identity": "guard",
-      "voice_id": "55AvudlJMfCwL9pocDVh",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c2_ship.in.07.wav",
-      "sha256": "ad64682d919b817cc829c43b026aeaf07fd0ea43edf6327d48355cda6177ffd7",
-      "seconds": 10.56,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.934600830078125,
-      "rms": 0.1469693842620187,
-      "provider": "ElevenLabs API",
-      "request_id": "oltJkvMKOCnSm5yhcNKg",
-      "plan_sha256": "7dcb5b583710b719fb2b6f93327f32b354b0cd2c28646fd9ba391e4718a63348",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/7dcb5b583710b719/checks/c2_ship.in.07.attempt-1.json",
-      "word_error_rate": 0.0
     },
     "i2_nora.jobs.lead.01": {
       "id": "i2_nora.jobs.lead.01",
@@ -2313,28 +2269,6 @@
           ]
         }
       }
-    },
-    "c9_choir.in.05": {
-      "id": "c9_choir.in.05",
-      "text": "The chair dragged every memory past me, but it wasn’t erasing them. Across the rail, Stephen stared at his hand. Frank. Dad. His link was failing, not mine.",
-      "text_hash": "306acf89f55abb4b",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.05.wav",
-      "sha256": "35f93fa689917d5d631c0bd6c7fc2596ba17aa5192d8a7007149f861a8c7efd2",
-      "seconds": 12.8,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.3397216796875,
-      "rms": 0.03595171221385885,
-      "provider": "ElevenLabs API",
-      "request_id": "QhD1MFFMyqwhIEPfSwbh",
-      "plan_sha256": "f489d8823f897787d07f726f8abb9e9251693c77164bbe22de94563be899f495",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/f489d8823f897787/checks/c9_choir.in.05.attempt-1.json",
-      "word_error_rate": 0.0
     },
     "c7_swap.map.find": {
       "id": "c7_swap.map.find",
@@ -3912,31 +3846,6 @@
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/af755e5d45966818/checks/c4_safe.ctx.02.attempt-1.json",
       "word_error_rate": 0.0
-    },
-    "c9_choir.in.03": {
-      "id": "c9_choir.in.03",
-      "speaker": "choir",
-      "identity": "choir",
-      "text": "Four thousand years of unchanged records. Three hundred and twelve human lives. Show us one record that changed, and we will choose.",
-      "spoken_text": "Four thousand years of unchanged records. Three hundred and twelve human lives. Show us one record that changed, and we will choose.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.in.03.wav",
-      "sha256": "1809180065127cc552b6404c959d34640a02f0bda7db9863144968a58eb25200",
-      "seconds": 10.8,
-      "sample_rate": 48000,
-      "peak": 0.773529052734375,
-      "rms": 0.13281315565109253,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "ksryVoNAGZT8GxWCTiVm",
-      "request_id": "lLTlLXtjUpNRQ2XSX4JG",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c9_choir.in.03.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "17de9be8ad9b3f61",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
     "c5_station.stephen.find": {
       "id": "c5_station.stephen.find",
@@ -10966,31 +10875,6 @@
       "text_hash": "175d49514b75e255",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
-    "c2_aquarium.recap.01": {
-      "id": "c2_aquarium.recap.01",
-      "speaker": "steve",
-      "identity": "steve",
-      "text": "The north wing is no repair job. It’s a holding station, with cots, Nora’s real coat, and her voice on a tape from May.",
-      "spoken_text": "The north wing is no repair job. It’s a holding station, with cots, Nora’s real coat, and her voice on a tape from May.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c2_aquarium.recap.01.wav",
-      "sha256": "ccce4280afa933022a9353f8ec9df16c8d09c74fd0a7d09159ba0cc7d7c8c5e4",
-      "seconds": 8.8,
-      "sample_rate": 48000,
-      "peak": 0.376190185546875,
-      "rms": 0.038392286747694016,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "request_id": "F6FDEk3kaezSWUkp8pLP",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c2_aquarium.recap.01.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "f8cca315251b9b7d",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
     "c4_safe.in.03": {
       "id": "c4_safe.in.03",
       "speaker": "steve",
@@ -13991,28 +13875,6 @@
           ]
         }
       }
-    },
-    "c3_house.mail.find": {
-      "id": "c3_house.mail.find",
-      "text": "Dale had my letters bundled for June’s house at 08:04. The post office didn’t know until 08:12. The private channel log says only Lyle took June’s call at ten past six. He told Dale.",
-      "text_hash": "e6adbd2e5a666a4b",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c3_house.mail.find.wav",
-      "sha256": "0ffc37b54b0b67faaf7123b73ea068b09e67e6809f374a2eb7ff64e0009b84c4",
-      "seconds": 13.28,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.403564453125,
-      "rms": 0.04192245180662756,
-      "provider": "ElevenLabs API",
-      "request_id": "KbbwTGIXx6B9DPdCH5iQ",
-      "plan_sha256": "f489d8823f897787d07f726f8abb9e9251693c77164bbe22de94563be899f495",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/f489d8823f897787/checks/c3_house.mail.find.attempt-1.json",
-      "word_error_rate": 0.0
     },
     "c4_safe.in.06": {
       "id": "c4_safe.in.06",
@@ -19163,128 +19025,6 @@
       "text_hash": "acb8c9bc908b4858",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
-    "epilogue.in.02": {
-      "id": "epilogue.in.02",
-      "speaker": "iris",
-      "identity": "nora",
-      "text": "A face of my own. It will take getting used to.",
-      "spoken_text": "A face of my own. It will take getting used to.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/epilogue.in.02.wav",
-      "sha256": "6e40e0a14110f356ebce7ee6af0819f802df9c97ceb6da0a65a7ca0b0fffbf48",
-      "seconds": 3.68,
-      "sample_rate": 48000,
-      "peak": 0.411376953125,
-      "rms": 0.0483415387570858,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "request_id": "MvMrSB0uT5N9e1DnYmah",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/epilogue.in.02.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "1d718850f7e8821f",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889",
-      "fallback": {
-        "file": "res://assets/audio/voices/epilogue.in.02.wav",
-        "speaker": "iris",
-        "seconds": 2.8,
-        "sha256": "f7484fb9163174d5a8e97d5a90cb5f44678bd40d599c5a8a8f00df1fcf30ab13",
-        "timing": {
-          "audio_sha256": "f7484fb9163174d5a8e97d5a90cb5f44678bd40d599c5a8a8f00df1fcf30ab13",
-          "seconds": 2.8,
-          "cues": [
-            {
-              "start": 0.0,
-              "end": 0.18,
-              "value": "X"
-            },
-            {
-              "start": 0.18,
-              "end": 0.28,
-              "value": "C"
-            },
-            {
-              "start": 0.28,
-              "end": 0.35,
-              "value": "G"
-            },
-            {
-              "start": 0.35,
-              "end": 0.42,
-              "value": "C"
-            },
-            {
-              "start": 0.42,
-              "end": 0.56,
-              "value": "B"
-            },
-            {
-              "start": 0.56,
-              "end": 0.63,
-              "value": "C"
-            },
-            {
-              "start": 0.63,
-              "end": 0.71,
-              "value": "A"
-            },
-            {
-              "start": 0.71,
-              "end": 0.81,
-              "value": "C"
-            },
-            {
-              "start": 0.81,
-              "end": 0.88,
-              "value": "B"
-            },
-            {
-              "start": 0.88,
-              "end": 0.95,
-              "value": "E"
-            },
-            {
-              "start": 0.95,
-              "end": 1.16,
-              "value": "F"
-            },
-            {
-              "start": 1.16,
-              "end": 1.52,
-              "value": "X"
-            },
-            {
-              "start": 1.52,
-              "end": 1.7,
-              "value": "B"
-            },
-            {
-              "start": 1.7,
-              "end": 2.05,
-              "value": "C"
-            },
-            {
-              "start": 2.05,
-              "end": 2.12,
-              "value": "B"
-            },
-            {
-              "start": 2.12,
-              "end": 2.75,
-              "value": "F"
-            },
-            {
-              "start": 2.75,
-              "end": 2.8,
-              "value": "X"
-            }
-          ]
-        }
-      }
-    },
     "c6_iris.takes.02": {
       "id": "c6_iris.takes.02",
       "speaker": "iris",
@@ -20951,31 +20691,6 @@
       "text_hash": "1d699e2c2a4a0128",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
-    "c10_station.recap.01": {
-      "id": "c10_station.recap.01",
-      "speaker": "steve",
-      "identity": "steve",
-      "text": "KBWR is live again, and the tower that carried the ship’s signals for a year will carry ours: Elm into Return C.",
-      "spoken_text": "KBWR is live again, and the tower that carried the ship’s signals for a year will carry ours: Elm into Return C.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c10_station.recap.01.wav",
-      "sha256": "1c4b74738cc7dad7b5fea4b0587dd1ff060aff625756ad452a8f1dea20d5e4f9",
-      "seconds": 8.8,
-      "sample_rate": 48000,
-      "peak": 0.433502197265625,
-      "rms": 0.04188767075538635,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "request_id": "C3sw2OD5aW5AMacy0PmF",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c10_station.recap.01.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "3ebbba00cf40871c",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
     "c1_pier.door.01": {
       "id": "c1_pier.door.01",
       "speaker": "lyle_copy",
@@ -21735,31 +21450,6 @@
           ]
         }
       }
-    },
-    "c8_rig.in.04": {
-      "id": "c8_rig.in.04",
-      "speaker": "iris",
-      "identity": "nora",
-      "text": "Before you decide. Every sleeper you wake cuts one of us loose, and that one starts to forget. Stephen too.",
-      "spoken_text": "Before you decide. Every sleeper you wake cuts one of us loose, and that one starts to forget. Stephen too.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c8_rig.in.04.wav",
-      "sha256": "199eaa736dc2b301bbf5de66e739fd14cd3eb8529c5448fd63c2d8f543cb41c6",
-      "seconds": 8.4,
-      "sample_rate": 48000,
-      "peak": 0.443450927734375,
-      "rms": 0.05088285729289055,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "request_id": "O72kKQRQGFZKKXoNpltJ",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c8_rig.in.04.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "f9d2926cfcd05558",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
     "c8_rig.source.01": {
       "id": "c8_rig.source.01",
@@ -23978,28 +23668,6 @@
       "text_hash": "a38b57d27eec7c63",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
-    "c9_gallery.in.01": {
-      "id": "c9_gallery.in.01",
-      "text": "Steve? Wait—who is that? Why does she have my face?! Five months I’ve been locked in this box, and thirteen months before that when you barely said a word.",
-      "text_hash": "377f6dcd2081da24",
-      "speaker": "nora",
-      "identity": "nora",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_gallery.in.01.wav",
-      "sha256": "b3d9b586f88222c5a766e37984150e740e6c34751811a03c7ca5201c79c05fad",
-      "seconds": 10.88,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.564697265625,
-      "rms": 0.0622249351912499,
-      "provider": "ElevenLabs API",
-      "request_id": "zcrrUB7JukbbMPfFIEVy",
-      "plan_sha256": "48fb2d6b33e357f14a725688d35988e4c5c277b317e41072eb6099d97823dd4b",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/48fb2d6b33e357f1/checks/c9_gallery.in.01.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c10_report.out.01": {
       "id": "c10_report.out.01",
       "speaker": "archivist",
@@ -25427,31 +25095,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/48fb2d6b33e357f1/checks/c9_gallery.in.04.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c3_house.mail.04": {
-      "id": "c3_house.mail.04",
-      "speaker": "calder",
-      "identity": "calder",
-      "text": "Lyle took my call at ten past six.",
-      "spoken_text": "Lyle took my call at ten past six.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c3_house.mail.04.wav",
-      "sha256": "16f407b87261b5a00af2a6136914166a068ee235e522415544db49e87cb4474d",
-      "seconds": 2.88,
-      "sample_rate": 48000,
-      "peak": 0.46343994140625,
-      "rms": 0.06652982532978058,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "wa4sQVgbDDzUDEzJwch3",
-      "request_id": "Nqu4xFMJqrQ32wmS0h67",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c3_house.mail.04.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "8774c1431180ffaf",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
     "c9_gallery.antenna.01": {
       "id": "c9_gallery.antenna.01",
       "speaker": "stephen",
@@ -25860,178 +25503,6 @@
       "lip_sync_revision": "elevenlabs-v4-script-v2",
       "text_hash": "12aa542b5b7f7f77",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
-    "c9_wake.in.01": {
-      "id": "c9_wake.in.01",
-      "speaker": "nora",
-      "identity": "nora",
-      "text": "We’ve kept the service route open. Tell me who to wake first.",
-      "spoken_text": "We’ve kept the service route open. Tell me who to wake first.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_wake.in.01.wav",
-      "sha256": "bf3378d788ffe99e29c2f01d349952351e1ade90b99459cf4d703d34268e5074",
-      "seconds": 3.76,
-      "sample_rate": 48000,
-      "peak": 0.423431396484375,
-      "rms": 0.05690552666783333,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "request_id": "Sl5z7yfUjO797ahNgxJL",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c9_wake.in.01.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "8cc3eb5e3c7e2331",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889",
-      "fallback": {
-        "file": "res://assets/audio/voices/c9_wake.in.01.wav",
-        "speaker": "nora",
-        "seconds": 3.36,
-        "sha256": "1cfc7724f5ce31838f5cb3e0125f6ca7d9412518f562497e9ffef9d0e0864e85",
-        "timing": {
-          "audio_sha256": "1cfc7724f5ce31838f5cb3e0125f6ca7d9412518f562497e9ffef9d0e0864e85",
-          "seconds": 3.36,
-          "cues": [
-            {
-              "start": 0.0,
-              "end": 0.08,
-              "value": "X"
-            },
-            {
-              "start": 0.08,
-              "end": 0.13,
-              "value": "F"
-            },
-            {
-              "start": 0.13,
-              "end": 0.18,
-              "value": "B"
-            },
-            {
-              "start": 0.18,
-              "end": 0.25,
-              "value": "G"
-            },
-            {
-              "start": 0.25,
-              "end": 0.39,
-              "value": "C"
-            },
-            {
-              "start": 0.39,
-              "end": 0.47,
-              "value": "A"
-            },
-            {
-              "start": 0.47,
-              "end": 0.69,
-              "value": "B"
-            },
-            {
-              "start": 0.69,
-              "end": 0.83,
-              "value": "E"
-            },
-            {
-              "start": 0.83,
-              "end": 0.9,
-              "value": "C"
-            },
-            {
-              "start": 0.9,
-              "end": 1.04,
-              "value": "B"
-            },
-            {
-              "start": 1.04,
-              "end": 1.11,
-              "value": "C"
-            },
-            {
-              "start": 1.11,
-              "end": 1.18,
-              "value": "B"
-            },
-            {
-              "start": 1.18,
-              "end": 1.25,
-              "value": "E"
-            },
-            {
-              "start": 1.25,
-              "end": 1.33,
-              "value": "A"
-            },
-            {
-              "start": 1.33,
-              "end": 1.62,
-              "value": "C"
-            },
-            {
-              "start": 1.62,
-              "end": 2.07,
-              "value": "B"
-            },
-            {
-              "start": 2.07,
-              "end": 2.14,
-              "value": "C"
-            },
-            {
-              "start": 2.14,
-              "end": 2.21,
-              "value": "H"
-            },
-            {
-              "start": 2.21,
-              "end": 2.29,
-              "value": "A"
-            },
-            {
-              "start": 2.29,
-              "end": 2.41,
-              "value": "B"
-            },
-            {
-              "start": 2.41,
-              "end": 2.62,
-              "value": "F"
-            },
-            {
-              "start": 2.62,
-              "end": 2.76,
-              "value": "C"
-            },
-            {
-              "start": 2.76,
-              "end": 2.83,
-              "value": "B"
-            },
-            {
-              "start": 2.83,
-              "end": 2.9,
-              "value": "G"
-            },
-            {
-              "start": 2.9,
-              "end": 3.11,
-              "value": "E"
-            },
-            {
-              "start": 3.11,
-              "end": 3.32,
-              "value": "B"
-            },
-            {
-              "start": 3.32,
-              "end": 3.36,
-              "value": "X"
-            }
-          ]
-        }
-      }
     },
     "c3_archive.power.lead.04": {
       "id": "c3_archive.power.lead.04",
@@ -27085,31 +26556,6 @@
         }
       }
     },
-    "c6_iris.in.02": {
-      "id": "c6_iris.in.02",
-      "speaker": "iris",
-      "identity": "nora",
-      "text": "I sent the message about Rook. No capitals, the way Nora texts. Please listen before you decide what I am.",
-      "spoken_text": "I sent the message about Rook. No capitals, the way Nora texts. Please listen before you decide what I am.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c6_iris.in.02.wav",
-      "sha256": "5b24481cb9e7676ef87b72eee2328e452249dc8f6dc5e1e270bdced0911c09ba",
-      "seconds": 7.84,
-      "sample_rate": 48000,
-      "peak": 0.5447998046875,
-      "rms": 0.05457090213894844,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "request_id": "hA7uaWXEyFmo9eWpkzCs",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c6_iris.in.02.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "7fbe3755acc2b3b6",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
     "i2_nora.in.01": {
       "id": "i2_nora.in.01",
       "speaker": "nora",
@@ -27991,31 +27437,6 @@
       "text_hash": "dc8f6b6c6471db58",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
-    "c10_station.ctx.02": {
-      "id": "c10_station.ctx.02",
-      "speaker": "steve",
-      "identity": "steve",
-      "text": "Then I remembered Halcyon’s tower. Every ninth night for a year it had talked to the ship, alone.",
-      "spoken_text": "Then I remembered Halcyon’s tower. Every ninth night for a year it had talked to the ship, alone.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c10_station.ctx.02.wav",
-      "sha256": "a20e2b7bbd72f33e80a523f436c3f98ec6723289e45ed8f793dc772397c07bdd",
-      "seconds": 6.88,
-      "sample_rate": 48000,
-      "peak": 0.2923583984375,
-      "rms": 0.03794543072581291,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "request_id": "DTZaIJTDPXmWE4DyLECu",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c10_station.ctx.02.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "3e084dc8a28394a2",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
     "c2_aquarium.intercom.01": {
       "id": "c2_aquarium.intercom.01",
       "speaker": "nora",
@@ -28187,178 +27608,6 @@
             {
               "start": 4.14,
               "end": 4.24,
-              "value": "X"
-            }
-          ]
-        }
-      }
-    },
-    "c9_choir.out.04": {
-      "id": "c9_choir.out.04",
-      "speaker": "calder",
-      "identity": "calder",
-      "text": "Something enormous just came out of the sky. We have one hour.",
-      "spoken_text": "Something enormous just came out of the sky. We have one hour.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.out.04.wav",
-      "sha256": "15bbe8bfab32ff1f9cdaf43f54be4f37b8a7452c39bd416a3050dbbd7d9aca05",
-      "seconds": 4.8,
-      "sample_rate": 48000,
-      "peak": 0.510650634765625,
-      "rms": 0.0801716074347496,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "wa4sQVgbDDzUDEzJwch3",
-      "request_id": "iOC7G5kF6KK05x4yUlRV",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c9_choir.out.04.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "6325551d116e4d63",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889",
-      "fallback": {
-        "file": "res://assets/audio/voices/c9_choir.out.04.wav",
-        "speaker": "calder",
-        "seconds": 3.68,
-        "sha256": "b643501c20e86b7fb1c0c93b9618023260019ebfdcc24cffac4be03840331289",
-        "timing": {
-          "audio_sha256": "b643501c20e86b7fb1c0c93b9618023260019ebfdcc24cffac4be03840331289",
-          "seconds": 3.68,
-          "cues": [
-            {
-              "start": 0.0,
-              "end": 0.17,
-              "value": "X"
-            },
-            {
-              "start": 0.17,
-              "end": 0.26,
-              "value": "B"
-            },
-            {
-              "start": 0.26,
-              "end": 0.33,
-              "value": "C"
-            },
-            {
-              "start": 0.33,
-              "end": 0.41,
-              "value": "A"
-            },
-            {
-              "start": 0.41,
-              "end": 0.64,
-              "value": "B"
-            },
-            {
-              "start": 0.64,
-              "end": 0.78,
-              "value": "C"
-            },
-            {
-              "start": 0.78,
-              "end": 0.92,
-              "value": "E"
-            },
-            {
-              "start": 0.92,
-              "end": 1.0,
-              "value": "A"
-            },
-            {
-              "start": 1.0,
-              "end": 1.25,
-              "value": "B"
-            },
-            {
-              "start": 1.25,
-              "end": 1.32,
-              "value": "C"
-            },
-            {
-              "start": 1.32,
-              "end": 1.39,
-              "value": "B"
-            },
-            {
-              "start": 1.39,
-              "end": 1.53,
-              "value": "C"
-            },
-            {
-              "start": 1.53,
-              "end": 1.61,
-              "value": "A"
-            },
-            {
-              "start": 1.61,
-              "end": 1.65,
-              "value": "C"
-            },
-            {
-              "start": 1.65,
-              "end": 1.76,
-              "value": "B"
-            },
-            {
-              "start": 1.76,
-              "end": 1.83,
-              "value": "G"
-            },
-            {
-              "start": 1.83,
-              "end": 1.97,
-              "value": "B"
-            },
-            {
-              "start": 1.97,
-              "end": 2.25,
-              "value": "D"
-            },
-            {
-              "start": 2.25,
-              "end": 2.39,
-              "value": "B"
-            },
-            {
-              "start": 2.39,
-              "end": 2.77,
-              "value": "X"
-            },
-            {
-              "start": 2.77,
-              "end": 2.84,
-              "value": "B"
-            },
-            {
-              "start": 2.84,
-              "end": 2.91,
-              "value": "C"
-            },
-            {
-              "start": 2.91,
-              "end": 2.98,
-              "value": "G"
-            },
-            {
-              "start": 2.98,
-              "end": 3.05,
-              "value": "F"
-            },
-            {
-              "start": 3.05,
-              "end": 3.33,
-              "value": "C"
-            },
-            {
-              "start": 3.33,
-              "end": 3.61,
-              "value": "E"
-            },
-            {
-              "start": 3.61,
-              "end": 3.68,
               "value": "X"
             }
           ]
@@ -34608,31 +33857,6 @@
       "word_error_rate": 0.0,
       "lip_sync_revision": "elevenlabs-v4-script-v2",
       "text_hash": "d962caea6aaa6047",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
-    "c6_iris.hold.04": {
-      "id": "c6_iris.hold.04",
-      "speaker": "iris",
-      "identity": "nora",
-      "text": "Saren believes your mother wrote down how the engine works. A records officer told him so. I have never seen him want anything more.",
-      "spoken_text": "Saren believes your mother wrote down how the engine works. A records officer told him so. I have never seen him want anything more.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c6_iris.hold.04.wav",
-      "sha256": "8acb5b39d4131316dec394fe54867fdc7f130ac7226b955a419086d47d9c36e9",
-      "seconds": 8.4,
-      "sample_rate": 48000,
-      "peak": 0.641448974609375,
-      "rms": 0.061538852751255035,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "request_id": "qNZtYWumV1KoVf3YgabA",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c6_iris.hold.04.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "e519a0a16dfee0b5",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
     "c2_ship.in.03": {
@@ -40904,28 +40128,6 @@
       "text_hash": "f9054113c2d83016",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
     },
-    "c6_iris.recap.03": {
-      "id": "c6_iris.recap.03",
-      "text": "And she told me about June. They scanned her at the safe house. Her copy has run the Sheriff’s office since Friday, and the real June is locked in her own cell until the ninth night.",
-      "text_hash": "7a981e2d22baa6d7",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c6_iris.recap.03.wav",
-      "sha256": "d773c52747a1f51b5d196fce10d81fc4cf62427ae8d7fd966fd273175edf3531",
-      "seconds": 10.96,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.409210205078125,
-      "rms": 0.03976170064967289,
-      "provider": "ElevenLabs API",
-      "request_id": "Jx1GEZhLbpfH64CjofP0",
-      "plan_sha256": "3eb378c85c1a076861f32428907275f9a5665b5ded7e6bbaa2530efc60f60f8c",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/3eb378c85c1a0768/checks/c6_iris.recap.03.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c6_jail.crossword.02": {
       "id": "c6_jail.crossword.02",
       "speaker": "steve",
@@ -42379,28 +41581,6 @@
       "lip_sync_revision": "elevenlabs-v4-script-v2",
       "text_hash": "47233cf7e73a3607",
       "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
-    "c6_iris.takes.lead.02": {
-      "id": "c6_iris.takes.lead.02",
-      "text": "The first re-sync window passed while I was chasing you. I still escorted you below later, but the window had closed. The second time, I chose not to go.",
-      "text_hash": "1d85825b5f7dc479",
-      "speaker": "iris",
-      "identity": "nora",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c6_iris.takes.lead.02.wav",
-      "sha256": "b11cc25d71f69eeff3b47458d2424ecea6832edc29e5b3c9e41c853ca6c97b1f",
-      "seconds": 10.08,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.564056396484375,
-      "rms": 0.053598487504862805,
-      "provider": "ElevenLabs API",
-      "request_id": "50uranjS1qw5NwZQFM2E",
-      "plan_sha256": "f489d8823f897787d07f726f8abb9e9251693c77164bbe22de94563be899f495",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/f489d8823f897787/checks/c6_iris.takes.lead.02.attempt-1.json",
-      "word_error_rate": 0.0
     },
     "c8_beach.second.02": {
       "id": "c8_beach.second.02",
@@ -46858,31 +46038,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/f489d8823f897787/checks/c9_gallery.recap.02.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c7_swap.out.02": {
-      "id": "c7_swap.out.02",
-      "speaker": "ward",
-      "identity": "ward",
-      "text": "Thank you, Mr. Mercer. Their Prefect wants one thing from us by the ninth night. Our space-fold engine.",
-      "spoken_text": "Thank you, Mr. Mercer. Their Prefect wants one thing from us by the ninth night. Our space-fold engine.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c7_swap.out.02.wav",
-      "sha256": "d8f6ecd38bf7fa2c7865533d314624c2495143afb8e51abc1d46b613e4248b51",
-      "seconds": 7.68,
-      "sample_rate": 48000,
-      "peak": 0.34716796875,
-      "rms": 0.03550887480378151,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "lVpo6IOLjDX4LxkYRZyj",
-      "request_id": "K7R1JKz3DRSy3Zd550ud",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c7_swap.out.02.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "778734826785c676",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
     "c2_aquarium.out.02": {
       "id": "c2_aquarium.out.02",
       "speaker": "steve",
@@ -48678,31 +47833,6 @@
         }
       }
     },
-    "c10_town.in.04": {
-      "id": "c10_town.in.04",
-      "speaker": "steve",
-      "identity": "steve",
-      "text": "Mrs. Penhallow walked into the booth with her bait bucket. Nobody had told her where we were.",
-      "spoken_text": "Mrs. Penhallow walked into the booth with her bait bucket. Nobody had told her where we were.",
-      "file": "res://assets/audio/voices/elevenlabs-v4-script-v2/c10_town.in.04.wav",
-      "sha256": "cafae5f99c22d3a288854f09b33503cb117438ac05e6a55b610c5bcf51991986",
-      "seconds": 6.08,
-      "sample_rate": 48000,
-      "peak": 0.31304931640625,
-      "rms": 0.037278369069099426,
-      "model": "eleven_v4",
-      "provider": "ElevenLabs API",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "request_id": "YdflfUaLtfAPlkwfkt3e",
-      "source_request_id": null,
-      "status": "automated_qa_passed",
-      "listening_reviewed": false,
-      "asr_report": "assets/audio/elevenlabs-v4-script-v2/checks/c10_town.in.04.json",
-      "word_error_rate": 0.0,
-      "lip_sync_revision": "elevenlabs-v4-script-v2",
-      "text_hash": "4e72082656516d59",
-      "plan_sha256": "62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889"
-    },
     "c9_wake.ctx.01": {
       "id": "c9_wake.ctx.01",
       "speaker": "steve",
@@ -49078,28 +48208,6 @@
           ]
         }
       }
-    },
-    "c2_aquarium.out.05": {
-      "id": "c2_aquarium.out.05",
-      "text": "The old intake is open. I have the service key. This way.",
-      "text_hash": "f835d62bcafb259c",
-      "speaker": "lyle_copy",
-      "identity": "lyle",
-      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c2_aquarium.out.05.wav",
-      "sha256": "d37285710c5d48de28a0b31ad6349b632e2801dcadcdeccf2c365a4faba7830a",
-      "seconds": 4.0,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.647918701171875,
-      "rms": 0.07102169718379045,
-      "provider": "ElevenLabs API",
-      "request_id": "7QOwUGCU55G1LEASzcgE",
-      "plan_sha256": "f489d8823f897787d07f726f8abb9e9251693c77164bbe22de94563be899f495",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/f489d8823f897787/checks/c2_aquarium.out.05.attempt-1.json",
-      "word_error_rate": 0.0
     },
     "c6_iris.hold.05": {
       "id": "c6_iris.hold.05",
@@ -50076,28 +49184,6 @@
       "plan_sha256": "6a72b6e3af6ec191b0f0a01bbe9902faea7a40c2664520abf2c6799dd216cdb2",
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/6a72b6e3af6ec191/checks/c1_pier.talk.iris.1.02.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "c1_pier.talk.iris.1.03": {
-      "id": "c1_pier.talk.iris.1.03",
-      "text": "You bottle-fed him in our bathtub. For three weeks.",
-      "text_hash": "5e83a983e851186e",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c1_pier.talk.iris.1.03.wav",
-      "sha256": "a2be4977d97f6c316e4c2a596fcc855d9fdd7ac73b9d9c768b444725354f1e56",
-      "seconds": 4.08,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.422821044921875,
-      "rms": 0.0402200713290158,
-      "provider": "ElevenLabs API",
-      "request_id": "X7RciFMWob6GrDBlpvIh",
-      "plan_sha256": "6a72b6e3af6ec191b0f0a01bbe9902faea7a40c2664520abf2c6799dd216cdb2",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/6a72b6e3af6ec191/checks/c1_pier.talk.iris.1.03.attempt-1.json",
       "word_error_rate": 0.0
     },
     "c1_pier.talk.iris.1.04": {
@@ -54896,28 +53982,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c4_safe.talk.calder.1.01.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c4_safe.talk.calder.1.02": {
-      "id": "c4_safe.talk.calder.1.02",
-      "text": "Dale. He comes by twice a day with the mail anyway.",
-      "text_hash": "63150c17ba9f8e36",
-      "speaker": "calder",
-      "identity": "calder",
-      "voice_id": "wa4sQVgbDDzUDEzJwch3",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c4_safe.talk.calder.1.02.wav",
-      "sha256": "38c97fa3c57094560ed2394d1065a77223fdf07b4bc7d649d2cfcd85cda27e7c",
-      "seconds": 3.76,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.454681396484375,
-      "rms": 0.06099757251088026,
-      "provider": "ElevenLabs API",
-      "request_id": "goupEFkdyrdmmvHqziEm",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c4_safe.talk.calder.1.02.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c4_safe.talk.calder.1.03": {
       "id": "c4_safe.talk.calder.1.03",
       "text": "She likes him better than me. He never forgets the treats.",
@@ -55158,28 +54222,6 @@
       "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c4_safe.talk.rook_copy.1.04.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "c4_safe.talk.rook_copy.2.01": {
-      "id": "c4_safe.talk.rook_copy.2.01",
-      "text": "June says you take your coffee with three sugars.",
-      "text_hash": "90ae9face06dab33",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c4_safe.talk.rook_copy.2.01.wav",
-      "sha256": "0ed6ab3f12c2c3439bd6dc49bf25734cee998c6a406f1e65413c147f418d01f4",
-      "seconds": 3.04,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.266143798828125,
-      "rms": 0.04270829311659289,
-      "provider": "ElevenLabs API",
-      "request_id": "UJIOwYPsG1ROuMSQryLV",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c4_safe.talk.rook_copy.2.01.attempt-1.json",
       "word_error_rate": 0.0
     },
     "c4_safe.talk.rook_copy.2.02": {
@@ -57470,28 +56512,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/3eb378c85c1a0768/checks/c6_iris.out.13.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c6_jail.ctx.02": {
-      "id": "c6_jail.ctx.02",
-      "text": "Stephen and Iris waited behind Gus’s bakery next door. I walked in the front door. Pell was sorting the afternoon mail.",
-      "text_hash": "840baf9c72d28f7b",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c6_jail.ctx.02.wav",
-      "sha256": "880dcd996f1afcbe53e4881a3bf86bb129ec8b9840ae711259468fb3e4c19812",
-      "seconds": 7.68,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.37786865234375,
-      "rms": 0.04332664815162721,
-      "provider": "ElevenLabs API",
-      "request_id": "DMPZfJ2DNtcSvtg7NsPv",
-      "plan_sha256": "3eb378c85c1a076861f32428907275f9a5665b5ded7e6bbaa2530efc60f60f8c",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/3eb378c85c1a0768/checks/c6_jail.ctx.02.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c6_jail.mail.lead.04": {
       "id": "c6_jail.mail.lead.04",
       "text": "I file by destination. The carbon says Jail, returned key. That is register entry eighteen.",
@@ -58326,28 +57346,6 @@
       "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/i2_nora.talk.dale.3.03.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "i2_nora.talk.lyle.1.01": {
-      "id": "i2_nora.talk.lyle.1.01",
-      "text": "My boys have a game on Saturday. I’ve missed most of their games this year.",
-      "text_hash": "c3f795daf0c39d11",
-      "speaker": "lyle",
-      "identity": "lyle",
-      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/i2_nora.talk.lyle.1.01.wav",
-      "sha256": "e63b5a257f0087cf146a8bef55964450a252d82b6e17af43ddf828b7a2d0481f",
-      "seconds": 4.96,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.55291748046875,
-      "rms": 0.0656364043381818,
-      "provider": "ElevenLabs API",
-      "request_id": "Ef99iZZitKKN0dO6kDSo",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/i2_nora.talk.lyle.1.01.attempt-1.json",
       "word_error_rate": 0.0
     },
     "i2_nora.talk.lyle.1.02": {
@@ -61188,28 +60186,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/d2bdf5c4acbc89d1/checks/c8_rig.path.lead.02.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c8_rig.path.lead.03": {
-      "id": "c8_rig.path.lead.03",
-      "text": "The fleet trusts nothing that its own ship did not measure.",
-      "text_hash": "f668f740ec5c4d73",
-      "speaker": "wen",
-      "identity": "wen",
-      "voice_id": "OtI9u7gjScKYR7rOqBX2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.path.lead.03.wav",
-      "sha256": "56e219a451efc8d37b6de7f31e0273cb7e627edff0c06a3fcb69d17b115e2c8d",
-      "seconds": 4.08,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.51129150390625,
-      "rms": 0.0721358502689548,
-      "provider": "ElevenLabs API",
-      "request_id": "CBE4RynQYm0glovkRQhr",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c8_rig.path.lead.03.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c8_rig.path.lead.04": {
       "id": "c8_rig.path.lead.04",
       "text": "My crew pass still opens the antenna passage. I checked. Twice. Cancelling it would put Saren’s mistake on the record.",
@@ -61870,50 +60846,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c8_rig.talk.ward.1.02.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c8_rig.talk.ward.1.03": {
-      "id": "c8_rig.talk.ward.1.03",
-      "text": "My doctor wants to look at it. I said, not you, thank you.",
-      "text_hash": "4143f79aa3671888",
-      "speaker": "ward",
-      "identity": "ward",
-      "voice_id": "lVpo6IOLjDX4LxkYRZyj",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.talk.ward.1.03.wav",
-      "sha256": "184e47f33d9148b6b304f8af66dce3278e245abcd99868d159b76946171c97f0",
-      "seconds": 4.64,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.256195068359375,
-      "rms": 0.03134816341709918,
-      "provider": "ElevenLabs API",
-      "request_id": "gglOyDGzAgbT8b2z11S7",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c8_rig.talk.ward.1.03.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "c8_rig.talk.ward.2.01": {
-      "id": "c8_rig.talk.ward.2.01",
-      "text": "A week ago I had never heard of Bellwether. Now I won’t forget it.",
-      "text_hash": "c3f11c618f63988a",
-      "speaker": "ward",
-      "identity": "ward",
-      "voice_id": "lVpo6IOLjDX4LxkYRZyj",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.talk.ward.2.01.wav",
-      "sha256": "c669e578a848cd2effbfacfc18247830855d3abbe07cb496cebd963efcd0795d",
-      "seconds": 5.2,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.49786376953125,
-      "rms": 0.038495647353954596,
-      "provider": "ElevenLabs API",
-      "request_id": "8JtxjlObWQ2Htk3nLp2K",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c8_rig.talk.ward.2.01.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c8_rig.talk.ward.2.02": {
       "id": "c8_rig.talk.ward.2.02",
       "text": "Try Sunday dinner at La Marea before you leave. Carmen will feed you twice.",
@@ -62332,28 +61264,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/48fb2d6b33e357f1/checks/c9_gallery.talk.iris.1.01.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c9_gallery.talk.iris.1.02": {
-      "id": "c9_gallery.talk.iris.1.02",
-      "text": "You don’t have to thank me, Nora. I was Veyri on an assignment. I didn’t choose your face, and I stopped wearing your fleece the day I chose my own name.",
-      "text_hash": "f4c463542cc1c9c6",
-      "speaker": "iris",
-      "identity": "nora",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_gallery.talk.iris.1.02.wav",
-      "sha256": "231fac41ff0dd9ee4d6d9c2ba1d6615c5ea5e0ca0422a7f07940b32be3c0b16f",
-      "seconds": 9.44,
-      "status": "manual_review_passed",
-      "sample_rate": 48000,
-      "peak": 0.489471435546875,
-      "rms": 0.05631642597120454,
-      "provider": "ElevenLabs API",
-      "request_id": "flIlcJFU38SU9VQ8h04A",
-      "plan_sha256": "48fb2d6b33e357f14a725688d35988e4c5c277b317e41072eb6099d97823dd4b",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/48fb2d6b33e357f1/checks/c9_gallery.talk.iris.1.02.attempt-1.json",
-      "word_error_rate": 0.030303030303030304
-    },
     "c9_gallery.talk.iris.1.03": {
       "id": "c9_gallery.talk.iris.1.03",
       "text": "And what name is that?",
@@ -62728,28 +61638,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c9_gallery.talk.guard.1.03.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c9_wake.ctx.02": {
-      "id": "c9_wake.ctx.02",
-      "text": "Iris stayed with the newly awake near Nora’s bed. Pell and Biscuit held the service hatch behind us.",
-      "text_hash": "d83c9c7253c848cb",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_wake.ctx.02.wav",
-      "sha256": "2b89e7e808a0f349e5f65541b85f34581b6ef48cb3e8f15bb068f79bcd612e05",
-      "seconds": 6.48,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.32025146484375,
-      "rms": 0.04101355562459279,
-      "provider": "ElevenLabs API",
-      "request_id": "WiqYFV0qGIrsHgsdHGoI",
-      "plan_sha256": "f489d8823f897787d07f726f8abb9e9251693c77164bbe22de94563be899f495",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/f489d8823f897787/checks/c9_wake.ctx.02.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c9_wake.frank.lead.03": {
       "id": "c9_wake.frank.lead.03",
       "text": "Give me the speaker. I can hold it against his ear.",
@@ -62814,28 +61702,6 @@
       "plan_sha256": "f489d8823f897787d07f726f8abb9e9251693c77164bbe22de94563be899f495",
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/f489d8823f897787/checks/c9_wake.helen.lead.03.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "c9_wake.rook.lead.01": {
-      "id": "c9_wake.rook.lead.01",
-      "text": "That’s Adrian in pod three. They took him straight out of bed. His copy walked off in his suit and badge.",
-      "text_hash": "c6ecd892243b04d6",
-      "speaker": "calder",
-      "identity": "calder",
-      "voice_id": "wa4sQVgbDDzUDEzJwch3",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_wake.rook.lead.01.wav",
-      "sha256": "e9d56ebc1460d34df17b1aa505a159ead2ff98ce9592e7e5e901a76939dfacad",
-      "seconds": 7.28,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.48590087890625,
-      "rms": 0.06072326303794806,
-      "provider": "ElevenLabs API",
-      "request_id": "d4UGiHtZgjcOeaQAGQFo",
-      "plan_sha256": "48fb2d6b33e357f14a725688d35988e4c5c277b317e41072eb6099d97823dd4b",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/48fb2d6b33e357f1/checks/c9_wake.rook.lead.01.attempt-1.json",
       "word_error_rate": 0.0
     },
     "c9_wake.rook.lead.02": {
@@ -63014,28 +61880,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c9_wake.agnes.04.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c9_wake.talk.nora.1.01": {
-      "id": "c9_wake.talk.nora.1.01",
-      "text": "We kept this aisle open with a mop handle and a lot of shouting.",
-      "text_hash": "0e5897880e64c0da",
-      "speaker": "nora",
-      "identity": "nora",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_wake.talk.nora.1.01.wav",
-      "sha256": "1e5b8f1ab81bfc187c081963a4a9a51807c2c9ebc60a948a081734e6e5530d58",
-      "seconds": 4.24,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.59027099609375,
-      "rms": 0.06690010220623924,
-      "provider": "ElevenLabs API",
-      "request_id": "sVGlvYxbFOCI5KZdDu4y",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c9_wake.talk.nora.1.01.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c9_wake.talk.nora.1.02": {
       "id": "c9_wake.talk.nora.1.02",
       "text": "All that shouting? I can believe that.",
@@ -63056,28 +61900,6 @@
       "plan_sha256": "d2bdf5c4acbc89d16422f6915440fe295d460d09b3bf365d836f4c6f285a412b",
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/d2bdf5c4acbc89d1/checks/c9_wake.talk.nora.1.02.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "c9_wake.talk.nora.1.03": {
-      "id": "c9_wake.talk.nora.1.03",
-      "text": "Mostly mine. Dale helped. He shouts like a man who has met a lot of dogs.",
-      "text_hash": "bdc6708cb2f87278",
-      "speaker": "nora",
-      "identity": "nora",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_wake.talk.nora.1.03.wav",
-      "sha256": "8fa2780f1671e98f19bc19b3edbcb605fd2e3f586df09dc61d6981fc4fb51d8f",
-      "seconds": 5.6,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.541778564453125,
-      "rms": 0.06100860748321299,
-      "provider": "ElevenLabs API",
-      "request_id": "6BF3sYKfaBEvN7xva7Wv",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c9_wake.talk.nora.1.03.attempt-1.json",
       "word_error_rate": 0.0
     },
     "c9_wake.talk.nora.2.01": {
@@ -63408,28 +62230,6 @@
       "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c9_wake.talk.helen.2.01.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "c9_wake.talk.helen.2.02": {
-      "id": "c9_wake.talk.helen.2.02",
-      "text": "She ran this whole hall while you were asleep, Mom.",
-      "text_hash": "7960973e6a1927d0",
-      "speaker": "steve",
-      "identity": "steve",
-      "voice_id": "vveagfomyMCJLZsOPRP2",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c9_wake.talk.helen.2.02.wav",
-      "sha256": "41af382f2ecb3f1930b9d9653c55bcc9d5162726e3f09863c470be15bed03124",
-      "seconds": 3.28,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.2794189453125,
-      "rms": 0.0411787848599183,
-      "provider": "ElevenLabs API",
-      "request_id": "K3MhqsY4vCrWv5ntvujc",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c9_wake.talk.helen.2.02.attempt-1.json",
       "word_error_rate": 0.0
     },
     "c9_wake.talk.helen.2.03": {
@@ -64708,28 +63508,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c10_station.talk.wen.1.03.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c10_town.in.10": {
-      "id": "c10_town.in.10",
-      "text": "That city was our home. Our star went dark. This is the last wind that ever blew through those streets.",
-      "text_hash": "813b023cafe7e971",
-      "speaker": "agnes",
-      "identity": "agnes",
-      "voice_id": "jVMsZEw3hfmEAe9OUUtS",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c10_town.in.10.wav",
-      "sha256": "c3f22534f1ab8d4a188449e743e0b4ce6556a1838c67b456477aaaadec1efae0",
-      "seconds": 7.6,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.350921630859375,
-      "rms": 0.03980597957542555,
-      "provider": "ElevenLabs API",
-      "request_id": "pHZBQXzWH3rN7caJZJNE",
-      "plan_sha256": "37ee42ef5641e10e13ac9c353fbb733e0134849a370e8fb10cf65e8bd2593037",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/37ee42ef5641e10e/checks/c10_town.in.10.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c10_town.lights.lead.02": {
       "id": "c10_town.lights.lead.02",
       "text": "Pier can see Orchard’s porch lights from the harbor. Orchard faces the hills, so they can’t see Pier at all.",
@@ -64862,28 +63640,6 @@
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c10_town.talk.nora.1.03.attempt-1.json",
       "word_error_rate": 0.0
     },
-    "c10_town.talk.nora.2.01": {
-      "id": "c10_town.talk.nora.2.01",
-      "text": "Yesterday I was asleep under the bay. Today I’m running a town.",
-      "text_hash": "da8025f9510c51d7",
-      "speaker": "nora",
-      "identity": "nora",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c10_town.talk.nora.2.01.wav",
-      "sha256": "c209a9a679b85b1f53fb733a29174b8040180af5df05ce5707fcf321ebb1e332",
-      "seconds": 4.64,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.60845947265625,
-      "rms": 0.06651953849290233,
-      "provider": "ElevenLabs API",
-      "request_id": "dNym9czTmo1XQzBSR1BF",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c10_town.talk.nora.2.01.attempt-1.json",
-      "word_error_rate": 0.0
-    },
     "c10_town.talk.nora.2.02": {
       "id": "c10_town.talk.nora.2.02",
       "text": "You were always running the town, Nor.",
@@ -64926,28 +63682,6 @@
       "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
       "attempt": 1,
       "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c10_town.talk.nora.2.03.attempt-1.json",
-      "word_error_rate": 0.0
-    },
-    "c10_town.talk.nora.3.01": {
-      "id": "c10_town.talk.nora.3.01",
-      "text": "Iris called my brothers before I could. She knew every number by heart.",
-      "text_hash": "88f8b63a94f74e85",
-      "speaker": "nora",
-      "identity": "nora",
-      "voice_id": "m8AHWg36LJTQWKmfeGVv",
-      "model": "eleven_v4",
-      "file": "res://assets/audio/voices/elevenlabs-v4-additions/c10_town.talk.nora.3.01.wav",
-      "sha256": "e2fe901781fa96994e932ed853f274bf6d112fd48bf2cecc3e227e5e5f54fe06",
-      "seconds": 4.96,
-      "status": "automated_qa_passed",
-      "sample_rate": 48000,
-      "peak": 0.466552734375,
-      "rms": 0.06265586760676457,
-      "provider": "ElevenLabs API",
-      "request_id": "t0aj7TUyRoLhbIkrr0nk",
-      "plan_sha256": "fd5d364f09eb30fb5cc1241eae93a63c5a32a0e89886b36a270dee6a73eed06d",
-      "attempt": 1,
-      "asr_report": "assets/audio/elevenlabs-v4-additions/batches/fd5d364f09eb30fb/checks/c10_town.talk.nora.3.01.attempt-1.json",
       "word_error_rate": 0.0
     },
     "c10_town.talk.nora.3.02": {
@@ -67547,5 +66281,56 @@
       "word_error_rate": 0.0
     }
   },
-  "missing": []
+  "missing": [
+    "c10_station.ctx.02",
+    "c10_station.recap.01",
+    "c10_town.in.04",
+    "c10_town.in.10",
+    "c10_town.talk.nora.2.01",
+    "c10_town.talk.nora.3.01",
+    "c1_pier.talk.iris.1.03",
+    "c2_aquarium.out.05",
+    "c2_aquarium.out.07",
+    "c2_aquarium.recap.01",
+    "c2_ship.in.07",
+    "c3_house.mail.04",
+    "c3_house.mail.find",
+    "c4_safe.talk.calder.1.02",
+    "c4_safe.talk.rook_copy.2.01",
+    "c6_iris.hold.04",
+    "c6_iris.in.02",
+    "c6_iris.recap.03",
+    "c6_iris.takes.lead.02",
+    "c6_jail.ctx.02",
+    "c7_swap.out.02",
+    "c7_swap.out.06",
+    "c8_rig.in.04",
+    "c8_rig.path.lead.03",
+    "c8_rig.talk.ward.1.03",
+    "c8_rig.talk.ward.2.01",
+    "c9_choir.in.03",
+    "c9_choir.in.05",
+    "c9_choir.out.04",
+    "c9_gallery.ctx.01",
+    "c9_gallery.in.01",
+    "c9_gallery.out.08",
+    "c9_gallery.talk.calder.3.01",
+    "c9_gallery.talk.calder.3.02",
+    "c9_gallery.talk.calder.3.03",
+    "c9_gallery.talk.iris.1.02",
+    "c9_wake.ctx.02",
+    "c9_wake.in.01",
+    "c9_wake.rook.lead.01",
+    "c9_wake.talk.helen.2.02",
+    "c9_wake.talk.nora.1.01",
+    "c9_wake.talk.nora.1.03",
+    "epilogue.in.02",
+    "i2_nora.out.05",
+    "i2_nora.out.06",
+    "i2_nora.out.07",
+    "i2_nora.out.08",
+    "i2_nora.out.09",
+    "i2_nora.out.10",
+    "i2_nora.talk.lyle.1.01"
+  ]
 }
