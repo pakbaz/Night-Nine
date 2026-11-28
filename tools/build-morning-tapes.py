@@ -178,7 +178,7 @@ def main() -> None:
     }.items():
         audio_ids[key], paths[key] = voice_for(line_id)
     # The Sunday greeting survives only as evidence, not as a second live line.
-    frozen = json.loads((ROOT / "assets/audio/elevenlabs-v4-script-v2/approved-overlay.json").read_text())
+    frozen = json.loads((ROOT / "game/assets/audio/sources/elevenlabs-v4-script-v2/approved-overlay.json").read_text())
     sunday_id = "c1_flat.sunday.02"
     take = frozen["campaign"]["takes"][sunday_id]
     audio_ids["sunday_steve"], paths["sunday_steve"] = sunday_id, from_res(take["file"])

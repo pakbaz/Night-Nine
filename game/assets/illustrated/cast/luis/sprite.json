@@ -1,6 +1,6 @@
 {
   "base": "luis.webp",
-  "source": "assets/characters/campaign/masters/luis.png",
+  "source": "art/characters/campaign/masters/luis.png",
   "source_sha256": "06f3017566222f6ab70a55118b51b42e8ca797510d8efaea764d9c32491cfa17",
   "size": [
     810,
@@ -35,70 +35,11 @@
         371,
         136
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        66,
-        98,
-        65
-      ],
-      "source_origin": [
-        397,
-        200
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        133,
-        98,
-        65
-      ],
-      "source_origin": [
-        397,
-        200
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        200,
-        98,
-        65
-      ],
-      "source_origin": [
-        397,
-        200
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        267,
-        98,
-        65
-      ],
-      "source_origin": [
-        397,
-        200
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "luis.webp": "dffe1c374c549fd7a8a24c87b5240c47e42eef28dca851c54680c1a02737bf47",
-    "luis-face-atlas.png": "42b3ea994a97d1084722654627bfff0e8ec62c935f6963be8d8b637fcfde67f3"
+    "luis-face-atlas.png": "a1d0cd50e82e3358110faaf01cbc1bb6cc315a826b84060f2cd7d899a0966aec"
   },
   "atlas": "luis-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       472,
       149
     ]
-  ],
-  "mouth_center": [
-    448,
-    232
   ]
 }

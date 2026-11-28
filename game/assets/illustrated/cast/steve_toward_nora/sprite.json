@@ -1,6 +1,6 @@
 {
   "base": "steve_toward_nora.webp",
-  "source": "assets/characters/campaign/masters/steve_toward_nora.png",
+  "source": "art/characters/campaign/masters/steve_toward_nora.png",
   "source_sha256": "48d7569fe966b45b55ac600946080bcac9961c76c37c0298290a736d45c959e9",
   "size": [
     810,
@@ -35,70 +35,11 @@
         420,
         193
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        90,
-        82,
-        62
-      ],
-      "source_origin": [
-        463,
-        285
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        154,
-        82,
-        62
-      ],
-      "source_origin": [
-        463,
-        285
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        218,
-        82,
-        62
-      ],
-      "source_origin": [
-        463,
-        285
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        282,
-        82,
-        62
-      ],
-      "source_origin": [
-        463,
-        285
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "steve_toward_nora.webp": "14dab97ab58d657983ac7f9f8a262a9551b47d045526816d0c04fa0a70d5c63e",
-    "steve_toward_nora-face-atlas.png": "0d960046b39eb2952e4c2ddcab50c9fd66bf0439dd709bc96ea76f536fe7632f"
+    "steve_toward_nora-face-atlas.png": "e55d609706da1148c1db00030c16693de990222a68c4f63d7aa5b68262c3becc"
   },
   "atlas": "steve_toward_nora-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       516,
       209
     ]
-  ],
-  "mouth_center": [
-    513,
-    315
   ]
 }

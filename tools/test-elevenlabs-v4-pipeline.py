@@ -224,28 +224,20 @@ class PipelineTests(unittest.TestCase):
             "plan_sha256": "plan-one", "casting_sha256": pipeline.file_sha(casting_path),
             "campaign": {"takes": {"line.take": campaign_take}},
             "narration": {"takes": {"book.opening.1.1": book_take}},
-            "lipsync": {
-                "generator": "test", "source": "test",
-                "takes": {"line.take": {
-                    "audio_sha256": campaign_take["sha256"], "seconds": 1.0,
-                    "cues": [{"start": 0.0, "end": 1.0, "value": "X"}],
-                    "visual_timing_reviewed": False,
-                }},
-            },
             "review": {"hard_holds": {}},
         }
         merged = overlay.merge_overlay(
-            campaign, storybook, {"takes": {}}, {"takes": {}}, {}, voice_overlay, root,
+            campaign, storybook, {"takes": {}}, {}, voice_overlay, root,
         )
         self.assertTrue(merged[0]["enabled"])
         self.assertEqual(
-            merged[2]["books"]["opening"]["panels"][0]["lines"][0]["narration"],
+            merged[1]["books"]["opening"]["panels"][0]["lines"][0]["narration"],
             book_take["file"],
         )
         campaign_audio.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "changed"):
             overlay.merge_overlay(
-                campaign, storybook, {"takes": {}}, {"takes": {}}, {}, voice_overlay, root,
+                campaign, storybook, {"takes": {}}, {}, voice_overlay, root,
             )
 
     def splice_fixture(self):
@@ -494,10 +486,6 @@ class PipelineTests(unittest.TestCase):
             "plan_sha256": "plan-one", "casting_sha256": pipeline.file_sha(casting_path),
             "campaign": {"takes": {"kept.1": kept, "edited.1": edited}},
             "narration": {"takes": {}},
-            "lipsync": {"takes": {audio_id: {
-                "audio_sha256": entry["sha256"], "seconds": 1.0,
-                "cues": [{"start": 0.0, "end": 1.0, "value": "X"}],
-            } for audio_id, entry in (("kept.1", kept), ("edited.1", edited))}},
             "review": {"hard_holds": {}},
         }
         campaign = {"lines": {
@@ -517,17 +505,16 @@ class PipelineTests(unittest.TestCase):
 
     def test_new_and_edited_lines_stay_text_only_until_recorded(self):
         root, campaign, base, _additions = self.additions_fixture()
-        voice, lipsync, _book, _narration = overlay.merge_overlay(
-            campaign, {"books": {}}, {"takes": {}}, {"takes": {}}, {}, base, root,
+        voice, _book, _narration = overlay.merge_overlay(
+            campaign, {"books": {}}, {"takes": {}}, {}, base, root,
         )
         self.assertEqual(set(voice["takes"]), {"kept.1"})
         self.assertEqual(voice["missing"], ["edited.1", "talk.1"])
-        self.assertEqual(set(lipsync["takes"]), {"kept.1"})
 
     def test_additions_cover_new_and_edited_lines_without_mouth_cues(self):
         root, campaign, base, additions = self.additions_fixture()
-        voice, _lipsync, _book, _narration = overlay.merge_overlay(
-            campaign, {"books": {}}, {"takes": {}}, {"takes": {}}, {}, base, root,
+        voice, _book, _narration = overlay.merge_overlay(
+            campaign, {"books": {}}, {"takes": {}}, {}, base, root,
             additions=additions,
         )
         self.assertTrue(voice["enabled"])
@@ -537,7 +524,7 @@ class PipelineTests(unittest.TestCase):
         additions["campaign"]["takes"]["talk.1"]["voice_id"] = "voice-steve"
         with self.assertRaisesRegex(ValueError, "voice/model"):
             overlay.merge_overlay(
-                campaign, {"books": {}}, {"takes": {}}, {"takes": {}}, {}, base, root,
+                campaign, {"books": {}}, {"takes": {}}, {}, base, root,
                 additions=additions,
             )
 
@@ -565,10 +552,6 @@ class PipelineTests(unittest.TestCase):
             "plan_sha256": "plan-two", "casting_sha256": pipeline.file_sha(casting_path),
             "campaign": {"takes": {"recording.greeting": take}},
             "narration": {"takes": {}},
-            "lipsync": {"takes": {"recording.greeting": {
-                "audio_sha256": take["sha256"], "seconds": 1.0,
-                "cues": [{"start": 0.0, "end": 1.0, "value": "X"}],
-            }}},
             "review": {"hard_holds": {}},
         }
         campaign = {"lines": {
@@ -576,7 +559,7 @@ class PipelineTests(unittest.TestCase):
             "reuse": {"audio": "recording.greeting", "text": text, "speaker": "iris"},
         }}
         overlay.merge_overlay(
-            campaign, {"books": {}}, {"takes": {}}, {"takes": {}}, {},
+            campaign, {"books": {}}, {"takes": {}}, {},
             voice_overlay, root,
         )
         casting_path.write_text(json.dumps({
@@ -584,13 +567,13 @@ class PipelineTests(unittest.TestCase):
         }) + "\n")
         with self.assertRaisesRegex(ValueError, "casting fingerprint"):
             overlay.merge_overlay(
-                campaign, {"books": {}}, {"takes": {}}, {"takes": {}}, {},
+                campaign, {"books": {}}, {"takes": {}}, {},
                 voice_overlay, root,
             )
         voice_overlay["casting_sha256"] = pipeline.file_sha(casting_path)
         with self.assertRaisesRegex(ValueError, "voice/model"):
             overlay.merge_overlay(
-                campaign, {"books": {}}, {"takes": {}}, {"takes": {}}, {},
+                campaign, {"books": {}}, {"takes": {}}, {},
                 voice_overlay, root,
             )
 

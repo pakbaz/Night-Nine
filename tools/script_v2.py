@@ -816,9 +816,6 @@ def apply_content(content, books, base_dir, content_dir):
     voice_base = json.loads((base_dir / 'voice-manifest.json').read_text())
     voice = rebuild_voice_manifest(campaign, voice_base)
     write_json(content_dir / 'voice-manifest.json', voice)
-    lipsync = json.loads((base_dir / 'lipsync-manifest.json').read_text())
-    lipsync['takes'] = {k: v for k, v in lipsync.get('takes', {}).items() if k in voice['takes']}
-    write_json(content_dir / 'lipsync-manifest.json', lipsync)
     illustrated = filter_illustrated_campaign(
         json.loads((base_dir / 'illustrated-campaign.json').read_text()), campaign,
         load_edits()['global'].get('scene_appearances', {}))

@@ -4,13 +4,10 @@ const EYE_GAZE := preload("portrait_eyes.gdshader")
 var manifest: Dictionary
 var body: Sprite2D
 var eyes: Sprite2D
-var mouth: Sprite2D
 var resting_scale := Vector2.ONE
 var foot := Vector2.ZERO
 var voice: AudioStreamPlayer
-var cues: Array = []
 var last_eye := ""
-var last_mouth := ""
 var phase := 0.0
 var appearance := ""
 var base_identity := ""
@@ -52,14 +49,13 @@ func configure(folder: String, actor_id: String, height: float, ground: Vector2,
 	if manifest.has("atlas"):
 		var atlas := load(folder + "/" + str(manifest.atlas)) as Texture2D
 		eyes = patch(atlas)
-		mouth = patch(atlas)
 
 func prepare_blocking() -> void:
 	if blocking_plane:
 		return
 	blocking_plane = Node2D.new()
 	add_child(blocking_plane)
-	for layer: Sprite2D in [body, eyes, mouth]:
+	for layer: Sprite2D in [body, eyes]:
 		if is_instance_valid(layer):
 			layer.reparent(blocking_plane,false)
 	var centres: Array = manifest.get("eye_centers",[])
@@ -129,15 +125,11 @@ func hit(screen: Vector2) -> bool:
 	var local: Vector2 = body.get_global_transform_with_canvas().affine_inverse() * screen
 	return body.is_pixel_opaque(local)
 
-func speak(source: AudioStreamPlayer, timing: Dictionary) -> void:
+func speak(source: AudioStreamPlayer) -> void:
 	voice = source
-	cues = timing.get("cues",[])
 
 func silence() -> void:
 	voice = null
-	cues = []
-	display_patch(mouth,"")
-	last_mouth = ""
 
 func animate(seconds: float) -> void:
 	if is_instance_valid(body):

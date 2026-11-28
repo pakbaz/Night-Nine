@@ -14,7 +14,7 @@ import tempfile
 import zipfile
 
 
-SOURCE_PATHS = ("game", "art", "site", "tools/build-pages.py",
+SOURCE_PATHS = ("game", ":(exclude)game/assets/audio/sources", "art/night-nine.jpg", "site", "tools/build-pages.py",
                 "tools/split-site.py", "tools/check-site.py",
                 "README.md", "PUBLISHING.md", "LICENSE", "MEDIA.md")
 

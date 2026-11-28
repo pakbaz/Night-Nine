@@ -101,20 +101,18 @@ func _run() -> void:
 	await shot("steve-reunion")
 	check(game.words.get_content_height() <= game.words.size.y + 1, "Fit Steve's entire subtitle inside the dialogue panel")
 	var person: Node=game.stage.actors.steve
-	var limit:=Time.get_ticks_msec()+1000
-	while person.last_mouth.is_empty() and game.voice.playing and Time.get_ticks_msec()<limit:
-		await get_tree().process_frame
 	if game.voice_manifest.get("enabled",true):
 		check(person.voice==game.voice and game.voice.playing,"Bind Steve to his approved recording")
-	check(person.last_mouth.is_empty() and not person.mouth.visible,"Keep Steve's painted mouth still while he speaks")
+	check(not person.manifest.get("frames", {}).keys().any(func(k): return str(k).begins_with("mouth_")),
+		"Keep Steve's portrait free of unused mouth sprites")
 	game._pause_audio(true)
 	var camera_before: Vector2=game.stage.aim
 	var clock_before: float=game.stage.clock
-	var shape_before: String=person.last_mouth
+	var eye_before: String=person.last_eye
 	var pose_before: Vector2=person.scale
 	await get_tree().create_timer(.18).timeout
 	check(game.stage.aim.is_equal_approx(camera_before),"Freeze the illustrated camera while paused")
-	check(game.stage.clock==clock_before and person.last_mouth==shape_before,"Freeze expression frames while paused")
+	check(game.stage.clock==clock_before and person.last_eye==eye_before,"Freeze expression frames while paused")
 	check(person.scale.is_equal_approx(pose_before),"Hold the portrait breathing pose while paused")
 	game._pause_audio(false)
 	game._save("qa-reunion-interrupted")
@@ -123,25 +121,18 @@ func _run() -> void:
 	check(game.active_line == "c9_gallery.talk.01", "Restore interrupted reunion with the unheard line")
 	check(game.stage.actors.nora.visible, "Restore Nora's release state")
 	check(game.stage.actors.steve.voice==game.voice, "Restore speech binding after load")
-	if game.voice_manifest.get("enabled",true):
-		check(game.stage.actors.steve.voice==game.voice and not game.stage.actors.steve.cues.is_empty(),
-			"Restore interrupted dialogue with the matching voice timing")
-	else:
-		check(game.stage.actors.steve.cues.is_empty(), "Keep interrupted text-only dialogue free of stale mouth timing")
-	var original_timing: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/lipsync-manifest.json"))
-	check(game.lipsync_manifest == original_timing, "Preserve the shared timing manifest across speaker changes and loading")
 	game._next_line()
 	await wait_frames(5)
 	check(game.active_line == "c9_gallery.talk.02", "Advance to Nora's reply")
 	check(game.stage.actors.nora.voice==game.voice, "Bind Nora to her recording")
-	check(game.stage.actors.steve.voice==null, "Clear Steve's mouth cues on speaker change")
+	check(game.stage.actors.steve.voice==null, "Clear Steve's voice binding on speaker change")
 	await shot("nora-reunion")
 	check(game.words.get_content_height() <= game.words.size.y + 1, "Fit Nora's entire subtitle inside the dialogue panel")
 	game._skip_dialogue()
 	await wait_frames(8)
 	check(not game.dialogue_panel.visible and game.stage.dialogue_shot.is_empty(), "Restore exploration after skipping")
 	for character: Node in game.stage.actors.values():
-		check(character.voice==null and character.last_mouth.is_empty(), "Reset lips after skipping "+str(character.name))
+		check(character.voice==null, "Clear voice binding after skipping "+str(character.name))
 	await shot("gallery-exploration")
 	game._speak(["c9_gallery.out.03"], Callable())
 	await wait_frames(3)

@@ -823,7 +823,7 @@ func sync_story(completed: Array, seen: Array = []) -> void:
 	if dialogue_shot.is_empty():
 		show_cast("")
 
-func begin_dialogue(line: Dictionary, voice: AudioStreamPlayer, _take: Dictionary, timing: Dictionary) -> void:
+func begin_dialogue(line: Dictionary, voice: AudioStreamPlayer, _take: Dictionary) -> void:
 	var id: String = line.speaker
 	active_id=line.id
 	if line.id not in heard:
@@ -847,7 +847,7 @@ func begin_dialogue(line: Dictionary, voice: AudioStreamPlayer, _take: Dictionar
 		shot_type="farewell"
 	dialogue_shot={"speaker":id,"type":shot_type,"recorded":recorded}
 	if actors.has(current_speaker):
-		actors[current_speaker].speak(voice,timing)
+		actors[current_speaker].speak(voice)
 		camera_goal=cast_marks[current_speaker]
 		if social_pair.size() == 2:
 			# Favor the current speaker without cutting the listener out.

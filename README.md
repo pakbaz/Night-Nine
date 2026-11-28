@@ -30,7 +30,7 @@ To play the prologue or one of ten cumulative chapters with this edition’s puz
 
 ## Build and test
 
-The source includes the editable production art and audio masters in `assets/`, their preparation tools in `tools/`, and the runtime copies in `game/assets/`. Keep both forms: the masters are for editing, while the optimized runtime files are used by Godot. Temporary exports, engine caches, credentials and provider response dumps are excluded. [Asset layout](assets/README.md)
+The source includes editable artwork and concept sheets in `art/`, production tools in `tools/`, and all game assets in `game/assets/` (with non-runtime audio masters kept under `game/assets/audio/sources/`, ignored by Godot). Temporary exports, engine caches, credentials and provider response dumps are excluded. [Art library](art/README.md)
 
 For the complete native development suite, set `GODOT_BIN` to Godot 4.7.2 and run `bash tools/test-campaign.sh --render`. Use `NIGHT_NINE_QA_AUDIO_DRIVER=Dummy` when physical sound output is unavailable. The fixed version tags and chapter tags retain their original release contents.
 

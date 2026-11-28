@@ -79,7 +79,7 @@ class VoiceAdditionsTests(unittest.TestCase):
     def setUp(self):
         shutil.rmtree(SCRATCH, ignore_errors=True)
         self.root = SCRATCH / "root"
-        self.production = self.root / "assets/audio/elevenlabs-v4-additions"
+        self.production = self.root / "game/assets/audio/sources/elevenlabs-v4-additions"
         content = self.root / "game/content"
         content.mkdir(parents=True)
         casting = self.root / "docs/voice-casting-2026-11-20.json"
@@ -413,29 +413,17 @@ class VoiceAdditionsTests(unittest.TestCase):
             "casting_sha256": hashlib.sha256(casting_path.read_bytes()).hexdigest(),
             "campaign": {"takes": {}},
             "narration": {"takes": {}},
-            "lipsync": {"generator": "test", "source": "test", "takes": {}},
             "review": {"hard_holds": {}},
         }
         campaign = json.loads((self.root / "game/content/campaign.json").read_text())
         campaign["lines"] = {"scene.new": campaign["lines"]["scene.new"]}
         merged = voice_overlay.merge_overlay(
-            campaign, {"books": {}}, {"takes": {}}, {"takes": {}}, {},
+            campaign, {"books": {}}, {"takes": {}}, {},
             frozen, self.root, casting_path=casting_path, additions=staged,
         )
         self.assertEqual(merged[0]["missing"], [])
         self.assertEqual(merged[0]["takes"]["scene.new"]["sha256"], take["sha256"])
-
-        # A reworded line keeps no fallback recorded for its old wording, but an unchanged
-        # line keeps its fallback.
-        fallback = {"file": "res://assets/audio/voices/scene.new.wav", "sha256": "old",
-                    "timing": {"audio_sha256": "old", "cues": []}}
-        for base_text, keeps in (("An old clue arrived last night.", False), (campaign["lines"]["scene.new"]["text"], True)):
-            voice = {"takes": {"scene.new": {"text": base_text, "fallback": fallback}}}
-            merged = voice_overlay.merge_overlay(
-                campaign, {"books": {}}, voice, {"takes": {}}, {},
-                frozen, self.root, casting_path=casting_path, additions=staged,
-            )
-            self.assertEqual("fallback" in merged[0]["takes"]["scene.new"], keeps, base_text)
+        self.assertNotIn("fallback", merged[0]["takes"]["scene.new"])
 
 
 if __name__ == "__main__":

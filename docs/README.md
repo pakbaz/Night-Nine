@@ -24,22 +24,21 @@ Start here. Files marked *generated* are written by `python3 tools/script_v2.py 
 - [Chapter goals](../MILESTONES.md).
 - [Toolchain checksums](toolchain-provenance.json): the Godot 4.7.2 downloads.
 
-## Production assets
+## Art and audio
 
-- [Asset library](../assets/README.md): the editable masters under `assets/`.
-- [Soundtrack](../assets/audio/soundtrack/README.md): the music, where each recording plays and how it is synced.
-- [Story stills](../assets/cinematics/campaign/stills/README.md): how stills and story layers are painted and fitted to the rooms.
+- [Art library](../art/README.md): concepts, cover art and editable painted masters under `art/`.
+- [Soundtrack](../game/assets/audio/sources/soundtrack/README.md): the music, where each recording plays and how it is synced.
+- [Story stills](../art/cinematics/campaign/stills/README.md): how stills and story layers are painted and fitted to the rooms.
 
 ## Folders
 
 | Folder | What it holds |
 | --- | --- |
-| `game/` | The Godot project. Everything the game loads. |
-| `assets/` | Editable masters and production records. The game does not load these. |
+| `art/` | Concepts, cover art and editable painted masters. The game does not load these directly. |
+| `game/` | The Godot project and runtime assets under `game/assets/` (production audio sources live in `game/assets/audio/sources/`, ignored by Godot). |
 | `tools/` | Build, content, voice and test tools. `tools/test-campaign.sh` runs the game tests. |
 | `site/` | The landing page and loader for the web edition. |
-| `art/` | The cover picture. |
 | `docs/` | This documentation. |
 | `.github/` | The workflow that tests every push to `main` and deploys it. |
 
-Local only, never committed: `.tools/` (Godot, Rhubarb, the Whisper model and other tool installs), `builds/` and `tmp/` (build and test output, recreated as needed) and `private/` (original story sources and account records).
+Local only, never committed: `.tools/` (Godot, the Whisper model and other tool installs), `builds/` and `tmp/` (build and test output, recreated as needed) and `private/` (original story sources and account records).

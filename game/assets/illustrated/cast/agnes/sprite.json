@@ -1,6 +1,6 @@
 {
   "base": "agnes.webp",
-  "source": "assets/characters/campaign/masters/agnes.png",
+  "source": "art/characters/campaign/masters/agnes.png",
   "source_sha256": "62bc5492ac2ed088883edb36ca014ade8a1bef7503b7660970f26a65da89fc72",
   "size": [
     774,
@@ -35,70 +35,11 @@
         363,
         140
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        108,
-        97,
-        69
-      ],
-      "source_origin": [
-        405,
-        206
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        179,
-        97,
-        69
-      ],
-      "source_origin": [
-        405,
-        206
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        250,
-        97,
-        69
-      ],
-      "source_origin": [
-        405,
-        206
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        321,
-        97,
-        69
-      ],
-      "source_origin": [
-        405,
-        206
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "agnes.webp": "b7def110355211a6ee554d95b3a320605b66fadcc9bb2ba0d68f7b73358d44ba",
-    "agnes-face-atlas.png": "cfa189d544a2b257c75bc32545291691850b9079172d8c1181d02ffb18e60576"
+    "agnes-face-atlas.png": "1be2b317d718b4b0cd862393d07ced742874147696b34b4cb276c326ac931672"
   },
   "atlas": "agnes-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       463,
       156
     ]
-  ],
-  "mouth_center": [
-    459,
-    240
   ]
 }

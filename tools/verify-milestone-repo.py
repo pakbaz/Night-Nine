@@ -82,16 +82,10 @@ def validate_checkout(repo, tag, bin, out):
         checkpoint = read(game / "content/checkpoint.json")
         story = read(game / "content/campaign.json")
         takes = read(game / "content/voice-manifest.json")["takes"]
-        cues = read(game / "content/lipsync-manifest.json")["takes"]
-        assert set(takes) == set(cues)
         assert not (game / ".godot").exists()
         for key, v in takes.items():
             wav = game / v["file"][6:]
-            assert (
-                hashlib.sha256(wav.read_bytes()).hexdigest()
-                == v["sha256"]
-                == cues[key]["audio_sha256"]
-            )
+            assert hashlib.sha256(wav.read_bytes()).hexdigest() == v["sha256"]
         allowed = {s["id"] for s in story["scenes"]}
         books = read(game / "content/storybook.json")["books"] if (game / "content/storybook.json").is_file() else {}
         story_paintings = {panel["image"] for book in books.values() for panel in book["panels"]}

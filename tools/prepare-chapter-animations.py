@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets/cinematics/campaign"
+SOURCE = ROOT / "art/cinematics/campaign"
 RUNTIME = ROOT / "game/assets/illustrated/campaign/inserts"
 WORK = (800, 450)
 REPORT = SOURCE / "animation.json"

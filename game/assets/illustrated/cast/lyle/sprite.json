@@ -1,6 +1,6 @@
 {
   "base": "lyle.webp",
-  "source": "assets/characters/campaign/masters/lyle.png",
+  "source": "art/characters/campaign/masters/lyle.png",
   "source_sha256": "b4d0f17b3719434bfb576271a8809787dd5f6aeee940295263471f1d6a4ab962",
   "size": [
     900,
@@ -35,70 +35,11 @@
         424,
         132
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        86,
-        106,
-        71
-      ],
-      "source_origin": [
-        450,
-        192
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        159,
-        106,
-        71
-      ],
-      "source_origin": [
-        450,
-        192
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        232,
-        106,
-        71
-      ],
-      "source_origin": [
-        450,
-        192
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        305,
-        106,
-        71
-      ],
-      "source_origin": [
-        450,
-        192
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "lyle.webp": "ab457d424fbf3336cf2f49c838700e02f5517410d57e8367ab4842d17906f110",
-    "lyle-face-atlas.png": "b1aeb2ccc6262ddfe81780c9e0d9391fba26e038a16ff725ebe63189dbdbdcfa"
+    "lyle-face-atlas.png": "7ed36350c7f702a12c929436e59fd177aaea45ed41439ac9545e96a6ace44cd0"
   },
   "atlas": "lyle-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       517,
       146
     ]
-  ],
-  "mouth_center": [
-    507,
-    229
   ]
 }

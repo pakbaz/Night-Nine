@@ -9,8 +9,8 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLAN = ROOT / "assets/audio/elevenlabs-v4-script-v2/plan.json"
-DEFAULT_PRODUCTION = ROOT / "assets/audio/elevenlabs-v4-script-v2"
+PLAN = ROOT / "game/assets/audio/sources/elevenlabs-v4-script-v2/plan.json"
+DEFAULT_PRODUCTION = ROOT / "game/assets/audio/sources/elevenlabs-v4-script-v2"
 
 
 def sha(path):

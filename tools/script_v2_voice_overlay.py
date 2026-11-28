@@ -9,9 +9,9 @@ from pathlib import Path
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OVERLAY = ROOT / "assets/audio/elevenlabs-v4-script-v2/approved-overlay.json"
+DEFAULT_OVERLAY = ROOT / "game/assets/audio/sources/elevenlabs-v4-script-v2/approved-overlay.json"
 # Lines written or changed after the frozen script-v2 recording, recorded in later batches.
-DEFAULT_ADDITIONS = ROOT / "assets/audio/elevenlabs-v4-additions/approved-additions.json"
+DEFAULT_ADDITIONS = ROOT / "game/assets/audio/sources/elevenlabs-v4-additions/approved-additions.json"
 ACCEPTED_STATUSES = {"automated_qa_passed", "manual_review_passed"}
 DEFAULT_CASTING = ROOT / "docs/voice-casting-2026-11-20.json"
 ALIASES = {
@@ -84,7 +84,7 @@ def restore_missing_storybook_panels(storybook, book_takes, root=ROOT):
 
 def validate_runtime_take(
     audio_id, take, expected_text, expected_speakers, expected_identity,
-    expected_voice_id, timing, plan_sha256, root=ROOT,
+    expected_voice_id, plan_sha256, root=ROOT,
 ):
     if take.get("id") != audio_id or take.get("text") != expected_text:
         raise ValueError(f"Voice overlay text identity mismatch for {audio_id}")
@@ -102,11 +102,6 @@ def validate_runtime_take(
     path = root / "game" / str(take.get("file", "")).removeprefix("res://")
     if not path.is_file() or digest(path) != take.get("sha256"):
         raise ValueError(f"Voice overlay audio missing or changed for {audio_id}")
-    if timing.get("audio_sha256") != take.get("sha256"):
-        raise ValueError(f"Voice overlay mouth cues mismatch for {audio_id}")
-    cues = timing.get("cues", [])
-    if not cues or abs(float(cues[-1]["end"]) - float(take["seconds"])) > .011:
-        raise ValueError(f"Voice overlay mouth cue duration mismatch for {audio_id}")
 
 
 def validate_addition_take(audio_id, take, expected_text, expected_speakers, expected_identity,
@@ -130,7 +125,7 @@ def validate_addition_take(audio_id, take, expected_text, expected_speakers, exp
 
 
 def merge_overlay(
-    campaign, storybook, voice, lipsync, narration, overlay, root=ROOT,
+    campaign, storybook, voice, narration, overlay, root=ROOT,
     casting_path=None, additions=None,
 ):
     if overlay.get("schema") != 1 or overlay.get("model") != "eleven_v4":
@@ -167,7 +162,6 @@ def merge_overlay(
         previous["speakers"].add(line["speaker"])
     frozen_takes = overlay.get("campaign", {}).get("takes", {})
     frozen_book = overlay.get("narration", {}).get("takes", {})
-    frozen_timings = overlay.get("lipsync", {}).get("takes", {})
     added_takes = additions.get("campaign", {}).get("takes", {})
     added_book = additions.get("narration", {}).get("takes", {})
     restore_missing_storybook_panels(storybook, frozen_book, root)
@@ -175,7 +169,6 @@ def merge_overlay(
     # A line keeps its frozen take only while its words are unchanged. New or rewritten
     # lines use a later checked take, or stay text-only and are reported as missing.
     campaign_takes = {}
-    timings = {}
     missing = []
     for audio_id, expected in campaign_required.items():
         added = added_takes.get(audio_id)
@@ -187,27 +180,18 @@ def merge_overlay(
             )
             campaign_takes[audio_id] = added
         elif frozen and frozen.get("text") == expected["text"]:
-            if audio_id not in frozen_timings:
-                raise ValueError("Voice overlay lip-sync inventory is incomplete")
             validate_runtime_take(
                 audio_id, frozen, expected["text"], expected["speakers"],
-                expected["identity"], expected["voice_id"], frozen_timings[audio_id],
+                expected["identity"], expected["voice_id"],
                 overlay.get("plan_sha256"), root,
             )
             campaign_takes[audio_id] = frozen
-            timings[audio_id] = frozen_timings[audio_id]
         else:
             missing.append(audio_id)
             continue
-        # A local fallback was recorded for the base wording; a reworded line must not inherit it.
-        base_take = voice.get("takes", {}).get(audio_id, {})
-        fallback = base_take.get("fallback")
-        if fallback and base_take.get("text") == expected["text"] and "fallback" not in campaign_takes[audio_id]:
-            campaign_takes[audio_id]["fallback"] = fallback
     # Keep the frozen order so regenerated manifests stay diff-friendly.
     order = list(frozen_takes) + [key for key in campaign_takes if key not in frozen_takes]
     campaign_takes = {key: campaign_takes[key] for key in order if key in campaign_takes}
-    timings = {key: timings[key] for key in frozen_timings if key in timings}
     book_takes = {}
     for line_id, line in book_required.items():
         added = added_book.get(line_id)
@@ -245,12 +229,6 @@ def merge_overlay(
     ):
         raise ValueError("Voice overlay cannot activate with incomplete quality validation")
     voice = {"schema": 1, "enabled": approved, "takes": campaign_takes, "missing": sorted(missing)}
-    lipsync = {
-        "schema": 1,
-        "generator": overlay["lipsync"].get("generator", lipsync.get("generator", "")),
-        "source": overlay["lipsync"].get("source", lipsync.get("source", "")),
-        "takes": timings,
-    }
     narration = {
         "schema": 1,
         "enabled": approved,
@@ -279,7 +257,7 @@ def merge_overlay(
                     "text_hash": take["text_hash"],
                 })
         narration["books"][name] = entries
-    return voice, lipsync, storybook, narration
+    return voice, storybook, narration
 
 
 def apply_overlay_to_content_dir(content_dir, overlay_path=DEFAULT_OVERLAY, root=ROOT,
@@ -294,16 +272,15 @@ def apply_overlay_to_content_dir(content_dir, overlay_path=DEFAULT_OVERLAY, root
         "campaign": content_dir / "campaign.json",
         "storybook": content_dir / "storybook.json",
         "voice": content_dir / "voice-manifest.json",
-        "lipsync": content_dir / "lipsync-manifest.json",
         "narration": content_dir / "narration.json",
     }
     values = {key: read_json(path) for key, path in paths.items()}
     merged = merge_overlay(
-        values["campaign"], values["storybook"], values["voice"], values["lipsync"],
+        values["campaign"], values["storybook"], values["voice"],
         values["narration"], read_json(overlay_path), root, additions=additions,
     )
-    for key, value in zip(("voice", "lipsync", "storybook", "narration"), merged):
-        atomic_json(paths[key], value, compact=(key == "lipsync"))
+    for key, value in zip(("voice", "storybook", "narration"), merged):
+        atomic_json(paths[key], value)
     if merged[0]["missing"]:
         print(f"Voice: {len(merged[0]['missing'])} lines have no recording yet and play as text only.")
     return True

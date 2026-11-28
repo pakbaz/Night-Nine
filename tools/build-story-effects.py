@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the story-moment sound effects from their generated masters.
 
-Masters, prompts and loudness targets: assets/audio/story-effects/story-effects.json.
+Masters, prompts and loudness targets: game/assets/audio/sources/story-effects/story-effects.json.
 Each master is trimmed of leading silence, mixed to mono, faded at both ends and set to its
 loudness target, then written to game/assets/audio/effects/<name>.wav and registered in the
 soundscape manifest so lines can play it as a `cue`.
@@ -15,8 +15,8 @@ import pyloudnorm
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets/audio/story-effects"
-PROVENANCE = "assets/audio/story-effects/story-effects.json"
+SOURCE = ROOT / "game/assets/audio/sources/story-effects"
+PROVENANCE = "game/assets/audio/sources/story-effects/story-effects.json"
 OUT = ROOT / "game/assets/audio/effects"
 
 

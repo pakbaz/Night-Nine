@@ -89,8 +89,7 @@ func watch_dialogue(location: String) -> void:
 		else:
 			var performance: Dictionary=game._recording_for(line.audio,line.text)
 			var take: Dictionary=performance.take
-			# Lip sync is retired: later takes carry no mouth cues, and older cues must still match their take.
-			check(not take.is_empty() and (performance.timing.is_empty() or take.get("sha256","")==performance.timing.get("audio_sha256","")),"Matching recording for "+id)
+			check(not take.is_empty(),"Matching recording for "+id)
 			check(game.voice.playing and game.voice.stream.resource_path==take.file,"Correct playing take "+id)
 			takes_seen[id]=game.voice.stream.resource_path
 		if game.stage.has_method("actor_visible"):
@@ -103,10 +102,8 @@ func watch_dialogue(location: String) -> void:
 				if id == "epilogue.in.02":
 					check(actor.body.texture.resource_path.ends_with("/iris_epilogue/iris_epilogue.webp"), "Iris speaks with her chosen face in the epilogue")
 				performers_seen[role]=true
-				if not expressions_seen.has(role) and is_instance_valid(actor.mouth):
-					await get_tree().create_timer(.35).timeout
-					if not actor.last_mouth.is_empty() or actor.mouth.visible:
-						expressions_seen[role]={"line":id,"frame":actor.last_mouth,"seconds":game.voice.get_playback_position()}
+				if not expressions_seen.has(role) and actor.manifest.get("frames", {}).keys().any(func(k): return str(k).begins_with("mouth_")):
+					expressions_seen[role]={"line":id}
 			if line.get("delivery","live")!="live":
 				for other: Node in game.stage.actors.values():
 					check(other.voice==null,"Listeners remain silent during "+id)

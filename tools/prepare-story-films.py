@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTERS = ROOT / "assets/cinematics/campaign/films"
+MASTERS = ROOT / "art/cinematics/campaign/films"
 DEST = ROOT / "game/assets/illustrated/campaign/films"
 
 

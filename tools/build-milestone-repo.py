@@ -184,7 +184,7 @@ def public_control_files(files, stage, all_scenes):
     for name in ["LICENSE", "MEDIA.md"]:
         files[name] = BASE / name
     files["tools/create-github-milestones.py"] = SUPPORT / "create-github-milestones.py"
-    files["art/night-nine.jpg"] = BASE / "assets/cover/night-nine.jpg"
+    files["art/night-nine.jpg"] = BASE / "art/night-nine.jpg"
     files["MILESTONES.md"] = criteria(all_scenes)
     files[".gitignore"] = b".godot/\n.DS_Store\nbuilds/\nexport_credentials.cfg\n"
     files[".gitattributes"] = (
@@ -351,24 +351,16 @@ def make_snapshot(stage, strict):
     ):
         raise RuntimeError("Voice playback is not approved; use --rehearsal for a text-only snapshot.")
     voice = voice_manifest["takes"]
-    timing = read(GAME / "content/lipsync-manifest.json")["takes"]
     takes = {}
-    cues = {}
     for id in sorted(take_ids):
         if id.startswith("effect."):
             fx.add(id[7:])
             continue
         v = voice[id]
-        c = timing.get(id)
         if strict and v.get("model") not in {"elevenlabs_v4", "eleven_v4"}:
             raise RuntimeError("Final ElevenLabs take pending: " + id)
-        # Takes recorded after lip sync was retired carry no mouth cues.
-        if c is not None and v["sha256"] != c["audio_sha256"]:
-            raise RuntimeError("Stale timing " + id)
         takes[id] = dict(v)
         asset(files, v["file"])
-        if c is not None:
-            cues[id] = c
     campaign.update(
         {
             "source": "Night Nine original story",
@@ -395,9 +387,6 @@ def make_snapshot(stage, strict):
     files["game/content/campaign.json"] = serialized(campaign)
     files["game/content/voice-manifest.json"] = serialized(
         {**voice_manifest, "takes": takes}
-    )
-    files["game/content/lipsync-manifest.json"] = serialized(
-        {"schema": 1, "generator": "Rhubarb Lip Sync", "takes": cues}
     )
     book = read(GAME / "content/illustrated-campaign.json")
     directions = {k: v for k, v in book.items() if k in scene_ids}

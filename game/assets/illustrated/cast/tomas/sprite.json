@@ -1,6 +1,6 @@
 {
   "base": "tomas.webp",
-  "source": "assets/characters/campaign/masters/tomas.png",
+  "source": "art/characters/campaign/masters/tomas.png",
   "source_sha256": "1944a775e686c141a7f0901d20f1df590d4e9f386a948ba21d718d8541baed12",
   "size": [
     789,
@@ -35,70 +35,11 @@
         297,
         136
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        94,
-        99,
-        68
-      ],
-      "source_origin": [
-        327,
-        199
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        164,
-        99,
-        68
-      ],
-      "source_origin": [
-        327,
-        199
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        234,
-        99,
-        68
-      ],
-      "source_origin": [
-        327,
-        199
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        304,
-        99,
-        68
-      ],
-      "source_origin": [
-        327,
-        199
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "tomas.webp": "a2374634430cacb9e694d89f67bf549574ba3f13eee324fc427a58f288365119",
-    "tomas-face-atlas.png": "8e494fe87fea60ea6c414beabb71a1479d837d548d98f4401ebc7c3e74912f89"
+    "tomas-face-atlas.png": "8701bd7d7e391b458bbc48214056d76f21797c65c8d92caee87301bb0f4d5762"
   },
   "atlas": "tomas-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       392,
       151
     ]
-  ],
-  "mouth_center": [
-    377,
-    233
   ]
 }

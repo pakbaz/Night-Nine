@@ -16,14 +16,13 @@ __pycache__/
 .mcp.json
 mcp-config.json
 *.raw.json
-/assets/audio/elevenlabs-v4-script-v2/preflight.json
-/assets/audio/elevenlabs-v4-script-v2/production-summary.json
-/assets/audio/elevenlabs-v4-script-v2/account-voice-receipts/
-/assets/audio/elevenlabs-v4-script-v2/inflight/
-/assets/audio/elevenlabs-v4-script-v2/asr-phrases/
-/assets/audio/lipsync-elevenlabs-v4-script-v2/
-/assets/audio/elevenlabs-v4-additions/inflight/
-/assets/audio/elevenlabs-v4-additions/batches/*/inflight/
+/game/assets/audio/sources/elevenlabs-v4-script-v2/preflight.json
+/game/assets/audio/sources/elevenlabs-v4-script-v2/production-summary.json
+/game/assets/audio/sources/elevenlabs-v4-script-v2/account-voice-receipts/
+/game/assets/audio/sources/elevenlabs-v4-script-v2/inflight/
+/game/assets/audio/sources/elevenlabs-v4-script-v2/asr-phrases/
+/game/assets/audio/sources/elevenlabs-v4-additions/inflight/
+/game/assets/audio/sources/elevenlabs-v4-additions/batches/*/inflight/
 
 # Local only: original story sources, early notes and account records (never published)
 /private/

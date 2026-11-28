@@ -4,7 +4,7 @@ Status: voice playback is enabled. The sections below are dated production notes
 
 ## Frozen production
 
-- Plan: `assets/audio/elevenlabs-v4-script-v2/plan.json`
+- Plan: `game/assets/audio/sources/elevenlabs-v4-script-v2/plan.json`
 - Plan SHA-256: `62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889`
 - 874 CSV recording entries; the full campaign and storybook inventory has 878 references, deduplicated to 873 audio IDs
 - 872 billed speech requests and one verified local edit, `recording.saren_splice`
@@ -36,7 +36,7 @@ Staging is offline. It can consume saved, explicitly authorized independent tran
 - Keep voice and storybook narration disabled until the complete set has either passed automated QA or received actual review for its hard holds.
 - On every replay, reject a changed casting fingerprint or any take whose exact speaker, canonical copy identity, voice ID, or model no longer matches the authoritative cast. This includes reused fixed recordings.
 
-The original lip-sync receipts and raw output are a local cache under `assets/audio/lipsync-elevenlabs-v4-script-v2/`. Fresh checkouts generate that cache locally. Corrected takes use separate hash-named revisions, preserving their previous cues.
+Lip sync has been retired; portraits keep only eye-blink atlases and the pipeline no longer generates or stages Rhubarb mouth cues.
 
 ## Recovery and validation commands
 
@@ -73,7 +73,7 @@ If validation reports hard holds, listen only to those takes. Create a truthful 
 ```bash
 .tools/local-media-env/bin/python tools/elevenlabs_v4_pipeline.py activate \
   --plan-sha256 62defb34544fc3952ffeaad2e9c50f3f5b631cdea29074defa724e17996ca889 \
-  --review-receipt assets/audio/elevenlabs-v4-script-v2/manual-review.json
+  --review-receipt game/assets/audio/sources/elevenlabs-v4-script-v2/manual-review.json
 ```
 
 ## Required `script_v2.py --apply` hook
@@ -130,15 +130,15 @@ python3 tools/script_v2.py --apply
 
 `archive` moves the batch's attempts, receipts, checks and transcripts to `batches/<first 16 characters of the plan hash>/`, so a later batch can record a reworded line under the same audio ID. If a line keeps failing after three attempts, reword it and record it in a new batch rather than relaxing the comparison.
 
-The additions tool keeps raw attempts and receipts under `assets/audio/elevenlabs-v4-additions/`, stages 48 kHz mono PCM16 runtime files under `game/assets/audio/voices/elevenlabs-v4-additions/`, and merges only takes whose current text, cast identity, voice, waveform hash, and QA status still match. It does not generate mouth cues. Confirm that `game/content/voice-manifest.json` has an empty `missing` list before release.
+The additions tool keeps raw attempts and receipts under `game/assets/audio/sources/elevenlabs-v4-additions/`, stages 48 kHz mono PCM16 runtime files under `game/assets/audio/voices/elevenlabs-v4-additions/`, and merges only takes whose current text, cast identity, voice, waveform hash, and QA status still match. It does not generate mouth cues. Confirm that `game/content/voice-manifest.json` has an empty `missing` list before release.
 
 ## Current blockers
 
 Strict automated QA initially passed 753 of 873 audio IDs and held 120: 63 exact-ASR mismatches and 57 short ASR-ambiguous clips. After the independent check and correction below, 829 pass and 44 remain held: 42 transcript differences and two short ambiguities. Review only the current held takes with:
 
-- `assets/audio/elevenlabs-v4-script-v2/manual-review.html`
-- `assets/audio/elevenlabs-v4-script-v2/manual-review-required.csv`
-- `assets/audio/elevenlabs-v4-script-v2/manual-review-required.json`
+- `game/assets/audio/sources/elevenlabs-v4-script-v2/manual-review.html`
+- `game/assets/audio/sources/elevenlabs-v4-script-v2/manual-review-required.csv`
+- `game/assets/audio/sources/elevenlabs-v4-script-v2/manual-review-required.json`
 
 Deterministic comparator triage cleared 17 false positives caused only by equivalent clock formatting or possessive punctuation. Different times, changed clue values, dropped/added words, and lexical or homophone differences remain held.
 
@@ -158,7 +158,7 @@ At the user's request, two bounded passes re-recorded 17 lines with unresolved w
 
 The 28 requests consumed **1,163 included credits**, summed from the API billing receipts. Read-only account checks confirmed that paid overage remained disabled before and after generation. That generation pass used local transcription only; the separately authorized Scribe check is recorded below.
 
-All candidates, request receipts, frozen plans, decoded masters and independent local ASR reports are preserved under `assets/audio/elevenlabs-v4-script-v2/retakes/automatic-01/` and `automatic-02/`. The original production masters and receipts are untouched.
+All candidates, request receipts, frozen plans, decoded masters and independent local ASR reports are preserved under `game/assets/audio/sources/elevenlabs-v4-script-v2/retakes/automatic-01/` and `automatic-02/`. The original production masters and receipts are untouched.
 
 Eight lines now have a candidate with zero word edits: `c10_live.first.02`, `c1_dinner.out.03`, `c1_flat.compare.02`, `c4_escape.out.01`, `c7_gate.out.05`, `c7_swap.recap.03`, `c8_lab.lastpage.find` and `c9_wake.agnes.find`. Nine selected lines still disagree with the local recognizer after both attempts. No short-line or homophone gate was relaxed.
 

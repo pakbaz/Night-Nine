@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
-CAST = ROOT / "assets/characters/campaign"
+CAST = ROOT / "art/characters/campaign"
 OUT = ROOT / "game/assets/illustrated/campaign/walk"
 # Trim sheet captions and the secondary face studies beside the standing pose.
 # Coordinates are fractions of the archived reference, not the runtime stage.

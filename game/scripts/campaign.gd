@@ -103,7 +103,6 @@ var replaying_chapter := false
 var queue: Array = []
 var queue_done: Callable
 var voice_manifest: Dictionary = {}
-var lipsync_manifest: Dictionary = {}
 ## Spoken clips play at one dialogue level. content/voice-levels.json holds each
 ## clip's measured loudness and true peak (tools/build-voice-levels.py).
 const VOICE_TARGET_LUFS := -20.0
@@ -186,7 +185,6 @@ func _ready() -> void:
 	if profile not in ["high","performance"]:
 		profile = "high"
 	voice_manifest = JSON.parse_string(FileAccess.get_file_as_string("res://content/voice-manifest.json"))
-	lipsync_manifest = JSON.parse_string(FileAccess.get_file_as_string("res://content/lipsync-manifest.json"))
 	if FileAccess.file_exists("res://content/voice-levels.json"):
 		voice_levels = JSON.parse_string(FileAccess.get_file_as_string("res://content/voice-levels.json")).get("clips", {})
 	sound_manifest = JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/soundscape-manifest.json"))
@@ -2372,7 +2370,7 @@ func _next_line() -> void:
 	var duration:=0.0
 	if delivery != "private_recording" and not recording.take.is_empty():
 		duration=_play_audio(line.audio, recording.take)
-	stage.begin_dialogue(line, voice, recording.take, recording.timing)
+	stage.begin_dialogue(line, voice, recording.take)
 	_dialogue_layout(not stage.dialogue_shot.is_empty())
 	var cue: String = line.get("cue","")
 	if not cue.is_empty():
@@ -2405,15 +2403,11 @@ func _reading_time(text: String) -> float:
 
 func _recording_for(id: String, expected_text: String = "") -> Dictionary:
 	var take: Dictionary = voice_manifest.get("takes", {}).get(id, {})
-	var timing: Dictionary = lipsync_manifest.get("takes", {}).get(id, {})
 	if not expected_text.is_empty():
 		if not voice_manifest.get("enabled", true) \
 				or str(take.get("text_hash", "")) != expected_text.sha256_text().substr(0, 16):
-			return {"take": {}, "timing": {}}
-	if take.has("fallback") and not ResourceLoader.exists(take.file):
-		take = take.fallback
-		timing = take.timing
-	return {"take": take, "timing": timing}
+			return {"take": {}}
+	return {"take": take}
 
 func _play_audio(id: String, take: Dictionary = {}) -> float:
 	voice.stop()
@@ -2563,9 +2557,7 @@ func _open_journal() -> void:
 func _ambience_for(scene: Dictionary) -> String:
 	var folder := "ambience-prologue" if scene.id in PAINTED_NIGHTS else "ambience-campaign"
 	var authored := "res://assets/audio/" + folder + "/" + str(scene.id) + ".ogg"
-	if ResourceLoader.exists(authored):
-		return authored
-	return "res://assets/audio/ambience/" + str(scene.style) + ".wav"
+	return authored if ResourceLoader.exists(authored) else ""
 
 ## The old location keeps sounding for a moment while the new one rises.
 func _crossfade_ambience(path: String) -> void:

@@ -1,6 +1,6 @@
 {
   "base": "stephen.webp",
-  "source": "assets/characters/campaign/masters/stephen.png",
+  "source": "art/characters/campaign/masters/stephen.png",
   "source_sha256": "f74247555f62f582fca5d0be8b659cc8722e11950f09f632b2cba5e2e34ffcce",
   "size": [
     810,
@@ -35,70 +35,11 @@
         328,
         141
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        84,
-        89,
-        60
-      ],
-      "source_origin": [
-        360,
-        218
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        146,
-        89,
-        60
-      ],
-      "source_origin": [
-        360,
-        218
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        208,
-        89,
-        60
-      ],
-      "source_origin": [
-        360,
-        218
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        270,
-        89,
-        60
-      ],
-      "source_origin": [
-        360,
-        218
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "stephen.webp": "2b81455490cf80072f57d4c77d6da7862d4644373caf7b6fd69c2477a9a430d4",
-    "stephen-face-atlas.png": "93e2396a26e6846542b6983e3f2093ff9a6fbe9c5b1d7d5ed98a69c4837144af"
+    "stephen-face-atlas.png": "653e481a19e45274f374c9c4d7ead317a9a784588f0b99b3932270614cf6a522"
   },
   "atlas": "stephen-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       425,
       157
     ]
-  ],
-  "mouth_center": [
-    404,
-    247
   ]
 }

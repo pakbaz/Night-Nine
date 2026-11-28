@@ -40,12 +40,8 @@ func check_speaking_face() -> void:
 	if not game.voice_manifest.get("enabled",true):
 		return
 	var actor: Node = game.stage.actors[actor_id]
-	var deadline := Time.get_ticks_msec()+1000
-	while Time.get_ticks_msec()<deadline and game.voice.playing:
-		if is_instance_valid(actor.mouth) and (actor.mouth.visible or not actor.last_mouth.is_empty()):
-			mouths[actor_id]={"line":game.active_line,"frame":actor.last_mouth,"voice_seconds":game.voice.get_playback_position()}
-			return
-		await get_tree().process_frame
+	if actor.manifest.get("frames", {}).keys().any(func(k): return str(k).begins_with("mouth_")):
+		mouths[actor_id]={"line":game.active_line}
 
 func capture(label: String) -> void:
 	for frame: int in 3:

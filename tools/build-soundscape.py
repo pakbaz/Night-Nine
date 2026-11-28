@@ -93,7 +93,7 @@ def ambient(style, seed):
     return noise[:-blend]
 
 def prepare_delegate_reaction():
-    source = ROOT / "assets/audio/delegate-reaction/delegates_laugh.wav"
+    source = ROOT / "game/assets/audio/sources/delegate-reaction/delegates_laugh.wav"
     receipt = json.loads(source.with_suffix(".json").read_text())
     if hashlib.sha256(source.read_bytes()).hexdigest() != receipt["sha256"]:
         raise ValueError("Delegate reaction master differs from the production receipt")
@@ -109,14 +109,11 @@ def prepare_delegate_reaction():
         seconds = result.getnframes() / result.getframerate()
     return {"file": "res://assets/audio/effects/delegates_laugh.wav", "seconds": seconds,
             "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
-            "provenance": "assets/audio/delegate-reaction/delegates_laugh.json"}
+            "provenance": "game/assets/audio/sources/delegate-reaction/delegates_laugh.json"}
 
 
 def main():
     manifest={}
-    styles=sorted({s['style'] for s in json.loads((ROOT/'game/content/campaign.json').read_text())['scenes']})
-    for i,style in enumerate(styles):
-        manifest[style]=write(style,ambient(style,100+i),'ambience')
     manifest['delegates_laugh'] = prepare_delegate_reaction()
     manifest['nora_whistle']=write('nora_whistle',tone(739.989,.32)+silence(.16)+tone(880,.5))
     manifest['nora_whistle_flat']=write('nora_whistle_flat',tone(739.989,.32)+silence(.16)+tone(698.456,.5))
@@ -160,12 +157,12 @@ def main():
     # Generated recordings are built by their own tools; keep their entries.
     # tools/build-bay-hum.py: the ninth-night choir. tools/build-story-effects.py: story moments.
     previous=OUT/'soundscape-manifest.json'
-    kept={'assets/audio/bay-hum/bay-hum.json','assets/audio/story-effects/story-effects.json'}
+    kept={'game/assets/audio/sources/bay-hum/bay-hum.json','game/assets/audio/sources/story-effects/story-effects.json'}
     if previous.exists():
         manifest.update({name:entry for name,entry in json.loads(previous.read_text()).items()
                          if entry.get('provenance') in kept})
     (OUT/'soundscape-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    print(json.dumps({'original_cues':len(manifest),'ambient_styles':len(styles)}))
+    print(json.dumps({'original_cues':len(manifest)}))
 
 if __name__=='__main__':
     main()

@@ -15,7 +15,7 @@ spec = importlib.util.spec_from_file_location("sound", ROOT / "tools/build-prolo
 sound = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sound)
 RATE = sound.RATE
-SOURCE = ROOT / "assets/audio/ambience-campaign"
+SOURCE = ROOT / "game/assets/audio/sources/ambience-campaign"
 RUNTIME = ROOT / "game/assets/audio/ambience-campaign"
 # Bed, two spatial details, and the room's acoustic character.
 ROOMS = {

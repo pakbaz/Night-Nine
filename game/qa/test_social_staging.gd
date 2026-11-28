@@ -216,7 +216,7 @@ func run() -> void:
 	check(steve.voice==game.voice and nora.voice==null,"Keep the original performance on Steve")
 	await frame("reunion-steve")
 	game._next_line()
-	check(nora.voice==game.voice and steve.voice==null,"Switch the original voice and mouth timing to Nora")
+	check(nora.voice==game.voice and steve.voice==null,"Switch the active voice binding to Nora")
 	await frame("reunion-nora")
 	var report := {"checks":checks,"failures":failures,"renderer":RenderingServer.get_current_rendering_method(),
 		"captured":capture,"measurements":measurements}

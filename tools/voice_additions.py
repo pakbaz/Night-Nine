@@ -20,7 +20,7 @@ import wave
 import elevenlabs_v4_pipeline as pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCTION = ROOT / "assets/audio/elevenlabs-v4-additions"
+PRODUCTION = ROOT / "game/assets/audio/sources/elevenlabs-v4-additions"
 PLAN_PATH = PRODUCTION / "plan.json"
 OVERLAY_PATH = PRODUCTION / "approved-additions.json"
 CASTING_PATH = ROOT / "docs/voice-casting-2026-11-20.json"
@@ -155,7 +155,7 @@ def storybook_inventory(storybook, casting):
 
 
 def historical_credit_rates(root):
-    production = Path(root) / "assets/audio/elevenlabs-v4-script-v2"
+    production = Path(root) / "game/assets/audio/sources/elevenlabs-v4-script-v2"
     plan_path = production / "plan.json"
     if not plan_path.is_file():
         return {}
@@ -607,7 +607,7 @@ def audio_facts(path):
 
 
 def reference_levels(root):
-    overlay_path = Path(root) / "assets/audio/elevenlabs-v4-script-v2/approved-overlay.json"
+    overlay_path = Path(root) / "game/assets/audio/sources/elevenlabs-v4-script-v2/approved-overlay.json"
     if not overlay_path.is_file():
         return {}
     overlay = read_json(overlay_path)

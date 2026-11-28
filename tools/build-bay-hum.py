@@ -4,7 +4,7 @@
 The hum is many voices holding one note (A3, 220 Hz): the Choir under the bay. Frank's
 first reel caught one voice on that note; by his last reel it was a choir. The radio copy
 is band-limited like an AM receiver; the reels carry seeded tape hiss underneath.
-Masters and their provenance: assets/audio/bay-hum/.
+Masters and their provenance: game/assets/audio/sources/bay-hum/.
 """
 import hashlib
 import json
@@ -16,11 +16,11 @@ import soundfile as sf
 from scipy import signal
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTERS = ROOT / "assets/audio/bay-hum"
+MASTERS = ROOT / "game/assets/audio/sources/bay-hum"
 OUT = ROOT / "game/assets/audio/effects"
 RATE = 24000
 NOTE = 220.0
-PROVENANCE = "assets/audio/bay-hum/bay-hum.json"
+PROVENANCE = "game/assets/audio/sources/bay-hum/bay-hum.json"
 
 
 def master(name):

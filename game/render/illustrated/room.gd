@@ -483,14 +483,14 @@ func painted_needle_hidden() -> bool:
 				orange += 1
 	return orange < 12
 
-func begin_dialogue(line: Dictionary, voice: AudioStreamPlayer, _take: Dictionary, timing: Dictionary) -> void:
+func begin_dialogue(line: Dictionary, voice: AudioStreamPlayer, _take: Dictionary) -> void:
 	var actor_id: String = line.speaker
 	direct_attention(actor_id,line.get("id",""))
 	dialogue_shot = {"speaker":actor_id}
 	camera_goal = cast_marks.get(actor_id,HALF)
 	close_scale = 1.22 if cast_marks.has(actor_id) else 1.06
 	if line.get("delivery","live") == "live" and actors.has(actor_id):
-		actors[actor_id].speak(voice,timing)
+		actors[actor_id].speak(voice)
 	if room_id == "p_bay" and (line.get("audio","") == "recording.voicemail" or line.get("audio","") == "p_bay.out.02"):
 		night_light = true
 

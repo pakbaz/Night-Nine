@@ -1,6 +1,6 @@
 {
   "base": "iris_epilogue.webp",
-  "source": "assets/characters/campaign/masters/iris_epilogue.png",
+  "source": "art/characters/campaign/masters/iris_epilogue.png",
   "source_sha256": "848a8f5d1e633419e9dc5c6d04e95f0fa2e004530f2335262964feeef97d25e6",
   "size": [
     810,
@@ -35,70 +35,11 @@
         357,
         189
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        82,
-        112,
-        82
-      ],
-      "source_origin": [
-        384,
-        264
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        166,
-        112,
-        82
-      ],
-      "source_origin": [
-        384,
-        264
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        250,
-        112,
-        82
-      ],
-      "source_origin": [
-        384,
-        264
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        334,
-        112,
-        82
-      ],
-      "source_origin": [
-        384,
-        264
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "iris_epilogue.webp": "a3cdd99150706ec80aeefd51fbcd949f71b127958116ebf06f441794442fdacc",
-    "iris_epilogue-face-atlas.png": "44ef670085f012c6f54af72bbb90fa7fd26c932b6d444f19a130205d9767dec5"
+    "iris_epilogue-face-atlas.png": "58e83eb6eccd09f52870e144d6a6eeeace2d9fa3ccf092333208ddb3ca449ca6"
   },
   "atlas": "iris_epilogue-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       471,
       205
     ]
-  ],
-  "mouth_center": [
-    442,
-    304
   ]
 }

@@ -1,6 +1,6 @@
 {
   "base": "iris.webp",
-  "source": "assets/characters/campaign/masters/iris.png",
+  "source": "art/characters/campaign/masters/iris.png",
   "source_sha256": "d52c857e64ee00f3fa53d8287056194f7b79c7cfc2c285346963e49784570227",
   "size": [
     810,
@@ -35,70 +35,11 @@
         350,
         212
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        78,
-        110,
-        83
-      ],
-      "source_origin": [
-        377,
-        285
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        163,
-        110,
-        83
-      ],
-      "source_origin": [
-        377,
-        285
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        248,
-        110,
-        83
-      ],
-      "source_origin": [
-        377,
-        285
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        333,
-        110,
-        83
-      ],
-      "source_origin": [
-        377,
-        285
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "iris.webp": "c720f24d7309c2fa44ed818e00384d64c3bfaeebba5714f93f30f972ed28499b",
-    "iris-face-atlas.png": "27e130a6b1e84a48eb4f07766eb21b87074989d7374f31d7f604fe5e0fd39f46"
+    "iris-face-atlas.png": "d5d17118a56f7f7f1077cd04d2bcb44e4a16a40b528ba8d6cc9ecc51079e43c2"
   },
   "atlas": "iris-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       467,
       228
     ]
-  ],
-  "mouth_center": [
-    434,
-    326
   ]
 }

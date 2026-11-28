@@ -69,7 +69,7 @@ Optional task `art` is a resource path shown with the lead, puzzle and finding. 
 
 ### Character variations and completion reward
 
-`global.scene_appearances` maps scene IDs to `{speaker: portrait_folder}`. It merges into the existing illustrated directions without changing the speaker, voice, save identity or walking sprite. Unspecified portraits retain their existing selection. The ten new portraits each have their own blink and mouth atlas; their masters and provenance are listed in `assets/characters/campaign/variations.json`.
+`global.scene_appearances` maps scene IDs to `{speaker: portrait_folder}`. It merges into the existing illustrated directions without changing the speaker, voice, save identity or walking sprite. Unspecified portraits retain their existing selection. The ten new portraits each have their own blink atlas; their masters and provenance are listed in `art/characters/campaign/variations.json`.
 
 The three new paintings in `game/assets/illustrated/campaign/rewards/` are reserved for the completion credit film, not the pre-game credits. The original **Epilogue (BGM)** by S3pehR, generated with Google Lyria 3.5, accompanies that film from bar 15 (about 50.2 seconds). `tools/ending_reward.py` keeps it out of exploration, including the generic Epilogue fallback. The short **Epilogue** theme remains the final end-card cue after the last signal. No new music was generated.
 

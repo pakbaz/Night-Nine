@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets/characters/campaign/performance"
+SOURCE = ROOT / "art/characters/campaign/performance"
 OUTPUT = ROOT / "game/assets/illustrated/campaign/walk"
 CELL = (416, 512)
 SOLE_Y = 509

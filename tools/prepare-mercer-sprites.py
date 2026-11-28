@@ -33,28 +33,19 @@ FACES={
   "centers":[[626,230],[740,211]],"dental":(613,236),"opening":12.0,
  },
 }
-CUES={"X":None,"A":None,"B":"mouth_parted","C":"mouth_wide","D":"mouth_open",
-      "E":"mouth_round","F":"mouth_round","G":"mouth_parted","H":"mouth_parted"}
-
 def prepare(name,review):
-    settings=FACES[name];folder=ROOT/"assets/characters"/name/"sprites"
+    settings=FACES[name];folder=ROOT/"game/assets/illustrated/cast"/name
     source=folder/(name+".png")
     neutral=Image.open(source).convert("RGBA");width,height=neutral.size
     if neutral.size!=settings["size"]:raise ValueError("Unexpected authored dimensions: "+str(neutral.size))
     rgb=np.asarray(neutral.convert("RGB"),dtype=np.float32)
-    eyes,mouth=settings["eyes"],settings["mouth"]
-    px,py=settings["dental"]
-    dental=np.median(rgb[py-1:py+2,px-1:px+2],axis=(0,1))
+    eyes=settings["eyes"]
     patches={}
     for key,weight in (("blink_half",.52),("blink_closed",1.0)):
         patches[key]=(eyes,art.blink(rgb,weight,settings["upper"],settings["lower"],eyes,human_lids=True))
-    for key,opening,rounding,spread in (("mouth_parted",.38,0,0),("mouth_open",1,0,.008),
-                                        ("mouth_round",1.15,1.30,-.095),("mouth_wide",.55,0,.044)):
-        piece=art.lips(rgb,settings["opening"]*opening,rounding,spread,settings["seam"],mouth,dental)
-        patches[key]=(mouth,piece)
     # Records include a gutter below and to the right of each patch, so Godot's
     # bilinear filtering cannot pick up color from the next animation frame.
-    atlas=Image.new("RGBA",(max(eyes[2],mouth[2])+2,2*(eyes[3]+2)+4*(mouth[3]+2)))
+    atlas=Image.new("RGBA",(eyes[2]+2,2*(eyes[3]+2)))
     frames={};y=0
     for key,(box,piece) in patches.items():
         clipped=Image.fromarray(np.minimum(np.asarray(piece.getchannel("A")),
@@ -64,19 +55,18 @@ def prepare(name,review):
         frames[key]={"atlas_region":[0,y,box[2],box[3]],"source_origin":list(box[:2])}
         y+=box[3]+2
     asset=folder/(name+"-face-atlas.png");atlas.save(asset,optimize=True)
-    seam=settings["seam"];center_x=(seam[0][0]+seam[-1][0])*.5
-    manifest={"base":source.name,"atlas":asset.name,"source":"assets/characters/"+name+"/sprites/"+source.name,
+    manifest={"base":source.name,"atlas":asset.name,"source":"game/assets/illustrated/cast/"+name+"/"+source.name,
       "source_sha256":art.sha(source),"size":[width,height],"origin":"top_left","foot_anchor":[width//2,height],
-      "eye_centers":settings["centers"],"mouth_center":[round(center_x),round(float(art.line(seam,center_x)))],
-      "frames":frames,"cue_frames":CUES,"sha256":{source.name:art.sha(source),asset.name:art.sha(asset)}}
+      "eye_centers":settings["centers"],
+      "frames":frames,"sha256":{source.name:art.sha(source),asset.name:art.sha(asset)}}
     (folder/"sprite.json").write_text(json.dumps(manifest,indent=2)+"\n")
     if review:
         review.mkdir(exist_ok=True,parents=True)
         aw,ah=360,290
-        x0=eyes[0]-13; y0=eyes[1]-14; x1=eyes[0]+eyes[2]+13; y1=mouth[1]+mouth[3]+3
-        out=Image.new("RGB",(aw*4,ah+25),"#343638")
+        x0=eyes[0]-13; y0=eyes[1]-14; x1=eyes[0]+eyes[2]+13; y1=eyes[1]+eyes[3]+14
+        out=Image.new("RGB",(aw*2,ah+25),"#343638")
         draw=ImageDraw.Draw(out)
-        for i,(key,label) in enumerate(((None,"Rest"),("blink_closed","Closed blink"),("mouth_open","Open"),("mouth_round","Rounded"))):
+        for i,(key,label) in enumerate(((None,"Rest"),("blink_closed","Closed blink"))):
             pose=neutral.copy()
             if key:
                 pos,piece=patches[key];pose.alpha_composite(piece,pos[:2])
@@ -84,7 +74,7 @@ def prepare(name,review):
             out.paste(fg,(aw*i,0),fg)
             draw.text((aw*i+7,ah+6),label,fill="white")
         out.save(review/(name+"-expressions.jpg"),quality=95)
-    print(name,atlas.size,asset.stat().st_size,manifest["mouth_center"])
+    print(name,atlas.size,asset.stat().st_size)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--review",type=Path);args=p.parse_args()

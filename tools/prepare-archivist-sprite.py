@@ -12,8 +12,8 @@ from scipy.ndimage import distance_transform_edt, map_coordinates
 from scipy.interpolate import PchipInterpolator
 
 ROOT=Path(__file__).resolve().parents[1]
-REFERENCE=ROOT/"assets/concepts/characters/archivist-front-modeling-v1.png"
-DEST=ROOT/"assets/characters/archivist/sprites"
+REFERENCE=ROOT/"art/concepts/characters/archivist-front-modeling-v1.png"
+DEST=ROOT/"game/assets/illustrated/cast/archivist"
 EYES=(440,121,144,56)
 MOUTH=(464,181,96,48)
 SCALE=6
@@ -163,25 +163,17 @@ def main():
         neutral=cutout(source,Image.open(mask))
     neutral.save(DEST/"archivist.png",optimize=True)
     rgb=np.asarray(source,dtype=float)
-    patches={"blink_half":(EYES,0,blink(rgb,.52)),"blink_closed":(EYES,56,blink(rgb,1.0)),
-             "mouth_parted":(MOUTH,112,lips(rgb,2.6,0,0)),"mouth_open":(MOUTH,160,lips(rgb,6.0,0,.02)),
-             "mouth_round":(MOUTH,208,lips(rgb,6.8,.95,-.04)),"mouth_wide":(MOUTH,256,lips(rgb,3.2,0,.08))}
-    atlas=Image.new("RGBA",(144,304))
+    patches={"blink_half":(EYES,0,blink(rgb,.52)),"blink_closed":(EYES,56,blink(rgb,1.0))}
+    atlas=Image.new("RGBA",(144,112))
     frames={}
     for key,(rect,row,piece) in patches.items():
         atlas.paste(piece,(0,row))
         frames[key]={"atlas_region":[0,row,rect[2],rect[3]],"source_origin":list(rect[:2])}
     atlas.save(DEST/"archivist-face-atlas.png",optimize=True)
-    for key,out in (("blink_closed","archivist-blink.png"),("mouth_open","archivist-speaking.png")):
-        rect,_,patch=patches[key]
-        variant=neutral.copy();variant.alpha_composite(patch,rect[:2]);variant.save(DEST/out,optimize=True)
-    manifest={"source":"assets/concepts/characters/archivist-front-modeling-v1.png","source_sha256":sha(REFERENCE),
+    manifest={"source":"art/concepts/characters/archivist-front-modeling-v1.png","source_sha256":sha(REFERENCE),
               "size":[1024,1536],"origin":"top_left","foot_anchor":[512,1486],
-              "eye_centers":[[478,146],[546,145]],"mouth_center":[512,203],
-              "base":"archivist.png","atlas":"archivist-face-atlas.png","frames":frames,
-              "cue_frames":{"X":None,"A":None,"B":"mouth_parted","C":"mouth_wide","D":"mouth_open",
-                            "E":"mouth_round","F":"mouth_round","G":"mouth_parted","H":"mouth_parted"},
-              "full_canvas_examples":{"blink_closed":"archivist-blink.png","mouth_open":"archivist-speaking.png"}}
-    manifest["sha256"]={p.name:sha(p) for p in (DEST/"archivist.png",DEST/"archivist-face-atlas.png",DEST/"archivist-blink.png",DEST/"archivist-speaking.png")}
+              "eye_centers":[[478,146],[546,145]],
+              "base":"archivist.png","atlas":"archivist-face-atlas.png","frames":frames}
+    manifest["sha256"]={p.name:sha(p) for p in (DEST/"archivist.png",DEST/"archivist-face-atlas.png")}
     (DEST/"sprite.json").write_text(json.dumps(manifest,indent=2)+"\n")
 if __name__=="__main__":main()

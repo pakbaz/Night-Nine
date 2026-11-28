@@ -30,9 +30,8 @@ def clips():
     narration = json.loads((GAME / 'content/narration.json').read_text())
     found = set()
     for take in voice['takes'].values():
-        for record in (take, take.get('fallback') or {}):
-            if record.get('file'):
-                found.add(record['file'])
+        if take.get('file'):
+            found.add(take['file'])
     for book in narration['books'].values():
         for clip in book:
             if clip.get('file'):

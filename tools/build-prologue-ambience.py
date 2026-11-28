@@ -16,7 +16,7 @@ from scipy.interpolate import PchipInterpolator
 ROOT=Path(__file__).resolve().parents[1]
 RATE=48000
 OVERLAP=2
-MASTERS=ROOT/"assets/audio/ambience-prologue"
+MASTERS=ROOT/"game/assets/audio/sources/ambience-prologue"
 RUNTIME=ROOT/"game/assets/audio/ambience-prologue"
 ROLES={"p_veyr":("Veyr","Wind across the gallery and two answering tower choirs",36,-22.0,27319),
        "p_meeting":("Sentinel Point","Ventilation, writing at the table and settling timber",41,-25.0,48209),

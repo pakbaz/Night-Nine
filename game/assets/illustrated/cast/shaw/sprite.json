@@ -1,6 +1,6 @@
 {
   "base": "shaw.webp",
-  "source": "assets/characters/campaign/masters/shaw.png",
+  "source": "art/characters/campaign/masters/shaw.png",
   "source_sha256": "9fa0eec75ffffc93e77154279d06ca85ece287c615a8dbd8292a9298dbc0cb58",
   "size": [
     966,
@@ -35,70 +35,11 @@
         428,
         164
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        86,
-        117,
-        81
-      ],
-      "source_origin": [
-        458,
-        227
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        169,
-        117,
-        81
-      ],
-      "source_origin": [
-        458,
-        227
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        252,
-        117,
-        81
-      ],
-      "source_origin": [
-        458,
-        227
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        335,
-        117,
-        81
-      ],
-      "source_origin": [
-        458,
-        227
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "shaw.webp": "3337d7acd01be347382dc38715172d52ce08724db2a7857351f53f3f1ac256bb",
-    "shaw-face-atlas.png": "3428d16cf47dd2d08a0e3d2cb50fb99f399a4ed72c7c43fbef7ffcddeeebffcb"
+    "shaw-face-atlas.png": "1f518c57e3cbbf5d5f4e77cf128eacddd70e143e269e5c28a8274853d5de478a"
   },
   "atlas": "shaw-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       544,
       180
     ]
-  ],
-  "mouth_center": [
-    517,
-    267
   ]
 }

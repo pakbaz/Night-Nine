@@ -13,7 +13,7 @@ from PIL import Image
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTER = ROOT / "assets/environments/bellwether-bay/foreground.png"
+MASTER = ROOT / "art/environments/bellwether-bay/foreground.png"
 OUT = ROOT / "game/assets/illustrated/rooms"
 SS = 2                       # texture pixels per plate pixel
 NEEDLE_LENGTH = 68.0         # plate pixels, pivot at bottom rim to scale tip

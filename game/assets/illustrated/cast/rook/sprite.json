@@ -1,6 +1,6 @@
 {
   "base": "rook.webp",
-  "source": "assets/characters/campaign/masters/rook.png",
+  "source": "art/characters/campaign/masters/rook.png",
   "source_sha256": "aaa68eb0afc801a9b61614dfe0abfbf4646a5ea7d73b08e8cc05339e606875a5",
   "size": [
     843,
@@ -35,70 +35,11 @@
         338,
         145
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        86,
-        94,
-        62
-      ],
-      "source_origin": [
-        370,
-        225
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        150,
-        94,
-        62
-      ],
-      "source_origin": [
-        370,
-        225
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        214,
-        94,
-        62
-      ],
-      "source_origin": [
-        370,
-        225
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        278,
-        94,
-        62
-      ],
-      "source_origin": [
-        370,
-        225
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "rook.webp": "470f81136d9f552a59055557cda725e221e836c201108b30aeeaedefe417708e",
-    "rook-face-atlas.png": "8b9e70fa911b56d581c6be6584f1c50e98b82156eefbe813fcc73c9cb506ab21"
+    "rook-face-atlas.png": "423925b91dd1991a6f4e362e322cbc905e04600d9ca9b6d2cc4c5a30098f9b07"
   },
   "atlas": "rook-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       437,
       160
     ]
-  ],
-  "mouth_center": [
-    416,
-    256
   ]
 }

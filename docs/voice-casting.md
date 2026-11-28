@@ -1,6 +1,6 @@
 # Voice casting
 
-**Status: confirmed by the user on November 20, 2026**, after listening to every voice's ElevenLabs sample. Use these voices for every line, with the ElevenLabs **v4** model (`eleven_v4`). Machine-readable copy: [voice-casting-2026-11-20.json](voice-casting-2026-11-20.json) (also at `assets/audio/elevenlabs-v4/casting-2026-11-20.json`).
+**Status: confirmed by the user on November 20, 2026**, after listening to every voice's ElevenLabs sample. Use these voices for every line, with the ElevenLabs **v4** model (`eleven_v4`). Machine-readable copy: [voice-casting-2026-11-20.json](voice-casting-2026-11-20.json).
 
 Characters with a copy share one voice, so the copy sounds exactly like the person it replaced. Narration lines (storybooks, scene context, findings and recaps) use the narrating character's own voice.
 

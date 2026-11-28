@@ -213,6 +213,40 @@ class StoryRuntimeSourceTests(unittest.TestCase):
         self.assertIn('ready light', tasks['c1_escape.power']['puzzle']['rows'][1]['feedback'])
         self.assertIn('recorder', tasks['c1_flat.control']['background'])
 
+    def test_assets_consolidated_and_unused_media_removed(self):
+        root = script_v2.ROOT
+        self.assertFalse((root / 'assets').exists(), 'Top-level assets/ folder must be removed')
+        self.assertFalse((root / 'audio').exists(), 'Top-level audio/ folder must be consolidated into game/assets/audio/sources/')
+        self.assertTrue((root / 'art/concepts/characters').is_dir(), 'Concept art belongs under art/concepts/')
+        self.assertTrue((root / 'art/environments/veyr/veyr-sunset.png').is_file())
+        self.assertTrue((root / 'art/night-nine.jpg').is_file())
+        self.assertFalse((root / 'art/cover/night-nine.jpg').exists(), 'Do not keep a duplicate cover JPG')
+        sources = root / 'game/assets/audio/sources'
+        self.assertTrue((sources / '.gdignore').is_file(), 'Godot must ignore game/assets/audio/sources/')
+        self.assertTrue((sources / 'elevenlabs-v4-script-v2/approved-overlay.json').is_file())
+        self.assertTrue((sources / 'elevenlabs-v4-additions/approved-additions.json').is_file())
+        self.assertEqual(list(sources.glob('lipsync-*')), [], 'Retired lip-sync folders must be deleted')
+        self.assertFalse((root / 'game/content/lipsync-manifest.json').exists())
+        self.assertFalse((root / 'tools/script_v2/base/lipsync-manifest.json').exists())
+        self.assertFalse((root / 'tools/generate-lipsync.py').exists())
+        self.assertFalse((root / 'game/assets/audio/ambience').exists(), 'Legacy synthetic ambience WAVs are unused')
+        self.assertEqual(list((root / 'game/assets/audio/voices').glob('*.wav')), [],
+                         'Legacy pre-ElevenLabs fallback WAVs must be deleted')
+        # Cast face atlases keep only blink frames; no unused mouth sprites or lip-sync cue maps.
+        import hashlib
+        for sprite_json in sorted(CAST.glob('*/sprite.json')):
+            data = json.loads(sprite_json.read_text())
+            frames = data.get('frames', {})
+            self.assertFalse(any(k.startswith('mouth_') for k in frames), f'Unused mouth frame in {sprite_json}')
+            self.assertNotIn('cue_frames', data, f'Unused cue_frames in {sprite_json}')
+            self.assertNotIn('mouth_center', data, f'Unused mouth_center in {sprite_json}')
+            if 'atlas' in data:
+                self.assertEqual(set(frames), {'blink_half', 'blink_closed'}, f'Unexpected frames in {sprite_json}')
+                atlas_path = sprite_json.parent / data['atlas']
+                self.assertTrue(atlas_path.is_file())
+                if 'sha256' in data and data['atlas'] in data['sha256']:
+                    self.assertEqual(hashlib.sha256(atlas_path.read_bytes()).hexdigest(), data['sha256'][data['atlas']])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -26,7 +26,7 @@ import urllib.request
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCTION = ROOT / "assets/audio/elevenlabs-v4-script-v2"
+PRODUCTION = ROOT / "game/assets/audio/sources/elevenlabs-v4-script-v2"
 PLAN_PATH = PRODUCTION / "plan.json"
 PREFLIGHT_PATH = PRODUCTION / "preflight.json"
 OVERLAY_PATH = PRODUCTION / "approved-overlay.json"
@@ -1059,7 +1059,6 @@ def validate_and_stage(plan):
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
     from mlx_audio.stt import load
     checker = runpy.run_path(str(ROOT / "tools/check-voice-candidates.py"))
-    lips = runpy.run_path(str(ROOT / "tools/generate-lipsync.py"))
     model = load(str(ROOT / ".tools/models/whisper-qa"))
     retakes = verified_retakes(plan, checker)
     checks = {}
@@ -1200,7 +1199,7 @@ def validate_and_stage(plan):
         "word_edits": splice_edits,
         "word_error_rate": splice_edits / max(1, len(transcript_words(splice_item["text"], checker))),
         "listening_review_required": True,
-        "edit_receipt": "assets/audio/elevenlabs-v4-script-v2/edit-receipts/recording.saren_splice.json",
+        "edit_receipt": "game/assets/audio/sources/elevenlabs-v4-script-v2/edit-receipts/recording.saren_splice.json",
         **audio_facts(splice),
     }
     splice_hold = assess_transcript(splice_report, checker)
@@ -1212,9 +1211,6 @@ def validate_and_stage(plan):
     else:
         automated.append("recording.saren_splice")
     takes = {}
-    timing = {}
-    generator_hash = file_sha(lips["BINARY"])
-    generator_version = subprocess.check_output([str(lips["BINARY"]), "--version"], text=True).strip()
     script_data = read_json(SCRIPT)
     evidence_audio_ids = {
         sound
@@ -1224,71 +1220,46 @@ def validate_and_stage(plan):
         for sound in task.get("sounds", [])
         if not sound.startswith("effect.")
     }
-    fallback_manifest = read_json(ROOT / "tools/script_v2/base/voice-manifest.json")
-    for audio_id in evidence_audio_ids | {"recording.greeting"}:
-        fallback = fallback_manifest.get("takes", {}).get(audio_id, {}).get("fallback", {})
-        fallback_file = str(fallback.get("file", ""))
-        if fallback_file:
-            fallback_path = ROOT / "game" / fallback_file.removeprefix("res://")
-            if fallback_path.is_file():
-                preserve_recorder_pcm(fallback_path)
-    cue_jobs = {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for audio_id in plan["ordered_audio_ids"]:
-            item = plan["items"][audio_id]
-            report = checks[audio_id]
-            master = masters[audio_id]
-            runtime = ROOT / "game/assets/audio/voices/elevenlabs-v4-script-v2" / f"{audio_id}.wav"
-            runtime.parent.mkdir(parents=True, exist_ok=True)
-            atomic_bytes(runtime, master.read_bytes())
-            if audio_id == "recording.greeting" or audio_id in evidence_audio_ids:
-                preserve_recorder_pcm(runtime)
-            folder, generation_plan_sha = retakes.get(audio_id, (PRODUCTION, plan["plan_sha256"]))
-            receipt = read_json(folder / "receipts" / f"{audio_id}.json") if item["kind"] == "speech" else {}
-            revision = "elevenlabs-v4-script-v2"
-            if item["kind"] == "derived" or audio_id in retakes:
-                revision += "-" + file_sha(runtime)[:12]
-            take = {
-                "id": audio_id,
-                "speaker": item["speaker"],
-                "identity": item["cast_role"],
-                "text": item["text"],
-                "spoken_text": item["text"],
-                "file": "res://" + runtime.relative_to(ROOT / "game").as_posix(),
-                "sha256": file_sha(runtime),
-                **{key: report[key] for key in ("seconds", "sample_rate", "peak", "rms")},
-                "model": MODEL,
-                "provider": "ElevenLabs API",
-                "voice_id": item["voice_id"],
-                "request_id": receipt.get("request_id"),
-                "source_request_id": receipt.get("request_id") if item["kind"] == "derived" else None,
-                "status": "manual_review_required" if audio_id in hard_holds else "automated_qa_passed",
-                "listening_reviewed": False,
-                "asr_report": f"assets/audio/elevenlabs-v4-script-v2/checks/{audio_id}.json",
-                "word_error_rate": report["word_error_rate"],
-                "lip_sync_revision": revision,
-                "text_hash": text_sha(item["text"])[:16],
-                "plan_sha256": plan["plan_sha256"],
-            }
-            if folder != PRODUCTION:
-                take["generation_plan_sha256"] = generation_plan_sha
-            if item["kind"] == "derived":
-                take["derived_from"] = edit_receipt
-                take["source_request_id"] = read_json(
-                    PRODUCTION / "receipts/recording.voicemail.json"
-                )["request_id"]
-            takes[audio_id] = take
-            cue_jobs[pool.submit(
-                lips["generate_cues"], audio_id, take,
-                ROOT / "assets/audio" / ("lipsync-" + revision),
-                generator_hash, generator_version,
-            )] = audio_id
-        for future in as_completed(cue_jobs):
-            audio_id = cue_jobs[future]
-            cue = future.result()
-            timing[audio_id] = {key: cue[key] for key in (
-                "audio_sha256", "seconds", "cues", "visual_timing_reviewed",
-            )}
+    for audio_id in plan["ordered_audio_ids"]:
+        item = plan["items"][audio_id]
+        report = checks[audio_id]
+        master = masters[audio_id]
+        runtime = ROOT / "game/assets/audio/voices/elevenlabs-v4-script-v2" / f"{audio_id}.wav"
+        runtime.parent.mkdir(parents=True, exist_ok=True)
+        atomic_bytes(runtime, master.read_bytes())
+        if audio_id == "recording.greeting" or audio_id in evidence_audio_ids:
+            preserve_recorder_pcm(runtime)
+        folder, generation_plan_sha = retakes.get(audio_id, (PRODUCTION, plan["plan_sha256"]))
+        receipt = read_json(folder / "receipts" / f"{audio_id}.json") if item["kind"] == "speech" else {}
+        take = {
+            "id": audio_id,
+            "speaker": item["speaker"],
+            "identity": item["cast_role"],
+            "text": item["text"],
+            "spoken_text": item["text"],
+            "file": "res://" + runtime.relative_to(ROOT / "game").as_posix(),
+            "sha256": file_sha(runtime),
+            **{key: report[key] for key in ("seconds", "sample_rate", "peak", "rms")},
+            "model": MODEL,
+            "provider": "ElevenLabs API",
+            "voice_id": item["voice_id"],
+            "request_id": receipt.get("request_id"),
+            "source_request_id": receipt.get("request_id") if item["kind"] == "derived" else None,
+            "status": "manual_review_required" if audio_id in hard_holds else "automated_qa_passed",
+            "listening_reviewed": False,
+            "asr_report": f"game/assets/audio/sources/elevenlabs-v4-script-v2/checks/{audio_id}.json",
+            "word_error_rate": report["word_error_rate"],
+            "text_hash": text_sha(item["text"])[:16],
+            "plan_sha256": plan["plan_sha256"],
+        }
+        if folder != PRODUCTION:
+            take["generation_plan_sha256"] = generation_plan_sha
+        if item["kind"] == "derived":
+            take["derived_from"] = edit_receipt
+            take["source_request_id"] = read_json(
+                PRODUCTION / "receipts/recording.voicemail.json"
+            )["request_id"]
+        takes[audio_id] = take
     campaign_set = {audio_id for audio_id, item in plan["items"].items()
                     if not item["line_ids"][0].startswith("book.")}
     narration_set = set(plan["items"]) - campaign_set
@@ -1306,11 +1277,6 @@ def validate_and_stage(plan):
         "quality_approved": False,
         "campaign": {"takes": {key: takes[key] for key in campaign_ids}},
         "narration": {"takes": {key: takes[key] for key in narration_ids}},
-        "lipsync": {
-            "generator": generator_version,
-            "source": "https://github.com/DanielSWolf/rhubarb-lip-sync",
-            "takes": {key: timing[key] for key in campaign_ids},
-        },
         "review": {
             "hard_holds": {key: hard_holds[key] for key in sorted(hard_holds)},
             "automated_qa_passed": sorted(automated),

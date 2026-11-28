@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Give every score recording a bar grid, and decide which music plays where.
 
-Tempo and per-bar loudness come from assets/audio/soundtrack/tempo.json. Run
+Tempo and per-bar loudness come from game/assets/audio/sources/soundtrack/tempo.json. Run
 with --measure to recompute them from the MP3s (ffmpeg required). Tempos above
 120 BPM are counted at half time so that one bar lasts roughly two and a half
 to three and a half seconds in every recording. Storybooks, chapter cards and
@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MUSIC = ROOT / 'game/content/music.json'
 CAMPAIGN = ROOT / 'game/content/campaign.json'
 FILMS = ROOT / 'game/content/films.json'
-TEMPO = ROOT / 'assets/audio/soundtrack/tempo.json'
+TEMPO = ROOT / 'game/assets/audio/sources/soundtrack/tempo.json'
 SOURCE = ROOT / 'game/assets/audio/music'
 RES = 'res://assets/audio/music/'
 

@@ -1,6 +1,6 @@
 {
   "base": "nora_warm.webp",
-  "source": "assets/characters/campaign/masters/nora_warm.png",
+  "source": "art/characters/campaign/masters/nora_warm.png",
   "source_sha256": "671a5d610ca5389e957da5846e6f86da689bd2b94c1a75614ca334cf1dc642c8",
   "size": [
     720,
@@ -35,70 +35,11 @@
         304,
         171
       ]
-    },
-    "mouth_parted": {
-      "atlas_region": [
-        0,
-        100,
-        89,
-        70
-      ],
-      "source_origin": [
-        336,
-        231
-      ]
-    },
-    "mouth_open": {
-      "atlas_region": [
-        0,
-        172,
-        89,
-        70
-      ],
-      "source_origin": [
-        336,
-        231
-      ]
-    },
-    "mouth_round": {
-      "atlas_region": [
-        0,
-        244,
-        89,
-        70
-      ],
-      "source_origin": [
-        336,
-        231
-      ]
-    },
-    "mouth_wide": {
-      "atlas_region": [
-        0,
-        316,
-        89,
-        70
-      ],
-      "source_origin": [
-        336,
-        231
-      ]
     }
-  },
-  "cue_frames": {
-    "X": null,
-    "A": null,
-    "B": "mouth_parted",
-    "C": "mouth_wide",
-    "D": "mouth_open",
-    "E": "mouth_round",
-    "F": "mouth_round",
-    "G": "mouth_parted",
-    "H": "mouth_parted"
   },
   "sha256": {
     "nora_warm.webp": "f0804d2020daba5e8b90b7fffcb63f616d6a6d5015577232ef8084546db2f144",
-    "nora_warm-face-atlas.png": "47292670d0170b39bedc956258ceb4fc3b29ae95b78e1fea8162e27cff528073"
+    "nora_warm-face-atlas.png": "eb2e1779bd74a527c8272107db0b4ab5b26996b25e242c682d1d1fda955ee0a0"
   },
   "atlas": "nora_warm-face-atlas.png",
   "eye_centers": [
@@ -110,9 +51,5 @@
       396,
       186
     ]
-  ],
-  "mouth_center": [
-    383,
-    265
   ]
 }

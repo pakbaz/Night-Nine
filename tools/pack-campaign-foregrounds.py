@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 root = Path(__file__).resolve().parents[1]
-source = root / "assets/environments/campaign/foregrounds"
+source = root / "art/environments/campaign/foregrounds"
 output = root / "game/assets/illustrated/campaign/foregrounds"
 output.mkdir(exist_ok=True, parents=True)
 for name, placement in json.loads((source / "layout.json").read_text()).items():
