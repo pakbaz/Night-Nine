@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 import script_v2
@@ -15,6 +16,8 @@ class StoryRuntimeSourceTests(unittest.TestCase):
         cls.content = script_v2.Merge(base, script_v2.load_edits()).run()
         cls.staging = json.loads((script_v2.BASE_DIR / 'illustrated-campaign.json').read_text())
         cls.storybooks = json.loads((script_v2.BASE_DIR / 'storybook.json').read_text())['books']
+        cls.books = script_v2.storybook_lines(
+            json.loads((script_v2.BASE_DIR / 'storybook.json').read_text()), script_v2.load_edits())
 
     def test_whistle_direction_is_a_runtime_cue_in_source(self):
         lines = self.content['lines']
@@ -92,6 +95,58 @@ class StoryRuntimeSourceTests(unittest.TestCase):
             available = (float(following['bar']) - float(current['bar'])) * seconds_per_bar
             self.assertGreaterEqual(available, float(current.get('seconds', 0.0)) + .1,
                                     f"{current['text']} overlaps {following['text']}")
+
+    def written_story(self, folder):
+        script_v2.write_story(self.content, self.books, folder)
+        return script_v2.story_files(self.content)
+
+    def test_story_docs_hold_every_line_and_caption_in_play_order(self):
+        lines = self.content['lines']
+
+        def shown(line_id):
+            return lines[line_id].get('display_text') or lines[line_id]['text']
+
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            files = self.written_story(out)
+            index = (out / 'README.md').read_text()
+            for name in files.values():
+                self.assertIn(f'({name})', index)
+            for scene in self.content['scenes']:
+                text = (out / files[scene['chapter']]).read_text()
+                position = text.index(f"\n## {scene['title']}\n")
+                spoken = scene['context'] + scene['intro']
+                for task in scene['tasks']:
+                    spoken += task.get('optional_playback', {}).get('lines', [])
+                    spoken += task.get('lead', []) + task['lines'] + ([task['finding']] if task.get('finding') else [])
+                spoken += scene['recap'] + scene['outro']
+                for line_id in spoken:
+                    with self.subTest(line=line_id):
+                        found = text.find(shown(line_id), position)
+                        self.assertGreaterEqual(found, 0)
+                        position = found
+                for topic in scene.get('talk', []):
+                    for line_id in topic['lines']:
+                        with self.subTest(line=line_id):
+                            self.assertIn(shown(line_id), text)
+            for name, book in self.books.items():
+                scene = next(scene for scene in self.content['scenes'] if scene['id'] == book['before'])
+                text = (out / files[scene['chapter']]).read_text()
+                for panel in book['panels']:
+                    for caption in panel['lines']:
+                        with self.subTest(book=name, caption=caption):
+                            self.assertIn(caption, text)
+
+    def test_committed_story_docs_match_the_applied_script(self):
+        committed = script_v2.ROOT / 'docs/story'
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            self.written_story(out)
+            self.assertEqual(sorted(path.name for path in out.iterdir()),
+                             sorted(path.name for path in committed.glob('*.md')))
+            for path in out.iterdir():
+                self.assertEqual(path.read_text(), (committed / path.name).read_text(),
+                                 f'Run python3 tools/script_v2.py --apply to refresh docs/story/{path.name}')
 
 
 if __name__ == '__main__':
