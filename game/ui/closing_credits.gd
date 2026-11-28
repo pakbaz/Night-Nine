@@ -3,17 +3,17 @@ extends Control
 signal finished
 
 const ROLES := [
-	["Original story (written 25 years ago):","S3PehR"],
-	["Built using","Godot Game Engine"],
-	["Original Writing, Creative Decisions and Music Composition:","Sepehr Pakbaz"],
-	["Script Writing, Narration and Game Programming:","Claude Opus 5.5\nGemini 4 Neon\nGitHub Copilot Fusion"],
+	["Original Story, Creative Decisions and Music:","Sepehr Pakbaz"],
+	["Built Using:","Godot Game Engine"],
+	["Built Entire Game With AI:","GitHub Copilot"],
+	["Models:","GitHub Copilot Fusion\nClaude Opus 5.5\nGemini 4 Neon"],
 	["Artworks, Characters:","GPT Image 2.6"],
 	["Music Generation:","Google Lyria 3.5"],
 	["Voices:","ElevenLabs 4"],
 	["Code Deployment, Testing and hosting:","GitHub"],
-	["Game hosting","Cloudflare Pages"],
+	["Game hosting:","Cloudflare Pages"],
 ]
-const PAGES := [[0,1,2],[3],[4,5,6],[7,8]]
+const PAGES := [[0,1],[2,3],[4,5,6],[7,8]]
 const PAGE_TITLES := ["","","",""]
 const CARD_START := [0.0,12.9,25.2,41.0]
 const OPENING_ART_START := [0.0,6.7,12.9,18.9,25.2,31.4,37.6,43.8,50.0]

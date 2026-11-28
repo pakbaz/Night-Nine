@@ -505,7 +505,7 @@ func verify_room(scene: Dictionary) -> void:
 func inspect_credits(parent: Node, save_picture: bool) -> void:
 	await press_control(button("Credits",parent))
 	check(game.credits_panel.visible,"Open the original game credits")
-	for credit: String in ["[b]Original story (written 25 years ago):[/b]\nS3PehR","[b]Built using[/b]\nGodot Game Engine","[b]Original Writing, Creative Decisions and Music Composition:[/b]\nSepehr Pakbaz","[b]Script Writing, Narration and Game Programming:[/b]\nClaude Opus 5.5\nGemini 4 Neon\nGitHub Copilot Fusion","[b]Artworks, Characters:[/b]\nGPT Image 2.6","[b]Music Generation:[/b]\nGoogle Lyria 3.5","[b]Voices:[/b]\nElevenLabs 4","[b]Code Deployment, Testing and hosting:[/b]\nGitHub","[b]Game hosting[/b]\nCloudflare Pages"]:
+	for credit: String in ["[b]Original Story, Creative Decisions and Music:[/b]\nSepehr Pakbaz","[b]Built Using:[/b]\nGodot Game Engine","[b]Built Entire Game With AI:[/b]\nGitHub Copilot","[b]Models:[/b]\nGitHub Copilot Fusion\nClaude Opus 5.5\nGemini 4 Neon","[b]Artworks, Characters:[/b]\nGPT Image 2.6","[b]Music Generation:[/b]\nGoogle Lyria 3.5","[b]Voices:[/b]\nElevenLabs 4","[b]Code Deployment, Testing and hosting:[/b]\nGitHub","[b]Game hosting:[/b]\nCloudflare Pages"]:
 		check(game.credits_body.text.contains(credit),"Show the approved credit for " + credit)
 	if save_picture:
 		await get_tree().create_timer(.83).timeout

@@ -6,6 +6,7 @@ var checks := 0
 var errors: Array[String] = []
 var recordings := {}
 var report_dir := OS.get_environment("NIGHT_NINE_QA_DIR")
+const APPROVED_CREDITS := "[b]Original Story, Creative Decisions and Music:[/b]\nSepehr Pakbaz\n\n[b]Built Using:[/b]\nGodot Game Engine\n\n[b]Built Entire Game With AI:[/b]\nGitHub Copilot\n\n[b]Models:[/b]\nGitHub Copilot Fusion\nClaude Opus 5.5\nGemini 4 Neon\n\n[b]Artworks, Characters:[/b]\nGPT Image 2.6\n\n[b]Music Generation:[/b]\nGoogle Lyria 3.5\n\n[b]Voices:[/b]\nElevenLabs 4\n\n[b]Code Deployment, Testing and hosting:[/b]\nGitHub\n\n[b]Game hosting:[/b]\nCloudflare Pages"
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -37,10 +38,10 @@ func verify_credit_pages() -> void:
 			RenderingServer.force_draw(false)
 			check(root.get_texture().get_image().save_png(report_dir.path_join("credits-%02d.png" % pages.size())) == OK, "Capture credit page")
 	for group: Array in [
-		["S3PehR", "Godot Game Engine", "Sepehr Pakbaz"],
-		["Script Writing, Narration and Game Programming:", "Claude Opus 5.5\nGemini 4 Neon\nGitHub Copilot Fusion"],
+		["Original Story, Creative Decisions and Music:", "Sepehr Pakbaz", "Built Using:", "Godot Game Engine"],
+		["Built Entire Game With AI:", "GitHub Copilot", "Models:", "GitHub Copilot Fusion\nClaude Opus 5.5\nGemini 4 Neon"],
 		["GPT Image 2.6", "Google Lyria 3.5", "ElevenLabs 4"],
-		["GitHub", "Cloudflare Pages"],
+		["GitHub", "Game hosting:", "Cloudflare Pages"],
 	]:
 		check(pages.any(func(page: Array): return group.all(func(name: String): return name in page)), "Show these credits together: " + ", ".join(group))
 	reel.start(false, false)
@@ -109,7 +110,8 @@ func run() -> void:
 	game._open_credits()
 	await frames(2)
 	check(not game.credit_reel.landscape.texture.resource_path.contains("/rewards/"), "Keep completion artwork out of pre-game credits")
-	check(game.credits_body.text.contains("S3PehR") and player() == title_deck and not title_deck.stream_paused, "Keep the title playing under the soundtrack credit")
+	check(game.credits_body.text == APPROVED_CREDITS, "Show exactly the approved credits")
+	check(game.credits_body.text.contains("Sepehr Pakbaz") and player() == title_deck and not title_deck.stream_paused, "Keep the title playing under the soundtrack credit")
 	check(game.credits_body.text.contains("[b]Music Generation:[/b]\nGoogle Lyria 3.5\n\n"), "Credit the music generation model along with the composer")
 	await verify_credit_pages()
 	game._close_credits()

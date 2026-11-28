@@ -8,17 +8,17 @@ We license the original Night Nine game code (scripts, scenes, shaders and tools
 
 | Credit | Name |
 | --- | --- |
-| Original story (written 25 years ago): | S3PehR |
-| Built using | Godot Game Engine |
-| Original Writing, Creative Decisions and Music Composition: | Sepehr Pakbaz |
-| Script Writing, Narration and Game Programming: | Claude Opus 5.5, Gemini 4 Neon, GitHub Copilot Fusion |
+| Original Story, Creative Decisions and Music: | Sepehr Pakbaz |
+| Built Using: | Godot Game Engine |
+| Built Entire Game With AI: | GitHub Copilot |
+| Models: | GitHub Copilot Fusion, Claude Opus 5.5, Gemini 4 Neon |
 | Artworks, Characters: | GPT Image 2.6 |
 | Music Generation: | Google Lyria 3.5 |
 | Voices: | ElevenLabs 4 |
 | Code Deployment, Testing and hosting: | GitHub |
-| Game hosting | Cloudflare Pages |
+| Game hosting: | Cloudflare Pages |
 
-The credit sequence has four pages: story/engine/composition (S3PehR, Godot Game Engine, Sepehr Pakbaz), script/narration/programming (Claude Opus 5.5, Gemini 4 Neon, GitHub Copilot Fusion), media generation (GPT Image 2.6, Google Lyria 3.5, ElevenLabs 4), and hosting (GitHub, Cloudflare Pages).
+The credit sequence has four pages: story and engine (Sepehr Pakbaz, Godot Game Engine), AI and models (GitHub Copilot; GitHub Copilot Fusion, Claude Opus 5.5, Gemini 4 Neon), media generation (GPT Image 2.6, Google Lyria 3.5, ElevenLabs 4), and hosting (GitHub, Cloudflare Pages).
 
 The November 20 artwork additions include ten scene-specific character portraits with matching facial animation and three happy-ending paintings reserved for the completion film. The film uses the existing **Epilogue (BGM)** recording exclusively; no new music was generated. Portrait source records are in `assets/characters/campaign/variations.json`, and original ending paintings are in `assets/cinematics/campaign/masters/reward-*.png`.
 
