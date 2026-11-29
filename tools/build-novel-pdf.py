@@ -1023,7 +1023,7 @@ def build_front_matter(
   <p>Story, text, and illustrations are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0): you may read, copy, share, and adapt freely under the same license, but commercial use or selling copies is not permitted without written permission. Original Night Nine game code is licensed under GNU AGPL-3.0-only.</p>
   <p>Original Story, Creative Decisions, and Music: Sepehr Pakbaz.<br/>
   Paintings and Concept Art: GPT Image 2.6, adapted from the Night Nine illustrated production library.</p>
-  <p>Edition 0.9.5 &middot; November 2026 &middot; Set in Iowan Old Style and Baskerville.</p>
+  <p>Edition 0.9.6 &middot; November 2026 &middot; Set in Iowan Old Style and Baskerville.</p>
 </div>
 
 <!-- EPIGRAPH -->
