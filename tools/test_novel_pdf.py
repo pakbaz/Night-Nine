@@ -83,6 +83,20 @@ class NovelBookTests(unittest.TestCase):
         self.assertEqual(toc_nums, sorted(toc_nums), f"TOC page numbers must ascend: {toc_nums}")
         self.assertGreater(toc_nums[-1], 100, f"TOC page numbers look wrong: {toc_nums}")
         self.assertEqual(len(set(toc_nums)), len(toc_nums), f"Duplicate TOC page numbers: {toc_nums}")
+        # Regression: WeasyPrint ::first-letter float breaks chapter opening letters and detaches them.
+        builder_src = (ROOT / "tools/build-novel-pdf.py").read_text(encoding="utf-8")
+        self.assertNotIn("::first-letter", builder_src, "Do not use WeasyPrint float ::first-letter drop caps")
+        for pg_num in toc_nums[:15]:
+            lines = [l.strip() for l in (reader.pages[pg_num - 1].extract_text() or "").splitlines() if l.strip()]
+            self.assertGreater(len(lines[0]), 1, f"Detached single-letter drop cap on page {pg_num}: {lines[:4]!r}")
+        # Verify intact opening words on chapter opener pages (normalizing justified spaces)
+        # and no Baskerville broken-small-caps mixed-case glitch like "MoM".
+        norm = lambda pg: re.sub(r"\s+", " ", reader.pages[pg - 1].extract_text() or "")
+        self.assertNotIn("font-variant: small-caps", builder_src, "Avoid broken system-font smcp glyphs")
+        self.assertIn("bellwether is a fishing town", norm(toc_nums[0]).lower())
+        self.assertIn("mom called me from the boat", norm(toc_nums[1]).lower())
+        self.assertIn("nobody swam.", norm(toc_nums[2]).lower())
+        self.assertNotIn("MoM", norm(toc_nums[1]))
 
 
 if __name__ == "__main__":

@@ -737,18 +737,23 @@ figure.plate figcaption {
   text-indent: 0;
 }
 
-.prose p.dropcap {
+.prose p.opening {
   text-indent: 0;
 }
 
-.prose p.dropcap::first-letter {
-  font-family: "Baskerville", "Iowan Old Style", serif;
-  float: left;
-  font-size: 3.15em;
-  line-height: 0.84;
-  padding: 2.5pt 5pt 0 0;
-  color: #163149;
-  font-weight: normal;
+.prose span.lead-cap {
+  font-family: "Iowan Old Style", "Palatino", Georgia, serif;
+  font-size: 10.8pt;
+  letter-spacing: 0.04em;
+  color: #16293b;
+}
+
+.prose span.lead-in {
+  font-family: "Iowan Old Style", "Palatino", Georgia, serif;
+  text-transform: uppercase;
+  font-size: 8.3pt;
+  letter-spacing: 0.08em;
+  color: #16293b;
 }
 
 .scene-break {
@@ -1075,6 +1080,32 @@ def build_front_matter(
 """
 
 
+def style_chapter_opening(rendered_html: str) -> str:
+    """Wrap the first 3 to 4 words of a chapter opener in clean optical small caps."""
+    # Only span leading plain text before any inline tag so HTML stays strictly balanced.
+    m = re.match(r"^([^<]+)(.*)$", rendered_html, flags=re.S)
+    if not m:
+        return rendered_html
+    head, tail = m.group(1), m.group(2)
+    words = head.split(" ")
+    if len(words) < 2:
+        return rendered_html
+    take = 3 if len(" ".join(words[:3])) >= 14 else min(4, len(words))
+    lead = " ".join(words[:take])
+    rest = " ".join(words[take:])
+    sep = " " if rest else ""
+    # Style each capitalized word with a full-height initial and optical small-cap remainder.
+    styled_words = []
+    for word in lead.split(" "):
+        if word and word[0].isupper() and len(word) > 1:
+            styled_words.append(f'<span class="lead-cap">{word[0]}</span><span class="lead-in">{word[1:]}</span>')
+        elif word and word[0].isupper():
+            styled_words.append(f'<span class="lead-cap">{word}</span>')
+        else:
+            styled_words.append(f'<span class="lead-in">{word}</span>')
+    return " ".join(styled_words) + sep + rest + tail
+
+
 def build_chapter_html(ch: dict[str, Any], index: int, cache_dir: Path) -> str:
     meta = ch["meta"]
     running = smart_typography(meta.get("running_title") or meta["title"])
@@ -1123,9 +1154,8 @@ def build_chapter_html(ch: dict[str, Any], index: int, cache_dir: Path) -> str:
         elif kind == "para":
             rendered = render_inline(el["text"])
             if first_para_of_chapter:
-                # Avoid drop cap on opening quotes so the big letter is always a clean letter.
-                cls = "no-indent" if rendered.startswith(("\u201c", "\u2018", "<em>\u201c")) else "dropcap"
-                parts.append(f'<p class="{cls}">{rendered}</p>')
+                styled = style_chapter_opening(rendered)
+                parts.append(f'<p class="opening">{styled}</p>')
                 first_para_of_chapter = False
                 suppress_next_indent = False
             elif suppress_next_indent:
