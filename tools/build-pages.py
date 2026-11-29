@@ -16,7 +16,7 @@ import zipfile
 
 SOURCE_PATHS = ("game", ":(exclude)game/assets/audio/sources", "art/night-nine.jpg", "site", "tools/build-pages.py",
                 "tools/split-site.py", "tools/check-site.py",
-                "README.md", "PUBLISHING.md", "LICENSE", "MEDIA.md")
+                "README.md", "PUBLISHING.md", "LICENSE", "LICENSE-MEDIA", "MEDIA.md")
 
 
 def run(*args, **kwargs):
@@ -51,8 +51,8 @@ def prepare_offline_cache(site):
         raise ValueError("Unexpected Godot service worker cacheable-file list.")
     shell_push = (
         "CACHED_FILES.push('./', 'index.html', 'cover.jpg', 'LICENSE.txt', "
-        "'MEDIA.txt', 'THIRD-PARTY.txt', 'chunks.json', 'night-nine-loader.js', "
-        "'loading-screen-music.mp3');")
+        "'LICENSE-MEDIA.txt', 'MEDIA.txt', 'THIRD-PARTY.txt', 'chunks.json', "
+        "'night-nine-loader.js', 'loading-screen-music.mp3');")
     if "CACHED_FILES.push(" in text:
         text, push_count = re.subn(r"CACHED_FILES\.push\([^\n]+\);", shell_push, text)
         if push_count != 1:
@@ -232,6 +232,7 @@ def build(repo, output, godot, template, source_url, archive_path, source_archiv
             shutil.copyfile(snapshot / "site" / name, site / name)
         shutil.copyfile(snapshot / "art/night-nine.jpg", site / "cover.jpg")
         shutil.copyfile(snapshot / "LICENSE", site / "LICENSE.txt")
+        shutil.copyfile(snapshot / "LICENSE-MEDIA", site / "LICENSE-MEDIA.txt")
         shutil.copyfile(snapshot / "MEDIA.md", site / "MEDIA.txt")
         shutil.copyfile(game / "LICENSES.txt", site / "THIRD-PARTY.txt")
         (site / ".nojekyll").touch()

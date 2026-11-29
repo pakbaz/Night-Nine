@@ -12,7 +12,7 @@ import zipfile
 
 
 SOURCE_PATHS = ("game", "art", "site", "tools/build-pages.py",
-                "README.md", "PUBLISHING.md", "LICENSE", "MEDIA.md")
+                "README.md", "PUBLISHING.md", "LICENSE", "LICENSE-MEDIA", "MEDIA.md")
 
 
 def run(*args, **kwargs):
@@ -28,7 +28,7 @@ def prepare_offline_cache(site):
         raise ValueError("Unexpected Godot service worker; cannot configure the offline cache.")
     text = text.replace("const FULL_CACHE = ",
                         "CACHED_FILES.push('./', 'index.html', 'cover.jpg', 'LICENSE.txt', "
-                        "'MEDIA.txt', 'THIRD-PARTY.txt');\nconst FULL_CACHE = ", 1)
+                        "'LICENSE-MEDIA.txt', 'MEDIA.txt', 'THIRD-PARTY.txt');\nconst FULL_CACHE = ", 1)
     text = text.replace("cache.put(event.request, response.clone());",
                         "event.waitUntil(cache.put(event.request, response.clone()));")
     worker.write_text(text)
@@ -90,6 +90,7 @@ def build(repo, output, godot, template, source_url, archive_path):
         (site / "index.html").write_text(page.replace("@@EDITABLE_SOURCE@@", html.escape(source_url, quote=True)))
         shutil.copyfile(snapshot / "art/night-nine.jpg", site / "cover.jpg")
         shutil.copyfile(snapshot / "LICENSE", site / "LICENSE.txt")
+        shutil.copyfile(snapshot / "LICENSE-MEDIA", site / "LICENSE-MEDIA.txt")
         shutil.copyfile(snapshot / "MEDIA.md", site / "MEDIA.txt")
         shutil.copyfile(game / "LICENSES.txt", site / "THIRD-PARTY.txt")
         (site / ".nojekyll").touch()

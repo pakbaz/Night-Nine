@@ -71,10 +71,12 @@ def validate_checkout(repo, tag, bin, out):
         assert git(clone, "cat-file", "-t", tag) == "tag"
         assert git(clone, "status", "--porcelain") == ""
         assert (clone / "LICENSE").read_bytes() == (BASE / "LICENSE").read_bytes()
+        assert (clone / "LICENSE-MEDIA").read_bytes() == (BASE / "LICENSE-MEDIA").read_bytes()
         if git(repo, "rev-parse", "HEAD") == git(clone, "rev-parse", "HEAD"):
             assert (clone / "MEDIA.md").read_bytes() == (BASE / "MEDIA.md").read_bytes()
         else:
-            assert "AGPL-3.0-only" in (clone / "MEDIA.md").read_text() and "CC-BY-NC-SA-4.0" in (clone / "MEDIA.md").read_text()
+            media_text = (clone / "MEDIA.md").read_text()
+            assert "AGPL-3.0-only" in media_text and "CC-BY-NC-SA-4.0" in media_text
         assert (clone / "MEDIA.md").is_file() and (
             clone / "art/night-nine.jpg"
         ).stat().st_size > 0

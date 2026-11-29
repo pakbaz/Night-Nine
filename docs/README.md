@@ -21,7 +21,7 @@ Start here. Files marked *generated* are written by `python3 tools/script_v2.py 
 
 - [README](../README.md): what the game is, how to play it, and how to build and test it.
 - [Publishing](../PUBLISHING.md): building the web edition and deploying it to Cloudflare Pages.
-- [Media terms](../MEDIA.md) and [license](../LICENSE).
+- [Media terms](../MEDIA.md), [code license (AGPL-3.0-only)](../LICENSE) and [media license (CC BY-NC-SA 4.0)](../LICENSE-MEDIA).
 - [Chapter goals](../MILESTONES.md).
 - [Toolchain checksums](toolchain-provenance.json): the Godot 4.7.2 downloads.
 

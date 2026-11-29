@@ -99,6 +99,9 @@ class NovelBookTests(unittest.TestCase):
         self.assertNotIn("MoM", norm(toc_nums[1]))
         self.assertNotIn("*", full_text, "No raw markdown asterisks may leak into the rendered PDF")
         self.assertNotIn("vertical slit", full_text.lower(), "Wick is not a slit-eyed monster")
+        self.assertIn("cc by-nc-sa 4.0", lower_text)
+        self.assertIn("agpl-3.0-only", lower_text)
+        self.assertNotIn("gpl-3.0-only", lower_text.replace("agpl-3.0-only", ""))
 
 
 if __name__ == "__main__":

@@ -181,7 +181,7 @@ def public_control_files(files, stage, all_scenes):
         ("game/qa/checkpoint.gd.uid", "checkpoint.gd.uid"),
     ]:
         files[dest] = SUPPORT / src
-    for name in ["LICENSE", "MEDIA.md"]:
+    for name in ["LICENSE", "LICENSE-MEDIA", "MEDIA.md"]:
         files[name] = BASE / name
     files["tools/create-github-milestones.py"] = SUPPORT / "create-github-milestones.py"
     files["art/night-nine.jpg"] = BASE / "art/night-nine.jpg"
