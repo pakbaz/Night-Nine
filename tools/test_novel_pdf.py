@@ -97,6 +97,8 @@ class NovelBookTests(unittest.TestCase):
         self.assertIn("mom called me from the boat", norm(toc_nums[1]).lower())
         self.assertIn("nobody swam.", norm(toc_nums[2]).lower())
         self.assertNotIn("MoM", norm(toc_nums[1]))
+        self.assertNotIn("*", full_text, "No raw markdown asterisks may leak into the rendered PDF")
+        self.assertNotIn("vertical slit", full_text.lower(), "Wick is not a slit-eyed monster")
 
 
 if __name__ == "__main__":

@@ -88,12 +88,12 @@ def smart_typography(text: str) -> str:
 
 
 def render_inline(text: str) -> str:
-    """Render *italic* spans and escape HTML safely."""
+    """Render *italic* and **bold** spans cleanly and escape HTML safely."""
     escaped = html.escape(text, quote=False)
-    # Replace *italic* (non-greedy, not spanning empty or whitespace edges).
+    escaped = re.sub(r"\*\*([^*\n]+?)\*\*", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"\*([^*\n]+?)\*", r"<em>\1</em>", escaped)
-    if "**" in escaped:
-        raise ValueError(f"Unexpected bold markdown in fiction prose: {text[:120]!r}")
+    if "*" in escaped:
+        raise ValueError(f"Unmatched asterisk in fiction prose: {text[:120]!r}")
     return smart_typography(escaped)
 
 

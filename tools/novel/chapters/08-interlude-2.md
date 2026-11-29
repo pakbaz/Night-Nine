@@ -120,9 +120,9 @@ Row Zero had no matching pods beside it. A single massive berth sat recessed beh
 
 "And you, under the frost," I whispered into the cold mist. "You can hear me, can't you?"
 
-![Nora stands at the frosted rail of Row Zero as one enormous eye opens beneath the ice.](art/cinematics/campaign/stills/i2_nora-row-zero.png)
+![Nora rests her hand against the enormous frosted pod of Row Zero as Wick opens one vast, gentle pale-blue eye beneath the rime.](art/cinematics/campaign/stills/i2_nora-row-zero.png)
 
-Inside the cracked ice, something shifted. Slowly, without a sound, one enormous amber-and-teal eye opened behind the frost. Its dark vertical slit narrowed, focusing directly on my face, holding me in a gaze older than every harbor on Earth. For two heartbeats I felt completely seen, not as a specimen or a row number, but as a neighbor standing at a window. Then the heavy lid lowered, and the eye closed again.
+Inside the frosted glass, something shifted. Slowly, without a sound, the bowed, layered charcoal-and-silver shape of an ancient being stirred beneath the crystalline rime, and one enormous, gentle pale-blue eye opened behind the frost. It was bigger than my outstretched palm, calm and luminous, focusing directly on my face without fear or threat. For two heartbeats I felt completely seen, not as a specimen or a row number, but as a neighbor standing at a window. Then the quiet eye closed again.
 
 Far down the corridor, the brass bulkhead hissed open.
 
