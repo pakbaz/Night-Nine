@@ -4,6 +4,7 @@ Start here. Files marked *generated* are written by `python3 tools/script_v2.py 
 
 ## The story
 
+- [Night Nine (Illustrated Novel PDF)](Night-Nine.pdf): the full illustrated fiction edition (194 pages, 61 plates, concept art gallery), built with `tools/build-novel-pdf.py` from `tools/novel/chapters/`.
 - [The full story](story/README.md) (*generated*, spoilers): every storybook caption, every line and every optional conversation, one file per chapter.
 - [Campaign walkthrough](campaign-walkthrough.md) (*generated*, spoilers): the answer to every lead.
 
