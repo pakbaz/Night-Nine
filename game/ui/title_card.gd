@@ -6,10 +6,13 @@ signal finished
 const FADE_IN := .8
 const FADE_OUT := .55
 const REVEAL := 1.3
+const MUSIC_STALL_TIMEOUT := .5
 var pages: Array = []
 var page := 0
 var page_end := 0.0
 var music_end := -1.0
+var last_music_pos := -1.0
+var music_stall := 0.0
 var clock := 0.0
 var page_clock := 0.0
 var paused := false
@@ -137,6 +140,8 @@ func _next_page() -> void:
 	text_box.modulate.a = 0.0
 	page_end = _bar_aligned(float(data.seconds))
 	var at: float = score.position() if score != null else -1.0
+	last_music_pos = at
+	music_stall = 0.0
 	music_end = at + page_end if at >= 0.0 and score.active_bar_length() > 0.0 else -1.0
 
 func _bar_aligned(seconds: float) -> float:
@@ -195,11 +200,17 @@ func _process(delta: float) -> void:
 	# was still loading when the card appeared, take up its bar grid now.
 	var at: float = score.position() if score != null else -1.0
 	var bar: float = score.active_bar_length() if score != null else 0.0
-	if music_end < 0.0 and at >= 0.0 and bar > 0.0:
+	if at >= 0.0:
+		if last_music_pos < 0.0 or absf(at - last_music_pos) > 0.001:
+			last_music_pos = at
+			music_stall = 0.0
+		else:
+			music_stall += delta
+	if music_end < 0.0 and at >= 0.0 and bar > 0.0 and music_stall < MUSIC_STALL_TIMEOUT:
 		var beat: float = float(score.current_track.get("beat", 0.0))
 		var target := at + maxf(left, FADE_OUT + .25)
 		music_end = beat + ceilf((target - beat) / bar) * bar
-	if music_end >= 0.0 and at >= 0.0 and music_end - at < bar + float(pages[page].seconds) + 1.0:
+	if music_end >= 0.0 and at >= 0.0 and music_stall < MUSIC_STALL_TIMEOUT and music_end - at < bar + float(pages[page].seconds) + 1.0:
 		left = music_end - at
 	if left > FADE_OUT:
 		text_box.modulate.a = minf(1.0, page_clock / FADE_IN)

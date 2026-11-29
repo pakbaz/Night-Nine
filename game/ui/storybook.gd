@@ -16,6 +16,9 @@ const NARRATION_GAP := .1
 ## While the music drives the book, a frame without a music position advances the clock by
 ## at most this much, so a stalled frame cannot leap ahead of the music and then fall back.
 const MAX_CLOCK_STEP := .1
+## If the browser audio clock stays frozen for this long, switch to the wall clock so a
+## suspended WebAudio stream can never trap a cutscene before the next chapter starts.
+const MUSIC_STALL_TIMEOUT := .5
 ## Book-clock time when the narration in progress ends. Voice and music pause together, so this survives pauses.
 var narration_until := -INF
 ## Captions on this page still waiting for the narrator, in the order they appeared.
@@ -30,6 +33,8 @@ var track: Dictionary = {}
 var panels: Array = []
 var index := -1
 var fallback_clock := 0.0
+var last_music_pos := -1.0
+var music_stall := 0.0
 var start_time := 0.0
 var end_time := 0.0
 var closing := -1.0
@@ -191,6 +196,8 @@ func play(story: Dictionary, music: Node) -> void:
 	start_time = _time_of(float(cue.get("bar", 0)))
 	end_time = _time_of(float(book.get("end_bar", 0)))
 	fallback_clock = start_time
+	last_music_pos = -1.0
+	music_stall = 0.0
 	veil.color.a = 1.0
 	show()
 
@@ -236,7 +243,7 @@ func _time_of(bar: float) -> float:
 	return score.bar_time(track, bar)
 
 func now() -> float:
-	if music_driven and score.current_file == str(book.get("music", {}).get("file", "")):
+	if music_driven and music_stall < MUSIC_STALL_TIMEOUT and score.current_file == str(book.get("music", {}).get("file", "")):
 		var at: float = score.position()
 		if at >= 0.0:
 			fallback_clock = at
@@ -253,6 +260,8 @@ func next() -> void:
 	var target := _time_of(float(panels[index + 1].bar))
 	_turn_page()
 	fallback_clock = target
+	last_music_pos = target
+	music_stall = 0.0
 	if music_driven:
 		score.seek(target)
 
@@ -285,7 +294,23 @@ func _gui_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not visible or paused:
 		return
-	fallback_clock += minf(delta, MAX_CLOCK_STEP) if music_driven else delta
+	var stalled_before := music_stall >= MUSIC_STALL_TIMEOUT
+	if music_driven and score.current_file == str(book.get("music", {}).get("file", "")):
+		var at: float = score.position()
+		if at >= 0.0:
+			if last_music_pos < 0.0:
+				last_music_pos = at
+				music_stall = 0.0
+			elif absf(at - last_music_pos) > 0.001:
+				last_music_pos = at
+				# Only resume music sync after a stall if audio has caught up to the wall clock.
+				if not stalled_before or at >= fallback_clock:
+					music_stall = 0.0
+			else:
+				music_stall += delta
+		elif stalled_before:
+			music_stall += delta
+	fallback_clock += delta if (not music_driven or holding or music_stall >= MUSIC_STALL_TIMEOUT) else minf(delta, MAX_CLOCK_STEP)
 	if closing >= 0.0:
 		closing += delta
 		veil.color.a = clampf(closing / CLOSE, 0.0, 1.0)

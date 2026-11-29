@@ -84,6 +84,8 @@ var cut_skip: Button
 var next_button: Button
 var hotspots: Array[Button] = []
 var voice: AudioStreamPlayer
+var last_voice_pos := -1.0
+var voice_stall := 0.0
 var ambience: AudioStreamPlayer
 ## The previous location's ambience, fading out under the new one.
 var ambience_out: AudioStreamPlayer
@@ -2335,6 +2337,8 @@ func _next_line() -> void:
 		effect.stop()
 		reaction_active=false
 	voice.stop()
+	last_voice_pos = -1.0
+	voice_stall = 0.0
 	stage.end_dialogue()
 	if not active_line.is_empty():
 		campaign.mark_seen([active_line])
@@ -2671,7 +2675,20 @@ func _process(delta: float) -> void:
 	person_target.visible = object_list.visible
 	if dialogue_panel.visible and not menu.visible and not journal.visible and auto_dialogue:
 		line_remaining-=delta
-		if line_remaining<=0 and not voice.playing and not effect.playing:
+		if voice.playing:
+			var vpos: float = voice.get_playback_position()
+			if last_voice_pos < 0.0 or absf(vpos - last_voice_pos) > 0.001:
+				last_voice_pos = vpos
+				voice_stall = 0.0
+			else:
+				voice_stall += delta
+		else:
+			last_voice_pos = -1.0
+			voice_stall = 0.0
+		var voice_stuck: bool = voice.playing and voice_stall >= 1.0
+		if line_remaining<=0 and (not voice.playing or voice_stuck) and not effect.playing:
+			if voice_stuck:
+				voice.stop()
 			_next_line()
 
 func _can_explore() -> bool:

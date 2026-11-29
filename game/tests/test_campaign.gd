@@ -412,6 +412,76 @@ func _check_storybook_narrates_every_caption() -> void:
 	book.queue_free()
 	score.queue_free()
 
+## A suspended or stalled browser audio clock (returning 0.0 or a frozen timestamp)
+## must never trap a storybook cutscene or chapter title card from starting the next chapter.
+func _check_stalled_audio_never_blocks_cutscene() -> void:
+	var fake := GDScript.new()
+	fake.source_code = "extends Node\nvar current_file := \"\"\nvar current_track := {\"bpm\": 75.0, \"beat\": 0.0}\nvar at := 0.0\n" \
+		+ "func play_story(file: String, _bar: float, _keep: bool) -> bool:\n\tcurrent_file = file\n\treturn true\n" \
+		+ "func track_for_file(file: String) -> Dictionary:\n\treturn {\"file\": file, \"bpm\": 75.0, \"beat\": 0.0}\n" \
+		+ "func bar_length(_track: Dictionary) -> float:\n\treturn 3.2\n" \
+		+ "func bar_time(_track: Dictionary, bar: float) -> float:\n\treturn bar * 3.2\n" \
+		+ "func active_bar_length() -> float:\n\treturn 3.2\n" \
+		+ "func position() -> float:\n\treturn at\n" \
+		+ "func fade_out(_seconds: float) -> void:\n\tcurrent_file = \"\"\n" \
+		+ "func seek(seconds: float) -> void:\n\tat = seconds\n"
+	fake.reload()
+	var score: Node = fake.new()
+	root.add_child(score)
+	var STORYBOOK := load("res://ui/storybook.gd")
+	var book = STORYBOOK.new()
+	root.add_child(book)
+	book.set_process(false)
+	var closed := [false]
+	var narrated: Array[String] = []
+	book.narrate.connect(func(line: Dictionary): narrated.append(str(line.text)))
+	book.finished.connect(func(): closed[0] = true)
+	# Case 1: browser audio clock stays frozen at 0.0 from the very start of the cutscene.
+	score.at = 0.0
+	book.play({"title": "Into the water", "music": {"file": "res://ch2.mp3", "bar": 0}, "end_bar": 3,
+		"panels": [
+			{"bar": 0, "image": "res://icon.png", "lines": [{"bar": .25, "text": "Nobody swam.", "seconds": 1.0}]},
+			{"bar": 1.5, "image": "res://icon.png", "lines": [{"bar": 1.75, "text": "Only footprints.", "seconds": 1.0}]}]}, score)
+	for i: int in 320:
+		if closed[0]:
+			break
+		book._process(.05)
+	check(closed[0], "Storybook finishes even when the browser music clock stays frozen at 0.0")
+	check(narrated == ["Nobody swam.", "Only footprints."], "Stalled storybook still advances every panel and caption")
+	# Case 2: music advances for 2 seconds, then stalls mid-cutscene.
+	closed[0] = false
+	narrated.clear()
+	score.at = 0.0
+	book.play({"title": "Into the water", "music": {"file": "res://ch2.mp3", "bar": 0}, "end_bar": 3,
+		"panels": [
+			{"bar": 0, "image": "res://icon.png", "lines": [{"bar": .25, "text": "First.", "seconds": 1.0}]},
+			{"bar": 1.5, "image": "res://icon.png", "lines": [{"bar": 1.75, "text": "Second.", "seconds": 1.0}]}]}, score)
+	for i: int in 320:
+		if closed[0]:
+			break
+		if i < 40:
+			score.at += .05
+		book._process(.05)
+	check(closed[0] and narrated == ["First.", "Second."], "Storybook finishes cleanly when browser music stalls mid-cutscene")
+	book.queue_free()
+	# Case 3: Title card when browser music clock stays frozen at 0.0.
+	var CARD := load("res://ui/title_card.gd")
+	var card = CARD.new()
+	root.add_child(card)
+	card.set_process(false)
+	var card_done := [false]
+	card.finished.connect(func(): card_done[0] = true)
+	score.at = 0.0
+	card.play({"chapter": {"kicker": "Chapter 2", "title": "The Aquarium Is Closed", "when": "Just after midnight", "goal": "Find Nora."}},
+		"Aquarium north wing", score)
+	for i: int in 300:
+		if card_done[0]:
+			break
+		card._process(.05)
+	check(card_done[0], "Chapter title card finishes even when the browser music clock stays frozen")
+	card.queue_free()
+	score.queue_free()
+
 func _initialize() -> void:
 	var state := NightCampaign.new()
 	check(state.content.scenes.size()==34,"Every authored location is present")
@@ -437,6 +507,7 @@ func _initialize() -> void:
 	_check_storybook_caption_cleanup()
 	_check_storybook_clock_hitch()
 	_check_storybook_narrates_every_caption()
+	_check_stalled_audio_never_blocks_cutscene()
 	check(not state.switch_actor("saren"),"Cannot switch to an unavailable actor")
 	var ids: Dictionary={}
 	for scene: Dictionary in state.content.scenes:
