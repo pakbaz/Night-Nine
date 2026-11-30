@@ -831,10 +831,34 @@ func run() -> void:
 	check(game.campaign.available_talk("shaw").is_empty(), "Steve has not met Shaw yet")
 	game.campaign.mark_seen(["c7_gate.truck.02"])
 	check(not game.campaign.available_talk("shaw").is_empty(), "Steve can chat with Shaw once she has introduced herself")
-	# The Choir stops the scan; June brings Helen, Frank and Nora down from row nine.
+	# The hearing holds the scan; the verdict releases Steve and admits his family.
 	await enter("c9_choir")
+	check(not game.stage.walking_view(), "Steve cannot walk out of the scan chair before the verdict")
+	check("c9_choir-stop" in game.stage.shown_still(), "The held scan stays visible while Steve considers the hearing")
+	var held_position: Vector2 = game.stage.floor_stage.bodies.steve.body.position
+	game._inspect("c9_choir.truth")
+	await frames(3)
+	check(game.dialogue_panel.visible and game.active_line in game.campaign.task_index["c9_choir.truth"].lead,
+		"The hearing opens directly from the chair without a walking approach")
+	check(game.stage.floor_stage.bodies.steve.body.position == held_position and not game.stage.is_walking(),
+		"Steve presents his evidence without leaving the chair")
+	while game.dialogue_panel.visible:
+		game._next_line()
+		await frames(1)
+	game.root.get_node("InteractionPanel").hide()
+	game.stage.set_focus(-1)
 	check("c9_choir-scan" in await shown_during("c9_choir.in.01"), "Saren's scan shows Steve strapped in the chair")
-	check("c9_choir-stop" in await shown_during("c9_choir.in.07"), "The Choir's stop shows the straps open and June arriving with Steve's family")
+	check("c9_choir-stop" in await shown_during("c9_choir.in.07"), "The Choir's temporary hold keeps Steve restrained and the observation hatch closed")
+	check("c9_choir-stop" in await shown_during("c9_choir.truth.03"), "The old-law judgment still shows the hearing, before the release")
+	for line_id: String in ["c9_choir.truth.lead.10", "c9_choir.truth.lead.11",
+			"c9_choir.truth.07", "c9_choir.truth.08"]:
+		check("c9_choir-stop" in await shown_during(line_id),
+			"Testimony and the binding offer keep restraints and the observation hatch closed: " + line_id)
+	check(not game.stage.talk_figures.has("iris"), "Iris testifies remotely from the Gallery without appearing in the chamber")
+	await solve("c9_choir.truth")
+	check(game.stage.walking_view(), "The final verdict frees Steve to walk to Wick and his father")
+	check("c9_choir-awakening" in await shown_during("c9_choir.truth.01"), "Only the final verdict shows open restraints and the Gallery awakening")
+	check("c9_choir-awakening" in await shown_during("c9_choir.truth.04"), "Steve's release follows the verdict with his family entering through the open hatch")
 	# Cell two, the back door and the bakery van are shown where they happen.
 	await enter("c6_jail", ["c6_jail.mail", "c6_jail.crossword"])
 	check("c6_jail-back-door" in await shown_during("c6_jail.crossword.06"), "Pell holds the back door while June's copy pulls up out front")

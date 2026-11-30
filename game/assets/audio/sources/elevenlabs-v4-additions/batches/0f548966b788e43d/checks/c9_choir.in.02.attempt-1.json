@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.in.02",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "ad9e3beab2a3d1def66efffafd56eacdb42d50eaca65eb6a4d4e165c82a456d7",
+  "expected": "Hold the scan. This memory shows Iris freeing her source at the cost of her borrowed memories. Our law would erase the person who made that choice.",
+  "recognized": "Hold the scan. This memory shows Iris freeing her source at the cost of her borrowed memories. Our law would erase the person who made that choice.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.24,
+  "sample_rate": 48000,
+  "peak": 0.82867431640625,
+  "rms": 0.14938032764483666,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "passed": [
+    "c10_report.report.04",
+    "c10_report.report.05",
+    "c10_report.survey.03",
+    "c10_report.survey.04",
+    "c10_report.survey.05",
+    "c10_report.survey.06",
+    "c7_swap.packet.01",
+    "c7_swap.packet.02",
+    "c7_swap.packet.03",
+    "c7_swap.packet.find",
+    "c7_swap.packet.lead.01",
+    "c7_swap.packet.lead.02",
+    "c7_swap.packet.lead.03",
+    "c7_swap.packet.lead.04",
+    "c7_swap.packet.lead.05",
+    "c8_beach.in.05",
+    "c8_beach.in.06",
+    "c8_beach.refuse.03",
+    "c8_beach.refuse.04",
+    "c8_beach.refuse.find",
+    "c8_rig.in.08",
+    "c8_rig.in.09",
+    "c8_rig.in.10",
+    "c8_rig.in.11",
+    "i1_archive.signals.lead.04",
+    "i1_archive.signals.lead.05"
+  ],
+  "retake_required": {
+    "c10_report.survey.07": "asr_mismatch"
+  }
+}

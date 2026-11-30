@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "passed": [
+    "c10_live.out.11",
+    "c10_live.recap.03",
+    "c10_report.out.07",
+    "c3_archive.power.find",
+    "c8_rig.in.12",
+    "c9_choir.in.02",
+    "c9_choir.truth.07",
+    "c9_choir.truth.08",
+    "c9_choir.truth.lead.10",
+    "c9_choir.truth.lead.11",
+    "c9_choir.wick.05",
+    "c9_choir.wick.06",
+    "i1_archive.reset.lead.06"
+  ],
+  "retake_required": {},
+  "manual_review_passed": ["c9_choir.wick.05"],
+  "manual_review_note": "User listened to and approved Helen attempt 2. Its check preserves the ASR mismatch and exact approval; the other 12 takes passed automated QA."
+}

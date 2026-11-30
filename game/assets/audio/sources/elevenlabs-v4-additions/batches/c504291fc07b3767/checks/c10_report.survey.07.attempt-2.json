@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "c10_report.survey.07",
+  "attempt": 2,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "9a30ec2baf7cef4fe8f4dbcbc4609a3ef832b4ec7a675868a4660be3738658e7",
+  "expected": "You would have destroyed the people and poisoned the home you claimed to offer. I am sending the order and the hidden survey together. The fleet will know both.",
+  "recognized": "You would have destroyed the people and poisoned the home you claim to offer. I am sending the order and the hidden survey together. The fleet will know both.",
+  "local_recognized": "You would have destroyed the people and poisoned the home you claim to offer. I am sending the order and the hidden survey together. The fleet will know both.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 11.04,
+  "sample_rate": 48000,
+  "peak": 0.903350830078125,
+  "rms": 0.1556516231655789,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.034482758620689655,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c10_report.survey.07.json",
+    "sha256": "4a2f1cc5cafd10a1ca6f221e6b6ca4aab62bfdf0c84bb5c62a2f2248ed487dbc",
+    "model": "scribe_v3",
+    "word_edits": 1,
+    "listening_reviewed": false
+  },
+  "status": "retake_required",
+  "failure_reason": "asr_mismatch"
+}

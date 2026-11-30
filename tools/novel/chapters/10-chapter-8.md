@@ -88,6 +88,8 @@ There is no engine.
 
 For a long moment after Dr. Evelyn Shaw spoke those four words, nobody in the locked briefing room under Sentinel Point said anything at all. Two countries had faked a miracle nine years ago, and an alien fleet had crossed the dark to steal it. Then Dr. Lin Wen opened Mom's notebook and read Helen's shorthand aloud, and when she finished, President Ward sealed the notebook inside a locked black diplomatic case and led us down the subterranean corridor to the Meridian laboratory.
 
+The notebook would confirm that both Meridian demonstrations were broadcasts and stagecraft. The private order in Ward's custody proved something different: stopping the replacement President had blocked Saren's covert attack, but the occupation threat had not vanished. Until the Vigil and the fleet saw the order, Earth was still the failed promise he might try to erase.
+
 ![Beneath Sentinel Point, armed Secret Service guards stand aside at the heavy steel blast door as President Ward clears Steve, Dr. Evelyn Shaw, and Dr. Lin Wen into the classified Meridian vault.](art/cinematics/campaign/stills/c8_lab-vault-security.png)
 
 Under the array, three badge doors, a thick steel blast vault, and two armed Secret Service checkpoints guarded the Meridian facility. President Ward had to clear every one of us through the palm scanner herself while armed agents watched from both sides of the gate. Nine years of federal secrecy, biometric locks, and armed guards, all to protect a room whose biggest secret was that nothing inside was real.
@@ -123,6 +125,8 @@ I couldn't help a small laugh despite the knot in my stomach. "How long have you
 She spread Helen's loose shorthand pages under the desk lamp, and together we set the fragments back in order. One scrap marked H logged the American staging: two heavy drum strikes, a deliberate missing beat, and then a blinding lamp flare. The second scrap, marked W, logged the Chinese test; before Wen's team ever built their rig, intelligence had handed them a recording of the American test to study, so they duplicated its cadence right down to the missing beat. Both teams had preceded their staged pulse with the exact same public radio handshake so observers knew when to listen, and both performances had gone out over open radio where any receiver on Earth or above it could record them. The Sentinel Point meeting minutes quoted both tests after the fact.
 
 "They heard the demonstrations nine years ago," Wen said softly, laying her palm flat beside the pages. "They came here three years ago. We called them without knowing anyone was listening."
+
+"Both tests broadcast what was supposed to be the engine's control pattern," Wen continued. "Neither test moved matter. If we want their instruments to pause now, we need a fresh, nonrepeating version sent through the ship's receiver, not a replay of either old performance."
 
 My pulse slowed into cold clarity as I stared at Helen's neat marginal note beside the silent beat. "Heard this before," I whispered. "Mom heard that missing beat in the bay. In Dad's reels."
 

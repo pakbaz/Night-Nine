@@ -2,9 +2,39 @@
 
 Written 2026-11-20 for milestone M1. The source of truth is `tools/script_v2/*.json`. The readable script is `docs/script-v2/script.md`. How the tool works is in `docs/script-v2/README.md`.
 
-**Current release:** The sections below are dated production notes; their counts and open questions describe those builds. The playable revision has 34 scenes and 99 leads. See the [current walkthrough](../campaign-walkthrough.md) for the actual controls and solutions.
+**Current release:** The sections below are dated production notes; their counts and open questions describe those builds. The playable revision has 34 scenes and 100 leads. See the [current walkthrough](../campaign-walkthrough.md) for the actual controls and solutions.
 
 The second continuity pass separates memory indexing from crew binding, dates the clinic and permit alibis, and distinguishes the Archivist’s original spool from the shore copy. Nora distinguishes the thirteen months Steve barely spoke from the five months she was asleep. The pier meeting now passes control from Stephen at the market to Steve. The recorder and receiver return throughout the investigation; the family wakes to recordings the player can audition, and the live broadcast runs on the mixing desk. All 73 settings rows now explain the evidence behind a wrong choice. The revision includes 79 new campaign voice takes, one storybook pickup, and new paintings for the family recorder, broadcast desk and aquarium work order.
+
+## Saren's hidden plan
+
+The November 30 motive revision establishes that the fleet seeks a home and a space-fold engine to extend its range. In Chapter 7, June recovers a sealed contingency in the physician's case while rescuing Ward. A new mandatory evidence beat lets Ward verify Saren's private order: if Meridian fails, the President's replacement is to turn human nuclear weapons against humanity so the fleet can take Earth. The packet has not reached the replacement, crew or fleet. Ward impounds it and detains the replacement, blocking that attack channel.
+
+Steve therefore knows the plan before the beach meeting. Saren admits uncertainty about the engine; Steve refuses to provide the notebook that would confirm the condition in the intercepted order. Chapter 8 distinguishes the blocked covert attack from the approaching fleet's remaining occupation threat, explaining why exposing Meridian alone does not end the crisis.
+
+Chapter 10 connects the hidden Reach 2 survey to Saren's fear of an inquiry if his engine promise fails. The Archivist publishes both the survey and private order, revokes his authority, forbids attack and occupation, and receives the Vigil's acknowledgment. The live demonstration remains deterrence, while the safe destination and public evidence remove Saren's control of the report.
+
+Three GPT Image 2.6 Flare evidence crops accompany the early fleet-purpose explanation, the intercepted dossier, and the final hidden-survey reveal. The early dossier crop hides Reach 2. New dialogue uses the existing cast and ElevenLabs v4 additions pipeline; no nuclear codes, procedures or operational details are depicted.
+
+## The Choir's hearing
+
+Chapter 9 now separates a temporary scan hold from the rescue verdict. Steve's incoming memory of Iris freeing Nora triggers the review rule introduced in Interlude 1. His restraints and the observation hatch stay closed. June speaks over the intercom while his family waits outside. Stephen explains that his binding was already failing before this scan.
+
+The hearing keeps the recording-comparison puzzle and adds a second stage about consent and identity. The Choir already knew copies could change: it erased Gus's new recipe. Iris's voluntary sacrifice exposes the cost of that old law. Only after considering the evidence does the Choir end the scan, require reconciliation to be a choice, suspend Saren aboard Long Patience, and wake the remaining Gallery sleepers. Its ruling cannot command the fleet; the final report still matters.
+
+Steve presents the hearing from the chair without a walking approach. The held painting remains visible while the player considers the board. Movement resumes after the verdict so Wick and Frank's note retain their existing order. Two new GPT Image 2.6 Flare paintings replace the premature-release and awakening stills, with separate masters and provenance. Dialogue uses the existing ElevenLabs v4 cast and additions pipeline.
+
+## Approved integrity corrections
+
+The final review adds Nora's observation-intercom testimony and Iris's Gallery-intercom choice before the verdict. The Choir checks the full register: no sleeper consented to be held as a source, and neither source nor echo may be imprisoned to sustain the other. The ruling therefore applies to every bed. Doors and restraints remain closed until the existing release verdict.
+
+Interlude 1 now establishes that binding a current working record is technically possible but barred by the old law. The hearing offers that binding voluntarily, independently of releasing the originals. The departure broadcast confirms that consenting copies received it through the shore relays. It preserves their remaining records without recovering anything already lost.
+
+Wen explains that both fake tests transmitted the supposed engine control pattern, and the final demonstration supplies a fresh version through the ship's receiver. The Vigil's live-reading acknowledgment buys a hearing; the authenticated report, exposed order and Reach 2 survey still determine departure. Saren slipped ashore during evacuation because suspension was not a detention order. Helen's puzzle identifies phrase boundaries; survey names and archive context support the subsequent interpretation of Wick. The grid finding is limited to utility-meter evidence.
+
+These are exactly the 13 voice texts individually approved in the review packet: 11 additions and two revisions. Existing line identities and reusable recordings are preserved. Further art uses Copilot image generation and requires separate review; the earlier approved game paintings remain unchanged.
+
+The completed voice batch is `0f548966b788e43d`. Twelve takes passed automated QA. Helen's phrase-boundary line retained a Wick/WIC transcription mismatch after one retake; the user listened to attempt 2 and approved its wording and pronunciation. That take is marked `manual_review_passed`, with the original ASR result and explicit approval preserved. All 13 recordings are active, with no missing voice identities.
 
 ## (a) Summary
 

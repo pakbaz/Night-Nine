@@ -526,7 +526,7 @@
           "lines": [
             "c3_archive.power.01"
           ],
-          "finding": "steve|Last month Sentinel Point used 640 units. The laundromat next door used 882. Whatever Meridian is building out there, it runs on less power than a row of dryers."
+          "finding": "steve|Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record."
         },
         "cycle": {
           "difficulty": 2,
@@ -750,7 +750,10 @@
           "lead": [
             "archivist|One recipe of drift. The law does not measure how much. Only that it happened.",
             "archivist|The law is simple. The source is never touched. The echo is restored from the source.",
-            "archivist|And whatever the echo loses, I must describe in the witness ledger. In words, not numbers."
+            "archivist|And whatever the echo loses, I must describe in the witness ledger. In words, not numbers.",
+            "archivist|The law was written to preserve people. We have always done that by preserving their stored records.",
+            "archivist|The Choir may pause a scan when a new memory conflicts with the law. A pause is only a hearing. Doors stay closed until its ruling.",
+            {"id": "i1_archive.reset.lead.06", "new": "archivist|A working record can be bound in its own right. The law only lets us use the sealed source. That is a rule, not a limit of the equipment."}
           ],
           "prompt": "Which record does she read, which does she restore, and what does she write down?",
           "board": {
@@ -801,6 +804,7 @@
         "signals": {
           "difficulty": 2,
           "title": "The Meridian reels",
+          "art": "res://assets/illustrated/campaign/inserts/i1_archive-fleet-purpose.webp",
           "requires": [
             "reset"
           ],
@@ -809,7 +813,9 @@
           "lead": [
             "archivist|Two human tests of the Meridian engine. The Prefect keeps them in his file.",
             "archivist|A year ago I noticed something about them. Every ninth night I listen again, to be sure.",
-            "archivist|Each pulse has one missing beat near the middle. And each station wrote down when its lamp flared."
+            "archivist|Each pulse has one missing beat near the middle. And each station wrote down when its lamp flared.",
+            "archivist|Our star went dark nine hundred years ago. The fleet still needs a home.",
+            "archivist|A space-fold engine would let our ships cross the distance to worlds our old drives cannot reach. That is what Saren promised to bring back."
           ],
           "prompt": "Listen to both reels and read the lamp notes. What should the Archivist file?",
           "options": [

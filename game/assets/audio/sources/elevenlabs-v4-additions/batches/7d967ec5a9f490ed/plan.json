@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "batch": "later-additions",
+  "model_id": "eleven_v4",
+  "output_format": "mp3_44100_192",
+  "inputs": {
+    "campaign": "5ec31380e42076dee5f1a51ce2cb0c32d109c3af9f06463b4ef40d5dda0276c6",
+    "storybook": "fc0aa4962fdf5959028a80710c2d94caf3b89de5365ca2ab31e3eae3009c9498",
+    "voice_manifest": "8c802cd2ebf0f435bc579c6d5747f9c9196513781cb7175708dde0e371c3747e",
+    "casting": "cb91065c437c743d50eea2958d5149a6d0a35b9d20430a66cb8a548b921246db",
+    "existing_additions": "84cb90d41be9b1009d11218e156ce65d48373bf41e0f5557329680f1ab99147d"
+  },
+  "ordered_audio_ids": [
+    "c10_report.survey.07"
+  ],
+  "items": {
+    "c10_report.survey.07": {
+      "audio_id": "c10_report.survey.07",
+      "kind": "campaign",
+      "scene": "c10_report",
+      "speaker": "archivist",
+      "cast_role": "archivist",
+      "voice_id": "6HXfTcSnxaoT6uM4pTRP",
+      "text": "Your attack would kill these people and poison the world you offered as a home. I am sending the order and the hidden survey together. The fleet will know both.",
+      "text_sha256": "18ad6a38928e6b1faeae22a860634521b599f808e33518185732d38c4ff87165",
+      "synthesis_text": "Your attack would kill these people and poison the world you offered as a home. I am sending the order and the hidden survey together. The fleet will know both.",
+      "synthesis_text_sha256": "18ad6a38928e6b1faeae22a860634521b599f808e33518185732d38c4ff87165",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "They would have been given a world. They would not have needed to know.",
+      "next_text": "Reach 2: water, air and three separate surveys of empty ground. The Prefect found a home for the fleet and sealed it, because a home would have ended his mission.",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 160,
+      "attempt_seeds": [
+        4204706220,
+        1062928672,
+        836359681
+      ]
+    }
+  },
+  "count": 1,
+  "characters": 160,
+  "request_characters": 160,
+  "estimated_credits": 160,
+  "plan_sha256": "7d967ec5a9f490edfcad94c1c3dc21cf8ef937630ad6c05fa21d70cbb5bb7b00"
+}

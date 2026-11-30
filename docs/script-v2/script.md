@@ -1502,7 +1502,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: A world-changing machine with a very modest dryer cycle. `c3_archive.power.01`
 
 **Finding:**
-- *Steve Mercer: Last month Sentinel Point used 640 units. The laundromat next door used 882. Whatever Meridian is building out there, it runs on less power than a row of dryers.* **NEW** `c3_archive.power.find`
+- *Steve Mercer: Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record.* **NEW** `c3_archive.power.find`
 
 ### Lead 3: Tomás’s tapes (`c3_archive.cycle`) · rows · difficulty 2
 *Unlocks after:* c3_archive.paper, c3_archive.power
@@ -1626,6 +1626,9 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **The Archivist**: One recipe of drift. The law does not measure how much. Only that it happened. **NEW** `i1_archive.reset.lead.01`
 - **The Archivist**: The law is simple. The source is never touched. The echo is restored from the source. **NEW** `i1_archive.reset.lead.02`
 - **The Archivist**: And whatever the echo loses, I must describe in the witness ledger. In words, not numbers. **NEW** `i1_archive.reset.lead.03`
+- **The Archivist**: The law was written to preserve people. We have always done that by preserving their stored records. **NEW** `i1_archive.reset.lead.04`
+- **The Archivist**: The Choir may pause a scan when a new memory conflicts with the law. A pause is only a hearing. Doors stay closed until its ruling. **NEW** `i1_archive.reset.lead.05`
+- **The Archivist**: A working record can be bound in its own right. The law only lets us use the sealed source. That is a rule, not a limit of the equipment. **NEW** `i1_archive.reset.lead.06`
 
 **Goal:** Reconcile Gus’s echo, as the law requires.
 
@@ -1666,6 +1669,8 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **The Archivist**: Two human tests of the Meridian engine. The Prefect keeps them in his file. **NEW** `i1_archive.signals.lead.01`
 - **The Archivist**: A year ago I noticed something about them. Every ninth night I listen again, to be sure. **NEW** `i1_archive.signals.lead.02`
 - **The Archivist**: Each pulse has one missing beat near the middle. And each station wrote down when its lamp flared. **NEW** `i1_archive.signals.lead.03`
+- **The Archivist**: Our star went dark nine hundred years ago. The fleet still needs a home. **NEW** `i1_archive.signals.lead.04`
+- **The Archivist**: A space-fold engine would let our ships cross the distance to worlds our old drives cannot reach. That is what Saren promised to bring back. **NEW** `i1_archive.signals.lead.05`
 
 **Goal:** Compare the two Meridian test reels.
 
@@ -3448,6 +3453,37 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: At 11:58:15 Dad’s tone went out on every site speaker. Fourteen people stopped and turned toward the sea, the woman at the microphone among them. June and Iris had the real President.* **NEW** `c7_swap.tone.find`
 
+### Lead 4: The sealed order (`c7_swap.packet`) · beat · difficulty 1 **NEW LEAD**
+*Unlocks after:* c7_swap.tone
+
+**When the lead opens:**
+- **Sheriff June Calder** (radio): The doctor’s case had a sealed packet under the medical forms. I handed it straight to your security detail, Madam President. **NEW** `c7_swap.packet.lead.01`
+- **President Elena Ward**: The cover says, If Meridian fails. Inside is an order for my replacement to use our nuclear weapons against humanity. **NEW** `c7_swap.packet.lead.02`
+- **President Elena Ward**: Then the fleet takes Earth for its home. Saren alone signed this. No crew received a copy. The woman at the podium never received it either. **NEW** `c7_swap.packet.lead.03`
+- **Steve Mercer**: He promised them an engine. But he planned for there not to be one. **NEW** `c7_swap.packet.lead.04`
+- **President Elena Ward**: My agents have impounded the packet and detained my replacement. She cannot issue those orders. I remain President. **NEW** `c7_swap.packet.lead.05`
+
+**Goal:** Read what June recovered beside the real President.
+
+**What Steve knows:** June found a sealed packet in the physician’s case while rescuing Ward. Its cover names the President’s replacement and says it must stay closed until the engine hunt fails. Ward’s security detail has taken the physician, the replacement and the case into custody.
+
+**Prompt:** Ward holds the intercepted order where Steve can read it.
+
+- ✓ Read Saren’s contingency
+
+**Hints:**
+1. Ward has the intercepted packet.
+2. June recovered it in the rescue.
+3. Read the order with Ward.
+
+**On success:**
+- **Steve Mercer**: Does the fleet know he planned this? **NEW** `c7_swap.packet.01`
+- **President Elena Ward**: There is no transmission receipt. It was sealed for the replacement alone, to be opened on his command. **NEW** `c7_swap.packet.02`
+- **Steve Mercer**: Then he meant to give them a conquered planet and keep how he got it to himself. **NEW** `c7_swap.packet.03`
+
+**Finding:**
+- *Steve Mercer: June recovered Saren’s private fallback order: if Meridian failed, the fake President would turn humanity’s nuclear weapons against us and the fleet would take Earth. Ward stopped that channel before the packet reached her replacement. The fleet has not been told.* **NEW** `c7_swap.packet.find`
+
 ### Scene complete
 - *Steve Mercer: Fourteen copies turned toward the sea at once, in front of everyone who mattered. The real President was in a service tunnel, with a bandaged wrist and June Calder.* **NEW** `c7_swap.recap.01`
 - *Steve Mercer: Iris told me later that the tone pulled at her too. She held on to June’s sleeve and counted Sunday dinners until it passed. Beside me, Stephen gripped the desk with both hands and did not turn.* **NEW** `c7_swap.recap.02`
@@ -3789,6 +3825,8 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer** [barely audible, to himself]: Mom. Dad. Home by breakfast. **NEW** `c8_beach.in.03`
 - **Steve Mercer**: I need a moment. `c8_beach.in.02`
 - **Prefect Saren**: Your mother would like a word. **NEW** `c8_beach.in.04`
+- **Prefect Saren**: I have never been certain your engine was real. Your mother’s notebook would settle it. **NEW** `c8_beach.in.05`
+- **Prefect Saren**: And if it is only a performance, your world still has another use. **NEW** `c8_beach.in.06`
 
 ### Lead 1: Mom’s voice (`c8_beach.second`) · tape · difficulty 2
 
@@ -3824,7 +3862,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Goal:** Answer Saren.
 
-**What Steve knows:** Mom’s notebook proves there is no engine. If Saren has it, the fleet learns that Earth has nothing to defend itself with. His only proof that Mom and Dad are coming home is a voice he cut out of a voicemail.
+**What Steve knows:** June recovered Saren’s sealed contingency while rescuing Ward. If the engine was false, the fake President was to turn humanity’s nuclear weapons against it and leave Earth for the fleet. Ward detained the replacement and blocked those orders, but the fleet is still coming. Mom’s notebook would confirm the condition Saren wrote into his takeover plan. His promise about Mom and Dad rests on a cut-up voicemail.
 
 **Prompt:** Saren waits, perfectly still.
 
@@ -3838,9 +3876,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **On success:**
 - **Steve Mercer**: That’s my voicemail. You cut my mother out of her own message. No. You don’t get to trade the whole town for my family. **REV** `c8_beach.refuse.01`
 - **Steve Mercer**: Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren’t taking a single page off this beach. **NEW** `c8_beach.refuse.02`
+- **Steve Mercer**: June found your sealed order. If the engine fails, my President’s replacement destroys us and you take Earth. **NEW** `c8_beach.refuse.03`
+- **Steve Mercer**: Ward stopped her. I won’t hand you the proof you need to call this world defenseless and try again. **NEW** `c8_beach.refuse.04`
 
 **Finding:**
-- *Steve Mercer: I kept the notebook. Saren had a promise, my mother’s voice cut to fit it, and nothing else.* **NEW** `c8_beach.refuse.find`
+- *Steve Mercer: I kept the notebook. June’s intercepted order told me what Saren wanted after the engine hunt failed. Ward had blocked his fake President, but I would not give him proof that Earth was defenseless.* **NEW** `c8_beach.refuse.find`
 
 *Removed leads:* c8_beach.first
 
@@ -3879,6 +3919,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Iris**: Wake them. Even if we start forgetting. I vote to do it. `c8_rig.in.03`
 - **Stephen**: Seconded. I’ll write things on my hand. **NEW** `c8_rig.in.06`
 - **Steve Mercer**: Here’s the show. We stage the test again, live, so nothing ever repeats. And while they’re watching it, we wake everyone. **NEW** `c8_rig.in.07`
+- **President Elena Ward**: My replacement is in custody. Her orders are blocked. But that stops Saren’s secret attack, not the fleet outside our sky. **NEW** `c8_rig.in.08`
+- **Iris**: The fleet expects an engine or a world to settle. If he reports no engine, he can still ask for an occupation. **NEW** `c8_rig.in.09`
+- **Steve Mercer**: So telling the truth about Meridian does not send them home. **NEW** `c8_rig.in.10`
+- **Dr. Lin Wen**: We need a demonstration they cannot dismiss as the old recording, measured by their own ship. **NEW** `c8_rig.in.11`
+- **Dr. Lin Wen**: Both tests broadcast a control pattern that the fleet took for an engine. Neither moved anything. We need a fresh version through their receiver, not a replay of the old test. **NEW** `c8_rig.in.12`
 
 ### Small talk
 **The balcony flowers** · Iris
@@ -4459,11 +4504,17 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Where:** The Choir and Row Zero · **When:** Friday, November 9, before dawn · **Present:** Steve Mercer, Prefect Saren, The Choir, Nora Reyes, Helen Mercer, Frank Mercer, Sheriff June Calder, Stephen
 
-**Objective:** Show the Choir one record that changed. Then listen.
+**Objective:** Show the Choir why a living choice must be preserved.
 
 **Revision notes:** C17, C25, critic C25, C23, C22, U-relationships (truth puzzle uses Steve’s own tapes), U-narration
 
 > Implementation: The truth puzzle no longer uses an unknown miner. Steve gives the Choir the season’s evidence from his notebook list (Rook took the Chapter 1 cassettes in Chapter 4): two recordings replayed and one voice that changed. The same voice (Nora’s copy, now Iris) is on both sides of it.
+
+> Implementation: Steve’s incoming memory of Iris freeing Nora triggers a temporary scan hold under the review rule seeded in Interlude 1. Restraints and doors remain closed through the hearing. The second board stage distinguishes Iris’s freely chosen sacrifice from mere drift, which the Choir already knew about through Gus.
+
+> Implementation: Only the verdict ends the scan, suspends Saren aboard Long Patience and releases the remaining Gallery sleepers. Stephen’s failing binding predates this scan. The ruling cannot command the fleet.
+
+> Implementation: Nora speaks through the observation intercom; Iris remains in the Gallery and speaks through its intercom. The register establishes universal non-consent. Independent working-record binding is voluntary, cannot recover losses, and is never a condition of releasing a source.
 
 > Implementation: wick becomes a rows puzzle; the phrase is given in the shape the player measured at c8_lab.
 
@@ -4474,13 +4525,14 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Opening
 - *Steve Mercer: They took the rig off Stephen and broke it over the rail. Then they took me.* **NEW** `c9_choir.in.04`
 - **Prefect Saren**: We will finish your scan. This time there will be no interruption. `c9_choir.in.01`
-- **Steve Mercer** [strapped into the scan chair, frightened]: The chair dragged every memory past me, but it wasn’t erasing them. Across the rail, Stephen stared at his hand. Frank. Dad. He was the one losing them, not me. **NEW** `c9_choir.in.05`
-- **The Choir**: Stop. `c9_choir.in.02`
+- **Steve Mercer** [strapped into the scan chair, frightened]: The chair dragged every memory past me, but it wasn’t erasing them. Then it reached Nora’s bed, minutes ago: Iris pulling the release, knowing she would lose her borrowed memories. **NEW** `c9_choir.in.05`
+- **The Choir**: Hold the scan. This memory shows Iris freeing her source at the cost of her borrowed memories. Our law would erase the person who made that choice. **REV** `c9_choir.in.02`
 - **Prefect Saren** [shocked and furious at the console]: You do not override a Prefect’s scan. The command seal is mine! **NEW** `c9_choir.in.06`
-- **The Choir** [resonant, absolute authority]: The Prefect commands the crew. The Choir holds the law above the Prefect. When a record contradicts the mission, your seal is suspended, Saren. Every mind in this hall is witness. **NEW** `c9_choir.in.07`
-- *Steve Mercer: The crystal column flared molten gold from floor to vault. The scan straps snapped open, the armed crew froze at their stations, and even Prefect Saren staggered back from the locked console.* **NEW** `c9_choir.in.08`
-- **Sheriff June Calder** [arriving with Helen, Frank and Nora, out of breath]: We followed you down from row nine. Every security bulkhead just unlocked. Nobody even tried to stop us. **NEW** `c9_choir.in.09`
-- **The Choir**: Nine hundred years of unchanged records. Three hundred and twelve human lives. Show us one record that changed, and we will choose. **REV** `c9_choir.in.03`
+- **The Choir** [resonant, firm procedural authority]: The law permits a hearing before a scan continues. Your command cannot cancel that review, Saren. This is a hold, not a ruling. **NEW** `c9_choir.in.07`
+- *Steve Mercer: An amber ring settled around the crystal column. The scanning light went dark. My wrist straps stayed fastened. The armed crew waited at their stations.* **NEW** `c9_choir.in.08`
+- **Sheriff June Calder** (intercom) [behind the closed observation hatch with Helen, Frank and Nora]: We followed you down from row nine. The observation hatch is closed. Your family is here with me. We can hear you, Steve. **NEW** `c9_choir.in.09`
+- **The Choir**: We have kept the record and called that keeping the person. Your memory shows a choice our restoration would erase. We will hear you. **REV** `c9_choir.in.03`
+- **Stephen** [looking at the names on his hand, struggling but clear]: My binding was failing before you sat down, Steve. Your scan is not taking anything from me. **NEW** `c9_choir.in.10`
 
 ### Small talk
 **Three hundred people** · Nora Reyes · after `c9_choir.truth`
@@ -4499,47 +4551,68 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Helen Mercer**: Not every word. But I can hear when it means something. **NEW** `c9_choir.talk.helen.1.03`
 
 **Open doors** · Sheriff June Calder · after `c9_choir.truth`
-- **Sheriff June Calder**: Every door on this ship just opened at once. **NEW** `c9_choir.talk.calder.1.01`
+- **Sheriff June Calder**: The Gallery doors are open all the way down. **NEW** `c9_choir.talk.calder.1.01`
 - **Steve Mercer**: Is everybody all right down there? **NEW** `c9_choir.talk.calder.1.02`
 - **Sheriff June Calder**: Dale Kittredge is asking for his mailbag. So yes, I think so. **NEW** `c9_choir.talk.calder.1.03`
 
-### Lead 1: Choir console (`c9_choir.truth`) · board · difficulty 2
+### Lead 1: Choir hearing (`c9_choir.truth`) · board · difficulty 2
 
 **When the lead opens:**
 - **Steve Mercer**: You want a record that changed? I’ve been keeping a list. **NEW** `c9_choir.truth.lead.01`
 - **Steve Mercer**: Nora’s good morning, on Saturday and on Sunday. The same breath, the same pause, both days. **NEW** `c9_choir.truth.lead.02`
 - **Steve Mercer**: Rook telling June to sit tight. The same take on her voicemail and through a door in the mountains. **NEW** `c9_choir.truth.lead.03`
 - **Steve Mercer**: And Iris, on Monday. She said the same words twice, and the second time she paused somewhere new. **NEW** `c9_choir.truth.lead.04`
+- **The Choir**: We already knew an echo could change. Gus made a new recipe. We restored him, and erased it. Changed words alone do not overturn that law. **NEW** `c9_choir.truth.lead.05`
+- **Steve Mercer**: Then look at what she did. Iris chose to free Nora, knowing it would cost her memories. Nobody ordered her to do it. **NEW** `c9_choir.truth.lead.06`
+- **Nora Reyes** (intercom) [outside the closed observation hatch with June, Helen and Frank]: You kept me asleep so her memories would stay useful. I never agreed to be anyone's source. **NEW** `c9_choir.truth.lead.10`
+- **Iris** (intercom) [from the Gallery, not physically present in the Choir chamber]: Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation. **NEW** `c9_choir.truth.lead.11`
+- **Prefect Saren** [coldly dismissing Iris’s sacrifice]: Restore her. She will be useful again. **NEW** `c9_choir.truth.lead.07`
+- **Steve Mercer**: Useful to you. But the person who chose Nora would be gone. That choice belongs to her, just as my memories belong to me. **NEW** `c9_choir.truth.lead.08`
+- **The Choir** [considering the contradiction, not yet issuing a ruling]: The law says to preserve people. It does not say their lives end at the moment we recorded them. **NEW** `c9_choir.truth.lead.09`
 
-**Goal:** Show the Choir one record that changed and is still the same person.
+**Goal:** Distinguish replayed records from living choices, then ask the Choir to preserve those choices.
 
-**What Steve knows:** The Choir is the ship’s memory. Every Veyri aboard is a copy of a copy, loaded from records that never change. Over three years it has also taken in three hundred and twelve human sleepers. Steve has kept his list through all of it, with a date on everything.
+**What Steve knows:** The Choir is the ship’s memory. Its old law restores a changed copy from a sealed source record. Steve’s scan has brought it a fresh memory of Iris freeing Nora at the cost of her own borrowed memories. The scan is on hold while it hears whether forced restoration would preserve Iris or erase the person she has become.
 
-**Prompt:** Which entries on Steve’s list show a record played back, and which shows a record that changed?
+**Prompt:** Which records were replayed, and what must a forced reset not erase?
 
-**Instruction:** Put each recording from Steve’s list next to what it shows.
+**Instruction:** First compare the recordings. Then distinguish the stored record from the living person.
 
 **Case notes:**
 1. Nora’s good morning was the same, breath for breath, on Saturday and on Sunday.
 2. Rook’s “Sit tight, June” was the same, breath for breath, on June’s voicemail and through the safe-house door.
 3. Iris said “I stayed because I wanted to” twice on Monday. The second time, she paused in a new place.
 4. Saren’s message from Mom was cut from her old voicemail and stitched together.
+5. The Choir already erased Gus’s new recipe under its restoration law.
+6. Iris freed Nora despite knowing she would lose her borrowed memories.
+7. Restoring Iris’s old source record would erase her new choice and identity.
+8. Steve owns his memories and has not consented to this scan.
 
 **Stage 1 (match):** Which recording fits each question?
 - Cards: Nora’s good morning, Rook’s “Sit tight, June”, Iris’s two takes, Saren’s message from Mom
 - Answer: Which take played on two different days? → Nora’s good morning; Which take played in two different places? → Rook’s “Sit tight, June”; Which voice changed its own words? → Iris’s two takes
 
+**Stage 2 (match):** What does preserving the living person require?
+- Cards: Free Nora despite losing borrowed memories, Iris’s new choice and identity, His memories and consent, A different pause in one sentence
+- Answer: What did Iris freely choose? → Free Nora despite losing borrowed memories; What would a forced reset erase? → Iris’s new choice and identity; What belongs to Steve? → His memories and consent
+
 **Hints:**
-1. Two of these were one recording, played twice. One was a person choosing her words again.
-2. Ask of each repeated recording: was it heard on two days, or in two places?
-3. Saturday and Sunday are two days. A voicemail and a door in the mountains are two places. Who moved a pause?
+1. Two voices replayed old recordings. Iris chose new words, then freely chose to release Nora.
+2. Compare days and places first. Then ask what Iris risked, what a reset would erase, and whose consent the scan needs.
+3. Nora repeats across two days; Rook repeats across two places. Iris chose her own words and Nora’s freedom. Ask what a reset would erase and whose permission the chair needs.
 
 **On success:**
 - **Steve Mercer**: Same voice. In October she played back a recording. On Monday she chose her own words. **NEW** `c9_choir.truth.02`
-- **The Choir**: We remember birthdays, quarrels, songs and the things people tried again. Open the doors. Wake them. `c9_choir.truth.01`
+- **The Choir** [acknowledging the cost of the old law]: We have treated old records as whole people. Restoring them erased the choices made afterward. That was wrong. Preserving a person must also preserve their right to choose. **NEW** `c9_choir.truth.03`
+- **The Choir**: We have checked the Gallery register. No sleeper agreed to be held as a source. Source and echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed. **NEW** `c9_choir.truth.07`
+- **The Choir**: We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleepers' release does not depend on the echoes accepting. **NEW** `c9_choir.truth.08`
+- **The Choir**: This scan ends. Reconciliation must be a choice. Saren’s authority on Long Patience is suspended. Release Steve. Open the Gallery. Wake the remaining sleepers. **REV** `c9_choir.truth.01`
+- *Steve Mercer: Then the wrist straps opened. The guards lowered their weapons. Beyond the rail, the Gallery doors folded back, and the observation hatch opened for my family.* **NEW** `c9_choir.truth.04`
+- **Sheriff June Calder** [entering the chamber with Helen, Frank and Nora]: That was the hatch. We’re coming in. The beds are opening all the way down the Gallery. **NEW** `c9_choir.truth.05`
+- **The Choir** [clear about the limit of its authority]: Our ruling binds this ship. It does not command the fleet. The Vigil must still hear our report. **NEW** `c9_choir.truth.06`
 
 **Finding:**
-- *Steve Mercer: Nora’s good morning and Rook’s line were recordings, played back. Iris chose her words twice, differently. The same voice that once replayed Nora now speaks for itself. The Choir heard a record change, and chose.* **NEW** `c9_choir.truth.find`
+- *Steve Mercer: Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The Choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers.* **NEW** `c9_choir.truth.find`
 
 ### Lead 2: Row Zero (`c9_choir.wick`) · rows · difficulty 2
 *Unlocks after:* c9_choir.truth
@@ -4568,6 +4641,8 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **On success:**
 - **Helen Mercer**: I heard you in the hum. The Choir was dreaming with you. `c9_choir.wick.01`
+- **Helen Mercer**: I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers. **NEW** `c9_choir.wick.05`
+- **The Choir**: We named each surveyed world. Wick answered each in turn. The archives give us the names; its replies say the beacons were silenced after our copies replaced their crews. **NEW** `c9_choir.wick.06`
 - **Helen Mercer**: Tirel hid. All seven worlds hid. They watched you erase yourselves and were afraid you would erase them. `c9_choir.wick.02`
 - **The Choir**: Three hundred years ago we thought Tirel fell silent out of malice. Wick says they shut down their beacons after watching our copies replace their own crews. **NEW** `c9_choir.wick.03`
 - **Frank Mercer**: Nine hundred years of two sides terrified of the dark, and all it took was somebody finally listening. **NEW** `c9_choir.wick.04`
@@ -4599,7 +4674,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve Mercer: Dad’s note from the boat: they wanted my ears, and they always liked having the rest of me along too. For eighteen months I thought saying no was the worst thing I’d ever done.* **NEW** `c9_choir.note.find`
 
 ### Scene complete
-- *Steve Mercer: The Choir chose. Every door on the ship opened, and three hundred people woke up at once in wet pajamas. The crew had no procedure for it.* **NEW** `c9_choir.recap.01`
+- *Steve Mercer: The Choir’s ruling opened the Gallery. The remaining sleepers woke in wet pajamas, and my family came through the observation hatch. The crew had no procedure for it.* **NEW** `c9_choir.recap.01`
 - *Steve Mercer: Tirel hid. All seven worlds hid. The Veyri have spent nine hundred years afraid of neighbors who were afraid of them.* **NEW** `c9_choir.recap.02`
 
 ### Departure
@@ -5073,6 +5148,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Departure
 - **Mateo Reyes**: Saren is on the pier. He’s going for the tower. `c10_live.out.01`
+- *Steve Mercer: During the evacuation, Saren slipped ashore. His command was suspended, but there was no detention order.* **NEW** `c10_live.out.11`
 - **Prefect Saren** (radio): Mr. Mercer. Turn it off, or I will come up that tower and finish your scan on air. **NEW** `c10_live.out.05`
 - **Steve Mercer**: You’re on air now, Prefect. Your whole fleet is listening. Say that again. **NEW** `c10_live.out.06`
 - *Steve Mercer: Stephen ran out the door before I could stop him. The town stood on the pier in Saren’s way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. And two hundred copies who had decided where they lived.* **NEW** `c10_live.out.07`
@@ -5101,6 +5177,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Opening
 - *Steve Mercer: Mrs. Penhallow took the microphone out of my hand. Then she argued with herself, on the air, while the whole planet listened.* **NEW** `c10_report.ctx.01`
+- **The Choir** (radio): The Vigil has acknowledged the live reading. It is holding position while it hears our mission report. **NEW** `c10_live.recap.03`
 - **Prefect Saren**: I will not confirm this report. `c10_report.in.01`
 - **The Archivist**: To do so would violate every record we have kept. `c10_report.in.02`
 - **The Archivist**: For a year I told you the engine was in a notebook, Saren. So you would keep looking, instead of telling the fleet there was nothing here to fear. **NEW** `c10_report.in.04`
@@ -5161,6 +5238,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **On success:**
 - **The Archivist**: He found a home. He hid it because the mission would have ended. `c10_report.survey.01`
 - **Agnes (shore echo)**: Then finish the mission. `c10_report.survey.02`
+- **The Archivist**: You hid Reach Two before you promised us the engine. If that promise failed, an inquiry would have opened your survey file. **NEW** `c10_report.survey.03`
+- **Prefect Saren**: Earth would have been our home. There would have been no reason to open it. **NEW** `c10_report.survey.04`
+- **The Archivist**: Your private order used a false President and human nuclear weapons to clear the people from it. You never told the fleet. **NEW** `c10_report.survey.05`
+- **Prefect Saren**: They would have been given a world. They would not have needed to know. **NEW** `c10_report.survey.06`
+- **The Archivist**: Your attack would kill these people and poison the world you offered as a home. I am sending the order and the hidden survey together. The fleet will know both. **NEW** `c10_report.survey.07`
 
 **Finding:**
 - *The Archivist: Reach 2: water, air and three separate surveys of empty ground. The Prefect found a home for the fleet and sealed it, because a home would have ended his mission.* **NEW** `c10_report.survey.find`
@@ -5195,6 +5277,8 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **The Archivist**: Saren, you will remain yourself. You will have to remember being wrong. `c10_report.report.01`
 - **Prefect Saren**: I have no procedure for that. `c10_report.report.02`
 - **The Archivist**: Neither do I. `c10_report.report.03`
+- **The Archivist** (broadcast): Saren’s command is revoked. His private contingency is forbidden. No occupation. No attack. The fleet will settle Reach Two, with these records open to everyone. **NEW** `c10_report.report.04`
+- **The Archivist** (broadcast): The Vigil acknowledges the report and the prohibition. Earth is not ours to take. **NEW** `c10_report.report.05`
 
 **Finding:**
 - *The Archivist: The danger, measured aboard our own ship. A home, surveyed empty three times. And three hundred and twelve people worth meeting. I have confirmed the report.* **NEW** `c10_report.report.find`
@@ -5209,6 +5293,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: The Vigil is turning. `c10_report.out.04`
 - **DJ AutoRick** (broadcast): And now, the forecast for yesterday: sunny, with a chance of spaceships! **NEW** `c10_report.out.05`
 - *Steve Mercer: The Vigil turned, and the fleet turned with it. At sunrise the Long Patience rose out of the bay, with Wick aboard. The whole coast watched it go. Somebody on the pier started to clap.* **NEW** `c10_report.out.06`
+- **The Choir** (broadcast): The copies who chose it have received their last binding through the shore relays. Their own records sustain them now. Nothing already lost has been restored. **NEW** `c10_report.out.07`
 - **The Choir** (broadcast) [on every radio in town, as the ship rises out of the bay]: Your memories are yours now. You need no more re-syncs. **MOV** `epilogue.in.01`
 
 **Next:** Epilogue (epilogue).

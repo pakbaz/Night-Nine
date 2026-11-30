@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.wick.06",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "76a293b736bfb44f393b745048f1b78879a815d7684528242b2a25d192ac3afe",
+  "expected": "We named each surveyed world. Wick answered each in turn. The archives give us the names; its replies say the beacons were silenced after our copies replaced their crews.",
+  "recognized": "We named each surveyed world. Wick answered each in turn. The archives give us the names. Its replies say the beacons were silenced after our copies replaced their crews.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 12.64,
+  "sample_rate": 48000,
+  "peak": 0.836761474609375,
+  "rms": 0.13105293066051457,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

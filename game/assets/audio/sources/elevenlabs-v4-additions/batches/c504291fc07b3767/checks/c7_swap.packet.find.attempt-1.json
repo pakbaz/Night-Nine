@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.packet.find",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "752add6a08096c0577cef95bc5bb1d31404d5763cff1eb11ab01bf2dbefc93f3",
+  "expected": "June recovered Saren’s private fallback order: if Meridian failed, the fake President would turn humanity’s nuclear weapons against us and the fleet would take Earth. Ward stopped that channel before the packet reached her replacement. The fleet has not been told.",
+  "recognized": "June recovered Saren's private fallback order. If Meridian failed, the fake president would turn humanity's nuclear weapons against us, and the fleet would take Earth. Ward stopped that channel before the packet reached her replacement. The fleet has not been told.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 15.84,
+  "sample_rate": 48000,
+  "peak": 0.38848876953125,
+  "rms": 0.040839675121996516,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_report.out.07",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "eee8e7c6d6504edca99a78c74760114fec70e3b207c03f0bfcc6f28bf79f26bf",
+  "expected": "The copies who chose it have received their last binding through the shore relays. Their own records sustain them now. Nothing already lost has been restored.",
+  "recognized": "The copies who chose it have received their last binding through the shore relays. Their own records sustain them now. Nothing already lost has been restored.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.88,
+  "sample_rate": 48000,
+  "peak": 0.790863037109375,
+  "rms": 0.14020114679472637,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

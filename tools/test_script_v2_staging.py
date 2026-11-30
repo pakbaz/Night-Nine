@@ -33,6 +33,44 @@ class ScriptV2StagingTests(unittest.TestCase):
     def test_current_staging_is_valid(self):
         self.assertEqual(self.errors(lambda staging: None), [])
 
+    def test_choir_art_keeps_the_hearing_separate_from_the_release(self):
+        staging = script_v2.filter_illustrated_campaign(self.staging, self.content)
+        stills = staging["c9_choir"]["stills"]
+        for line_id in ("c9_choir.in.07", "c9_choir.in.10",
+                        "c9_choir.truth.lead.05", "c9_choir.truth.03",
+                        "c9_choir.truth.lead.10", "c9_choir.truth.lead.11",
+                        "c9_choir.truth.07", "c9_choir.truth.08"):
+            self.assertTrue(still_for(stills, line_id).endswith("c9_choir-stop.webp"), line_id)
+        for line_id in ("c9_choir.truth.01", "c9_choir.truth.04",
+                        "c9_choir.truth.05", "c9_choir.truth.find"):
+            self.assertTrue(still_for(stills, line_id).endswith("c9_choir-awakening.webp"), line_id)
+
+    def test_new_interpretation_and_pier_lines_use_the_right_story_moment(self):
+        staging = script_v2.filter_illustrated_campaign(self.staging, self.content)
+        self.assertTrue(still_for(staging["c9_choir"]["stills"], "c9_choir.wick.05")
+                        .endswith("c9_choir-wick-rises.webp"))
+        self.assertTrue(still_for(staging["c9_choir"]["stills"], "c9_choir.wick.06")
+                        .endswith("c9_choir-seven-worlds.webp"))
+        self.assertTrue(still_for(staging["c10_live"]["stills"], "c10_live.out.11")
+                        .endswith("c10_live-standoff.webp"))
+        self.assertTrue(still_for(staging["c10_report"]["stills"], "c10_report.out.07")
+                        .endswith("c10_report-departure.webp"))
+        self.assertNotIn("iris", staging["c9_choir"]["company"])
+
+    def test_president_rescue_leads_have_painted_targets_and_walk_approaches(self):
+        landmarks, floors = script_v2.filter_hotspots(
+            json.loads((script_v2.BASE_DIR / 'illustrated-landmarks.json').read_text()),
+            json.loads((script_v2.BASE_DIR / 'illustrated-floor.json').read_text()),
+            self.content)
+        scene = next(scene for scene in self.content['scenes'] if scene['id'] == 'c7_swap')
+        for task in scene['tasks']:
+            with self.subTest(task=task['id']):
+                key = task['id'].split('.', 1)[1]
+                self.assertIn(task['id'], landmarks['c7_swap'])
+                self.assertIn(key, floors['c7_swap']['landmarks'])
+                self.assertIn(key, floors['c7_swap']['approach'])
+                self.assertIn(key, floors['c7_swap']['contact'])
+
     def test_every_line_cue_is_a_sound_the_game_has(self):
         sounds = json.loads((script_v2.ROOT / 'game/assets/audio/soundscape-manifest.json').read_text())
         missing = []
@@ -226,22 +264,27 @@ class ScriptV2StagingTests(unittest.TestCase):
         for line_id, name in expected.items():
             self.assertIn(f'{sid}-{name}.webp', still_for(stills, line_id), line_id)
 
-    def test_choir_lets_steve_go_before_he_walks_and_says_who_followed(self):
+    def test_choir_holds_steve_for_review_and_says_where_his_family_waits(self):
         scene, tasks, lines = self.scene('c9_choir')
         self.assertEqual(scene['intro'], [
             'c9_choir.in.04', 'c9_choir.in.01', 'c9_choir.in.05', 'c9_choir.in.02',
             'c9_choir.in.06', 'c9_choir.in.07', 'c9_choir.in.08', 'c9_choir.in.09', 'c9_choir.in.03',
+            'c9_choir.in.10',
         ])
         protest, override, release, arrival = (
             lines['c9_choir.in.06'], lines['c9_choir.in.07'], lines['c9_choir.in.08'], lines['c9_choir.in.09']
         )
         self.assertEqual(protest['speaker'], 'saren')
         self.assertEqual(override['speaker'], 'choir')
-        self.assertIn('above the prefect', override['text'].lower(), 'chain of command between Prefect and Choir is explicit')
+        self.assertIn('command cannot cancel that review', override['text'].lower(),
+                      'the Prefect cannot override the hearing')
         self.assertEqual(release['speaker'], 'steve')
-        self.assertIn('straps', release['text'].lower(), 'Steve is strapped in the chair until the Choir stops the scan')
+        self.assertIn('straps stayed fastened', release['text'].lower(),
+                      'Steve remains in the chair until the verdict')
         self.assertEqual(arrival['speaker'], 'calder')
         self.assertIn('row nine', arrival['text'].lower(), 'June says how she, Helen, Frank and Nora got down here')
+        self.assertIn('hatch is closed', arrival['text'].lower())
+        self.assertEqual(arrival['delivery'], 'intercom')
         self.assertIn('emissary of tirel', lines[tasks['c9_choir.wick']['lead'][1]]['text'].lower())
         self.assertIn('shut down their beacons', lines['c9_choir.wick.03']['text'].lower())
         self.assert_stills('c9_choir', {

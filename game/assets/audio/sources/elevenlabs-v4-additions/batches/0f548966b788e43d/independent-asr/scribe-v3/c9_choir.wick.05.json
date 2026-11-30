@@ -1,0 +1,277 @@
+{
+  "audio_id": "c9_choir.wick.05",
+  "audio_sha256": "cbf5aec1654aae06a384239f279ec6e8d3a13299241206ed76b4f3463735bbdf",
+  "file": "game/assets/audio/sources/elevenlabs-v4-additions/masters/c9_choir.wick.05.attempt-1.wav",
+  "production_plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers.",
+  "recognized": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones WIC answers.",
+  "word_edits": 1,
+  "request_id": null,
+  "trace_id": "bb03c43f3156ec14aacb2b89be3bcc9b",
+  "character_cost": "3",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones WIC answers.",
+    "words": [
+      {
+        "text": "I",
+        "start": 0.12,
+        "end": 0.16,
+        "type": "word",
+        "logprob": -3.099436753473128e-06
+      },
+      {
+        "text": " ",
+        "start": 0.16,
+        "end": 0.24,
+        "type": "spacing",
+        "logprob": -1.1086402082582936e-05
+      },
+      {
+        "text": "have",
+        "start": 0.24,
+        "end": 0.42,
+        "type": "word",
+        "logprob": -1.1086402082582936e-05
+      },
+      {
+        "text": " ",
+        "start": 0.42,
+        "end": 0.46,
+        "type": "spacing",
+        "logprob": -1.1920928244535389e-07
+      },
+      {
+        "text": "the",
+        "start": 0.46,
+        "end": 0.56,
+        "type": "word",
+        "logprob": -1.1920928244535389e-07
+      },
+      {
+        "text": " ",
+        "start": 0.56,
+        "end": 0.6,
+        "type": "spacing",
+        "logprob": -7.080780778778717e-05
+      },
+      {
+        "text": "phrase",
+        "start": 0.6,
+        "end": 1.02,
+        "type": "word",
+        "logprob": -7.080780778778717e-05
+      },
+      {
+        "text": " ",
+        "start": 1.02,
+        "end": 1.3,
+        "type": "spacing",
+        "logprob": -0.3215278089046478
+      },
+      {
+        "text": "boundaries,",
+        "start": 1.3,
+        "end": 2.04,
+        "type": "word",
+        "logprob": -0.2923053662618093
+      },
+      {
+        "text": " ",
+        "start": 2.04,
+        "end": 2.6,
+        "type": "spacing",
+        "logprob": -1.07287787614041e-05
+      },
+      {
+        "text": "not",
+        "start": 2.6,
+        "end": 2.76,
+        "type": "word",
+        "logprob": -1.07287787614041e-05
+      },
+      {
+        "text": " ",
+        "start": 2.76,
+        "end": 2.8,
+        "type": "spacing",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": "the",
+        "start": 2.8,
+        "end": 2.88,
+        "type": "word",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": " ",
+        "start": 2.88,
+        "end": 2.92,
+        "type": "spacing",
+        "logprob": -1.847726889536716e-05
+      },
+      {
+        "text": "whole",
+        "start": 2.92,
+        "end": 3.12,
+        "type": "word",
+        "logprob": -1.847726889536716e-05
+      },
+      {
+        "text": " ",
+        "start": 3.12,
+        "end": 3.18,
+        "type": "spacing",
+        "logprob": -2.682172998902388e-05
+      },
+      {
+        "text": "language.",
+        "start": 3.18,
+        "end": 3.74,
+        "type": "word",
+        "logprob": -2.446407340054672e-05
+      },
+      {
+        "text": " ",
+        "start": 3.74,
+        "end": 3.74,
+        "type": "spacing",
+        "logprob": -4.6967357775429264e-05
+      },
+      {
+        "text": "Try",
+        "start": 4.7,
+        "end": 4.9,
+        "type": "word",
+        "logprob": -4.6967357775429264e-05
+      },
+      {
+        "text": " ",
+        "start": 4.9,
+        "end": 4.96,
+        "type": "spacing",
+        "logprob": 0.0
+      },
+      {
+        "text": "the",
+        "start": 4.96,
+        "end": 5.06,
+        "type": "word",
+        "logprob": 0.0
+      },
+      {
+        "text": " ",
+        "start": 5.06,
+        "end": 5.14,
+        "type": "spacing",
+        "logprob": -2.7894584491150454e-05
+      },
+      {
+        "text": "survey",
+        "start": 5.14,
+        "end": 5.48,
+        "type": "word",
+        "logprob": -2.7894584491150454e-05
+      },
+      {
+        "text": " ",
+        "start": 5.48,
+        "end": 5.54,
+        "type": "spacing",
+        "logprob": -6.318072337307967e-06
+      },
+      {
+        "text": "names.",
+        "start": 5.54,
+        "end": 5.94,
+        "type": "word",
+        "logprob": -0.0023753009569797237
+      },
+      {
+        "text": " ",
+        "start": 5.94,
+        "end": 5.94,
+        "type": "spacing",
+        "logprob": -5.364403477869928e-06
+      },
+      {
+        "text": "See",
+        "start": 6.5,
+        "end": 6.62,
+        "type": "word",
+        "logprob": -5.364403477869928e-06
+      },
+      {
+        "text": " ",
+        "start": 6.62,
+        "end": 6.66,
+        "type": "spacing",
+        "logprob": -5.960446742392378e-06
+      },
+      {
+        "text": "which",
+        "start": 6.66,
+        "end": 6.86,
+        "type": "word",
+        "logprob": -5.960446742392378e-06
+      },
+      {
+        "text": " ",
+        "start": 6.86,
+        "end": 6.92,
+        "type": "spacing",
+        "logprob": -0.0005072260973975062
+      },
+      {
+        "text": "ones",
+        "start": 6.92,
+        "end": 7.14,
+        "type": "word",
+        "logprob": -0.0005072260973975062
+      },
+      {
+        "text": " ",
+        "start": 7.14,
+        "end": 7.2,
+        "type": "spacing",
+        "logprob": -0.179673433303833
+      },
+      {
+        "text": "WIC",
+        "start": 7.2,
+        "end": 7.4,
+        "type": "word",
+        "logprob": -0.06993345295389493
+      },
+      {
+        "text": " ",
+        "start": 7.4,
+        "end": 7.48,
+        "type": "spacing",
+        "logprob": -0.0001289761275984347
+      },
+      {
+        "text": "answers.",
+        "start": 7.48,
+        "end": 7.98,
+        "type": "word",
+        "logprob": -0.00011480614853098814
+      }
+    ],
+    "transcription_id": "E7VHwEroNekoFcUk8YSX",
+    "audio_duration_secs": 8.64
+  },
+  "listening_reviewed": false
+}

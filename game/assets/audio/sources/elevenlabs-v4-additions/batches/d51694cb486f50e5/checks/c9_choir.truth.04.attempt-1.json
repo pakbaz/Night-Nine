@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.04",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "ebb2d1ffd34a6f3076ce2bebc9e2fac1eb60e2388172df92889e679ef66090b5",
+  "expected": "Then the wrist straps opened. The guards lowered their weapons. Beyond the rail, the Gallery doors folded back, and the observation hatch opened for my family.",
+  "recognized": "Then the wrist straps opened. The guards lowered their weapons. Beyond the rail, the gallery doors folded back, and the observation hatch opened for my family.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.48,
+  "sample_rate": 48000,
+  "peak": 0.360687255859375,
+  "rms": 0.03758432178721592,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

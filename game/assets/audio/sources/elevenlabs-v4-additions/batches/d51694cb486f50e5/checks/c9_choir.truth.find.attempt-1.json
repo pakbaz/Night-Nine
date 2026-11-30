@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.find",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "32cdc1851d5cf592905b12c89e1307e8fff191005a122e775580b3ac094f06cc",
+  "expected": "Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The Choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers.",
+  "recognized": "Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 17.12,
+  "sample_rate": 48000,
+  "peak": 0.367523193359375,
+  "rms": 0.03735275856980028,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

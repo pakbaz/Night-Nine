@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_report.report.04",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "aa2f37e6df483c41915b4163647594f4bdae51fc481e031490537a5cf2352244",
+  "expected": "Saren’s command is revoked. His private contingency is forbidden. No occupation. No attack. The fleet will settle Reach Two, with these records open to everyone.",
+  "recognized": "Saren's command is revoked. His private contingency is forbidden. No occupation, no attack. The fleet will settle Reach 2, with these records open to everyone.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 13.92,
+  "sample_rate": 48000,
+  "peak": 0.90545654296875,
+  "rms": 0.14923852197004547,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

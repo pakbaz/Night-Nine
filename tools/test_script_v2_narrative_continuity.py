@@ -39,6 +39,43 @@ class NarrativeContinuityTests(unittest.TestCase):
         errors = [issue for issue in self.merge.issues if issue[0] == "error"]
         self.assertEqual(errors, [])
 
+    def test_engine_hunt_has_a_home_and_travel_motive_before_the_reveal(self):
+        reels = self.text(self.task("i1_archive", "signals")["lead"])
+        self.assertIn("a home", reels)
+        self.assertIn("space-fold engine", reels)
+        self.assertIn("cross the distance", reels)
+        self.assertNotIn("nuclear", self.scene_text("i1_archive").lower())
+        self.assertNotIn("Reach Two", self.scene_text("i1_archive"))
+
+    def test_steve_learns_the_contingency_before_refusing_the_notebook(self):
+        beach = self.scene_text("c8_beach")
+        self.assertIn("never been certain", beach)
+        self.assertIn("another use", beach)
+        packet = self.task("c7_swap", "packet")
+        self.assertEqual(packet["requires"], ["c7_swap.tone"])
+        evidence = self.text(packet["lead"] + packet["lines"])
+        self.assertIn("sealed packet", evidence)
+        self.assertIn("If Meridian fails", evidence)
+        self.assertIn("nuclear", evidence)
+        self.assertIn("Saren alone", evidence)
+        self.assertIn("never received it", evidence)
+        self.assertIn("impounded", evidence)
+        self.assertIn("cannot issue those orders", evidence)
+        refusal = self.task("c8_beach", "refuse")
+        self.assertIn("sealed order", self.text(refusal["lines"]))
+        self.assertIn("occupation", self.text(self.scenes["c8_rig"]["intro"]))
+
+    def test_hidden_home_explains_coverup_and_ending_cancels_takeover(self):
+        survey = self.text(self.task("c10_report", "survey")["lines"])
+        self.assertIn("hid Reach Two", survey)
+        self.assertIn("inquiry", survey)
+        self.assertIn("nuclear", survey)
+        report = self.text(self.task("c10_report", "report")["lines"])
+        self.assertIn("revoked", report)
+        self.assertIn("No occupation", report)
+        self.assertIn("No attack", report)
+        self.assertIn("Reach Two", report)
+
     def test_scan_index_is_not_copy_completeness(self):
         ship = self.scene_text("c2_ship")
         station = self.scene_text("c5_station")
@@ -48,6 +85,128 @@ class NarrativeContinuityTests(unittest.TestCase):
         self.assertIn("Last stable binding", station)
         self.assertNotIn("Sixty-one percent of me", ship + station)
         self.assertIn("it wasn’t erasing them", choir)
+
+    def test_choir_holds_the_scan_on_incoming_evidence_before_a_hearing(self):
+        intro_ids = self.scenes["c9_choir"]["intro"]
+        trigger = self.lines["c9_choir.in.05"]["text"]
+        self.assertIn("Nora’s bed", trigger)
+        self.assertIn("Iris", trigger)
+        self.assertIn("lose her borrowed memories", trigger)
+        self.assertLess(intro_ids.index("c9_choir.in.05"), intro_ids.index("c9_choir.in.02"))
+        self.assertIn("Hold the scan", self.lines["c9_choir.in.02"]["text"])
+        intro = self.text(intro_ids)
+        self.assertIn("hearing", intro)
+        self.assertIn("straps stayed fastened", intro)
+        self.assertIn("hatch is closed", intro)
+        self.assertNotIn("straps snapped open", intro)
+        self.assertNotIn("bulkhead just unlocked", intro)
+        self.assertNotIn("seal is suspended", intro)
+        self.assertEqual(self.lines["c9_choir.in.09"]["delivery"], "intercom")
+        review_rule = self.text(self.task("i1_archive", "reset")["lead"])
+        self.assertIn("pause a scan", review_rule)
+        self.assertIn("hearing", review_rule)
+
+    def test_choir_hearing_protects_choices_not_just_changed_recordings(self):
+        truth = self.task("c9_choir", "truth")
+        lead = self.text(truth["lead"])
+        self.assertIn("Gus", lead)
+        self.assertIn("erased", lead)
+        self.assertIn("Iris chose to free Nora", lead)
+        self.assertIn("cost her memories", lead)
+        self.assertIn("choice belongs to her", lead)
+        self.assertIn("preserve people", lead)
+        self.assertEqual(len(truth["puzzle"]["stages"]), 2)
+        judgment = truth["puzzle"]["stages"][1]
+        selected = [judgment["pieces"][i] for i in judgment["answer"]]
+        self.assertEqual(selected, [
+            "Free Nora despite losing borrowed memories",
+            "Iris’s new choice and identity",
+            "His memories and consent",
+        ])
+        verdict_ids = truth["lines"]
+        self.assertLess(verdict_ids.index("c9_choir.truth.03"),
+                        verdict_ids.index("c9_choir.truth.01"))
+        self.assertLess(verdict_ids.index("c9_choir.truth.01"),
+                        verdict_ids.index("c9_choir.truth.04"))
+        verdict = self.lines["c9_choir.truth.01"]["text"]
+        for decision in ("Reconciliation must be a choice", "authority on Long Patience",
+                         "Release Steve", "Open the Gallery", "Wake"):
+            self.assertIn(decision, verdict)
+        self.assertIn("straps opened", self.lines["c9_choir.truth.04"]["text"])
+        self.assertIn("does not command the fleet", self.text(verdict_ids))
+
+    def test_stephen_forgets_from_his_failed_binding_not_steves_scan(self):
+        intro = self.text(self.scenes["c9_choir"]["intro"])
+        self.assertIn("My binding was failing", intro)
+        self.assertIn("before you sat down", intro)
+        self.assertNotIn("He was the one losing them, not me", intro)
+
+    def test_gallery_release_applies_to_every_nonconsenting_source(self):
+        truth = self.task("c9_choir", "truth")
+        for line_id, speaker in (("c9_choir.truth.lead.10", "nora"),
+                                 ("c9_choir.truth.lead.11", "iris")):
+            self.assertIn(line_id, truth["lead"])
+            self.assertEqual(self.lines[line_id]["speaker"], speaker)
+            self.assertEqual(self.lines[line_id]["delivery"], "intercom")
+        ruling = self.text(truth["lines"])
+        self.assertIn("No sleeper agreed", ruling)
+        self.assertIn("separate people", ruling)
+        self.assertIn("every bed", ruling)
+        self.assertIn("release does not depend on the echoes accepting", ruling)
+        self.assertLess(truth["lines"].index("c9_choir.truth.07"),
+                        truth["lines"].index("c9_choir.truth.01"))
+        self.assertLess(truth["lines"].index("c9_choir.truth.08"),
+                        truth["lines"].index("c9_choir.truth.01"))
+        self.assertNotIn("refusing restoration to release", self.lines["c9_choir.in.02"]["text"])
+
+    def test_voluntary_independent_binding_is_seeded_and_does_not_restore_lost_memories(self):
+        seed = self.text(self.task("i1_archive", "reset")["lead"])
+        self.assertIn("working record can be bound", seed)
+        self.assertIn("rule, not a limit of the equipment", seed)
+        hearing = self.text(self.task("c9_choir", "truth")["lines"])
+        self.assertIn("will not reset", hearing)
+        self.assertIn("cannot return what has already faded", hearing)
+        ending = self.text(self.scenes["c10_report"]["outro"])
+        self.assertIn("copies who chose it", ending)
+        self.assertIn("shore relays", ending)
+        self.assertIn("Nothing already lost has been restored", ending)
+        outro = self.scenes["c10_report"]["outro"]
+        self.assertLess(outro.index("c10_report.out.07"), outro.index("epilogue.in.01"))
+
+    def test_live_show_buys_a_hearing_not_the_fleets_final_destination(self):
+        rig = self.text(self.scenes["c8_rig"]["intro"])
+        self.assertIn("control pattern", rig)
+        self.assertIn("Neither moved anything", rig)
+        self.assertIn("fresh version through their receiver", rig)
+        report_intro = self.text(self.scenes["c10_report"]["intro"])
+        self.assertIn("Vigil has acknowledged the live reading", report_intro)
+        self.assertIn("holding position", report_intro)
+        self.assertIn("mission report", report_intro)
+
+    def test_saren_reaches_shore_after_suspension_without_an_unexplained_escape(self):
+        outro = self.scenes["c10_live"]["outro"]
+        escape = self.lines["c10_live.out.11"]
+        self.assertEqual(escape["delivery"], "narration")
+        self.assertIn("no detention order", escape["text"])
+        self.assertLess(outro.index("c10_live.out.01"), outro.index("c10_live.out.11"))
+        self.assertLess(outro.index("c10_live.out.11"), outro.index("c10_live.out.05"))
+
+    def test_wicks_phrase_puzzle_does_not_claim_to_translate_a_history_alone(self):
+        wick = self.task("c9_choir", "wick")
+        lines = wick["lines"]
+        self.assertLess(lines.index("c9_choir.wick.05"), lines.index("c9_choir.wick.02"))
+        self.assertLess(lines.index("c9_choir.wick.06"), lines.index("c9_choir.wick.02"))
+        interpretation = self.text(lines)
+        self.assertIn("phrase boundaries, not the whole language", interpretation)
+        self.assertIn("archives give us the names", interpretation)
+        self.assertIn("replies", interpretation)
+
+    def test_grid_power_finding_stays_within_the_meter_evidence(self):
+        power = self.task("c3_archive", "power")
+        finding = self.lines[power["finding"]]["text"]
+        self.assertIn("grid power", finding)
+        self.assertIn("not in this record", finding)
+        self.assertNotIn("it runs on less power", finding)
 
     def test_nora_alibi_uses_stolen_credentials(self):
         order = self.task("c1_escape", "order")

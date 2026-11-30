@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.06",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "abbaf9924d35fd0869da8eec0721da3ae1efe8bb429c35e66ab72af9900aa78d",
+  "expected": "Our ruling binds this ship. It does not command the fleet. The Vigil must still hear our report.",
+  "recognized": "Our ruling binds this ship. It does not command the fleet. The vigil must still hear our report.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 7.6,
+  "sample_rate": 48000,
+  "peak": 0.89117431640625,
+  "rms": 0.14706533766088659,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

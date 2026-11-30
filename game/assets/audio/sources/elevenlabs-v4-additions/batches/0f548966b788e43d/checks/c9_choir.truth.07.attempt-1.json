@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.07",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "7ee386dc61f238115b423d0cc98766ef90ef13652c06473c8867b388961b0f5e",
+  "expected": "We have checked the Gallery register. No sleeper agreed to be held as a source. Source and echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed.",
+  "recognized": "We have checked the gallery register. No sleeper agreed to be held as a source. Source and Echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 14.64,
+  "sample_rate": 48000,
+  "peak": 0.7708740234375,
+  "rms": 0.13650775890959277,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

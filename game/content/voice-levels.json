@@ -247,10 +247,20 @@
    "peak": -8.6,
    "sha256": "acf7b35f66038983"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_live.out.11.wav": {
+   "lufs": -27.4,
+   "peak": -9.9,
+   "sha256": "815158796d70e6c1"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/c10_live.recap.01.wav": {
    "lufs": -27.7,
    "peak": -7.5,
    "sha256": "2be46180e66ebc63"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_live.recap.03.wav": {
+   "lufs": -16.8,
+   "peak": -1.6,
+   "sha256": "f3f6ba47ced58173"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c10_live.second.find.wav": {
    "lufs": -28.0,
@@ -306,6 +316,46 @@
    "lufs": -30.0,
    "peak": -12.7,
    "sha256": "a967f0ba9030be8f"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.out.07.wav": {
+   "lufs": -17.1,
+   "peak": -2.0,
+   "sha256": "eee8e7c6d6504edc"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.report.04.wav": {
+   "lufs": -16.5,
+   "peak": -0.9,
+   "sha256": "aa2f37e6df483c41"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.report.05.wav": {
+   "lufs": -16.6,
+   "peak": -1.2,
+   "sha256": "3b3b94a723f24e48"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.survey.03.wav": {
+   "lufs": -16.2,
+   "peak": -0.9,
+   "sha256": "337dc1791f301433"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.survey.04.wav": {
+   "lufs": -29.5,
+   "peak": -11.7,
+   "sha256": "ef292514d174fc5c"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.survey.05.wav": {
+   "lufs": -16.4,
+   "peak": -1.4,
+   "sha256": "e4709b2d0394048b"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.survey.06.wav": {
+   "lufs": -30.2,
+   "peak": -11.7,
+   "sha256": "e7f09c852ec25dcd"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.survey.07.wav": {
+   "lufs": -16.6,
+   "peak": -0.8,
+   "sha256": "a99710b22f2afe89"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c10_report.survey.lead.02.wav": {
    "lufs": -16.7,
@@ -1576,6 +1626,11 @@
    "lufs": -22.6,
    "peak": -5.9,
    "sha256": "9b0ef74d8b8ff529"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c3_archive.power.find.wav": {
+   "lufs": -28.0,
+   "peak": -9.4,
+   "sha256": "e58c95810feaa26d"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c3_archive.power.lead.07.wav": {
    "lufs": -22.3,
@@ -3212,6 +3267,51 @@
    "peak": -7.1,
    "sha256": "5e4e4164e722a972"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.01.wav": {
+   "lufs": -27.7,
+   "peak": -9.9,
+   "sha256": "387b10c9a6fefe08"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.02.wav": {
+   "lufs": -28.3,
+   "peak": -6.0,
+   "sha256": "ed1c9fce81152640"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.03.wav": {
+   "lufs": -28.5,
+   "peak": -8.3,
+   "sha256": "83944bba32b54422"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.find.wav": {
+   "lufs": -28.3,
+   "peak": -8.2,
+   "sha256": "752add6a08096c05"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.lead.01.wav": {
+   "lufs": -23.9,
+   "peak": -5.6,
+   "sha256": "1e1f3da6be089cea"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.lead.02.wav": {
+   "lufs": -28.2,
+   "peak": -9.4,
+   "sha256": "fead8acff90c31b4"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.lead.03.wav": {
+   "lufs": -28.4,
+   "peak": -9.5,
+   "sha256": "913d9475f28faf5a"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.lead.04.wav": {
+   "lufs": -29.1,
+   "peak": -10.6,
+   "sha256": "71862e154ce6650e"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.packet.lead.05.wav": {
+   "lufs": -25.6,
+   "peak": -1.8,
+   "sha256": "84cd3b516bbefdf9"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/c7_swap.recap.02.wav": {
    "lufs": -28.8,
    "peak": -9.6,
@@ -3362,10 +3462,35 @@
    "peak": -8.9,
    "sha256": "2513cb0c72cce593"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_beach.in.05.wav": {
+   "lufs": -30.8,
+   "peak": -10.4,
+   "sha256": "8e16093dc3ff0ab3"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_beach.in.06.wav": {
+   "lufs": -30.4,
+   "peak": -10.4,
+   "sha256": "7b2b4eaca2aa72ad"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/c8_beach.refuse.02.wav": {
    "lufs": -27.5,
    "peak": -6.5,
    "sha256": "d1f99156bd127cd4"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_beach.refuse.03.wav": {
+   "lufs": -28.1,
+   "peak": -9.1,
+   "sha256": "0f443da922bc17ca"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_beach.refuse.04.wav": {
+   "lufs": -27.2,
+   "peak": -5.4,
+   "sha256": "e8351a7fdd021dfa"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_beach.refuse.find.wav": {
+   "lufs": -29.3,
+   "peak": -5.8,
+   "sha256": "afcf683416d4df0b"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c8_beach.second.03.wav": {
    "lufs": -29.2,
@@ -3566,6 +3691,31 @@
    "lufs": -24.7,
    "peak": -5.7,
    "sha256": "fe37d6bf52076533"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.in.08.wav": {
+   "lufs": -28.9,
+   "peak": -8.6,
+   "sha256": "28f7312c8c42dc1b"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.in.09.wav": {
+   "lufs": -24.2,
+   "peak": -6.9,
+   "sha256": "793ca23b12641d17"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.in.10.wav": {
+   "lufs": -27.8,
+   "peak": -9.5,
+   "sha256": "3781b8bdfb497f69"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.in.11.wav": {
+   "lufs": -20.4,
+   "peak": -3.1,
+   "sha256": "d5eb0a3f4ef6d79b"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.in.12.wav": {
+   "lufs": -20.6,
+   "peak": -1.1,
+   "sha256": "ca40d02f4d30ac0f"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c8_rig.path.lead.02.wav": {
    "lufs": -21.5,
@@ -3777,15 +3927,20 @@
    "peak": -6.7,
    "sha256": "535702a81a5a0dd4"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.02.wav": {
+   "lufs": -16.7,
+   "peak": -1.6,
+   "sha256": "ad9e3beab2a3d1de"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.03.wav": {
-   "lufs": -17.2,
-   "peak": -1.3,
-   "sha256": "5b9506aa80972b29"
+   "lufs": -17.8,
+   "peak": -2.1,
+   "sha256": "6e4f5f389f920cfa"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.05.wav": {
-   "lufs": -29.3,
-   "peak": -10.6,
-   "sha256": "3dbab463d23af38b"
+   "lufs": -28.8,
+   "peak": -11.8,
+   "sha256": "96b5db7386ea395f"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.06.wav": {
    "lufs": -28.4,
@@ -3793,29 +3948,39 @@
    "sha256": "e879c5aed2a34e94"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.07.wav": {
-   "lufs": -16.9,
-   "peak": -1.4,
-   "sha256": "9f4d5614650d3b65"
+   "lufs": -16.7,
+   "peak": -1.7,
+   "sha256": "fc8309da8a96ca86"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.08.wav": {
-   "lufs": -27.8,
-   "peak": -8.6,
-   "sha256": "b2a5eae2ff5270ae"
+   "lufs": -29.1,
+   "peak": -9.3,
+   "sha256": "7ef946144d2d138d"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.09.wav": {
-   "lufs": -21.8,
-   "peak": -5.7,
-   "sha256": "13b6c1cd647c345a"
+   "lufs": -22.1,
+   "peak": -4.1,
+   "sha256": "9369157c75ad44b6"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.in.10.wav": {
+   "lufs": -29.2,
+   "peak": -8.2,
+   "sha256": "00f2708df17c2ecb"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.out.04.wav": {
    "lufs": -20.5,
    "peak": -5.7,
    "sha256": "3f6109aa67046a4e"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.recap.01.wav": {
+   "lufs": -29.6,
+   "peak": -11.2,
+   "sha256": "69a39e6b466fec60"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.talk.calder.1.01.wav": {
-   "lufs": -21.9,
-   "peak": -7.6,
-   "sha256": "ea1dc36b87563069"
+   "lufs": -20.2,
+   "peak": -6.5,
+   "sha256": "c8b5855da22c2cd1"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.talk.calder.1.02.wav": {
    "lufs": -26.0,
@@ -3872,6 +4037,46 @@
    "peak": -5.6,
    "sha256": "30a2c17dc267a9d3"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.01.wav": {
+   "lufs": -17.3,
+   "peak": -2.4,
+   "sha256": "3e0064157fb4fa8b"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.03.wav": {
+   "lufs": -18.1,
+   "peak": -1.8,
+   "sha256": "63e79f36db952c97"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.04.wav": {
+   "lufs": -28.9,
+   "peak": -8.9,
+   "sha256": "ebb2d1ffd34a6f30"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.05.wav": {
+   "lufs": -20.5,
+   "peak": -5.7,
+   "sha256": "35e10bdbf3ffb569"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.06.wav": {
+   "lufs": -16.6,
+   "peak": -1.0,
+   "sha256": "abbaf9924d35fd08"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.07.wav": {
+   "lufs": -17.4,
+   "peak": -2.3,
+   "sha256": "7ee386dc61f23811"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.08.wav": {
+   "lufs": -17.5,
+   "peak": -1.6,
+   "sha256": "1a6afe9da26b0d57"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.find.wav": {
+   "lufs": -28.9,
+   "peak": -8.7,
+   "sha256": "32cdc1851d5cf592"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.02.wav": {
    "lufs": -27.6,
    "peak": -9.6,
@@ -3887,6 +4092,41 @@
    "peak": -7.1,
    "sha256": "b6bb5f65ed6ff136"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.05.wav": {
+   "lufs": -16.8,
+   "peak": -1.8,
+   "sha256": "3fe7067480bcc675"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.06.wav": {
+   "lufs": -27.1,
+   "peak": -6.5,
+   "sha256": "345cac5efe21d350"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.07.wav": {
+   "lufs": -29.7,
+   "peak": -12.7,
+   "sha256": "e5a6f8f8c58e1e84"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.08.wav": {
+   "lufs": -29.2,
+   "peak": -7.1,
+   "sha256": "530e5ca4534b1d12"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.09.wav": {
+   "lufs": -17.0,
+   "peak": -2.2,
+   "sha256": "fa3db2767ade5315"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.10.wav": {
+   "lufs": -24.1,
+   "peak": -6.0,
+   "sha256": "13bcd843fa97fa53"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.truth.lead.11.wav": {
+   "lufs": -24.6,
+   "peak": -4.5,
+   "sha256": "8b5930da3d8092ef"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.wick.03.wav": {
    "lufs": -18.0,
    "peak": -1.8,
@@ -3896,6 +4136,16 @@
    "lufs": -23.4,
    "peak": -7.1,
    "sha256": "89ebc523aa53c89b"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.wick.05.wav": {
+   "lufs": -23.2,
+   "peak": -4.2,
+   "sha256": "f15bd80e239354a5"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.wick.06.wav": {
+   "lufs": -17.7,
+   "peak": -1.5,
+   "sha256": "76a293b736bfb44f"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/c9_choir.wick.lead.01.wav": {
    "lufs": -29.3,
@@ -4702,10 +4952,35 @@
    "peak": -1.1,
    "sha256": "3eb245f1d0f5735e"
   },
+  "res://assets/audio/voices/elevenlabs-v4-additions/i1_archive.reset.lead.04.wav": {
+   "lufs": -16.1,
+   "peak": -1.0,
+   "sha256": "bfc8e06cff197dc3"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/i1_archive.reset.lead.05.wav": {
+   "lufs": -16.7,
+   "peak": -0.9,
+   "sha256": "1cc340dccb2bc0f4"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/i1_archive.reset.lead.06.wav": {
+   "lufs": -16.2,
+   "peak": -0.8,
+   "sha256": "8c18472db259661f"
+  },
   "res://assets/audio/voices/elevenlabs-v4-additions/i1_archive.signals.lead.03.wav": {
    "lufs": -16.8,
    "peak": -0.5,
    "sha256": "a5a3a5af8c22431b"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/i1_archive.signals.lead.04.wav": {
+   "lufs": -16.2,
+   "peak": -1.1,
+   "sha256": "099783a10c37a9e2"
+  },
+  "res://assets/audio/voices/elevenlabs-v4-additions/i1_archive.signals.lead.05.wav": {
+   "lufs": -17.7,
+   "peak": -1.2,
+   "sha256": "32acdd5358bdfc0b"
   },
   "res://assets/audio/voices/elevenlabs-v4-additions/i1_archive.talk.gus.1.01.wav": {
    "lufs": -17.0,
@@ -6627,11 +6902,6 @@
    "peak": -9.6,
    "sha256": "05441835fcfda1c3"
   },
-  "res://assets/audio/voices/elevenlabs-v4-script-v2/c3_archive.power.find.wav": {
-   "lufs": -28.1,
-   "peak": -5.8,
-   "sha256": "bded19eefee7401b"
-  },
   "res://assets/audio/voices/elevenlabs-v4-script-v2/c3_archive.power.lead.01.wav": {
    "lufs": -28.4,
    "peak": -11.9,
@@ -7807,11 +8077,6 @@
    "peak": -6.2,
    "sha256": "5349e21a8fd43a08"
   },
-  "res://assets/audio/voices/elevenlabs-v4-script-v2/c8_beach.refuse.find.wav": {
-   "lufs": -29.9,
-   "peak": -8.1,
-   "sha256": "f1fa3ddef70fee91"
-  },
   "res://assets/audio/voices/elevenlabs-v4-script-v2/c8_beach.second.02.wav": {
    "lufs": -28.7,
    "peak": -7.2,
@@ -8077,11 +8342,6 @@
    "peak": -10.8,
    "sha256": "3e2a09f4e47cbf15"
   },
-  "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.in.02.wav": {
-   "lufs": -18.3,
-   "peak": -2.0,
-   "sha256": "c2538dd73174629c"
-  },
   "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.in.04.wav": {
    "lufs": -27.7,
    "peak": -7.7,
@@ -8127,30 +8387,15 @@
    "peak": -10.8,
    "sha256": "2f9762776a34ec42"
   },
-  "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.recap.01.wav": {
-   "lufs": -28.8,
-   "peak": -8.8,
-   "sha256": "402989f5f458a573"
-  },
   "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.recap.02.wav": {
    "lufs": -28.2,
    "peak": -10.2,
    "sha256": "679f28b37ad10c97"
   },
-  "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.truth.01.wav": {
-   "lufs": -17.8,
-   "peak": -1.4,
-   "sha256": "ba0a8d5cec7e4089"
-  },
   "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.truth.02.wav": {
    "lufs": -28.7,
    "peak": -9.0,
    "sha256": "58b7ae6d74095b6a"
-  },
-  "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.truth.find.wav": {
-   "lufs": -28.2,
-   "peak": -8.7,
-   "sha256": "a0114bdc7fbcd174"
   },
   "res://assets/audio/voices/elevenlabs-v4-script-v2/c9_choir.truth.lead.01.wav": {
    "lufs": -29.5,

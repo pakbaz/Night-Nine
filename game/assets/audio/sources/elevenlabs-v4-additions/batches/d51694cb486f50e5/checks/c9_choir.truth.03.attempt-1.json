@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.03",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "63e79f36db952c97f2c48618c3f9b0e6cb7fd555a858dd6f586c404a7c01ebbf",
+  "expected": "We have treated old records as whole people. Restoring them erased the choices made afterward. That was wrong. Preserving a person must also preserve their right to choose.",
+  "recognized": "We have treated old records as whole people. Restoring them erased the choices made afterward. That was wrong. Preserving a person must also preserve their right to choose.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 13.6,
+  "sample_rate": 48000,
+  "peak": 0.816192626953125,
+  "rms": 0.12302032416262301,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

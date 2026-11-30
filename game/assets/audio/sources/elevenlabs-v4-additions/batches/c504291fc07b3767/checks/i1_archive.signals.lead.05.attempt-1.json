@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "i1_archive.signals.lead.05",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "32acdd5358bdfc0b5fb6ee489d2240aa6ea7b3eb8b4eee4a9b38bb8793905f74",
+  "expected": "A space-fold engine would let our ships cross the distance to worlds our old drives cannot reach. That is what Saren promised to bring back.",
+  "recognized": "A space-fold engine would let our ships cross the distance to worlds our old drives cannot reach. That is what Saren promised to bring back.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.92,
+  "sample_rate": 48000,
+  "peak": 0.873321533203125,
+  "rms": 0.13207992590582487,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

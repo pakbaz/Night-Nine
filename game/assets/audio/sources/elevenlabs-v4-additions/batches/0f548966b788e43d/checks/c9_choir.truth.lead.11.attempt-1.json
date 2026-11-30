@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.lead.11",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "8b5930da3d8092efdaa1df7730d868138a447f752fe144e65a632ab47a754309",
+  "expected": "Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation.",
+  "recognized": "Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.32,
+  "sample_rate": 48000,
+  "peak": 0.5941162109375,
+  "rms": 0.057083517766567435,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

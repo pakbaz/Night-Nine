@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "audio_id": "c10_report.survey.07",
+  "attempt": 1,
+  "voice_id": "6HXfTcSnxaoT6uM4pTRP",
+  "model_id": "eleven_v4",
+  "text_sha256": "50730e05804fe3716586e59147c5b90feb61fa49d8a2142b3de21829ea438869",
+  "synthesis_text_sha256": "50730e05804fe3716586e59147c5b90feb61fa49d8a2142b3de21829ea438869",
+  "request_id": "EDkMeeHi1P1r3mjLbkqP",
+  "trace_id": "32f7c4661acb83980e1cdeb91a88e712",
+  "character_cost": 70,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "88b0c37ca9e6ac7466751808eb90733fc1c3943dd2916a95dfc7254909629c57",
+  "response_bytes": 268372,
+  "seed": 1627865602
+}

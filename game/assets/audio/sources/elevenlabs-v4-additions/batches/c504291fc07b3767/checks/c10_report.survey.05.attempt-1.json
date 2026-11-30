@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_report.survey.05",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "e4709b2d0394048bc4c8d43683949992b29cf7f22af75c8b99dbca13abb6f7e2",
+  "expected": "Your private order used a false President and human nuclear weapons to clear the people from it. You never told the fleet.",
+  "recognized": "Your private order used a false president and human nuclear weapons to clear the people from it. You never told the fleet.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.88,
+  "sample_rate": 48000,
+  "peak": 0.84771728515625,
+  "rms": 0.15663064001668237,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

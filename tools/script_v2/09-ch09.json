@@ -462,68 +462,93 @@
     "c9_choir": {
       "when": "Friday, November 9, before dawn",
       "present": ["steve", "saren", "choir", "nora", "helen", "frank", "calder", "stephen"],
-      "objective": "Show the Choir one record that changed. Then listen.",
+      "objective": "Show the Choir why a living choice must be preserved.",
       "changes": ["C17", "C25", "critic C25", "C23", "C22", "U-relationships (truth puzzle uses Steve’s own tapes)", "U-narration"],
       "notes": [
         "The truth puzzle no longer uses an unknown miner. Steve gives the Choir the season’s evidence from his notebook list (Rook took the Chapter 1 cassettes in Chapter 4): two recordings replayed and one voice that changed. The same voice (Nora’s copy, now Iris) is on both sides of it.",
+        "Steve’s incoming memory of Iris freeing Nora triggers a temporary scan hold under the review rule seeded in Interlude 1. Restraints and doors remain closed through the hearing. The second board stage distinguishes Iris’s freely chosen sacrifice from mere drift, which the Choir already knew about through Gus.",
+        "Only the verdict ends the scan, suspends Saren aboard Long Patience and releases the remaining Gallery sleepers. Stephen’s failing binding predates this scan. The ruling cannot command the fleet.",
+        "Nora speaks through the observation intercom; Iris remains in the Gallery and speaks through its intercom. The register establishes universal non-consent. Independent working-record binding is voluntary, cannot recover losses, and is never a condition of releasing a source.",
         "wick becomes a rows puzzle; the phrase is given in the shape the player measured at c8_lab.",
         "note becomes a non-graded beat.",
         "The Vigil line pays off Interlude 1 (‘Sooner or later, it sends a Vigil to look’)."
       ],
       "context": [],
       "intro": [
-        {"new": "steve|They took the rig off Stephen and broke it over the rail. Then they took me.", "delivery": "narration"},
+        {"id": "c9_choir.in.04", "new": "steve|They took the rig off Stephen and broke it over the rail. Then they took me.", "delivery": "narration"},
         "c9_choir.in.01",
-        {"new": "steve|The chair dragged every memory past me, but it wasn’t erasing them. Across the rail, Stephen stared at his hand. Frank. Dad. He was the one losing them, not me.", "direction": "strapped into the scan chair, frightened"},
-        "c9_choir.in.02",
-        {"new": "saren|You do not override a Prefect’s scan. The command seal is mine!", "direction": "shocked and furious at the console"},
-        {"new": "choir|The Prefect commands the crew. The Choir holds the law above the Prefect. When a record contradicts the mission, your seal is suspended, Saren. Every mind in this hall is witness.", "direction": "resonant, absolute authority"},
-        {"new": "steve|The crystal column flared molten gold from floor to vault. The scan straps snapped open, the armed crew froze at their stations, and even Prefect Saren staggered back from the locked console.", "delivery": "narration"},
-        {"new": "calder|We followed you down from row nine. Every security bulkhead just unlocked. Nobody even tried to stop us.", "direction": "arriving with Helen, Frank and Nora, out of breath"},
-        {"id": "c9_choir.in.03", "text": "Nine hundred years of unchanged records. Three hundred and twelve human lives. Show us one record that changed, and we will choose."}
+        {"id": "c9_choir.in.05", "new": "steve|The chair dragged every memory past me, but it wasn’t erasing them. Then it reached Nora’s bed, minutes ago: Iris pulling the release, knowing she would lose her borrowed memories.", "direction": "strapped into the scan chair, frightened"},
+        {"id": "c9_choir.in.02", "text": "Hold the scan. This memory shows Iris freeing her source at the cost of her borrowed memories. Our law would erase the person who made that choice."},
+        {"id": "c9_choir.in.06", "new": "saren|You do not override a Prefect’s scan. The command seal is mine!", "direction": "shocked and furious at the console"},
+        {"id": "c9_choir.in.07", "new": "choir|The law permits a hearing before a scan continues. Your command cannot cancel that review, Saren. This is a hold, not a ruling.", "direction": "resonant, firm procedural authority"},
+        {"id": "c9_choir.in.08", "new": "steve|An amber ring settled around the crystal column. The scanning light went dark. My wrist straps stayed fastened. The armed crew waited at their stations.", "delivery": "narration"},
+        {"id": "c9_choir.in.09", "new": "calder|We followed you down from row nine. The observation hatch is closed. Your family is here with me. We can hear you, Steve.", "delivery": "intercom", "direction": "behind the closed observation hatch with Helen, Frank and Nora"},
+        {"id": "c9_choir.in.03", "text": "We have kept the record and called that keeping the person. Your memory shows a choice our restoration would erase. We will hear you."},
+        {"id": "c9_choir.in.10", "new": "stephen|My binding was failing before you sat down, Steve. Your scan is not taking anything from me.", "direction": "looking at the names on his hand, struggling but clear"}
       ],
       "delete": [],
       "task_order": ["truth", "wick", "note"],
       "tasks": {
         "truth": {
           "difficulty": 2,
-          "title": "Choir console",
+          "title": "Choir hearing",
           "requires": [],
-          "goal": "Show the Choir one record that changed and is still the same person.",
-          "background": "The Choir is the ship’s memory. Every Veyri aboard is a copy of a copy, loaded from records that never change. Over three years it has also taken in three hundred and twelve human sleepers. Steve has kept his list through all of it, with a date on everything.",
+          "goal": "Distinguish replayed records from living choices, then ask the Choir to preserve those choices.",
+          "background": "The Choir is the ship’s memory. Its old law restores a changed copy from a sealed source record. Steve’s scan has brought it a fresh memory of Iris freeing Nora at the cost of her own borrowed memories. The scan is on hold while it hears whether forced restoration would preserve Iris or erase the person she has become.",
           "lead": [
             "steve|You want a record that changed? I’ve been keeping a list.",
             "steve|Nora’s good morning, on Saturday and on Sunday. The same breath, the same pause, both days.",
             "steve|Rook telling June to sit tight. The same take on her voicemail and through a door in the mountains.",
-            "steve|And Iris, on Monday. She said the same words twice, and the second time she paused somewhere new."
+            "steve|And Iris, on Monday. She said the same words twice, and the second time she paused somewhere new.",
+            {"id": "c9_choir.truth.lead.05", "new": "choir|We already knew an echo could change. Gus made a new recipe. We restored him, and erased it. Changed words alone do not overturn that law."},
+            {"id": "c9_choir.truth.lead.06", "new": "steve|Then look at what she did. Iris chose to free Nora, knowing it would cost her memories. Nobody ordered her to do it."},
+            {"id": "c9_choir.truth.lead.10", "new": "nora|You kept me asleep so her memories would stay useful. I never agreed to be anyone's source.", "delivery": "intercom", "direction": "outside the closed observation hatch with June, Helen and Frank"},
+            {"id": "c9_choir.truth.lead.11", "new": "iris|Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation.", "delivery": "intercom", "direction": "from the Gallery, not physically present in the Choir chamber"},
+            {"id": "c9_choir.truth.lead.07", "new": "saren|Restore her. She will be useful again.", "direction": "coldly dismissing Iris’s sacrifice"},
+            {"id": "c9_choir.truth.lead.08", "new": "steve|Useful to you. But the person who chose Nora would be gone. That choice belongs to her, just as my memories belong to me."},
+            {"id": "c9_choir.truth.lead.09", "new": "choir|The law says to preserve people. It does not say their lives end at the moment we recorded them.", "direction": "considering the contradiction, not yet issuing a ruling"}
           ],
-          "prompt": "Which entries on Steve’s list show a record played back, and which shows a record that changed?",
+          "prompt": "Which records were replayed, and what must a forced reset not erase?",
           "board": {
-            "instruction": "Put each recording from Steve’s list next to what it shows.",
+            "instruction": "First compare the recordings. Then distinguish the stored record from the living person.",
             "evidence": [
               "Nora’s good morning was the same, breath for breath, on Saturday and on Sunday.",
               "Rook’s “Sit tight, June” was the same, breath for breath, on June’s voicemail and through the safe-house door.",
               "Iris said “I stayed because I wanted to” twice on Monday. The second time, she paused in a new place.",
-              "Saren’s message from Mom was cut from her old voicemail and stitched together."
+              "Saren’s message from Mom was cut from her old voicemail and stitched together.",
+              "The Choir already erased Gus’s new recipe under its restoration law.",
+              "Iris freed Nora despite knowing she would lose her borrowed memories.",
+              "Restoring Iris’s old source record would erase her new choice and identity.",
+              "Steve owns his memories and has not consented to this scan."
             ],
             "stages": [
               {"mode": "match", "prompt": "Which recording fits each question?",
                "slots": ["Which take played on two different days?", "Which take played in two different places?", "Which voice changed its own words?"],
                "pieces": ["Nora’s good morning", "Rook’s “Sit tight, June”", "Iris’s two takes", "Saren’s message from Mom"],
+               "answer": [0, 1, 2]},
+              {"mode": "match", "prompt": "What does preserving the living person require?",
+               "slots": ["What did Iris freely choose?", "What would a forced reset erase?", "What belongs to Steve?"],
+               "pieces": ["Free Nora despite losing borrowed memories", "Iris’s new choice and identity", "His memories and consent", "A different pause in one sentence"],
                "answer": [0, 1, 2]}
             ],
             "wrong_text": "The Choir is silent. That is not the record it asked for."
           },
           "hints": [
-            "Two of these were one recording, played twice. One was a person choosing her words again.",
-            "Ask of each repeated recording: was it heard on two days, or in two places?",
-            "Saturday and Sunday are two days. A voicemail and a door in the mountains are two places. Who moved a pause?"
+            "Two voices replayed old recordings. Iris chose new words, then freely chose to release Nora.",
+            "Compare days and places first. Then ask what Iris risked, what a reset would erase, and whose consent the scan needs.",
+            "Nora repeats across two days; Rook repeats across two places. Iris chose her own words and Nora’s freedom. Ask what a reset would erase and whose permission the chair needs."
           ],
           "lines": [
             "steve|Same voice. In October she played back a recording. On Monday she chose her own words.",
-            "c9_choir.truth.01"
+            {"id": "c9_choir.truth.03", "new": "choir|We have treated old records as whole people. Restoring them erased the choices made afterward. That was wrong. Preserving a person must also preserve their right to choose.", "direction": "acknowledging the cost of the old law"},
+            {"id": "c9_choir.truth.07", "new": "choir|We have checked the Gallery register. No sleeper agreed to be held as a source. Source and echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed."},
+            {"id": "c9_choir.truth.08", "new": "choir|We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleepers' release does not depend on the echoes accepting."},
+            {"id": "c9_choir.truth.01", "text": "This scan ends. Reconciliation must be a choice. Saren’s authority on Long Patience is suspended. Release Steve. Open the Gallery. Wake the remaining sleepers."},
+            {"id": "c9_choir.truth.04", "new": "steve|Then the wrist straps opened. The guards lowered their weapons. Beyond the rail, the Gallery doors folded back, and the observation hatch opened for my family.", "delivery": "narration"},
+            {"id": "c9_choir.truth.05", "new": "calder|That was the hatch. We’re coming in. The beds are opening all the way down the Gallery.", "direction": "entering the chamber with Helen, Frank and Nora"},
+            {"id": "c9_choir.truth.06", "new": "choir|Our ruling binds this ship. It does not command the fleet. The Vigil must still hear our report.", "direction": "clear about the limit of its authority"}
           ],
-          "finding": "steve|Nora’s good morning and Rook’s line were recordings, played back. Iris chose her words twice, differently. The same voice that once replayed Nora now speaks for itself. The Choir heard a record change, and chose."
+          "finding": "steve|Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The Choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers."
         },
         "wick": {
           "type": "rows",
@@ -554,9 +579,11 @@
           "sounds": ["effect.wick"],
           "lines": [
             "c9_choir.wick.01",
+            {"id": "c9_choir.wick.05", "new": "helen|I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers."},
+            {"id": "c9_choir.wick.06", "new": "choir|We named each surveyed world. Wick answered each in turn. The archives give us the names; its replies say the beacons were silenced after our copies replaced their crews."},
             "c9_choir.wick.02",
-            "choir|Three hundred years ago we thought Tirel fell silent out of malice. Wick says they shut down their beacons after watching our copies replace their own crews.",
-            "frank|Nine hundred years of two sides terrified of the dark, and all it took was somebody finally listening."
+            {"id": "c9_choir.wick.03", "new": "choir|Three hundred years ago we thought Tirel fell silent out of malice. Wick says they shut down their beacons after watching our copies replace their own crews."},
+            {"id": "c9_choir.wick.04", "new": "frank|Nine hundred years of two sides terrified of the dark, and all it took was somebody finally listening."}
           ],
           "finding": "steve|Page 12: two joined strokes rising, a gap, one long low stroke, and then it starts again. Mom followed Wick from phrase to phrase. Tirel was never destroyed. It hid. They all hid."
         },
@@ -576,7 +603,7 @@
         }
       },
       "recap": [
-        "steve|The Choir chose. Every door on the ship opened, and three hundred people woke up at once in wet pajamas. The crew had no procedure for it.",
+        "steve|The Choir’s ruling opened the Gallery. The remaining sleepers woke in wet pajamas, and my family came through the observation hatch. The crew had no procedure for it.",
         "steve|Tirel hid. All seven worlds hid. The Veyri have spent nine hundred years afraid of neighbors who were afraid of them."
       ],
       "outro": [
@@ -627,7 +654,7 @@
             "topic": "Open doors",
             "after": "truth",
             "lines": [
-              "calder|Every door on this ship just opened at once.",
+              "calder|The Gallery doors are open all the way down.",
               "steve|Is everybody all right down there?",
               "calder|Dale Kittredge is asking for his mailbag. So yes, I think so."
             ]

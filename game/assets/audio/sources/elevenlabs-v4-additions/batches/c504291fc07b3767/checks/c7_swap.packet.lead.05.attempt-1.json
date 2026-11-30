@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.packet.lead.05",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "84cd3b516bbefdf96317f7469ea0ab85fb74ab0341d1f6811c97457ad0808a6a",
+  "expected": "My agents have impounded the packet and detained my replacement. She cannot issue those orders. I remain President.",
+  "recognized": "My agents have impounded the packet and detained my replacement. She cannot issue those orders. I remain president.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.56,
+  "sample_rate": 48000,
+  "peak": 0.812286376953125,
+  "rms": 0.04767470719786058,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

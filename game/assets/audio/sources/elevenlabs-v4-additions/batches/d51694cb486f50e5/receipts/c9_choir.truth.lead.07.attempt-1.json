@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "audio_id": "c9_choir.truth.lead.07",
+  "attempt": 1,
+  "voice_id": "zWuETeFKPJFmK8TgAMRf",
+  "model_id": "eleven_v4",
+  "text_sha256": "7e655f2a8592ea98dae33abb8626775e93aad29c5e726beefa444e180c4034ba",
+  "synthesis_text_sha256": "7e655f2a8592ea98dae33abb8626775e93aad29c5e726beefa444e180c4034ba",
+  "request_id": "1atlz5I7KMDNU55smjVk",
+  "trace_id": "07396fa426b5cc417503a52de36bd861",
+  "character_cost": 17,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "e52937fe7859c77410e9bb3868a288ca193315353b57b288261e24f06185284c",
+  "response_bytes": 72768,
+  "seed": 4101707514
+}

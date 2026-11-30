@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.wick.05",
+  "attempt": 2,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "f15bd80e239354a5f588b7b1d4a07f6009f7e2271d7b61fd47ce0ce4b76f4fd3",
+  "expected": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers.",
+  "recognized": "I have the phrase boundaries, not the whole language. Try the survey names. See which one's WIC answers.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.08,
+  "sample_rate": 48000,
+  "peak": 0.614898681640625,
+  "rms": 0.05936779327344718,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.05555555555555555,
+  "status": "manual_review_passed",
+  "failure_reason": "asr_mismatch",
+  "manual_review": {
+    "reviewer": "user",
+    "decision": "I listened: the words and Wick pronunciation are correct; approve this take",
+    "method": "User listened to the linked attempt-2 WAV and explicitly approved it through ask_user.",
+    "automated_result_preserved": true,
+    "note": "The original automated transcript and mismatch metrics above remain unchanged. This is human approval, not an automated pass."
+  }
+}

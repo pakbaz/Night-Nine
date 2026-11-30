@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "audio_id": "c9_choir.in.05",
+  "attempt": 1,
+  "voice_id": "vveagfomyMCJLZsOPRP2",
+  "model_id": "eleven_v4",
+  "text_sha256": "3b80c519010171cdf3ca21f0aee0da3e8818ed8fa11de0abde07257978cf7997",
+  "synthesis_text_sha256": "3b80c519010171cdf3ca21f0aee0da3e8818ed8fa11de0abde07257978cf7997",
+  "request_id": "SQVptGUD4437Mh8MKoiM",
+  "trace_id": "085a711b9bd7d19ee88af1b5fe6448bd",
+  "character_cost": 79,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "404ebddeb9665a6fcfce1b69b252974ccd08cd3e9e3d38ab4da0f582531b7aeb",
+  "response_bytes": 302854,
+  "seed": 658017265
+}

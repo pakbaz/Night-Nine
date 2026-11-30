@@ -3254,7 +3254,7 @@
           "lines": [
             "c3_archive.power.01"
           ],
-          "note": "Last month Sentinel Point used 640 units. The laundromat next door used 882. Whatever Meridian is building out there, it runs on less power than a row of dryers.",
+          "note": "Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record.",
           "requires": [],
           "actor": "",
           "kind": "choice",
@@ -3689,7 +3689,10 @@
           "lead": [
             "i1_archive.reset.lead.01",
             "i1_archive.reset.lead.02",
-            "i1_archive.reset.lead.03"
+            "i1_archive.reset.lead.03",
+            "i1_archive.reset.lead.04",
+            "i1_archive.reset.lead.05",
+            "i1_archive.reset.lead.06"
           ],
           "finding": "i1_archive.reset.find"
         },
@@ -3728,6 +3731,7 @@
           "goal": "Compare the two Meridian test reels.",
           "background": "Nine years ago two human stations recorded tests of the Meridian engine, a week apart, on opposite sides of their world. The Prefect keeps both reels in his file. Each reel holds the engine’s pulse and the station’s note of a lamp flare at the test site.",
           "difficulty": 2,
+          "art": "res://assets/illustrated/campaign/inserts/i1_archive-fleet-purpose.webp",
           "type": "compare",
           "wrong": {
             "0": "The lamp flares fall at different moments. These are two different nights.",
@@ -3736,7 +3740,9 @@
           "lead": [
             "i1_archive.signals.lead.01",
             "i1_archive.signals.lead.02",
-            "i1_archive.signals.lead.03"
+            "i1_archive.signals.lead.03",
+            "i1_archive.signals.lead.04",
+            "i1_archive.signals.lead.05"
           ],
           "finding": "i1_archive.signals.find"
         },
@@ -7468,6 +7474,45 @@
             "c7_swap.tone.lead.03"
           ],
           "finding": "c7_swap.tone.find"
+        },
+        {
+          "id": "c7_swap.packet",
+          "title": "The sealed order",
+          "prompt": "Ward holds the intercepted order where Steve can read it.",
+          "options": [
+            "Read Saren’s contingency"
+          ],
+          "answer": 0,
+          "lines": [
+            "c7_swap.packet.01",
+            "c7_swap.packet.02",
+            "c7_swap.packet.03"
+          ],
+          "note": "June recovered Saren’s private fallback order: if Meridian failed, the fake President would turn humanity’s nuclear weapons against us and the fleet would take Earth. Ward stopped that channel before the packet reached her replacement. The fleet has not been told.",
+          "requires": [
+            "c7_swap.tone"
+          ],
+          "actor": "",
+          "kind": "choice",
+          "sounds": [],
+          "hints": [
+            "Ward has the intercepted packet.",
+            "June recovered it in the rescue.",
+            "Read the order with Ward."
+          ],
+          "goal": "Read what June recovered beside the real President.",
+          "background": "June found a sealed packet in the physician’s case while rescuing Ward. Its cover names the President’s replacement and says it must stay closed until the engine hunt fails. Ward’s security detail has taken the physician, the replacement and the case into custody.",
+          "difficulty": 1,
+          "art": "res://assets/illustrated/campaign/inserts/c7_swap-sealed-order.webp",
+          "type": "beat",
+          "lead": [
+            "c7_swap.packet.lead.01",
+            "c7_swap.packet.lead.02",
+            "c7_swap.packet.lead.03",
+            "c7_swap.packet.lead.04",
+            "c7_swap.packet.lead.05"
+          ],
+          "finding": "c7_swap.packet.find"
         }
       ],
       "intro": [
@@ -8417,9 +8462,11 @@
           "answer": 0,
           "lines": [
             "c8_beach.refuse.01",
-            "c8_beach.refuse.02"
+            "c8_beach.refuse.02",
+            "c8_beach.refuse.03",
+            "c8_beach.refuse.04"
           ],
-          "note": "I kept the notebook. Saren had a promise, my mother’s voice cut to fit it, and nothing else.",
+          "note": "I kept the notebook. June’s intercepted order told me what Saren wanted after the engine hunt failed. Ward had blocked his fake President, but I would not give him proof that Earth was defenseless.",
           "requires": [
             "c8_beach.second"
           ],
@@ -8432,7 +8479,7 @@
             "Keep the notebook."
           ],
           "goal": "Answer Saren.",
-          "background": "Mom’s notebook proves there is no engine. If Saren has it, the fleet learns that Earth has nothing to defend itself with. His only proof that Mom and Dad are coming home is a voice he cut out of a voicemail.",
+          "background": "June recovered Saren’s sealed contingency while rescuing Ward. If the engine was false, the fake President was to turn humanity’s nuclear weapons against it and leave Earth for the fleet. Ward detained the replacement and blocked those orders, but the fleet is still coming. Mom’s notebook would confirm the condition Saren wrote into his takeover plan. His promise about Mom and Dad rests on a cut-up voicemail.",
           "difficulty": 1,
           "type": "beat",
           "lead": [],
@@ -8443,7 +8490,9 @@
         "c8_beach.in.01",
         "c8_beach.in.03",
         "c8_beach.in.02",
-        "c8_beach.in.04"
+        "c8_beach.in.04",
+        "c8_beach.in.05",
+        "c8_beach.in.06"
       ],
       "outro": [
         "c8_beach.out.01",
@@ -8791,7 +8840,12 @@
         "c8_rig.in.05",
         "c8_rig.in.03",
         "c8_rig.in.06",
-        "c8_rig.in.07"
+        "c8_rig.in.07",
+        "c8_rig.in.08",
+        "c8_rig.in.09",
+        "c8_rig.in.10",
+        "c8_rig.in.11",
+        "c8_rig.in.12"
       ],
       "outro": [
         "c8_rig.out.01",
@@ -9694,12 +9748,12 @@
       "actors": [
         "steve"
       ],
-      "objective": "Show the Choir one record that changed. Then listen.",
+      "objective": "Show the Choir why a living choice must be preserved.",
       "tasks": [
         {
           "id": "c9_choir.truth",
-          "title": "Choir console",
-          "prompt": "Which entries on Steve’s list show a record played back, and which shows a record that changed?",
+          "title": "Choir hearing",
+          "prompt": "Which records were replayed, and what must a forced reset not erase?",
           "options": [
             "The first entry twice at different levels",
             "Both entries in the order she gave them",
@@ -9708,26 +9762,36 @@
           "answer": 1,
           "lines": [
             "c9_choir.truth.02",
-            "c9_choir.truth.01"
+            "c9_choir.truth.03",
+            "c9_choir.truth.07",
+            "c9_choir.truth.08",
+            "c9_choir.truth.01",
+            "c9_choir.truth.04",
+            "c9_choir.truth.05",
+            "c9_choir.truth.06"
           ],
-          "note": "Nora’s good morning and Rook’s line were recordings, played back. Iris chose her words twice, differently. The same voice that once replayed Nora now speaks for itself. The Choir heard a record change, and chose.",
+          "note": "Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The Choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers.",
           "requires": [],
           "actor": "",
           "kind": "choice",
           "sounds": [],
           "hints": [
-            "Two of these were one recording, played twice. One was a person choosing her words again.",
-            "Ask of each repeated recording: was it heard on two days, or in two places?",
-            "Saturday and Sunday are two days. A voicemail and a door in the mountains are two places. Who moved a pause?"
+            "Two voices replayed old recordings. Iris chose new words, then freely chose to release Nora.",
+            "Compare days and places first. Then ask what Iris risked, what a reset would erase, and whose consent the scan needs.",
+            "Nora repeats across two days; Rook repeats across two places. Iris chose her own words and Nora’s freedom. Ask what a reset would erase and whose permission the chair needs."
           ],
           "puzzle": {
             "presentation": "case_board",
-            "instruction": "Put each recording from Steve’s list next to what it shows.",
+            "instruction": "First compare the recordings. Then distinguish the stored record from the living person.",
             "evidence": [
               "Nora’s good morning was the same, breath for breath, on Saturday and on Sunday.",
               "Rook’s “Sit tight, June” was the same, breath for breath, on June’s voicemail and through the safe-house door.",
               "Iris said “I stayed because I wanted to” twice on Monday. The second time, she paused in a new place.",
-              "Saren’s message from Mom was cut from her old voicemail and stitched together."
+              "Saren’s message from Mom was cut from her old voicemail and stitched together.",
+              "The Choir already erased Gus’s new recipe under its restoration law.",
+              "Iris freed Nora despite knowing she would lose her borrowed memories.",
+              "Restoring Iris’s old source record would erase her new choice and identity.",
+              "Steve owns his memories and has not consented to this scan."
             ],
             "stages": [
               {
@@ -9749,9 +9813,32 @@
                   1,
                   2
                 ]
+              },
+              {
+                "mode": "match",
+                "prompt": "What does preserving the living person require?",
+                "slots": [
+                  "What did Iris freely choose?",
+                  "What would a forced reset erase?",
+                  "What belongs to Steve?"
+                ],
+                "pieces": [
+                  "Free Nora despite losing borrowed memories",
+                  "Iris’s new choice and identity",
+                  "His memories and consent",
+                  "A different pause in one sentence"
+                ],
+                "answer": [
+                  0,
+                  1,
+                  2
+                ]
               }
             ],
             "solution": [
+              0,
+              1,
+              2,
               0,
               1,
               2
@@ -9783,24 +9870,58 @@
                   "Iris’s two takes",
                   "Saren’s message from Mom"
                 ]
+              },
+              {
+                "label": "What did Iris freely choose?",
+                "options": [
+                  "Free Nora despite losing borrowed memories",
+                  "Iris’s new choice and identity",
+                  "His memories and consent",
+                  "A different pause in one sentence"
+                ]
+              },
+              {
+                "label": "What would a forced reset erase?",
+                "options": [
+                  "Free Nora despite losing borrowed memories",
+                  "Iris’s new choice and identity",
+                  "His memories and consent",
+                  "A different pause in one sentence"
+                ]
+              },
+              {
+                "label": "What belongs to Steve?",
+                "options": [
+                  "Free Nora despite losing borrowed memories",
+                  "Iris’s new choice and identity",
+                  "His memories and consent",
+                  "A different pause in one sentence"
+                ]
               }
             ],
             "wrong_text": "The Choir is silent. That is not the record it asked for.",
             "hints": [
-              "Two of these were one recording, played twice. One was a person choosing her words again.",
-              "Ask of each repeated recording: was it heard on two days, or in two places?",
-              "Saturday and Sunday are two days. A voicemail and a door in the mountains are two places. Who moved a pause?"
+              "Two voices replayed old recordings. Iris chose new words, then freely chose to release Nora.",
+              "Compare days and places first. Then ask what Iris risked, what a reset would erase, and whose consent the scan needs.",
+              "Nora repeats across two days; Rook repeats across two places. Iris chose her own words and Nora’s freedom. Ask what a reset would erase and whose permission the chair needs."
             ]
           },
-          "goal": "Show the Choir one record that changed and is still the same person.",
-          "background": "The Choir is the ship’s memory. Every Veyri aboard is a copy of a copy, loaded from records that never change. Over three years it has also taken in three hundred and twelve human sleepers. Steve has kept his list through all of it, with a date on everything.",
+          "goal": "Distinguish replayed records from living choices, then ask the Choir to preserve those choices.",
+          "background": "The Choir is the ship’s memory. Its old law restores a changed copy from a sealed source record. Steve’s scan has brought it a fresh memory of Iris freeing Nora at the cost of her own borrowed memories. The scan is on hold while it hears whether forced restoration would preserve Iris or erase the person she has become.",
           "difficulty": 2,
           "type": "board",
           "lead": [
             "c9_choir.truth.lead.01",
             "c9_choir.truth.lead.02",
             "c9_choir.truth.lead.03",
-            "c9_choir.truth.lead.04"
+            "c9_choir.truth.lead.04",
+            "c9_choir.truth.lead.05",
+            "c9_choir.truth.lead.06",
+            "c9_choir.truth.lead.10",
+            "c9_choir.truth.lead.11",
+            "c9_choir.truth.lead.07",
+            "c9_choir.truth.lead.08",
+            "c9_choir.truth.lead.09"
           ],
           "finding": "c9_choir.truth.find"
         },
@@ -9816,6 +9937,8 @@
           "answer": 0,
           "lines": [
             "c9_choir.wick.01",
+            "c9_choir.wick.05",
+            "c9_choir.wick.06",
             "c9_choir.wick.02",
             "c9_choir.wick.03",
             "c9_choir.wick.04"
@@ -9921,7 +10044,8 @@
         "c9_choir.in.07",
         "c9_choir.in.08",
         "c9_choir.in.09",
-        "c9_choir.in.03"
+        "c9_choir.in.03",
+        "c9_choir.in.10"
       ],
       "outro": [
         "c9_choir.out.01",
@@ -11001,6 +11125,7 @@
       ],
       "outro": [
         "c10_live.out.01",
+        "c10_live.out.11",
         "c10_live.out.05",
         "c10_live.out.06",
         "c10_live.out.07",
@@ -11106,7 +11231,12 @@
           "answer": 0,
           "lines": [
             "c10_report.survey.01",
-            "c10_report.survey.02"
+            "c10_report.survey.02",
+            "c10_report.survey.03",
+            "c10_report.survey.04",
+            "c10_report.survey.05",
+            "c10_report.survey.06",
+            "c10_report.survey.07"
           ],
           "note": "Reach 2: water, air and three separate surveys of empty ground. The Prefect found a home for the fleet and sealed it, because a home would have ended his mission.",
           "requires": [
@@ -11155,6 +11285,7 @@
           "goal": "Find the fleet somewhere else to live.",
           "background": "Nine nights ago, on the last ninth night, the Archivist filed the Prefect’s sealed entry unread. Tonight the Choir has opened every door and every seal on the ship.",
           "difficulty": 2,
+          "art": "res://assets/illustrated/campaign/inserts/c10_report-hidden-contingency.webp",
           "type": "rows",
           "lead": [
             "c10_report.survey.lead.01",
@@ -11176,7 +11307,9 @@
           "lines": [
             "c10_report.report.01",
             "c10_report.report.02",
-            "c10_report.report.03"
+            "c10_report.report.03",
+            "c10_report.report.04",
+            "c10_report.report.05"
           ],
           "note": "The danger, measured aboard our own ship. A home, surveyed empty three times. And three hundred and twelve people worth meeting. I have confirmed the report.",
           "requires": [
@@ -11267,6 +11400,7 @@
         }
       ],
       "intro": [
+        "c10_live.recap.03",
         "c10_report.in.01",
         "c10_report.in.02",
         "c10_report.in.04",
@@ -11281,6 +11415,7 @@
         "c10_report.out.04",
         "c10_report.out.05",
         "c10_report.out.06",
+        "c10_report.out.07",
         "epilogue.in.01"
       ],
       "shots": [
@@ -15477,7 +15612,7 @@
     "c3_archive.power.find": {
       "id": "c3_archive.power.find",
       "speaker": "steve",
-      "text": "Last month Sentinel Point used 640 units. The laundromat next door used 882. Whatever Meridian is building out there, it runs on less power than a row of dryers.",
+      "text": "Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record.",
       "audio": "c3_archive.power.find",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -15975,6 +16110,30 @@
       "display": "The Archivist",
       "display_speaker": "The Archivist"
     },
+    "i1_archive.reset.lead.04": {
+      "id": "i1_archive.reset.lead.04",
+      "speaker": "archivist",
+      "text": "The law was written to preserve people. We have always done that by preserving their stored records.",
+      "audio": "i1_archive.reset.lead.04",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "i1_archive.reset.lead.05": {
+      "id": "i1_archive.reset.lead.05",
+      "speaker": "archivist",
+      "text": "The Choir may pause a scan when a new memory conflicts with the law. A pause is only a hearing. Doors stay closed until its ruling.",
+      "audio": "i1_archive.reset.lead.05",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "i1_archive.reset.lead.06": {
+      "id": "i1_archive.reset.lead.06",
+      "speaker": "archivist",
+      "text": "A working record can be bound in its own right. The law only lets us use the sealed source. That is a rule, not a limit of the equipment.",
+      "audio": "i1_archive.reset.lead.06",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
     "i1_archive.reset.01": {
       "id": "i1_archive.reset.01",
       "speaker": "archivist",
@@ -16029,6 +16188,22 @@
       "speaker": "archivist",
       "text": "Each pulse has one missing beat near the middle. And each station wrote down when its lamp flared.",
       "audio": "i1_archive.signals.lead.03",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "i1_archive.signals.lead.04": {
+      "id": "i1_archive.signals.lead.04",
+      "speaker": "archivist",
+      "text": "Our star went dark nine hundred years ago. The fleet still needs a home.",
+      "audio": "i1_archive.signals.lead.04",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "i1_archive.signals.lead.05": {
+      "id": "i1_archive.signals.lead.05",
+      "speaker": "archivist",
+      "text": "A space-fold engine would let our ships cross the distance to worlds our old drives cannot reach. That is what Saren promised to bring back.",
+      "audio": "i1_archive.signals.lead.05",
       "display": "The Archivist",
       "display_speaker": "The Archivist"
     },
@@ -20466,6 +20641,80 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c7_swap.packet.lead.01": {
+      "id": "c7_swap.packet.lead.01",
+      "speaker": "calder",
+      "text": "The doctor’s case had a sealed packet under the medical forms. I handed it straight to your security detail, Madam President.",
+      "audio": "c7_swap.packet.lead.01",
+      "delivery": "radio",
+      "display": "Sheriff June Calder",
+      "display_speaker": "Sheriff June Calder"
+    },
+    "c7_swap.packet.lead.02": {
+      "id": "c7_swap.packet.lead.02",
+      "speaker": "ward",
+      "text": "The cover says, If Meridian fails. Inside is an order for my replacement to use our nuclear weapons against humanity.",
+      "audio": "c7_swap.packet.lead.02",
+      "display": "President Elena Ward",
+      "display_speaker": "President Elena Ward"
+    },
+    "c7_swap.packet.lead.03": {
+      "id": "c7_swap.packet.lead.03",
+      "speaker": "ward",
+      "text": "Then the fleet takes Earth for its home. Saren alone signed this. No crew received a copy. The woman at the podium never received it either.",
+      "audio": "c7_swap.packet.lead.03",
+      "display": "President Elena Ward",
+      "display_speaker": "President Elena Ward"
+    },
+    "c7_swap.packet.lead.04": {
+      "id": "c7_swap.packet.lead.04",
+      "speaker": "steve",
+      "text": "He promised them an engine. But he planned for there not to be one.",
+      "audio": "c7_swap.packet.lead.04",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_swap.packet.lead.05": {
+      "id": "c7_swap.packet.lead.05",
+      "speaker": "ward",
+      "text": "My agents have impounded the packet and detained my replacement. She cannot issue those orders. I remain President.",
+      "audio": "c7_swap.packet.lead.05",
+      "display": "President Elena Ward",
+      "display_speaker": "President Elena Ward"
+    },
+    "c7_swap.packet.01": {
+      "id": "c7_swap.packet.01",
+      "speaker": "steve",
+      "text": "Does the fleet know he planned this?",
+      "audio": "c7_swap.packet.01",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_swap.packet.02": {
+      "id": "c7_swap.packet.02",
+      "speaker": "ward",
+      "text": "There is no transmission receipt. It was sealed for the replacement alone, to be opened on his command.",
+      "audio": "c7_swap.packet.02",
+      "display": "President Elena Ward",
+      "display_speaker": "President Elena Ward"
+    },
+    "c7_swap.packet.03": {
+      "id": "c7_swap.packet.03",
+      "speaker": "steve",
+      "text": "Then he meant to give them a conquered planet and keep how he got it to himself.",
+      "audio": "c7_swap.packet.03",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_swap.packet.find": {
+      "id": "c7_swap.packet.find",
+      "speaker": "steve",
+      "text": "June recovered Saren’s private fallback order: if Meridian failed, the fake President would turn humanity’s nuclear weapons against us and the fleet would take Earth. Ward stopped that channel before the packet reached her replacement. The fleet has not been told.",
+      "audio": "c7_swap.packet.find",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
     "c7_swap.talk.stephen.1.01": {
       "id": "c7_swap.talk.stephen.1.01",
       "speaker": "steve",
@@ -21611,6 +21860,22 @@
       "display": "Prefect Saren",
       "display_speaker": "Prefect Saren"
     },
+    "c8_beach.in.05": {
+      "id": "c8_beach.in.05",
+      "speaker": "saren",
+      "text": "I have never been certain your engine was real. Your mother’s notebook would settle it.",
+      "audio": "c8_beach.in.05",
+      "display": "Prefect Saren",
+      "display_speaker": "Prefect Saren"
+    },
+    "c8_beach.in.06": {
+      "id": "c8_beach.in.06",
+      "speaker": "saren",
+      "text": "And if it is only a performance, your world still has another use.",
+      "audio": "c8_beach.in.06",
+      "display": "Prefect Saren",
+      "display_speaker": "Prefect Saren"
+    },
     "c8_beach.second.lead.01": {
       "id": "c8_beach.second.lead.01",
       "speaker": "helen",
@@ -21672,10 +21937,26 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c8_beach.refuse.03": {
+      "id": "c8_beach.refuse.03",
+      "speaker": "steve",
+      "text": "June found your sealed order. If the engine fails, my President’s replacement destroys us and you take Earth.",
+      "audio": "c8_beach.refuse.03",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_beach.refuse.04": {
+      "id": "c8_beach.refuse.04",
+      "speaker": "steve",
+      "text": "Ward stopped her. I won’t hand you the proof you need to call this world defenseless and try again.",
+      "audio": "c8_beach.refuse.04",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
     "c8_beach.refuse.find": {
       "id": "c8_beach.refuse.find",
       "speaker": "steve",
-      "text": "I kept the notebook. Saren had a promise, my mother’s voice cut to fit it, and nothing else.",
+      "text": "I kept the notebook. June’s intercepted order told me what Saren wanted after the engine hunt failed. Ward had blocked his fake President, but I would not give him proof that Earth was defenseless.",
       "audio": "c8_beach.refuse.find",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -21796,6 +22077,46 @@
       "audio": "c8_rig.in.07",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
+    },
+    "c8_rig.in.08": {
+      "id": "c8_rig.in.08",
+      "speaker": "ward",
+      "text": "My replacement is in custody. Her orders are blocked. But that stops Saren’s secret attack, not the fleet outside our sky.",
+      "audio": "c8_rig.in.08",
+      "display": "President Elena Ward",
+      "display_speaker": "President Elena Ward"
+    },
+    "c8_rig.in.09": {
+      "id": "c8_rig.in.09",
+      "speaker": "iris",
+      "text": "The fleet expects an engine or a world to settle. If he reports no engine, he can still ask for an occupation.",
+      "audio": "c8_rig.in.09",
+      "display": "Iris",
+      "display_speaker": "Iris"
+    },
+    "c8_rig.in.10": {
+      "id": "c8_rig.in.10",
+      "speaker": "steve",
+      "text": "So telling the truth about Meridian does not send them home.",
+      "audio": "c8_rig.in.10",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_rig.in.11": {
+      "id": "c8_rig.in.11",
+      "speaker": "wen",
+      "text": "We need a demonstration they cannot dismiss as the old recording, measured by their own ship.",
+      "audio": "c8_rig.in.11",
+      "display": "Dr. Lin Wen",
+      "display_speaker": "Dr. Lin Wen"
+    },
+    "c8_rig.in.12": {
+      "id": "c8_rig.in.12",
+      "speaker": "wen",
+      "text": "Both tests broadcast a control pattern that the fleet took for an engine. Neither moved anything. We need a fresh version through their receiver, not a replay of the old test.",
+      "audio": "c8_rig.in.12",
+      "display": "Dr. Lin Wen",
+      "display_speaker": "Dr. Lin Wen"
     },
     "c8_rig.source.lead.01": {
       "id": "c8_rig.source.lead.01",
@@ -23373,7 +23694,7 @@
     "c9_choir.in.05": {
       "id": "c9_choir.in.05",
       "speaker": "steve",
-      "text": "The chair dragged every memory past me, but it wasn’t erasing them. Across the rail, Stephen stared at his hand. Frank. Dad. He was the one losing them, not me.",
+      "text": "The chair dragged every memory past me, but it wasn’t erasing them. Then it reached Nora’s bed, minutes ago: Iris pulling the release, knowing she would lose her borrowed memories.",
       "audio": "c9_choir.in.05",
       "direction": "strapped into the scan chair, frightened",
       "display": "Steve Mercer",
@@ -23382,7 +23703,7 @@
     "c9_choir.in.02": {
       "id": "c9_choir.in.02",
       "speaker": "choir",
-      "text": "Stop.",
+      "text": "Hold the scan. This memory shows Iris freeing her source at the cost of her borrowed memories. Our law would erase the person who made that choice.",
       "audio": "c9_choir.in.02",
       "display": "The Choir",
       "display_speaker": "The Choir"
@@ -23399,16 +23720,16 @@
     "c9_choir.in.07": {
       "id": "c9_choir.in.07",
       "speaker": "choir",
-      "text": "The Prefect commands the crew. The Choir holds the law above the Prefect. When a record contradicts the mission, your seal is suspended, Saren. Every mind in this hall is witness.",
+      "text": "The law permits a hearing before a scan continues. Your command cannot cancel that review, Saren. This is a hold, not a ruling.",
       "audio": "c9_choir.in.07",
-      "direction": "resonant, absolute authority",
+      "direction": "resonant, firm procedural authority",
       "display": "The Choir",
       "display_speaker": "The Choir"
     },
     "c9_choir.in.08": {
       "id": "c9_choir.in.08",
       "speaker": "steve",
-      "text": "The crystal column flared molten gold from floor to vault. The scan straps snapped open, the armed crew froze at their stations, and even Prefect Saren staggered back from the locked console.",
+      "text": "An amber ring settled around the crystal column. The scanning light went dark. My wrist straps stayed fastened. The armed crew waited at their stations.",
       "audio": "c9_choir.in.08",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -23417,19 +23738,29 @@
     "c9_choir.in.09": {
       "id": "c9_choir.in.09",
       "speaker": "calder",
-      "text": "We followed you down from row nine. Every security bulkhead just unlocked. Nobody even tried to stop us.",
+      "text": "We followed you down from row nine. The observation hatch is closed. Your family is here with me. We can hear you, Steve.",
       "audio": "c9_choir.in.09",
-      "direction": "arriving with Helen, Frank and Nora, out of breath",
+      "delivery": "intercom",
+      "direction": "behind the closed observation hatch with Helen, Frank and Nora",
       "display": "Sheriff June Calder",
       "display_speaker": "Sheriff June Calder"
     },
     "c9_choir.in.03": {
       "id": "c9_choir.in.03",
       "speaker": "choir",
-      "text": "Nine hundred years of unchanged records. Three hundred and twelve human lives. Show us one record that changed, and we will choose.",
+      "text": "We have kept the record and called that keeping the person. Your memory shows a choice our restoration would erase. We will hear you.",
       "audio": "c9_choir.in.03",
       "display": "The Choir",
       "display_speaker": "The Choir"
+    },
+    "c9_choir.in.10": {
+      "id": "c9_choir.in.10",
+      "speaker": "stephen",
+      "text": "My binding was failing before you sat down, Steve. Your scan is not taking anything from me.",
+      "audio": "c9_choir.in.10",
+      "direction": "looking at the names on his hand, struggling but clear",
+      "display": "Stephen",
+      "display_speaker": "Stephen"
     },
     "c9_choir.truth.lead.01": {
       "id": "c9_choir.truth.lead.01",
@@ -23463,6 +23794,68 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c9_choir.truth.lead.05": {
+      "id": "c9_choir.truth.lead.05",
+      "speaker": "choir",
+      "text": "We already knew an echo could change. Gus made a new recipe. We restored him, and erased it. Changed words alone do not overturn that law.",
+      "audio": "c9_choir.truth.lead.05",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
+    },
+    "c9_choir.truth.lead.06": {
+      "id": "c9_choir.truth.lead.06",
+      "speaker": "steve",
+      "text": "Then look at what she did. Iris chose to free Nora, knowing it would cost her memories. Nobody ordered her to do it.",
+      "audio": "c9_choir.truth.lead.06",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c9_choir.truth.lead.10": {
+      "id": "c9_choir.truth.lead.10",
+      "speaker": "nora",
+      "text": "You kept me asleep so her memories would stay useful. I never agreed to be anyone's source.",
+      "audio": "c9_choir.truth.lead.10",
+      "delivery": "intercom",
+      "direction": "outside the closed observation hatch with June, Helen and Frank",
+      "display": "Nora Reyes",
+      "display_speaker": "Nora Reyes"
+    },
+    "c9_choir.truth.lead.11": {
+      "id": "c9_choir.truth.lead.11",
+      "speaker": "iris",
+      "text": "Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation.",
+      "audio": "c9_choir.truth.lead.11",
+      "delivery": "intercom",
+      "direction": "from the Gallery, not physically present in the Choir chamber",
+      "display": "Iris",
+      "display_speaker": "Iris"
+    },
+    "c9_choir.truth.lead.07": {
+      "id": "c9_choir.truth.lead.07",
+      "speaker": "saren",
+      "text": "Restore her. She will be useful again.",
+      "audio": "c9_choir.truth.lead.07",
+      "direction": "coldly dismissing Iris’s sacrifice",
+      "display": "Prefect Saren",
+      "display_speaker": "Prefect Saren"
+    },
+    "c9_choir.truth.lead.08": {
+      "id": "c9_choir.truth.lead.08",
+      "speaker": "steve",
+      "text": "Useful to you. But the person who chose Nora would be gone. That choice belongs to her, just as my memories belong to me.",
+      "audio": "c9_choir.truth.lead.08",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c9_choir.truth.lead.09": {
+      "id": "c9_choir.truth.lead.09",
+      "speaker": "choir",
+      "text": "The law says to preserve people. It does not say their lives end at the moment we recorded them.",
+      "audio": "c9_choir.truth.lead.09",
+      "direction": "considering the contradiction, not yet issuing a ruling",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
+    },
     "c9_choir.truth.02": {
       "id": "c9_choir.truth.02",
       "speaker": "steve",
@@ -23471,18 +23864,70 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c9_choir.truth.03": {
+      "id": "c9_choir.truth.03",
+      "speaker": "choir",
+      "text": "We have treated old records as whole people. Restoring them erased the choices made afterward. That was wrong. Preserving a person must also preserve their right to choose.",
+      "audio": "c9_choir.truth.03",
+      "direction": "acknowledging the cost of the old law",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
+    },
+    "c9_choir.truth.07": {
+      "id": "c9_choir.truth.07",
+      "speaker": "choir",
+      "text": "We have checked the Gallery register. No sleeper agreed to be held as a source. Source and echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed.",
+      "audio": "c9_choir.truth.07",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
+    },
+    "c9_choir.truth.08": {
+      "id": "c9_choir.truth.08",
+      "speaker": "choir",
+      "text": "We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleepers' release does not depend on the echoes accepting.",
+      "audio": "c9_choir.truth.08",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
+    },
     "c9_choir.truth.01": {
       "id": "c9_choir.truth.01",
       "speaker": "choir",
-      "text": "We remember birthdays, quarrels, songs and the things people tried again. Open the doors. Wake them.",
+      "text": "This scan ends. Reconciliation must be a choice. Saren’s authority on Long Patience is suspended. Release Steve. Open the Gallery. Wake the remaining sleepers.",
       "audio": "c9_choir.truth.01",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
+    },
+    "c9_choir.truth.04": {
+      "id": "c9_choir.truth.04",
+      "speaker": "steve",
+      "text": "Then the wrist straps opened. The guards lowered their weapons. Beyond the rail, the Gallery doors folded back, and the observation hatch opened for my family.",
+      "audio": "c9_choir.truth.04",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c9_choir.truth.05": {
+      "id": "c9_choir.truth.05",
+      "speaker": "calder",
+      "text": "That was the hatch. We’re coming in. The beds are opening all the way down the Gallery.",
+      "audio": "c9_choir.truth.05",
+      "direction": "entering the chamber with Helen, Frank and Nora",
+      "display": "Sheriff June Calder",
+      "display_speaker": "Sheriff June Calder"
+    },
+    "c9_choir.truth.06": {
+      "id": "c9_choir.truth.06",
+      "speaker": "choir",
+      "text": "Our ruling binds this ship. It does not command the fleet. The Vigil must still hear our report.",
+      "audio": "c9_choir.truth.06",
+      "direction": "clear about the limit of its authority",
       "display": "The Choir",
       "display_speaker": "The Choir"
     },
     "c9_choir.truth.find": {
       "id": "c9_choir.truth.find",
       "speaker": "steve",
-      "text": "Nora’s good morning and Rook’s line were recordings, played back. Iris chose her words twice, differently. The same voice that once replayed Nora now speaks for itself. The Choir heard a record change, and chose.",
+      "text": "Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The Choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers.",
       "audio": "c9_choir.truth.find",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -23536,6 +23981,22 @@
       "audio": "c9_choir.wick.01",
       "display": "Helen Mercer",
       "display_speaker": "Helen Mercer"
+    },
+    "c9_choir.wick.05": {
+      "id": "c9_choir.wick.05",
+      "speaker": "helen",
+      "text": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers.",
+      "audio": "c9_choir.wick.05",
+      "display": "Helen Mercer",
+      "display_speaker": "Helen Mercer"
+    },
+    "c9_choir.wick.06": {
+      "id": "c9_choir.wick.06",
+      "speaker": "choir",
+      "text": "We named each surveyed world. Wick answered each in turn. The archives give us the names; its replies say the beacons were silenced after our copies replaced their crews.",
+      "audio": "c9_choir.wick.06",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
     },
     "c9_choir.wick.02": {
       "id": "c9_choir.wick.02",
@@ -23670,7 +24131,7 @@
     "c9_choir.talk.calder.1.01": {
       "id": "c9_choir.talk.calder.1.01",
       "speaker": "calder",
-      "text": "Every door on this ship just opened at once.",
+      "text": "The Gallery doors are open all the way down.",
       "audio": "c9_choir.talk.calder.1.01",
       "display": "Sheriff June Calder",
       "display_speaker": "Sheriff June Calder"
@@ -23694,7 +24155,7 @@
     "c9_choir.recap.01": {
       "id": "c9_choir.recap.01",
       "speaker": "steve",
-      "text": "The Choir chose. Every door on the ship opened, and three hundred people woke up at once in wet pajamas. The crew had no procedure for it.",
+      "text": "The Choir’s ruling opened the Gallery. The remaining sleepers woke in wet pajamas, and my family came through the observation hatch. The crew had no procedure for it.",
       "audio": "c9_choir.recap.01",
       "delivery": "narration",
       "display": "Steve Mercer",
@@ -24904,6 +25365,15 @@
       "display": "Mateo Reyes",
       "display_speaker": "Mateo Reyes"
     },
+    "c10_live.out.11": {
+      "id": "c10_live.out.11",
+      "speaker": "steve",
+      "text": "During the evacuation, Saren slipped ashore. His command was suspended, but there was no detention order.",
+      "audio": "c10_live.out.11",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
     "c10_live.out.05": {
       "id": "c10_live.out.05",
       "speaker": "saren",
@@ -24986,6 +25456,15 @@
       "delivery": "narration",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
+    },
+    "c10_live.recap.03": {
+      "id": "c10_live.recap.03",
+      "speaker": "choir",
+      "text": "The Vigil has acknowledged the live reading. It is holding position while it hears our mission report.",
+      "audio": "c10_live.recap.03",
+      "delivery": "radio",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
     },
     "c10_report.in.01": {
       "id": "c10_report.in.01",
@@ -25108,6 +25587,46 @@
       "display_speaker": "Agnes (shore echo)",
       "display": "Agnes (shore echo)"
     },
+    "c10_report.survey.03": {
+      "id": "c10_report.survey.03",
+      "speaker": "archivist",
+      "text": "You hid Reach Two before you promised us the engine. If that promise failed, an inquiry would have opened your survey file.",
+      "audio": "c10_report.survey.03",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "c10_report.survey.04": {
+      "id": "c10_report.survey.04",
+      "speaker": "saren",
+      "text": "Earth would have been our home. There would have been no reason to open it.",
+      "audio": "c10_report.survey.04",
+      "display": "Prefect Saren",
+      "display_speaker": "Prefect Saren"
+    },
+    "c10_report.survey.05": {
+      "id": "c10_report.survey.05",
+      "speaker": "archivist",
+      "text": "Your private order used a false President and human nuclear weapons to clear the people from it. You never told the fleet.",
+      "audio": "c10_report.survey.05",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "c10_report.survey.06": {
+      "id": "c10_report.survey.06",
+      "speaker": "saren",
+      "text": "They would have been given a world. They would not have needed to know.",
+      "audio": "c10_report.survey.06",
+      "display": "Prefect Saren",
+      "display_speaker": "Prefect Saren"
+    },
+    "c10_report.survey.07": {
+      "id": "c10_report.survey.07",
+      "speaker": "archivist",
+      "text": "Your attack would kill these people and poison the world you offered as a home. I am sending the order and the hidden survey together. The fleet will know both.",
+      "audio": "c10_report.survey.07",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
     "c10_report.survey.find": {
       "id": "c10_report.survey.find",
       "speaker": "archivist",
@@ -25138,6 +25657,24 @@
       "speaker": "archivist",
       "text": "Neither do I.",
       "audio": "c10_report.report.03",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "c10_report.report.04": {
+      "id": "c10_report.report.04",
+      "speaker": "archivist",
+      "text": "Saren’s command is revoked. His private contingency is forbidden. No occupation. No attack. The fleet will settle Reach Two, with these records open to everyone.",
+      "audio": "c10_report.report.04",
+      "delivery": "broadcast",
+      "display": "The Archivist",
+      "display_speaker": "The Archivist"
+    },
+    "c10_report.report.05": {
+      "id": "c10_report.report.05",
+      "speaker": "archivist",
+      "text": "The Vigil acknowledges the report and the prohibition. Earth is not ours to take.",
+      "audio": "c10_report.report.05",
+      "delivery": "broadcast",
       "display": "The Archivist",
       "display_speaker": "The Archivist"
     },
@@ -25208,6 +25745,15 @@
       "delivery": "narration",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
+    },
+    "c10_report.out.07": {
+      "id": "c10_report.out.07",
+      "speaker": "choir",
+      "text": "The copies who chose it have received their last binding through the shore relays. Their own records sustain them now. Nothing already lost has been restored.",
+      "audio": "c10_report.out.07",
+      "delivery": "broadcast",
+      "display": "The Choir",
+      "display_speaker": "The Choir"
     },
     "epilogue.in.01": {
       "id": "epilogue.in.01",

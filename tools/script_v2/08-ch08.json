@@ -352,7 +352,9 @@
         "c8_beach.in.01",
         {"new": "steve|Mom. Dad. Home by breakfast.", "direction": "barely audible, to himself"},
         "c8_beach.in.02",
-        "saren|Your mother would like a word."
+        "saren|Your mother would like a word.",
+        "saren|I have never been certain your engine was real. Your mother’s notebook would settle it.",
+        "saren|And if it is only a performance, your world still has another use."
       ],
       "delete": ["c8_beach.first.01", "c8_beach.second.01"],
       "task_order": ["second", "refuse"],
@@ -448,16 +450,18 @@
           "title": "The notebook",
           "requires": ["second"],
           "goal": "Answer Saren.",
-          "background": "Mom’s notebook proves there is no engine. If Saren has it, the fleet learns that Earth has nothing to defend itself with. His only proof that Mom and Dad are coming home is a voice he cut out of a voicemail.",
+          "background": "June recovered Saren’s sealed contingency while rescuing Ward. If the engine was false, the fake President was to turn humanity’s nuclear weapons against it and leave Earth for the fleet. Ward detained the replacement and blocked those orders, but the fleet is still coming. Mom’s notebook would confirm the condition Saren wrote into his takeover plan. His promise about Mom and Dad rests on a cut-up voicemail.",
           "prompt": "Saren waits, perfectly still.",
           "options": ["Keep the notebook"],
           "answer": 0,
           "hints": ["There is nothing to solve here.", "There is nothing to solve here.", "Keep the notebook."],
           "lines": [
             {"id": "c8_beach.refuse.01", "text": "That’s my voicemail. You cut my mother out of her own message. No. You don’t get to trade the whole town for my family."},
-            "steve|Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren’t taking a single page off this beach."
+            "steve|Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren’t taking a single page off this beach.",
+            "steve|June found your sealed order. If the engine fails, my President’s replacement destroys us and you take Earth.",
+            "steve|Ward stopped her. I won’t hand you the proof you need to call this world defenseless and try again."
           ],
-          "finding": "steve|I kept the notebook. Saren had a promise, my mother’s voice cut to fit it, and nothing else."
+          "finding": "steve|I kept the notebook. June’s intercepted order told me what Saren wanted after the engine hunt failed. Ward had blocked his fake President, but I would not give him proof that Earth was defenseless."
         }
       },
       "recap": [
@@ -492,7 +496,12 @@
         "steve|Then it isn’t my decision alone.",
         "c8_rig.in.03",
         "stephen|Seconded. I’ll write things on my hand.",
-        "steve|Here’s the show. We stage the test again, live, so nothing ever repeats. And while they’re watching it, we wake everyone."
+        "steve|Here’s the show. We stage the test again, live, so nothing ever repeats. And while they’re watching it, we wake everyone.",
+        "ward|My replacement is in custody. Her orders are blocked. But that stops Saren’s secret attack, not the fleet outside our sky.",
+        "iris|The fleet expects an engine or a world to settle. If he reports no engine, he can still ask for an occupation.",
+        "steve|So telling the truth about Meridian does not send them home.",
+        "wen|We need a demonstration they cannot dismiss as the old recording, measured by their own ship.",
+        {"id": "c8_rig.in.12", "new": "wen|Both tests broadcast a control pattern that the fleet took for an engine. Neither moved anything. We need a fresh version through their receiver, not a replay of the old test."}
       ],
       "delete": [],
       "task_order": ["source", "path", "rig"],

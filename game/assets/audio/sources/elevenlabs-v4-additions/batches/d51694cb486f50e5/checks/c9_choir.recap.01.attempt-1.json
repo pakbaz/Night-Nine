@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.recap.01",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "69a39e6b466fec60caa5e350377108db03915421c0c5357f9a411dda19965f02",
+  "expected": "The Choir’s ruling opened the Gallery. The remaining sleepers woke in wet pajamas, and my family came through the observation hatch. The crew had no procedure for it.",
+  "recognized": "The choir's ruling opened the gallery. The remaining sleepers woke in wet pajamas, and my family came through the observation hatch. The crew had no procedure for it.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 11.44,
+  "sample_rate": 48000,
+  "peak": 0.275665283203125,
+  "rms": 0.033873813358854594,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

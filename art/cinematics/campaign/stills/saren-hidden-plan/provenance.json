@@ -1,0 +1,30 @@
+{
+  "model": "gpt-image-2.6-flare",
+  "provider": "ElevenLabs Image & Video",
+  "generation_id": "3Q7RGIIWc8aD5NQHNEEX",
+  "flow_id": "EYVsEAXNhjYDLZBX5u4s",
+  "master": "master.png",
+  "size": [1280, 720],
+  "prompt_summary": "Original painted two-panel evidence still. Left: a homeless fleet, a dead star, travel cradles, an Earth hologram and a space-fold engine concept, with A HOME / AN ENGINE on paper. Right: a Prefect-only dossier, Newton's cradle, a concealed Reach 2 survey and a false-President contingency labeled IF MERIDIAN FAILS. Gouache/oil textures, midnight teal, aged brass and amber glass; no character faces, weapon procedures or graphic violence.",
+  "variations_generated": 4,
+  "selected_variation": 1,
+  "runtime": [
+    {
+      "file": "game/assets/illustrated/campaign/inserts/i1_archive-fleet-purpose.webp",
+      "crop": [0, 0, 640, 720],
+      "task": "i1_archive.signals"
+    },
+    {
+      "file": "game/assets/illustrated/campaign/inserts/c7_swap-sealed-order.webp",
+      "crop": [640, 0, 1280, 290],
+      "task": "c7_swap.packet",
+      "note": "Only the closed dossier and cradle are visible. The hidden planet is not revealed before Chapter 10."
+    },
+    {
+      "file": "game/assets/illustrated/campaign/inserts/c10_report-hidden-contingency.webp",
+      "crop": [640, 0, 1280, 720],
+      "task": "c10_report.survey"
+    }
+  ],
+  "encoding": {"format": "webp", "quality": 90, "method": 6}
+}

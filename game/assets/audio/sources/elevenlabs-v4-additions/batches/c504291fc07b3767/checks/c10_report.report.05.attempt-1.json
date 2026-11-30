@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_report.report.05",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "3b3b94a723f24e480dae61dc6a0b016130294e8eb760cbe9e29def93e4a7ea93",
+  "expected": "The Vigil acknowledges the report and the prohibition. Earth is not ours to take.",
+  "recognized": "The Vigil acknowledges the report and the prohibition. Earth is not ours to take.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.8,
+  "sample_rate": 48000,
+  "peak": 0.871429443359375,
+  "rms": 0.15011894590106697,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

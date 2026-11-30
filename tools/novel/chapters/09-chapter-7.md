@@ -274,6 +274,12 @@ Down beneath the headland, in the damp concrete service tunnel lit by caged ambe
 
 Then June's voice filled our Slate headsets, clear and fierce over the sound of hurried footsteps. "We have President Ward. She has my letter. She read it by flashlight in the tunnel, and she believes us. She wants to meet the man at the sound desk."
 
+June had also taken the physician's hard black case before he recovered from the ninth-night tone. Beneath Ward's scan charts lay a sealed private order bearing Saren's command mark. Iris recognized the private seal and the empty distribution field at once: the order had never transmitted to the crew or the fleet. It directed the replacement President and her physician to use human nuclear weapons to clear Earth for Veyri occupation if the promised engine proved false. It named targets only as cities and governments, with no codes, procedures, or technical instructions.
+
+Ward read the order under the tunnel lamp, checked its seal against the command mark on the physician's ship pass, and gave June a direct custody instruction. The original order and the whole case were impounded before they left the tunnel. By the time the false President and the physician reached the lawn, Ward's detail had detained them both and logged the order as evidence.
+
+![In the service tunnel, June opens the physician's black case to reveal Saren's sealed private order without exposing the hidden survey beneath it.](game/assets/illustrated/campaign/inserts/c7_swap-sealed-order.webp)
+
 Out on the lawn, the spell had snapped, leaving chaos in its wake. Secret Service agents surged onto the dais, hands on their earpieces as they realized two identical presidents existed on the same headland, and escorted the silent woman away from the lectern alongside the dazed physician hauled up from the service stairs.
 
 Near the edge of the wet tarmac, Adrian Rook's copy stopped for one heartbeat before the agents could close around him. He looked straight across the grass toward the sound tent, his face stripped of its polished bureaucratic mask.
@@ -287,6 +293,8 @@ An hour later, inside a locked concrete briefing room beneath the Sentinel Point
 "Thank you, Mr. Mercer," she said steadily, meeting my eyes without a trace of performance. "June's letter says their Prefect wants our space-fold engine."
 
 She lifted Helen's worn clothbound notebook from the open registered pouch beside her elbow and set it carefully on the steel table. "June sealed your mother's notebook inside the registered pouch Pell handed me. When her letter named Meridian, I brought Dr. Lin Wen over from the Chinese delegation. She is the only other person on this hill who was in that room nine years ago."
+
+Ward rested two fingers on the impounded black case beside the notebook. "The covert replacement is stopped. The occupation plan is not therefore harmless. This private order says Saren expected the engine promise might fail and meant to clear Earth with our own weapons, then present the planet as a home. The order never reached his crew or fleet. They came seeking a home and a way to extend their reach. This was his fallback, not theirs, but the threat remains until the fleet hears the truth."
 
 Standing beside Dr. Evelyn Shaw at the far end of the table, the composed Chinese woman in the dark wool coat stepped closer as her gaze dropped to the dense rows of curved shorthand on the open page, and all the color drained from her face.
 

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.wick.05",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "cbf5aec1654aae06a384239f279ec6e8d3a13299241206ed76b4f3463735bbdf",
+  "expected": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers.",
+  "recognized": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones WIC answers.",
+  "local_recognized": "I have the phrase boundaries, not the whole language. Try the survey names. See which one's WIC answers.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.64,
+  "sample_rate": 48000,
+  "peak": 0.499664306640625,
+  "rms": 0.05476080491577716,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.05555555555555555,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c9_choir.wick.05.json",
+    "sha256": "eb1f2483c3a830c19cb467d51b01153d5d005d3e0427619ce7be07fb55b3bcf7",
+    "model": "scribe_v3",
+    "word_edits": 1,
+    "listening_reviewed": false
+  },
+  "status": "retake_required",
+  "failure_reason": "asr_mismatch"
+}

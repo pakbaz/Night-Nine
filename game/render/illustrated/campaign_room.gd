@@ -215,9 +215,12 @@ func advance_arrival_walk(delta: float) -> void:
 			arrival_step = -1
 			arrival_walk_finished.emit()
 
+func scan_held() -> bool:
+	return room_id == "c9_choir" and "c9_choir.in.02" in marks and "c9_choir.truth" not in done
+
 func walking_view() -> bool:
 	return floor_stage != null and floor_stage.has_actor() and not cinematic and cut_progress < 0.0 and focus < 0 \
-		and not in_transit() \
+		and not in_transit() and not scan_held() \
 		and not active_layers().any(func(record: Dictionary): return not record.get("walking",true))
 
 func build_talk_figures() -> void:
@@ -824,6 +827,8 @@ func sync_story(completed: Array, seen: Array = []) -> void:
 			heard.append(id)
 	refresh_marks()
 	update_inserts()
+	if active_id.is_empty() and scan_held():
+		show_still("c9_choir.in.07")
 	if dialogue_shot.is_empty():
 		show_cast("")
 
@@ -918,6 +923,8 @@ func end_dialogue() -> void:
 	current_speaker=""
 	super.end_dialogue()
 	show_cast("")
+	if scan_held():
+		show_still("c9_choir.in.07")
 
 func image_layer(texture: Texture2D, label: String) -> TextureRect:
 	var layer:=TextureRect.new()

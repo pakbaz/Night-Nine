@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.lead.09",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "fa3db2767ade53155f0f2c82dd7c3a99b4d2d3c572121bf82200e81299b37d86",
+  "expected": "The law says to preserve people. It does not say their lives end at the moment we recorded them.",
+  "recognized": "The law says to preserve people. It does not say their lives end at the moment we recorded them.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.64,
+  "sample_rate": 48000,
+  "peak": 0.7767333984375,
+  "rms": 0.14233062952638914,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

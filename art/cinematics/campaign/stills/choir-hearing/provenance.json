@@ -1,0 +1,44 @@
+{
+  "model": "gpt-image-2.6-flare",
+  "provider": "ElevenLabs Image & Video",
+  "flow_id": "c5sivRLPIyRoDMQ3j5jt",
+  "reference": {
+    "file": "game/assets/illustrated/campaign/stills/c9_choir-scan.webp",
+    "sha256": "5d36dc6cf0b38323ffe8fc9b31d42bd53b680c6e1aa040249bbddbcb85939ac5",
+    "asset_id": "c0jTyPvmxg92xoaL1Hcl",
+    "node_id": "WVMZNLqAisVdwqrFTGFg",
+    "role": "Established Steve and Stephen likenesses, costumes, brass-and-crystal chair, alien crew and vaulted hall."
+  },
+  "size": [1280, 720],
+  "encoding": {"format": "webp", "quality": 90, "method": 6},
+  "paintings": [
+    {
+      "master": "hold.png",
+      "master_sha256": "74488577c3954c7eaf655956f5a5fa308fd17a75bb0932724806cf6642638c0e",
+      "runtime": "game/assets/illustrated/campaign/stills/c9_choir-stop.webp",
+      "runtime_sha256": "756f91a4651f40b775d891631a4917cb34aa896fcdafd092726092270e7fae73",
+      "node_id": "sOp9ZZI84qotXPuUKcjF",
+      "generation_id": "t6qCoULRKhATcmLusVbS",
+      "session_id": "ae9tKHQ1LawhS3VHMtOL",
+      "variations_generated": 4,
+      "selected_variation": 2,
+      "prompt_summary": "Temporary hold before the hearing, using the scan painting as a character and room reference. Steve remains in the chair with both wrist straps visibly fastened. Scanning light has stopped; the crystal column carries a steady amber ring. Saren protests at the console; armed crew remain at their posts. Stephen retains his denim shirt and hand-written names. The observation hatch is closed and the human family remains outside. Full-frame 16:9 textured painting, no text, panels, waking sleepers or rescue poses."
+    },
+    {
+      "master": "verdict.png",
+      "master_sha256": "1fa4f7dc14ab740482c25fda20950410913c9f2491a9103015d0283ed9038768",
+      "runtime": "game/assets/illustrated/campaign/stills/c9_choir-awakening.webp",
+      "runtime_sha256": "27efc96d3f51a57845f954ff3c89c4efc06684d34f1465d7bf4c6bd6fa3987ac",
+      "node_id": "2D7pfRPZJVaJH6wRkIP2",
+      "generation_id": "6bOQdzSoXRR9YhAOcEoI",
+      "session_id": "Snu1HGM17frcm8t1iY5H",
+      "variations_generated": 4,
+      "selected_variation": 2,
+      "prompt_summary": "After the verdict, preserving the established scan painting's likenesses, costumes and hall. Steve rises beside the chair with empty open wrist restraints. Stephen stands nearby, relieved but frail. Saren's console is dark and the guards have lowered their weapons. The observation hatch opens for June, Helen, Frank and Nora; remaining sleepers sit up in the Gallery beyond it. Soft gold light, compassionate but unsettled rescue. Full-frame 16:9 painting; no text, fleet defeat, battle or victory explosion."
+    }
+  ],
+  "previous_masters_preserved": [
+    "art/cinematics/campaign/stills/c9_choir-stop.png",
+    "art/cinematics/campaign/stills/c9_choir-awakening.png"
+  ]
+}

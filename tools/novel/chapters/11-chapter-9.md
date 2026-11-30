@@ -318,67 +318,113 @@ Prefect Saren stood behind the command console, his layered white robes catching
 
 "We will finish your scan," Saren said as his crew locked the translucent restraints over my wrists and chest. "This time there will be no interruption."
 
-The chair hummed to life, and my pulse hammered against my ribs. Light flooded behind my eyes, cold and bright, dragging every memory forward in a blinding rush: my parents' boat drifting back empty, the velvet box buried in my sock drawer, Nora turning away on the pier, the hum of the bay through Dad's old headphones. I braced for the emptiness to take them, terrified of coming out hollow. Yet nothing disappeared from my mind.
+The chair hummed to life, and my pulse hammered against my ribs. Light flooded behind my eyes, cold and bright, drawing every memory forward in a blinding rush: my parents' boat drifting back empty, the velvet box buried in my sock drawer, Nora turning away on the pier, the hum of the bay through Dad's old headphones.
 
-Across the low rail, held back by two guards, Stephen was staring down in horror at the back of his left hand, his mouth working silently over the smudged ink. *Frank. Dad.* Every bright pulse from the chair was tearing the ink's meaning out of him, not me. He was the one being unmade while they measured me.
+I braced for the memories to disappear. None did. The chair indexes the original, moving through what is there without erasing it. Binding is separate, the later act that ties an echo back to the record the machine has indexed.
 
-Then a single sound struck the chamber from floor to vault. It did not come from any speaker; it vibrated inside the glass, inside the air, inside the bones of our chests.
+Across the low rail, Stephen was staring down at the back of his left hand, his mouth working silently over the smudged ink. *Frank. Dad.* He had been losing those meanings in the workshop before the scan began. Now terror made every old gap feel like a fresh wound.
 
-"Stop."
+"My binding was failing before you sat down," he called, gripping the rail. "Your scan isn't taking anything from me."
 
-Saren spun toward the central column, his face white with fury and disbelief. "You do not override a Prefect's scan. The command seal is mine!"
+The chair reached Friday morning. I felt again the warm amber light beside Nora's bed, Iris's hand on the release dial, the gauge falling while she chose to free the woman whose memories had sustained her.
 
-The Choir answered with a resonance of absolute, ancient authority that made the floor tremble beneath our boots.
+A single sound struck the chamber from floor to vault.
 
-"The Prefect commands the crew. The Choir holds the law above the Prefect. When a record contradicts the mission, your seal is suspended, Saren. Every mind in this hall is witness."
+"Hold the scan."
 
-The central crystal column flared molten gold from deck to ceiling. Orbiting rings of luminous script blazed outward through the air. With a sharp musical crack, the scan straps snapped cleanly off my wrists and shoulders, throwing me forward off the chair. Across the chamber, the armed Veyri crew froze at their stations, lowering their hands in stunned stillness. At the console, red static spat across the glass, locking every control, and Prefect Saren staggered backward, throwing an arm up against the glare.
+The scanning light went dark. An amber ring settled around the crystal column. My wrist straps stayed fastened, the guards remained at their stations, and the observation hatch behind them stayed closed.
 
-![The Choir flares molten gold, shattering the scan chair restraints and suspending Prefect Saren's seal](art/cinematics/campaign/stills/c9_choir-stop.png)
+Saren spun toward the column. "You do not override a Prefect's scan. The command seal is mine."
 
-Behind me, the massive doors of the chamber slid open. Sheriff June Calder hurried inside, out of breath, with Helen, Frank, and Nora right behind her.
+"The incoming memory shows Iris freeing Nora at the cost of her borrowed memories," the Choir answered. "Our law would erase the person who made that choice. The law permits a review before the scan continues."
 
-"We followed you down from row nine," June panted, staring up at the blazing column. "Every security bulkhead just unlocked. Nobody even tried to stop us."
+![Steve remains restrained beneath the amber hold while the closed observation hatch keeps June and his awakened family outside the Choir chamber.](art/cinematics/campaign/stills/choir-hearing/hold.png)
 
-Stephen stumbled over the rail and caught my shoulder, breathing hard, still clutching his hand against his chest. I steadied him and turned to face the golden light.
+June's voice came through the observation intercom, breathless but steady. "We followed you down from row nine. The observation hatch remained closed. Your family is here with me, Steve. We can hear you."
 
-"Nine hundred years of unchanged records," the Choir spoke, its voice braided from thousands of remembered tones. "Three hundred and twelve human lives. Show us one record that changed, and we will choose."
+Mom spoke next, close to the grille. "We're right outside, Steven."
 
-My hands were still trembling from the chair, yet my mind had never been clearer. I reached into my pocket and pulled out the battered, salt-curled notebook where I had written down every anomaly since Sunday afternoon.
+The straps did not loosen. The Gallery doors did not move. It was exactly what the old procedure promised: a hold, not a verdict.
 
-"You want a record that changed?" I called up to the golden light. "I've been keeping a list."
+"The Prefect commands the crew," the Choir said. "The Choir holds the law above the Prefect. We will hear this conflict while the subject remains secured."
 
-Behind me, I heard Dad let out a soft, proud breath.
+Saren's hands tightened over the dead command console. "Restore Iris. Continue the scan."
 
-I opened the pages and read the dates aloud, letting the Choir hear every take as my ears had heard it.
+"Useful again," I said, my voice shaking with anger. "You mean erase the woman who chose Nora."
 
-"Nora's good morning, on Saturday and on Sunday," I said clearly. "The same breath, the same pause, both days. One recording, played back on two different days. And Adrian Rook telling June to sit tight. The exact same take on her voicemail and through a door in the mountains, played back in two different places. Even Saren's message from my mother on the beach was nothing but an old voicemail cut and stitched together."
+The crystal brightened, and another memory opened across its surface: Gus Albano under the Archivist's lamps, flour on his coat, describing the kelp croissant he had invented. Then came the reconciliation, the courteous smile, and the blank place where his recipe had been.
 
-I turned to the final dated entry, from Monday morning behind Gus's bakery.
+"We already knew an echo could drift," the Choir said. "Gus made a new recipe. The old law restored him and erased it. We recorded the loss and still called the person preserved."
 
-"And Iris, on Monday," I said, holding the page up toward the column. "I asked her to say 'I stayed because I wanted to' twice. She said the same words twice, and the second time she paused somewhere new. Same voice. In October she played back a recording. On Monday she chose her own words."
+"Then the old law knew change was real," I said. "It just treated change as damage."
 
-The golden script orbiting the column slowed, pulsing once in long, thoughtful silence. All around the gallery, the crew waited motionless.
+"Changed words alone do not overturn nine hundred years of law."
 
-"We remember birthdays, quarrels, songs and the things people tried again," the Choir said at last, its voice softening from iron law into something impossibly vast and grieving. "Open the doors. Wake them."
+"Iris did more than change a sentence." I pressed my palms against the restraints. "She refused a reset on Monday. Days later, on Friday, she freed Nora knowing exactly what it would cost. Those were separate choices. If you restore her, the person who made them is gone."
 
-Across the entire length of the *Long Patience*, a single low chord rolled through the hull. One by one, and then in a rushing wave like rising surf, every frosted hatch in the Gallery hissed open.
+The observation intercom clicked. Nora's voice came through, hoarse from the pod and fierce enough to fill the chamber.
 
-From the corridor outside came the sudden, bewildered murmur of three hundred and twelve voices waking at once in wet pajamas, without a pair of shoes among them.
+"You kept me asleep so her memories would stay useful. I never consented to be anyone's source."
 
-"Three hundred people just woke up in wet pajamas," Nora said, squinting toward the open archway.
+Another channel opened from the bedside terminal in the Gallery. Iris spoke from beside the bed she had unlocked.
 
-"And not one of them has shoes," I added.
+"Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation for myself."
 
-"I'm starting a line for blankets," Nora said firmly. "Somebody has to."
+The gold rings around the column slowed. For a long moment the only sound was the quiet working of the ship.
 
-June stepped to the threshold, listened for two seconds to a familiar voice demanding justice in the hallway, and looked back with a grin. "Every door on this ship just opened at once. Dale Kittredge is asking for his mailbag. So yes, I think everybody is all right."
+"Source and echo present separate claims," the Choir said.
 
-Dad clapped a hand on my back, looking down at my battered list. "You kept a list, kiddo. Dates and everything."
+"Separate people," I answered. "Neither one becomes equipment for the other."
 
-"You taught me," I said. "Put a date on everything."
+The Choir opened the Gallery register. Hundreds of pale names rose through the air, each paired with a sealed scan, a working echo, and an empty field where consent should have been.
+
+"We have checked every bed," it said. "No sleeper had consented to be held as a source. The Gallery register contains no permission to imprison one life for another."
+
+Saren looked up sharply. "This hearing concerns Mercer."
+
+"It concerns every bed," the Choir replied.
+
+The Archivist's voice entered over the shipboard channel, precise even as the law shifted beneath her. "A working record can be bound in its own right. The old law forbade us to use that path, but the machinery can do it."
+
+The Choir drew two luminous threads above the column, one leading from a sealed source and one looping back into a living working record.
+
+"We can offer each echo an independent binding to the current record it has now," it said. "No reset will be forced. The binding cannot restore what has already faded, and it cannot create memories that were never scanned. The sleepers' release did not depend on the echoes accepting."
+
+Stephen looked down at the ink on his hand. "So Frank stays written," he said quietly. "It doesn't come back into my head."
+
+"What remains can be sustained," the Choir told him. "What is gone remains gone."
+
+The names in the Gallery register turned from amber to clear white, all at once.
+
+"Source and echo were separate people," the Choir said, its many voices resolving into one. "No person could be imprisoned to sustain another. Consent governs reconciliation and binding. This ruling applies to every bed."
+
+Saren struck the console with the flat of his hand. "I reject it."
+
+"Your rejection does not command the law."
+
+The golden light filled the chamber, brighter than sunrise through water.
+
+"This scan ends. Saren's authority aboard the *Long Patience* is suspended. Release Steve. Open the observation hatch and the Gallery doors. Wake the remaining sleepers."
+
+Only after the verdict, the wrist restraints opened.
+
+The bands lifted from my chest and arms with a soft chime. The guards lowered their weapons. Behind them the observation hatch unfolded, and Mom, Dad, Nora, and June hurried in from the corridor. Far beyond them, doors rolled open down the full length of the Gallery and the sleepers who were still in their beds began to wake.
+
+![After the final verdict, Steve's restraints and the observation hatch stand open as his family enters and the remaining sleepers wake throughout the Gallery.](art/cinematics/campaign/stills/choir-hearing/verdict.png)
+
+Dad caught my shoulder before my knees could give way. "You kept a list, kiddo," he said, looking at the battered notebook in my pocket. "Dates and everything."
+
+"You taught me. Put a date on everything."
 
 "I did, didn't I? Good. I'm glad something stuck."
+
+From the open Gallery came the bewildered murmur of hundreds of voices, blankets being unfolded, and Dale Kittredge demanding to know who had his mailbag. Nora looked down the corridor and squared her shoulders.
+
+"I'm starting a line for blankets," she said. "Somebody has to."
+
+The Choir's light settled from gold to a calm pearl.
+
+"Our ruling binds this ship," it said. "It does not command the fleet. The Vigil must hear the authenticated report before any fleet decision is made."
 
 Then a colder, sharper sound cut cleanly across the chamber.
 
@@ -396,21 +442,21 @@ Wick lifted its head, and a sound poured out of it, clear and unearthly, resonan
 
 Mom stepped forward without a trace of fear, opening her worn leather notebook to the last page, Page 12.
 
-"That's the exact phrase on your father's Reel Eleven, Steven," she said softly, tracing the three pencil strokes she had copied from Dad's hydrophone tapes. "Two joined notes going up, a brief silence, then one long low note. I wrote it in my margin, Steven. After the low note, it starts all over again."
+"That's the exact phrase on your father's Reel Eleven, Steven," she said softly, tracing the three pencil strokes she had copied from Dad's hydrophone tapes. "Two joined notes going up, a brief silence, then one long low note. After the low note, it starts again."
 
-When the long low note faded, Mom did not hesitate. She hummed the opening gesture back, two joined rising tones, following Wick cleanly into the next phrase. Wick answered at once, layering a bright harmonic over hers, and the two of them moved from phrase to phrase across the quiet chamber like two voices finding a shared key in the dark.
+When the long low note faded, Mom hummed the opening gesture back. Wick answered with a bright harmonic, then paused in the same place before beginning another cluster.
 
-"I heard you in the hum," Mom murmured between phrases, her eyes shining. "The Choir was dreaming with you."
+"I have the phrase boundaries, not the whole language," Mom said. "A boundary tells me where an answer begins. It does not tell me what the answer means."
 
-"Can you understand what it says?" I asked quietly.
+She turned toward the central column. "Choir, use the seven survey names and the archive context. Name each world one at a time. Let Wick decide whether to answer."
 
-"Not every word," Mom answered, never taking her eyes off Wick. "It sings in phrases, like a person thinking out loud. But I can hear when it means something."
+The Choir began with the oldest entry. It spoke the first surveyed world's name, then waited. Wick replied with a short falling cadence. Six more names followed. Each drew its own answer, some clipped, some long and grieving. Tirel brought the phrase from Reel Eleven, followed by a pattern the Choir found beside crew replacement dates in its own archive.
 
-Wick sang one long, aching cadence, and the Choir's golden light trembled in recognition. Mom lowered her notebook slowly, looking from the luminous figure to the stunned faces of the Veyri crew.
+For several minutes the Choir compared every response with the known survey record: when each beacon had gone quiet, which crews had been copied, and which empty cities had been observed without bodies or graves. Helen kept the phrases separate in her notebook, adding no meaning the records could not support.
 
-"Tirel hid," Mom said, her voice clear in the cathedral hush. "All seven worlds hid. They watched you erase yourselves and were afraid you would erase them."
+"The archives give us the names and dates," the Choir said at last. "Wick's replies place the silence after our copies replaced their crews. The seven beacons were shut down in warning. This is not a full translation. It is the answer the records allow us to understand."
 
-"Three hundred years ago we thought Tirel fell silent out of malice," the Choir whispered, the weight of centuries shifting in its resonance. "Wick says they shut down their beacons after watching our copies replace their own crews."
+Dad exhaled slowly beside me, shaking his head. "Nine hundred years of two sides terrified of the dark, and all it took was somebody finally listening."
 
 Dad exhaled slowly beside me, shaking his head. "Nine hundred years of two sides terrified of the dark, and all it took was somebody finally listening."
 

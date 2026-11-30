@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.in.09",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "9369157c75ad44b659a083b44c54e0e9174ea88fac29f202a86f86a816b2a224",
+  "expected": "We followed you down from row nine. The observation hatch is closed. Your family is here with me. We can hear you, Steve.",
+  "recognized": "We followed you down from row nine. The observation hatch is closed. Your family is here with me. We can hear you, Steve.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.56,
+  "sample_rate": 48000,
+  "peak": 0.62652587890625,
+  "rms": 0.06411173556191896,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}
