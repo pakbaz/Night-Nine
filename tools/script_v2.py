@@ -726,6 +726,26 @@ def filter_illustrated_campaign(data, content, appearances=None):
         merged_appearances = scene.get('appearances', {})
         company = scene.setdefault('company', [])
         content_scene = next(s for s in content['scenes'] if s['id'] == scene_id)
+        if scene_id == 'c9_choir':
+            for still in scene.get('stills', []):
+                if still['file'].endswith('c9_choir-stop.webp'):
+                    still['lines'] += ['c9_choir.in.03', 'c9_choir.in.10',
+                                       'c9_choir.truth.lead', 'c9_choir.truth.02', 'c9_choir.truth.03',
+                                       'c9_choir.truth.07', 'c9_choir.truth.08']
+                elif still['file'].endswith('c9_choir-awakening.webp'):
+                    still['lines'] += ['c9_choir.truth.04', 'c9_choir.truth.05', 'c9_choir.truth.06']
+                elif still['file'].endswith('c9_choir-wick-rises.webp'):
+                    still['lines'].append('c9_choir.wick.05')
+                elif still['file'].endswith('c9_choir-seven-worlds.webp'):
+                    still['lines'].append('c9_choir.wick.06')
+        elif scene_id == 'c10_live':
+            for still in scene.get('stills', []):
+                if still['file'].endswith('c10_live-standoff.webp'):
+                    still['lines'].append('c10_live.out.11')
+        elif scene_id == 'c10_report':
+            for still in scene.get('stills', []):
+                if still['file'].endswith('c10_report-departure.webp'):
+                    still['lines'].append('c10_report.out.07')
         for topic in content_scene.get('talk', []):
             speaker = topic['speaker']
             if not any(content['lines'][line_id]['speaker'] == speaker
@@ -792,6 +812,7 @@ def filter_hotspots(landmarks, floors, content):
     for scene_id in list(landmarks):
         landmarks[scene_id] = {k: v for k, v in landmarks[scene_id].items() if k in task_ids}
     landmarks.setdefault('c2_ship', {})['c2_ship.intake'] = [0.305, 0.915, 0.22, 0.11]
+    landmarks.setdefault('c7_swap', {})['c7_swap.packet'] = [0.955, 0.735, 0.09, 0.19]
     for scene_id, floor in floors.items():
         keys = scene_tasks.get(scene_id, set())
         for field in ('approach', 'landmarks', 'contact'):
@@ -803,6 +824,9 @@ def filter_hotspots(landmarks, floors, content):
     ship['approach']['intake'] = [0.395, 0.925]
     ship.pop('landmarks', None)
     ship.setdefault('contact', {})['intake'] = [0.31, 0.895]
+    floors['c7_swap']['landmarks']['packet'] = [0.95, 0.53, 0.08, 0.14]
+    floors['c7_swap']['approach']['packet'] = [0.89, 0.72]
+    floors['c7_swap']['contact']['packet'] = [0.95, 0.53]
     return landmarks, floors
 
 

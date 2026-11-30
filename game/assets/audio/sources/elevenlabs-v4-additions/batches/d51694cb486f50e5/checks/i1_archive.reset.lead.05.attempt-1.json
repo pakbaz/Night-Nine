@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "i1_archive.reset.lead.05",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "1cc340dccb2bc0f4ba70af9207cb14aec798fbd37864e46c9b4ba6be16ccf170",
+  "expected": "The Choir may pause a scan when a new memory conflicts with the law. A pause is only a hearing. Doors stay closed until its ruling.",
+  "recognized": "The choir may pause a scan when a new memory conflicts with the law. A pause is only a hearing. Doors stay closed until it's ruling.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.32,
+  "sample_rate": 48000,
+  "peak": 0.89703369140625,
+  "rms": 0.14895713111933287,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

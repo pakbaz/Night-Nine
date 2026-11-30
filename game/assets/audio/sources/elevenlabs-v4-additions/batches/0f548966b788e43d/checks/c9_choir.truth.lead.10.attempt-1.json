@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.lead.10",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "13bcd843fa97fa532c6d7bbf027572fa2dbfa06c5a9dacb1a0a392db6ca7e222",
+  "expected": "You kept me asleep so her memories would stay useful. I never agreed to be anyone's source.",
+  "recognized": "You kept me asleep so her memories would stay useful. I never agreed to be anyone's source.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.56,
+  "sample_rate": 48000,
+  "peak": 0.502685546875,
+  "rms": 0.05999094986077664,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

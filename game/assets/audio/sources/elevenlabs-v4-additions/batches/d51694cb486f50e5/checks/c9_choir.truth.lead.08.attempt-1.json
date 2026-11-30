@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.lead.08",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "530e5ca4534b1d129b330b279a646b9c7c0b0e36cda695c4ca6d477d22ad7f42",
+  "expected": "Useful to you. But the person who chose Nora would be gone. That choice belongs to her, just as my memories belong to me.",
+  "recognized": "useful to you, but the person who chose Nora would be gone. That choice belongs to her, just as my memories belong to me.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.8,
+  "sample_rate": 48000,
+  "peak": 0.43988037109375,
+  "rms": 0.03632669318546835,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

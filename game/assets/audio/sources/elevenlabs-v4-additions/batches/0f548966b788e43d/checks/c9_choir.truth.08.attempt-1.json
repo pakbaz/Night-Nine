@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.08",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "1a6afe9da26b0d574209f053092b5bf8e35a7b3a958ed639c58b783ade484d27",
+  "expected": "We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleepers' release does not depend on the echoes accepting.",
+  "recognized": "We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleeper's release does not depend on the echoes accepting.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 13.44,
+  "sample_rate": 48000,
+  "peak": 0.833251953125,
+  "rms": 0.13676275767759025,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

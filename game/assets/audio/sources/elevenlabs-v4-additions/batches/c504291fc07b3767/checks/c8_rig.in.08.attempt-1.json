@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_rig.in.08",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "28f7312c8c42dc1b343fefa34ac55a7919577b313caf60e629363a8d6351520d",
+  "expected": "My replacement is in custody. Her orders are blocked. But that stops Saren’s secret attack, not the fleet outside our sky.",
+  "recognized": "My replacement is in custody. Her orders are blocked. But that stops Saren's secret attack, not the fleet outside our sky.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.04,
+  "sample_rate": 48000,
+  "peak": 0.368560791015625,
+  "rms": 0.03439926702255812,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

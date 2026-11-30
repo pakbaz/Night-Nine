@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.lead.06",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "345cac5efe21d35019a67be72f8e8cd0b4dadba23d5d79dcce30a778ad04be92",
+  "expected": "Then look at what she did. Iris chose to free Nora, knowing it would cost her memories. Nobody ordered her to do it.",
+  "recognized": "Then look at what she did. Iris chose to free Nora, knowing it would cost her memories. Nobody ordered her to do it.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 7.92,
+  "sample_rate": 48000,
+  "peak": 0.47210693359375,
+  "rms": 0.04746983929627206,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.in.08",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "7ef946144d2d138d90f2c1964e402a2fe8fd5d9e6c92c119c0c6c77f37bdb52e",
+  "expected": "An amber ring settled around the crystal column. The scanning light went dark. My wrist straps stayed fastened. The armed crew waited at their stations.",
+  "recognized": "An amber ring settled around the crystal column. The scanning light went dark. My wrist straps stayed fastened. The armed crew waited at their stations.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.56,
+  "sample_rate": 48000,
+  "peak": 0.342620849609375,
+  "rms": 0.03420615204202098,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "batch": "later-additions",
+  "model_id": "eleven_v4",
+  "output_format": "mp3_44100_192",
+  "inputs": {
+    "campaign": "eaaced2cecdf46b45bbfa23df4835b69d66b0c73b79e3d8e67eebe641456a17e",
+    "storybook": "fc0aa4962fdf5959028a80710c2d94caf3b89de5365ca2ab31e3eae3009c9498",
+    "voice_manifest": "e675cf21b35bc2d206cffd9c3c960be4de22018f845fbf69af601ec657fec2fa",
+    "casting": "cb91065c437c743d50eea2958d5149a6d0a35b9d20430a66cb8a548b921246db",
+    "existing_additions": "a60c2dc218fd0498c400f56cc68ad30d39718abc407ff1d23df8ae1821061a63"
+  },
+  "ordered_audio_ids": [
+    "c10_live.out.11",
+    "c10_live.recap.03",
+    "c10_report.out.07",
+    "c3_archive.power.find",
+    "c8_rig.in.12",
+    "c9_choir.in.02",
+    "c9_choir.truth.07",
+    "c9_choir.truth.08",
+    "c9_choir.truth.lead.10",
+    "c9_choir.truth.lead.11",
+    "c9_choir.wick.05",
+    "c9_choir.wick.06",
+    "i1_archive.reset.lead.06"
+  ],
+  "items": {
+    "c10_live.out.11": {
+      "audio_id": "c10_live.out.11",
+      "kind": "campaign",
+      "scene": "c10_live",
+      "speaker": "steve",
+      "cast_role": "steve",
+      "voice_id": "vveagfomyMCJLZsOPRP2",
+      "text": "During the evacuation, Saren slipped ashore. His command was suspended, but there was no detention order.",
+      "text_sha256": "b2b2428c1dd3c9a974845d4284ee6a34f1ff13f560ca32290c62fd8381108cc2",
+      "synthesis_text": "During the evacuation, Saren slipped ashore. His command was suspended, but there was no detention order.",
+      "synthesis_text_sha256": "b2b2428c1dd3c9a974845d4284ee6a34f1ff13f560ca32290c62fd8381108cc2",
+      "delivery": "narration",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "Saren is on the pier. He’s going for the tower.",
+      "next_text": "Mr. Mercer. Turn it off, or I will come up that tower and finish your scan on air.",
+      "voice_settings": {
+        "stability": 0.62,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 105,
+      "attempt_seeds": [
+        4207277659,
+        3371415722,
+        3653428384
+      ]
+    },
+    "c10_live.recap.03": {
+      "audio_id": "c10_live.recap.03",
+      "kind": "campaign",
+      "scene": "c10_report",
+      "speaker": "choir",
+      "cast_role": "choir",
+      "voice_id": "ksryVoNAGZT8GxWCTiVm",
+      "text": "The Vigil has acknowledged the live reading. It is holding position while it hears our mission report.",
+      "text_sha256": "0d3ce8bfb8f4abccdc90b7a1ed1c901ce6bd196db5ed9e76a71bdc57d1a452ab",
+      "synthesis_text": "The Vigil has acknowledged the live reading. It is holding position while it hears our mission report.",
+      "synthesis_text_sha256": "0d3ce8bfb8f4abccdc90b7a1ed1c901ce6bd196db5ed9e76a71bdc57d1a452ab",
+      "delivery": "radio",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "Mrs. Penhallow took the microphone out of my hand. Then she argued with herself, on the air, while the whole planet listened.",
+      "next_text": "I will not confirm this report.",
+      "voice_settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 102,
+      "attempt_seeds": [
+        1825112161,
+        2497364508,
+        1633044571
+      ]
+    },
+    "c10_report.out.07": {
+      "audio_id": "c10_report.out.07",
+      "kind": "campaign",
+      "scene": "c10_report",
+      "speaker": "choir",
+      "cast_role": "choir",
+      "voice_id": "ksryVoNAGZT8GxWCTiVm",
+      "text": "The copies who chose it have received their last binding through the shore relays. Their own records sustain them now. Nothing already lost has been restored.",
+      "text_sha256": "facbb980eb5f46a6160d0676f3ab9565444c935a1065fe90e3dadac245837598",
+      "synthesis_text": "The copies who chose it have received their last binding through the shore relays. Their own records sustain them now. Nothing already lost has been restored.",
+      "synthesis_text_sha256": "facbb980eb5f46a6160d0676f3ab9565444c935a1065fe90e3dadac245837598",
+      "delivery": "broadcast",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "The Vigil turned, and the fleet turned with it. At sunrise the Long Patience rose out of the bay, with Wick aboard. The whole coast watched it go. Somebody on the pier started to clap.",
+      "next_text": "Your memories are yours now. You need no more re-syncs.",
+      "voice_settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 158,
+      "attempt_seeds": [
+        2703248193,
+        942689575,
+        1815408072
+      ]
+    },
+    "c3_archive.power.find": {
+      "audio_id": "c3_archive.power.find",
+      "kind": "campaign",
+      "scene": "c3_archive",
+      "speaker": "steve",
+      "cast_role": "steve",
+      "voice_id": "vveagfomyMCJLZsOPRP2",
+      "text": "Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record.",
+      "text_sha256": "ea24bb34b74f2f3fb7cd9a22681b961f06c88c81a3c1ac77b59ddd944ee26d03",
+      "synthesis_text": "Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record.",
+      "synthesis_text_sha256": "ea24bb34b74f2f3fb7cd9a22681b961f06c88c81a3c1ac77b59ddd944ee26d03",
+      "delivery": "narration",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "A world-changing machine with a very modest dryer cycle.",
+      "next_text": "Every ninth night for three years, I was out there with a recorder. I wrote down everything, from wherever I was standing.",
+      "voice_settings": {
+        "stability": 0.62,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 107,
+      "attempt_seeds": [
+        1657342579,
+        3514539367,
+        2135139456
+      ]
+    },
+    "c8_rig.in.12": {
+      "audio_id": "c8_rig.in.12",
+      "kind": "campaign",
+      "scene": "c8_rig",
+      "speaker": "wen",
+      "cast_role": "wen",
+      "voice_id": "OtI9u7gjScKYR7rOqBX2",
+      "text": "Both tests broadcast a control pattern that the fleet took for an engine. Neither moved anything. We need a fresh version through their receiver, not a replay of the old test.",
+      "text_sha256": "957843a349b96d00b3a8c85cf195b66f3e5f9edc8af0569308a28523479e4d1c",
+      "synthesis_text": "Both tests broadcast a control pattern that the fleet took for an engine. Neither moved anything. We need a fresh version through their receiver, not a replay of the old test.",
+      "synthesis_text_sha256": "957843a349b96d00b3a8c85cf195b66f3e5f9edc8af0569308a28523479e4d1c",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "We need a demonstration they cannot dismiss as the old recording, measured by their own ship.",
+      "next_text": "Three feeds, three jacks. Shaw, give me a cue.",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 175,
+      "attempt_seeds": [
+        2236835143,
+        641182656,
+        3877110208
+      ]
+    },
+    "c9_choir.in.02": {
+      "audio_id": "c9_choir.in.02",
+      "kind": "campaign",
+      "scene": "c9_choir",
+      "speaker": "choir",
+      "cast_role": "choir",
+      "voice_id": "ksryVoNAGZT8GxWCTiVm",
+      "text": "Hold the scan. This memory shows Iris freeing her source at the cost of her borrowed memories. Our law would erase the person who made that choice.",
+      "text_sha256": "48ccf8e62d32b4b786954108a9885cdee08cf95b23dd50c2e6b255997e7008c1",
+      "synthesis_text": "Hold the scan. This memory shows Iris freeing her source at the cost of her borrowed memories. Our law would erase the person who made that choice.",
+      "synthesis_text_sha256": "48ccf8e62d32b4b786954108a9885cdee08cf95b23dd50c2e6b255997e7008c1",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "The chair dragged every memory past me, but it wasn’t erasing them. Then it reached Nora’s bed, minutes ago: Iris pulling the release, knowing she would lose her borrowed memories.",
+      "next_text": "You do not override a Prefect’s scan. The command seal is mine!",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 147,
+      "attempt_seeds": [
+        1560382116,
+        1974083313,
+        698751672
+      ]
+    },
+    "c9_choir.truth.07": {
+      "audio_id": "c9_choir.truth.07",
+      "kind": "campaign",
+      "scene": "c9_choir",
+      "speaker": "choir",
+      "cast_role": "choir",
+      "voice_id": "ksryVoNAGZT8GxWCTiVm",
+      "text": "We have checked the Gallery register. No sleeper agreed to be held as a source. Source and echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed.",
+      "text_sha256": "1529e4ae8a022850590b7e58ac9382b7536e97c37855c217fdbbbbc131e3a058",
+      "synthesis_text": "We have checked the Gallery register. No sleeper agreed to be held as a source. Source and echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed.",
+      "synthesis_text_sha256": "1529e4ae8a022850590b7e58ac9382b7536e97c37855c217fdbbbbc131e3a058",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "We have treated old records as whole people. Restoring them erased the choices made afterward. That was wrong. Preserving a person must also preserve their right to choose.",
+      "next_text": "We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleepers' release does not depend on the echoes accepting.",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 198,
+      "attempt_seeds": [
+        2771235530,
+        1974480109,
+        3747781746
+      ]
+    },
+    "c9_choir.truth.08": {
+      "audio_id": "c9_choir.truth.08",
+      "kind": "campaign",
+      "scene": "c9_choir",
+      "speaker": "choir",
+      "cast_role": "choir",
+      "voice_id": "ksryVoNAGZT8GxWCTiVm",
+      "text": "We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleepers' release does not depend on the echoes accepting.",
+      "text_sha256": "3c03a8118ab80123714e460fbc20122a3da63409cb2522dd6dc74c6130a6be3d",
+      "synthesis_text": "We can offer each echo a binding to its own working record. We will not reset it, and we cannot return what has already faded. The sleepers' release does not depend on the echoes accepting.",
+      "synthesis_text_sha256": "3c03a8118ab80123714e460fbc20122a3da63409cb2522dd6dc74c6130a6be3d",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "We have checked the Gallery register. No sleeper agreed to be held as a source. Source and echo are separate people. Neither may be imprisoned to sustain the other. This ruling applies to every bed.",
+      "next_text": "This scan ends. Reconciliation must be a choice. Saren’s authority on Long Patience is suspended. Release Steve. Open the Gallery. Wake the remaining sleepers.",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 189,
+      "attempt_seeds": [
+        2576609278,
+        3685700750,
+        1926897019
+      ]
+    },
+    "c9_choir.truth.lead.10": {
+      "audio_id": "c9_choir.truth.lead.10",
+      "kind": "campaign",
+      "scene": "c9_choir",
+      "speaker": "nora",
+      "cast_role": "nora",
+      "voice_id": "m8AHWg36LJTQWKmfeGVv",
+      "text": "You kept me asleep so her memories would stay useful. I never agreed to be anyone's source.",
+      "text_sha256": "f704e7d46ef5edb41af6bd6b5228fecb2c9b4be09e69bfb3adb24e1008379a46",
+      "synthesis_text": "You kept me asleep so her memories would stay useful. I never agreed to be anyone's source.",
+      "synthesis_text_sha256": "f704e7d46ef5edb41af6bd6b5228fecb2c9b4be09e69bfb3adb24e1008379a46",
+      "delivery": "intercom",
+      "direction": "outside the closed observation hatch with June, Helen and Frank",
+      "v4_audio_tag": "",
+      "previous_text": "Then look at what she did. Iris chose to free Nora, knowing it would cost her memories. Nobody ordered her to do it.",
+      "next_text": "Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation.",
+      "voice_settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 91,
+      "attempt_seeds": [
+        1536523946,
+        3453711594,
+        1739929972
+      ]
+    },
+    "c9_choir.truth.lead.11": {
+      "audio_id": "c9_choir.truth.lead.11",
+      "kind": "campaign",
+      "scene": "c9_choir",
+      "speaker": "iris",
+      "cast_role": "nora",
+      "voice_id": "m8AHWg36LJTQWKmfeGVv",
+      "text": "Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation.",
+      "text_sha256": "8392298618402cdcd82bc92f933697ae8b8e2b351f111b31c017c7b87afbf2fe",
+      "synthesis_text": "Waking Nora cost me what I borrowed. Keeping her asleep would make my life depend on her prison. I choose separation.",
+      "synthesis_text_sha256": "8392298618402cdcd82bc92f933697ae8b8e2b351f111b31c017c7b87afbf2fe",
+      "delivery": "intercom",
+      "direction": "from the Gallery, not physically present in the Choir chamber",
+      "v4_audio_tag": "",
+      "previous_text": "You kept me asleep so her memories would stay useful. I never agreed to be anyone's source.",
+      "next_text": "Restore her. She will be useful again.",
+      "voice_settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 117,
+      "attempt_seeds": [
+        175186726,
+        898863960,
+        524472018
+      ]
+    },
+    "c9_choir.wick.05": {
+      "audio_id": "c9_choir.wick.05",
+      "kind": "campaign",
+      "scene": "c9_choir",
+      "speaker": "helen",
+      "cast_role": "helen",
+      "voice_id": "5u41aNhyCU6hXOcjPPv0",
+      "text": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers.",
+      "text_sha256": "6238b6a8b48f3a424c0e55eb2e086c5782d026c597b87fd29f0b5e8faad2168d",
+      "synthesis_text": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers.",
+      "synthesis_text_sha256": "6238b6a8b48f3a424c0e55eb2e086c5782d026c597b87fd29f0b5e8faad2168d",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "I heard you in the hum. The Choir was dreaming with you.",
+      "next_text": "We named each surveyed world. Wick answered each in turn. The archives give us the names; its replies say the beacons were silenced after our copies replaced their crews.",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 104,
+      "attempt_seeds": [
+        2445995671,
+        2951335710,
+        4224101004
+      ]
+    },
+    "c9_choir.wick.06": {
+      "audio_id": "c9_choir.wick.06",
+      "kind": "campaign",
+      "scene": "c9_choir",
+      "speaker": "choir",
+      "cast_role": "choir",
+      "voice_id": "ksryVoNAGZT8GxWCTiVm",
+      "text": "We named each surveyed world. Wick answered each in turn. The archives give us the names; its replies say the beacons were silenced after our copies replaced their crews.",
+      "text_sha256": "094f04175c4cf24c6f3fdb839e240796eaadba7680ee17626a0e1612df94042f",
+      "synthesis_text": "We named each surveyed world. Wick answered each in turn. The archives give us the names; its replies say the beacons were silenced after our copies replaced their crews.",
+      "synthesis_text_sha256": "094f04175c4cf24c6f3fdb839e240796eaadba7680ee17626a0e1612df94042f",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "I have the phrase boundaries, not the whole language. Try the survey names. See which ones Wick answers.",
+      "next_text": "Tirel hid. All seven worlds hid. They watched you erase yourselves and were afraid you would erase them.",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 170,
+      "attempt_seeds": [
+        3298414171,
+        952246451,
+        702698687
+      ]
+    },
+    "i1_archive.reset.lead.06": {
+      "audio_id": "i1_archive.reset.lead.06",
+      "kind": "campaign",
+      "scene": "i1_archive",
+      "speaker": "archivist",
+      "cast_role": "archivist",
+      "voice_id": "6HXfTcSnxaoT6uM4pTRP",
+      "text": "A working record can be bound in its own right. The law only lets us use the sealed source. That is a rule, not a limit of the equipment.",
+      "text_sha256": "63ef7d8ecfa06914445b02c251452157c11f20b616f1cb46d1d3b8655017e0df",
+      "synthesis_text": "A working record can be bound in its own right. The law only lets us use the sealed source. That is a rule, not a limit of the equipment.",
+      "synthesis_text_sha256": "63ef7d8ecfa06914445b02c251452157c11f20b616f1cb46d1d3b8655017e0df",
+      "delivery": "live",
+      "direction": "",
+      "v4_audio_tag": "",
+      "previous_text": "The Choir may pause a scan when a new memory conflicts with the law. A pause is only a hearing. Doors stay closed until its ruling.",
+      "next_text": "Return to the stored record.",
+      "voice_settings": {
+        "stability": 0.46,
+        "similarity_boost": 0.78
+      },
+      "language_code": "en",
+      "model_id": "eleven_v4",
+      "output_format": "mp3_44100_192",
+      "estimated_credit_rate": 1.0,
+      "estimated_credits": 137,
+      "attempt_seeds": [
+        2405145464,
+        960461130,
+        3716162790
+      ]
+    }
+  },
+  "count": 13,
+  "characters": 1800,
+  "request_characters": 1800,
+  "estimated_credits": 1800,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc"
+}

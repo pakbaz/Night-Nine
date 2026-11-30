@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_beach.refuse.03",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "0f443da922bc17ca647ad9cfb3ab2b1896ab68b3691080deed9febb234239fbc",
+  "expected": "June found your sealed order. If the engine fails, my President’s replacement destroys us and you take Earth.",
+  "recognized": "June found your sealed order. If the engine fails, my president's replacement destroys us, and you take Earth.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 7.84,
+  "sample_rate": 48000,
+  "peak": 0.348052978515625,
+  "rms": 0.03932777729313276,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

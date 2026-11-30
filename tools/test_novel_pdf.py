@@ -29,6 +29,10 @@ EXPECTED_CHAPTERS = [
 
 
 class NovelBookTests(unittest.TestCase):
+    @staticmethod
+    def chapter_text(name):
+        return (CHAPTERS / name).read_text(encoding="utf-8").lower()
+
     def test_all_fifteen_chapters_exist_and_follow_fiction_standards(self):
         actual = sorted(p.name for p in CHAPTERS.glob("*.md"))
         self.assertEqual(actual, EXPECTED_CHAPTERS)
@@ -102,6 +106,106 @@ class NovelBookTests(unittest.TestCase):
         self.assertIn("cc by-nc-sa 4.0", lower_text)
         self.assertIn("agpl-3.0-only", lower_text)
         self.assertNotIn("gpl-3.0-only", lower_text.replace("agpl-3.0-only", ""))
+
+    def test_fleet_motive_private_order_and_meridian_truth_are_continuous(self):
+        interlude = self.chapter_text("04-interlude-1.md")
+        chapter_7 = self.chapter_text("09-chapter-7.md")
+        chapter_8 = self.chapter_text("10-chapter-8.md")
+        chapter_10 = self.chapter_text("12-chapter-10.md")
+
+        self.assertIn("a home", interlude)
+        self.assertIn("extend our reach", interlude)
+        self.assertIn("doubted the engine", interlude)
+        self.assertNotIn("reach two", interlude)
+
+        for phrase in (
+            "sealed private order",
+            "nuclear weapons",
+            "occupation",
+            "never transmitted to the crew or the fleet",
+            "impounded",
+            "detained",
+        ):
+            self.assertIn(phrase, chapter_7)
+        self.assertNotIn("reach two", chapter_7)
+        self.assertIn("private order", chapter_8)
+        self.assertIn("occupation threat", chapter_8)
+
+        self.assertIn("reach two", chapter_10)
+        self.assertIn("private order", chapter_10)
+        self.assertIn("forbid any attack or occupation of earth", chapter_10)
+
+    def test_choir_hearing_preserves_sequence_consent_and_local_jurisdiction(self):
+        interlude = self.chapter_text("04-interlude-1.md")
+        chapter_9 = self.chapter_text("11-chapter-9.md")
+        chapter_10 = self.chapter_text("12-chapter-10.md")
+
+        for phrase in (
+            "pause a scan",
+            "doors stay closed",
+            "working record can be bound",
+            "rule, not a limit of the equipment",
+        ):
+            self.assertIn(phrase, interlude)
+
+        hold = chapter_9.index("hold the scan")
+        verdict = chapter_9.index("this scan ends")
+        release = chapter_9.index("wrist restraints opened")
+        self.assertLess(hold, verdict)
+        self.assertLess(verdict, release)
+        for phrase in (
+            "indexes the original",
+            "binding is separate",
+            "observation hatch remained closed",
+            "before the scan began",
+            "gus",
+            "kelp croissant",
+            "never consented to be anyone's source",
+            "i choose separation",
+            "gallery register",
+            "no sleeper had consented",
+            "source and echo were separate people",
+            "no person could be imprisoned to sustain another",
+            "every bed",
+            "cannot restore what has already faded",
+            "release did not depend on the echoes accepting",
+            "our ruling binds this ship",
+            "does not command the fleet",
+        ):
+            self.assertIn(phrase, chapter_9)
+
+        self.assertIn("last binding through the shore relays", chapter_10)
+        self.assertIn("nothing already lost had been restored", chapter_10)
+        self.assertNotIn("reconcile saren", chapter_10)
+
+    def test_false_engine_wick_translation_and_approved_art_are_bounded(self):
+        interlude = self.chapter_text("04-interlude-1.md")
+        chapter_7 = self.chapter_text("09-chapter-7.md")
+        chapter_9 = self.chapter_text("11-chapter-9.md")
+        chapter_10 = self.chapter_text("12-chapter-10.md")
+
+        self.assertIn("i1_archive-fleet-purpose.webp", interlude)
+        self.assertIn("c7_swap-sealed-order.webp", chapter_7)
+        self.assertIn("choir-hearing/hold.png", chapter_9)
+        self.assertIn("choir-hearing/verdict.png", chapter_9)
+        self.assertIn("saren-hidden-plan/master.png", chapter_10)
+        self.assertIn("art/novel/shore-binding/stephen.png", chapter_10)
+
+        for phrase in (
+            "control pattern",
+            "neither test moved matter",
+            "fresh, nonrepeating version",
+            "through the ship's receiver",
+            "holding position while it heard our report",
+        ):
+            self.assertIn(phrase, chapter_10)
+        self.assertNotIn("demonstrated an engine", chapter_10)
+        self.assertIn("suspension removed his command, not his freedom of movement", chapter_10)
+        self.assertIn("slipped ashore during the gallery evacuation", chapter_10)
+
+        self.assertIn("phrase boundaries, not the whole language", chapter_9)
+        self.assertIn("seven survey names", chapter_9)
+        self.assertIn("archive context", chapter_9)
 
 
 if __name__ == "__main__":

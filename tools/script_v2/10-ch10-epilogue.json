@@ -746,24 +746,25 @@
       ],
       "outro": [
         "c10_live.out.01",
+        {"id": "c10_live.out.11", "new": "steve|During the evacuation, Saren slipped ashore. His command was suspended, but there was no detention order.", "delivery": "narration"},
         {
-          "new": "saren|Mr. Mercer. Turn it off, or I will come up that tower and finish your scan on air.",
+          "id": "c10_live.out.05", "new": "saren|Mr. Mercer. Turn it off, or I will come up that tower and finish your scan on air.",
           "delivery": "radio"
         },
-        "steve|You’re on air now, Prefect. Your whole fleet is listening. Say that again.",
+        {"id": "c10_live.out.06", "new": "steve|You’re on air now, Prefect. Your whole fleet is listening. Say that again."},
         {
-          "new": "steve|Stephen ran out the door before I could stop him. The town stood on the pier in Saren’s way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. And two hundred copies who had decided where they lived.",
+          "id": "c10_live.out.07", "new": "steve|Stephen ran out the door before I could stop him. The town stood on the pier in Saren’s way. June. The Reyes brothers. Carmen with a ladle. Pell with Biscuit. And two hundred copies who had decided where they lived.",
           "delivery": "narration"
         },
         "c10_live.out.02",
         "c10_live.out.03",
-        "carmen|He’s sitting down. Mateo is sitting on him.",
-        "mateo|He says this is undignified.",
+        {"id": "c10_live.out.08", "new": "carmen|He’s sitting down. Mateo is sitting on him."},
+        {"id": "c10_live.out.09", "new": "mateo|He says this is undignified."},
         {
           "id": "c10_live.out.04",
           "text": "And Admiral has stolen his command crystal. He thinks it’s a sandwich."
         },
-        "saren|Take me back to the ship. I will not sign anything."
+        {"id": "c10_live.out.10", "new": "saren|Take me back to the ship. I will not sign anything."}
       ],
       "next": "The ship’s antenna room and the open channel (c10_report)."
     },
@@ -796,11 +797,12 @@
         }
       ],
       "intro": [
+        {"id": "c10_live.recap.03", "new": "choir|The Vigil has acknowledged the live reading. It is holding position while it hears our mission report.", "delivery": "radio"},
         "c10_report.in.01",
         "c10_report.in.02",
-        "archivist|For a year I told you the engine was in a notebook, Saren. So you would keep looking, instead of telling the fleet there was nothing here to fear.",
-        "archivist|They first bound you in a cradle ship after our star went dark. Fear was your first record.",
-        "saren|I can still hear my mother in that ship. If you reconcile me, will I know her voice?",
+        {"id": "c10_report.in.04", "new": "archivist|For a year I told you the engine was in a notebook, Saren. So you would keep looking, instead of telling the fleet there was nothing here to fear."},
+        {"id": "c10_report.in.05", "new": "archivist|They first bound you in a cradle ship after our star went dark. Fear was your first record."},
+        {"id": "c10_report.in.06", "new": "saren|I can still hear my mother in that ship. If you reconcile me, will I know her voice?"},
         "c10_report.in.03"
       ],
       "delete": [],
@@ -844,6 +846,7 @@
         "survey": {
           "difficulty": 2,
           "title": "The sealed survey",
+          "art": "res://assets/illustrated/campaign/inserts/c10_report-hidden-contingency.webp",
           "requires": [
             "echo"
           ],
@@ -885,7 +888,12 @@
           ],
           "lines": [
             "c10_report.survey.01",
-            "c10_report.survey.02"
+            "c10_report.survey.02",
+            "archivist|You hid Reach Two before you promised us the engine. If that promise failed, an inquiry would have opened your survey file.",
+            "saren|Earth would have been our home. There would have been no reason to open it.",
+            "archivist|Your private order used a false President and human nuclear weapons to clear the people from it. You never told the fleet.",
+            "saren|They would have been given a world. They would not have needed to know.",
+            "archivist|Your attack would kill these people and poison the world you offered as a home. I am sending the order and the hidden survey together. The fleet will know both."
           ],
           "finding": "archivist|Reach 2: water, air and three separate surveys of empty ground. The Prefect found a home for the fleet and sealed it, because a home would have ended his mission."
         },
@@ -937,7 +945,9 @@
           "lines": [
             "c10_report.report.01",
             "c10_report.report.02",
-            "c10_report.report.03"
+            "c10_report.report.03",
+            {"new": "archivist|Saren’s command is revoked. His private contingency is forbidden. No occupation. No attack. The fleet will settle Reach Two, with these records open to everyone.", "delivery": "broadcast"},
+            {"new": "archivist|The Vigil acknowledges the report and the prohibition. Earth is not ours to take.", "delivery": "broadcast"}
           ],
           "finding": "archivist|The danger, measured aboard our own ship. A home, surveyed empty three times. And three hundred and twelve people worth meeting. I have confirmed the report."
         }
@@ -958,6 +968,7 @@
           "new": "steve|The Vigil turned, and the fleet turned with it. At sunrise the Long Patience rose out of the bay, with Wick aboard. The whole coast watched it go. Somebody on the pier started to clap.",
           "delivery": "narration"
         },
+        {"id": "c10_report.out.07", "new": "choir|The copies who chose it have received their last binding through the shore relays. Their own records sustain them now. Nothing already lost has been restored.", "delivery": "broadcast"},
         {
           "id": "epilogue.in.01",
           "delivery": "broadcast",

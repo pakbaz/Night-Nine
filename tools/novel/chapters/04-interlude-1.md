@@ -64,7 +64,15 @@ His brow furrowed, mildly affronted on his grandmother's behalf. "Croissant? I b
 
 He inclined his head and walked back toward the water smiling, lighter by one morning invention. Upstairs he would light his ovens at four and never think of kelp again. Only my ledger kept it.
 
+The law was written to preserve people. We had always done that by preserving their sealed records, even though the machinery offered another path. A working record can be bound in its own right. I had serviced the binding trays myself. The law only let us use the sealed source. That was a rule, not a limit of the equipment.
+
+The law also allowed the Choir to pause a scan when an incoming memory conflicted with the purpose of preservation. A pause was only a hearing. Under that procedure, the subject remains restrained, the observation hatch and Gallery doors stay closed, and no release follows until the Choir makes its final ruling. In nine hundred years, nobody had shown it a memory strong enough to call such a hearing.
+
 When the last of the two hundred and seventy-four had returned to the tide, I crossed to the Prefect's side console and lifted two reels from his file.
+
+Our fleet had left Veyr to find a home before the cradle ships exhausted the worlds their aging drives could reach. A space-fold engine would not be a trophy. It would extend our reach, opening safe crossings beyond the old route and buying the fleet time to choose a living world instead of taking one in desperation.
+
+![A generation fleet crosses the dark in search of a home while Saren studies the false promise of the Meridian broadcasts.](game/assets/illustrated/campaign/inserts/i1_archive-fleet-purpose.webp)
 
 Two human tests of the Meridian engine, recorded nine years ago, a week and a world apart. A year ago I noticed something about them; every ninth night I listen again to be certain.
 
@@ -75,6 +83,8 @@ Two separate engines would not miss the same beat in the same place. Two station
 "The same pulse," I murmured to the empty hall. "The same missing beat. Different light. Either humans are very consistent, or very careful liars. I will not guess on the record."
 
 I filed only what the reels proved: two tests sharing one recorded pulse. What I thought it meant remained unwritten.
+
+Saren had doubted the engine before I did. He never admitted that doubt to the crew or the fleet, but his private requests for the raw broadcasts multiplied after the first survey of Earth. He had promised a machine that could save the mission. If the promise failed under a Vigil's scrutiny, every sealed choice he had made on the crossing would be examined with it.
 
 Above my lectern, the brass intercom clicked awake. Prefect Saren's voice came through sharp with certainty.
 

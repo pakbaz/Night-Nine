@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_live.recap.03",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "f3f6ba47ced5817393d71541fae66a792edb8959ec97403bd66afb8e44aeb8e3",
+  "expected": "The Vigil has acknowledged the live reading. It is holding position while it hears our mission report.",
+  "recognized": "The vigil has acknowledged the live reading. It is holding position while it hears our mission report.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.56,
+  "sample_rate": 48000,
+  "peak": 0.829681396484375,
+  "rms": 0.14604088056538372,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

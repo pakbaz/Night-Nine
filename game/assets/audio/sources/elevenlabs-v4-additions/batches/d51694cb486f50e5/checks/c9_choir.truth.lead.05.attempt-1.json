@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.lead.05",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "3fe7067480bcc6751de0dae2eddb2a4af88c7c5133044150ec4ede45e4d941b1",
+  "expected": "We already knew an echo could change. Gus made a new recipe. We restored him, and erased it. Changed words alone do not overturn that law.",
+  "recognized": "We already knew an echo could change. Gus made a new recipe. We restored him and erased it. Changed words alone do not overturn that law.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 11.44,
+  "sample_rate": 48000,
+  "peak": 0.808563232421875,
+  "rms": 0.1442217465039949,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

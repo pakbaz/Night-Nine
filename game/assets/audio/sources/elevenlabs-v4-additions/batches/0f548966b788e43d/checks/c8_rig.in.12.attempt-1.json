@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_rig.in.12",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "ca40d02f4d30ac0f064e9ccb446c9ab3294ab097014f2c296131548f3a4de21d",
+  "expected": "Both tests broadcast a control pattern that the fleet took for an engine. Neither moved anything. We need a fresh version through their receiver, not a replay of the old test.",
+  "recognized": "Both tests broadcast a control pattern that the fleet took for an engine. Neither moved anything. We need a fresh version through their receiver, not a replay of the old test.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 11.52,
+  "sample_rate": 48000,
+  "peak": 0.88336181640625,
+  "rms": 0.0899238455695639,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

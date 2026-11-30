@@ -273,7 +273,7 @@
         {"new": "steve|He didn’t answer.", "delivery": "narration"}
       ],
       "delete": [],
-      "task_order": ["map", "bus", "tone"],
+      "task_order": ["map", "bus", "tone", "packet"],
       "tasks": {
         "map": {
           "difficulty": 2,
@@ -382,6 +382,32 @@
             {"new": "calder|She has my letter. She read it by flashlight in the tunnel, and she believes us. She wants to meet the man at the sound desk.", "delivery": "radio"}
           ],
           "finding": "steve|At 11:58:15 Dad’s tone went out on every site speaker. Fourteen people stopped and turned toward the sea, the woman at the microphone among them. June and Iris had the real President."
+        },
+        "packet": {
+          "type": "beat",
+          "difficulty": 1,
+          "title": "The sealed order",
+          "art": "res://assets/illustrated/campaign/inserts/c7_swap-sealed-order.webp",
+          "requires": ["tone"],
+          "goal": "Read what June recovered beside the real President.",
+          "background": "June found a sealed packet in the physician’s case while rescuing Ward. Its cover names the President’s replacement and says it must stay closed until the engine hunt fails. Ward’s security detail has taken the physician, the replacement and the case into custody.",
+          "lead": [
+            {"new": "calder|The doctor’s case had a sealed packet under the medical forms. I handed it straight to your security detail, Madam President.", "delivery": "radio"},
+            "ward|The cover says, If Meridian fails. Inside is an order for my replacement to use our nuclear weapons against humanity.",
+            "ward|Then the fleet takes Earth for its home. Saren alone signed this. No crew received a copy. The woman at the podium never received it either.",
+            "steve|He promised them an engine. But he planned for there not to be one.",
+            "ward|My agents have impounded the packet and detained my replacement. She cannot issue those orders. I remain President."
+          ],
+          "prompt": "Ward holds the intercepted order where Steve can read it.",
+          "options": ["Read Saren’s contingency"],
+          "answer": 0,
+          "hints": ["Ward has the intercepted packet.", "June recovered it in the rescue.", "Read the order with Ward."],
+          "lines": [
+            "steve|Does the fleet know he planned this?",
+            "ward|There is no transmission receipt. It was sealed for the replacement alone, to be opened on his command.",
+            "steve|Then he meant to give them a conquered planet and keep how he got it to himself."
+          ],
+          "finding": "steve|June recovered Saren’s private fallback order: if Meridian failed, the fake President would turn humanity’s nuclear weapons against us and the fleet would take Earth. Ward stopped that channel before the packet reached her replacement. The fleet has not been told."
         }
       },
       "recap": [

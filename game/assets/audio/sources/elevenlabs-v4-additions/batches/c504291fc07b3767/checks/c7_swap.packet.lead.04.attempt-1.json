@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.packet.lead.04",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "71862e154ce6650e0d2d6c4ac3ecf87bc0d7ba071ffb0f06710017bb4220eca2",
+  "expected": "He promised them an engine. But he planned for there not to be one.",
+  "recognized": "He promised them an engine, but he planned for there not to be one.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 4.56,
+  "sample_rate": 48000,
+  "peak": 0.2957763671875,
+  "rms": 0.03717570054271126,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

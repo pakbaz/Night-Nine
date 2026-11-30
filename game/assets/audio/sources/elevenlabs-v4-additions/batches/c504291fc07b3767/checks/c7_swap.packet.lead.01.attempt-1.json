@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.packet.lead.01",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "1e1f3da6be089cea9db03a676764939ba9360cfe81c2f841eb7a9f9cc15c0c68",
+  "expected": "The doctor’s case had a sealed packet under the medical forms. I handed it straight to your security detail, Madam President.",
+  "recognized": "The doctor's case had a sealed packet under the medical forms. I handed it straight to your security detail, Madam President.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 7.28,
+  "sample_rate": 48000,
+  "peak": 0.523162841796875,
+  "rms": 0.05615229627114024,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

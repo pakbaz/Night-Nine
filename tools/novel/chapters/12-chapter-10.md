@@ -64,6 +64,8 @@ I picked up a heavy red patch cord. The fleet trusted nothing measured on shore 
 
 "The route was here the whole time," I said, watching the meter needle jump to life. "It's why Halcyon bought the station."
 
+Wen watched the return trace settle. "The old fake tests broadcast a supposed control pattern. Neither test moved matter. This fresh, nonrepeating version has to pass through the ship's receiver so the Vigil can verify that its own instruments are hearing us live."
+
 Wen looked around the warm, timber-walled booth with unexpected fondness. "When I was a girl, our village had one loudspeaker on a pole."
 
 "What did the loudspeaker play all day?"
@@ -264,11 +266,13 @@ For one breathless instant, there was only rain on the glass. Then, clear and un
 
 Behind its resonance, the open channel filled with three hundred and twelve living human voices: laughing, calling out names, singing fragments of songs, arguing over blankets, alive and unscripted. For the first time in nine hundred years, the fleet above the clouds stopped to listen.
 
-And to the Vigil's instruments, measuring the synchronized porch lights, the headland searchlights, the twin continental power grids, the global radio relays, and three hundred and twelve voices signed aboard the *Long Patience* itself, Earth had just demonstrated an engine capable of reaching the fleet in an afternoon.
+The new pattern moved no matter and proved no engine existed. It did something smaller and more useful: it arrived through the ship's receiver without repeating either old test, and the Vigil's instruments verified every live variation. The Vigil acknowledged the live reading. It was holding position while it heard our report.
 
 Then Mateo Reyes's voice tore over the harbor channel, urgent and ragged.
 
 "Saren is on the pier! He's going for the tower!"
+
+A command suspension was not a detention order. Suspension removed his command, not his freedom of movement, and Saren had slipped ashore during the Gallery evacuation while everyone else carried blankets and sleepers toward the tide-lock.
 
 A second later, Prefect Saren broke straight across our open broadcast frequency, his voice tight with rage.
 
@@ -350,11 +354,17 @@ I read them aloud on the open channel, one by one, with no omission.
 
 Across the deck, Saren did not look at me.
 
-"He found a home," I said quietly. "He hid it because the mission would have ended."
+"He found a home," I said quietly. "He hid it because the mission would have ended, and because an honest destination report would have invited scrutiny of the engine promise he already suspected was false."
 
 From the shore booth, Agnes's voice came back clear and warm. "Then finish the mission."
 
-I assembled the transmission in the only structure the fleet's council accepts, attaching three verified records signed aboard the *Long Patience*: first, the live measurement of Earth's performance taken by our own shipboard instruments, proving danger no distant fleet could safely test; second, the unsealed coordinates and three empty ground surveys of Reach Two, giving forty thousand descendants a place to stand; and third, the Choir's ledger of three hundred and twelve human lives worth meeting when we are no longer afraid.
+President Ward entered the open channel from the mobile command post and placed the impounded private order beneath a document camera. She read its broad instruction aloud: if the engine promise failed, the replacement government was to turn human nuclear weapons against Earth and leave the cleared ground for occupation. She omitted no evidence and supplied no operational detail. Then she showed the sealed mark and the empty distribution field.
+
+"I authenticate Saren's private seal," I told the Vigil. "This order was never transmitted to the crew or the fleet."
+
+![The hidden survey and Saren's sealed contingency are finally shown together after Reach Two is named on the open fleet channel.](art/cinematics/campaign/stills/saren-hidden-plan/master.png)
+
+I assembled the authenticated report in the only structure the fleet's council accepts. The live, nonrepeating control pattern established grounds for a hearing, not proof of an engine. The now-public Reach Two survey supplied three verified visits to empty, habitable ground. Ward's private order established that the threatened attack and occupation came from Saren alone. The Choir's ledger supplied three hundred and twelve human lives worth meeting when we were no longer afraid.
 
 Before I pressed the confirmation seal, I turned to Saren. By statute, a Prefect who falsified a survey could be reconciled back to an earlier copy, scrubbed clean of his error and returned to duty without memory of the wrong.
 
@@ -366,7 +376,9 @@ He looked up at me with hollow eyes. "I have no procedure for that."
 
 I pressed my palm to the glass, confirmed the report under the Archivist's seal, and sent our words up through the clouds to the waiting fleet.
 
-"They are dangerous, and they sing. Go around. Here are three hundred and twelve lives you should meet. And here is a world where we can live."
+"Earth has no space-fold engine," I said. "Its people stopped a private order their governments never authorized. Here are three hundred and twelve lives you should meet. Here is Reach Two, a world where we can live. Forbid any attack or occupation of Earth."
+
+The Vigil acknowledged the Archivist's authenticated report. Its reply entered the public channel in the fleet's formal cadence: Reach Two accepted for settlement review. Earth excluded from attack and occupation. Saren to remain suspended aboard the *Long Patience* pending the fleet's hearing.
 
 * * *
 
@@ -386,6 +398,16 @@ Beside me, on the far corner of the desk, DJ AutoRick's indicator lamp blinked g
 
 Dad barked out a laugh and reached over to switch the little box gently off.
 
+Before the ship left, the Choir opened the shore relays one last time and asked every echo separately whether to accept an independent binding to the working record they held now. The originals were already free; their release did not wait on anyone else's answer. The copies who chose it received their last binding through the shore relays. Their own records would sustain them now, without reset and without a sleeping source.
+
+Iris accepted. Pell and Agnes's shore echo accepted. Stephen sat at the analog desk with *Frank* still written on his hand and said yes, then waited for a memory to return. None did.
+
+"I still know he's Dad because you told me," Stephen said, looking across the booth toward Frank in the dawn light. "The name still doesn't feel remembered."
+
+The binding preserved what remained. Nothing already lost had been restored, and nothing his first scan had failed to capture appeared by magic.
+
+![At the KBWR analog desk at dawn, Stephen keeps Frank's name on his palm and records what remains after choosing an independent shore binding that restores nothing already lost.](art/novel/shore-binding/stephen.png)
+
 Dad pulled a dry canvas slicker off the station coat rack and tossed the brown cardigan back over my shoulders as we hurried down the hill road together, stepping out onto the wet boards of the pier just as the storm clouds tore open in the east and spilled fierce gold and rose light across Bellwether Bay. High among the burning clouds, the Vigil was already shrinking into the pale morning, and the fleet beyond our sight was turning with it.
 
 Then the center of the bay began to boil with white mist.
@@ -398,4 +420,4 @@ I stood at the edge of the pier in my brown cardigan with my arm around Nora's s
 
 And as the *Long Patience* climbed clear of the clouds, one last broadcast drifted softly out of every kitchen radio, car stereo, and harbor speaker in Bellwether, warm and unhurried, carrying the Choir's parting gift across the town:
 
-"Your memories are yours now. You need no more re-syncs."
+"The copies who chose independent binding are sustained by their own working records. Nothing already faded has been returned. Your memories are yours now. You need no more re-syncs."

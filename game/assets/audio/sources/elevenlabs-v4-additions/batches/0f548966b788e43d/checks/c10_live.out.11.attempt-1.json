@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_live.out.11",
+  "attempt": 1,
+  "plan_sha256": "0f548966b788e43db1ec1686b9bfc1942525e40ac53c1a5cb67a8bb5a752cffc",
+  "wav_sha256": "815158796d70e6c163e0c7c0c7afb5ec5f0f42a9688665841dc8663027b05ae5",
+  "expected": "During the evacuation, Saren slipped ashore. His command was suspended, but there was no detention order.",
+  "recognized": "During the evacuation, Saren slipped ashore. His command was suspended, but there was no detention order.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.88,
+  "sample_rate": 48000,
+  "peak": 0.31805419921875,
+  "rms": 0.04224013435082804,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

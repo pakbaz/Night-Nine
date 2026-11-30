@@ -198,7 +198,7 @@ Dad was shivering. I put his old cardigan around him. He found the hole in the c
 
 ### Chapter 9: A record that changes
 
-The Choir chose. Every door on the ship opened, and three hundred people woke up at once in wet pajamas. The crew had no procedure for it.
+The Choir’s ruling opened the Gallery. The remaining sleepers woke in wet pajamas, and my family came through the observation hatch. The crew had no procedure for it.
 Tirel hid. All seven worlds hid. The Veyri have spent nine hundred years afraid of neighbors who were afraid of them.
 
 ### Chapter 10: Good Morning, Bellwether

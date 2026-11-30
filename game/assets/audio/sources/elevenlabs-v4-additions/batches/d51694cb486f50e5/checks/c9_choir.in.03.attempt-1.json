@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.in.03",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "6e4f5f389f920cfae6e72d81661074874e480c6dab3cda17f6e3cfc4e68215f2",
+  "expected": "We have kept the record and called that keeping the person. Your memory shows a choice our restoration would erase. We will hear you.",
+  "recognized": "We have kept the record and called that Keeping the Person. Your memory shows a choice our restoration would erase. We will hear you.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.16,
+  "sample_rate": 48000,
+  "peak": 0.78533935546875,
+  "rms": 0.13163044539750482,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

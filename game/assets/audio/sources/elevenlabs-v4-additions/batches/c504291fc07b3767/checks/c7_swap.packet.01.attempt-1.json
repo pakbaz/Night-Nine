@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.packet.01",
+  "attempt": 1,
+  "plan_sha256": "c504291fc07b376792bb6d4332aad79414eda1dd68f93f692b1bc7c8b2934661",
+  "wav_sha256": "387b10c9a6fefe08ceefa343a6067dfc796183429ad3f65d3ffdaa8db4d641aa",
+  "expected": "Does the fleet know he planned this?",
+  "recognized": "Does the fleet know he planned this?",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 2.24,
+  "sample_rate": 48000,
+  "peak": 0.318878173828125,
+  "rms": 0.04430115229960997,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

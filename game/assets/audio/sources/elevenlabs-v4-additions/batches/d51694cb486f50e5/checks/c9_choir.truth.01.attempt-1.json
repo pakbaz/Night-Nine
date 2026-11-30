@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_choir.truth.01",
+  "attempt": 1,
+  "plan_sha256": "d51694cb486f50e5d8964c11be4c5c76cb2b3721d5d8f00d5d429a2e38d97adf",
+  "wav_sha256": "3e0064157fb4fa8b8d5e453be8cffe35873dfebdc49a64e26b1f5f52485a0008",
+  "expected": "This scan ends. Reconciliation must be a choice. Saren’s authority on Long Patience is suspended. Release Steve. Open the Gallery. Wake the remaining sleepers.",
+  "recognized": "This scan ends. Reconciliation must be a choice. Saren's authority on long patience is suspended. Release Steve. Open the gallery. Wake the remaining sleepers.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 14.0,
+  "sample_rate": 48000,
+  "peak": 0.761016845703125,
+  "rms": 0.13262324614002832,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}
