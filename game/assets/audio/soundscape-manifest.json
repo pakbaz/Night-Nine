@@ -47,12 +47,6 @@
     "seconds": 5.38,
     "provenance": "Original deterministic synthesis in tools/build-soundscape.py"
   },
-  "veyr_wind": {
-    "file": "res://assets/audio/effects/veyr_wind.wav",
-    "sha256": "3fa22497241a72a989f2b971b6ae2763bee06155ce69b173136c1d2b05e1b443",
-    "seconds": 11.75,
-    "provenance": "Original deterministic synthesis in tools/build-soundscape.py"
-  },
   "new_wind": {
     "file": "res://assets/audio/effects/new_wind.wav",
     "sha256": "5d682cad01477856c00c5c3e3efd9b811f937a727db8434a1ade3e36cee0f87b",
@@ -100,6 +94,12 @@
     "sha256": "9104907acf9a0738e7fbc711851b25e8ec46b8f935e3d5c4609bbc7a1082649d",
     "seconds": 2.72,
     "provenance": "Original deterministic synthesis in tools/build-soundscape.py"
+  },
+  "veyr_wind": {
+    "file": "res://assets/audio/effects/veyr_wind.wav",
+    "sha256": "e6665cdd7e8d684bbd67474346fe7bfdc10969a70ca0603a3763181078fbc83b",
+    "seconds": 17.5,
+    "provenance": "game/assets/audio/sources/veyr-wind/veyr-wind.json"
   },
   "ninth_night": {
     "file": "res://assets/audio/effects/ninth_night.wav",

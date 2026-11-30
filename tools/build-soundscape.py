@@ -144,7 +144,6 @@ def main():
     for frequency,duration in [(220,.65),(261.626,.65),(293.665,1.0),(261.626,.65),(196,.65),(220,1.3)]:
         motif+=tone(frequency,duration,.13)+silence(.08)
     manifest['lullaby']=write('lullaby',motif)
-    manifest['veyr_wind']=write('veyr_wind',ambient('veyr',900),'effects')
     manifest['new_wind']=write('new_wind',ambient('veyr',901),'effects')
     manifest['wick']=write('wick',tone(220,.8)+tone(330,1.1)+silence(.5)+tone(165,2.0))
     manifest['wick_high_ending']=write('wick_high_ending',tone(220,.8)+tone(330,1.1)+silence(.5)+tone(440,2.0))
@@ -156,8 +155,11 @@ def main():
     manifest.update(evidence_sounds())
     # Generated recordings are built by their own tools; keep their entries.
     # tools/build-bay-hum.py: the ninth-night choir. tools/build-story-effects.py: story moments.
+    # tools/build-veyr-wind.py: the last wind on Veyr (original take).
     previous=OUT/'soundscape-manifest.json'
-    kept={'game/assets/audio/sources/bay-hum/bay-hum.json','game/assets/audio/sources/story-effects/story-effects.json'}
+    kept={'game/assets/audio/sources/bay-hum/bay-hum.json',
+          'game/assets/audio/sources/story-effects/story-effects.json',
+          'game/assets/audio/sources/veyr-wind/veyr-wind.json'}
     if previous.exists():
         manifest.update({name:entry for name,entry in json.loads(previous.read_text()).items()
                          if entry.get('provenance') in kept})

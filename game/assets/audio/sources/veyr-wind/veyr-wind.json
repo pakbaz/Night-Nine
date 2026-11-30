@@ -1,0 +1,64 @@
+{
+  "purpose": "The last wind on Veyr (original take): wind over the western towers, the departure engines rising, and the quiet after them, in one continuous 17.5-second take played in both Interlude 1 (p_veyr.record) and Chapter 10 (c10_live.third).",
+  "generator": "ElevenLabs Sound Effects (text_to_sound_effects), 24 kHz stereo PCM, 5 s stems",
+  "created": "2026-11-29",
+  "build": "python3 tools/build-veyr-wind.py: verifies stem hashes, layers the natural wind, tower resonance, rising/receding engines and quiet open-air silence tail into game/assets/audio/effects/veyr_wind.wav (-18.5 LUFS, -3.3 dBFS peak).",
+  "masters": {
+    "wind-natural-bed.wav": {
+      "duration_seconds": 5.0,
+      "loop": true,
+      "prompt": "Gentle peaceful natural evening wind blowing across an open mountain ridge, soft airy rushing breeze with slow calm swells, realistic outdoor nature recording, no birds, no rain, no music",
+      "role": "Silky full-range outdoor evening breeze bed across the opening and closing wind.",
+      "sha256": "a18f49d53349bc5828f48cb1f6d576d4d46f0b1188b00b77e31861a5b1d93724"
+    },
+    "wind-tower-hum.wav": {
+      "duration_seconds": 5.0,
+      "loop": true,
+      "prompt": "Peaceful, haunting evening wind flowing steadily across tall hollow glass towers on a quiet high terrace, soft airy breeze with gentle distant hollow resonance, calm and melancholic outdoor field recording, no music, no voices, no rain",
+      "role": "Warm 285-330 Hz hollow glass-tower wind resonance underneath the natural breeze.",
+      "sha256": "4f15f230d45bf2af47f290deba84ab2a8f1e663c8b2c2af105854cc3efc4a689"
+    },
+    "wind-gust.wav": {
+      "duration_seconds": 5.0,
+      "loop": false,
+      "prompt": "Soft dramatic gust of cold evening wind sweeping smoothly past tall stone and glass spires, airy breeze swelling gently then sighing away into calm open air, outdoor microphone with felt wind screen, no rain, no thunder, no voices",
+      "role": "Organic swelling wind gust used for the opening gusts and the final tender gust after departure.",
+      "sha256": "5c2563d331b72016538baa4fae1969de26e4eadbeb16dbb1c515555a9d518cd7"
+    },
+    "wind-high-air.wav": {
+      "duration_seconds": 5.0,
+      "loop": true,
+      "prompt": "Crisp gentle high-altitude evening breeze blowing softly through tall glass towers and railings, delicate airy wind rustle and soft breathy whistling air, peaceful lonely twilight atmosphere, realistic outdoor field recording",
+      "role": "Subtle high-altitude tower wind whisper layered gently during gusts.",
+      "sha256": "6c8894d25402c8e3036bb03ecc8841487b3d06ac6ab8bdaf9d9563784f2b6e30"
+    },
+    "engine-ignition.wav": {
+      "duration_seconds": 5.0,
+      "loop": false,
+      "prompt": "Colossal distant starship departure engines slowly igniting and lifting off far away across an open twilight valley, deep warm sub-bass rumble and majestic smooth turbine swell rising steadily in power, awe-inspiring and dramatic yet clean and resonant without harsh crackle, no sirens, no voices",
+      "role": "Deep sub-bass ignition build rising smoothly from beneath the wind.",
+      "sha256": "67f7baaa170e524eeb2e8f2af6840c459307f1405d67985c2497b135ccdc92b7"
+    },
+    "engine-ascent.wav": {
+      "duration_seconds": 5.0,
+      "loop": false,
+      "prompt": "Distant massive spacecraft jet turbine and atmospheric thrusters roaring to life and lifting off smoothly into the twilight sky, dramatic full-range rushing exhaust roar and smooth rising turbine hum climbing upward then fading away into open air, cinematic sci-fi takeoff",
+      "role": "Full-range roaring spacecraft liftoff and skyward climb.",
+      "sha256": "c94ab5e334f4c49131b0567ad769997d8fcb7ba1fc91de9265c40ffae36379a9"
+    },
+    "engine-recede.wav": {
+      "duration_seconds": 5.0,
+      "loop": false,
+      "prompt": "Massive distant spacecraft engines ascending high into the evening sky and slowly fading away upward into vast empty distance, deep warm low rumble and airy thrust smoothly receding until only quiet still open air remains, peaceful and poignant, no explosion, no voices",
+      "role": "Deep departing engine tail fading cleanly into open sky.",
+      "sha256": "1f02314937b05c847dd13fcda98b2303715cdb8863c7a018163a304a8ec57e62"
+    },
+    "quiet-after.wav": {
+      "duration_seconds": 5.0,
+      "loop": false,
+      "prompt": "Very quiet still evening air on a high empty balcony after everything has departed, soft fading whisper of calm breeze dying into gentle analog tape silence, deeply peaceful stillness",
+      "role": "Peaceful open-air room floor and silence tail lingering after the ships leave.",
+      "sha256": "73c2d99f132ee64926a1b61ed3215d6a6ef8b362e6b8a64906e3a56d3e13d027"
+    }
+  }
+}
