@@ -8,10 +8,10 @@
         "file": "res://assets/audio/music/prologue-theme.mp3",
         "bar": 0
       },
-      "end_bar": 20,
+      "end_bar": 32,
       "panels": [
         {
-          "bar": 0,
+          "bar": 0.0,
           "image": "res://assets/illustrated/campaign/rooms/c1_pier.webp",
           "from": [
             0.42,
@@ -31,7 +31,7 @@
               "seconds": 3.36
             },
             {
-              "bar": 1.497,
+              "bar": 1.504,
               "text": "Six thousand people, one radio station, and a lot of fog.",
               "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.1.2.wav",
               "seconds": 4.72
@@ -39,7 +39,7 @@
           ]
         },
         {
-          "bar": 3.5,
+          "bar": 4,
           "image": "res://assets/illustrated/campaign/rooms/c10_station.webp",
           "from": [
             0.515,
@@ -75,13 +75,13 @@
           ],
           "lines": [
             {
-              "bar": 3.75,
+              "bar": 4.25,
               "text": "I’m Steve Mercer. For twelve years I ran the night shift at KBWR, the town radio station.",
               "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.2.1.wav",
               "seconds": 6.8
             },
             {
-              "bar": 5.731,
+              "bar": 6.593,
               "text": "Nobody hears the night engineer. The night engineer hears everything.",
               "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.2.2.wav",
               "seconds": 5.52
@@ -89,7 +89,7 @@
           ]
         },
         {
-          "bar": 7.5,
+          "bar": 9,
           "image": "res://assets/illustrated/campaign/stills/book-frank-radio.webp",
           "from": [
             0.35,
@@ -103,13 +103,13 @@
           ],
           "lines": [
             {
-              "bar": 7.75,
+              "bar": 9.25,
               "text": "My dad, Frank, taught me how to listen. Every sound has a source, he used to say. Go and find it.",
               "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.3.1.wav",
               "seconds": 7.6
             },
             {
-              "bar": 8.83,
+              "bar": 11.847,
               "text": "Ham radio, every night. Strangers from all over the world, all of them his friends.",
               "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.3.2.wav",
               "seconds": 6.32
@@ -117,7 +117,7 @@
           ]
         },
         {
-          "bar": 11.0,
+          "bar": 15,
           "image": "res://assets/illustrated/rooms/meeting.png",
           "from": [
             0.5,
@@ -145,13 +145,13 @@
           ],
           "lines": [
             {
-              "bar": 11.25,
+              "bar": 15.25,
               "text": "My mom, Helen, was an interpreter. Government work, rooms with no windows. She never talked about it.",
               "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.4.1.wav",
               "seconds": 7.36
             },
             {
-              "bar": 13.695,
+              "bar": 17.771,
               "text": "She could hear what people meant, even when they said something else.",
               "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.4.2.wav",
               "seconds": 4.24
@@ -159,7 +159,43 @@
           ]
         },
         {
-          "bar": 15.5,
+          "bar": 20,
+          "image": "res://assets/illustrated/campaign/stills/book-opening-notebook.webp",
+          "from": [
+            0.48,
+            0.41,
+            1.0
+          ],
+          "to": [
+            0.51,
+            0.43,
+            1.04
+          ],
+          "keep": [
+            [
+              0.24,
+              0.02,
+              0.47,
+              0.35
+            ]
+          ],
+          "lines": [
+            {
+              "bar": 20.25,
+              "text": "She kept one pocket notebook from that work in a locked tin box. The afternoon they went out to the bay, she moved it somewhere no stranger would think to look.",
+              "narration": "res://assets/audio/voices/elevenlabs-v4-additions/book.opening.5.1.wav",
+              "seconds": 10.24
+            },
+            {
+              "bar": 23.683,
+              "text": "I didn’t know it existed until the week everyone came asking for it.",
+              "narration": "res://assets/audio/voices/elevenlabs-v4-additions/book.opening.5.2.wav",
+              "seconds": 4.16
+            }
+          ]
+        },
+        {
+          "bar": 26,
           "image": "res://assets/illustrated/rooms/bay.png",
           "from": [
             0.5,
@@ -173,22 +209,22 @@
           ],
           "lines": [
             {
-              "bar": 15.75,
+              "bar": 26.25,
               "text": "Eighteen months ago, they rowed out into the bay after dark. They said the water was making a sound.",
-              "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.5.1.wav",
-              "seconds": 6.8
+              "narration": "res://assets/audio/voices/elevenlabs-v4-additions/book.opening.6.1.wav",
+              "seconds": 6.72
             },
             {
-              "bar": 17.716,
+              "bar": 28.568,
               "text": "They asked me to come along.",
-              "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.5.2.wav",
-              "seconds": 1.92
+              "narration": "res://assets/audio/voices/elevenlabs-v4-additions/book.opening.6.2.wav",
+              "seconds": 1.84
             },
             {
-              "bar": 18.318,
+              "bar": 29.341,
               "text": "I said no. I had a shift.",
-              "narration": "res://assets/audio/voices/elevenlabs-v4-script-v2/book.opening.5.3.wav",
-              "seconds": 2.32
+              "narration": "res://assets/audio/voices/elevenlabs-v4-additions/book.opening.6.3.wav",
+              "seconds": 2.24
             }
           ]
         }
@@ -1220,27 +1256,27 @@
           "bar": 7,
           "image": "res://assets/illustrated/campaign/stills/book-ch6-mirror.webp",
           "from": [
-            0.55,
-            0.5,
+            0.51,
+            0.42,
             1.0
           ],
           "to": [
-            0.441,
-            0.467,
-            1.07
+            0.49,
+            0.43,
+            1.03
           ],
           "keep": [
             [
               0.14,
-              0.02,
+              0.03,
               0.33,
-              0.36
+              0.33
             ],
             [
-              0.645,
-              0.0,
-              0.79,
-              0.36
+              0.65,
+              0.03,
+              0.82,
+              0.33
             ]
           ],
           "lines": [

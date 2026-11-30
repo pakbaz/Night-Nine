@@ -14,14 +14,16 @@
         "Ward’s ribbon burn on her left wrist is the clue that solves c7_swap.map. Keep ‘left wrist’ in every mention."
       ],
       "context": [
-        "steve|Sentinel Point. An old antenna field in the fog north of town, flags on every mast, and the President of the United States due at noon."
+        "steve|Sentinel Point. An old antenna field in the fog north of town, flags on every mast, and the President of the United States due at noon.",
+        {"new": "steve|The Chinese delegation had arrived an hour early for the accord signing, with their chief technical envoy, Dr. Lin Wen, who had worked the Meridian talks nine years ago.", "delivery": "narration"}
       ],
       "intro": [
         {"new": "steve|We spent Tuesday in the back room of Gus’s bakery, planning on flour sacks.", "delivery": "narration"},
         {"new": "steve|We couldn’t call anyone. The FBI’s man at the signing was Rook’s copy, and Rook’s list had names in Washington.", "delivery": "narration"},
         {"new": "steve|So we used what we had. Halcyon runs the sound for the signing, Stephen still has their crew pass, and Dad’s tape has the tone.", "delivery": "narration"},
         {"new": "steve|June wrote to the President in her own hand. Pell would deliver it the way he delivers everything: into the right hand, on time.", "delivery": "narration"},
-        {"new": "steve|Gus had two catering passes for the press tent. June and Iris would use them at the red window, at ten past eleven, on foot, in his aprons and hairnets, carrying croissants.", "delivery": "narration"}
+        {"new": "steve|Gus had two catering passes for the press tent. June and Iris would use them at the red window, at ten past eleven, on foot, in his aprons and hairnets, carrying croissants.", "delivery": "narration"},
+        {"new": "steve|June also sealed Mom’s notebook inside the same registered mail pouch. Pell was the one courier Rook’s copy would never search, and he would put it straight into President Ward’s hands.", "delivery": "narration"}
       ],
       "delete": [],
       "task_order": ["badge", "post", "truck"],
@@ -124,7 +126,11 @@
           ],
           "lines": [
             "shaw|Half a second. Good ears. Who taught you?",
-            "steve|My dad."
+            "steve|My dad.",
+            "shaw|Wait a minute. That wanted poster at the gate has your face on it, and the man in my driver’s seat has the exact same face. Why are there two of you?",
+            "stephen|Long story, Dr. Shaw. Short version: I’m the copy, he’s the original, and in twenty minutes they’re going to put a copy of President Ward at that podium.",
+            "steve|Every copy on this hill turns toward the water when Dad’s tape plays. Sheriff Calder is already heading into the tunnel for the real President, and we need every speaker on this site.",
+            "shaw|Two identical radio engineers in my truck, and a fake President at the lectern. Fine. I built the last show at Sentinel Point. Hand me your tape, Mercer, and let’s wreck theirs."
           ],
           "finding": "steve|Sound covers 170 meters in half a second. The fence-line strip in the Halcyon truck shows the click at 0.5 s, so the fence hears the desk. Every speaker on the site is mine."
         }
@@ -231,6 +237,15 @@
               "steve|And now you run sound checks in the fog?",
               "shaw|The government pays worse. But the sandwiches are better."
             ]
+          },
+          {
+            "topic": "The Chinese delegation",
+            "after": "c7_gate.truck.02",
+            "lines": [
+              "shaw|I saw an old acquaintance step out of the Chinese delegation van an hour ago. Dr. Lin Wen.",
+              "steve|You know their envoy?",
+              "shaw|We worked opposite sides of the Meridian talks nine years ago. Sharpest engineer I ever met, and twice as stubborn. If she’s back on this hill today, this accord means more than a photo op."
+            ]
           }
         ]
       }
@@ -331,7 +346,10 @@
             "The tone needs the lectern and the fence. One send misses the lectern, and one reaches the press van.",
             "For June’s reply, count who hears each return. One reaches too many people, and one leaves Stephen out."
           ],
-          "lines": ["c7_swap.bus.01"],
+          "lines": [
+            "c7_swap.bus.01",
+            "shaw|Press van’s isolated, Slate return is live, and the board is locked to my switch. Nobody cuts your audio before you finish."
+          ],
           "finding": "steve|The tone goes out on Blue: the lectern, the back fence and the service steps, but not the press van. June’s reply comes back on Slate, to Stephen and me alone."
         },
         "tone": {
@@ -375,7 +393,8 @@
         {"new": "steve|In the confusion, Rook’s copy slipped off into the fog. Ward’s agents led the physician and the woman at the microphone away.", "delivery": "narration", "id": "c7_swap.out.06"},
         {"new": "steve|An hour later, in a locked room under the array, the President of the United States thanked me.", "delivery": "narration"},
         {"id": "c7_swap.out.02", "text": "Thank you, Mr. Mercer. June’s letter says their Prefect wants our space-fold engine."},
-        {"id": "c7_gate.out.01", "text": "Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she?", "direction": "seeing the notebook in Steve’s hand"},
+        {"id": "c7_swap.out.07", "new": "ward|June sealed your mother’s notebook inside the registered pouch Pell handed me. When her letter named Meridian, I brought Dr. Lin Wen over from the Chinese delegation. She is the only other person on this hill who was in that room nine years ago."},
+        {"id": "c7_gate.out.01", "text": "Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she?", "direction": "seeing the notebook President Ward sets on the table"},
         "c7_gate.out.02",
         {"id": "c7_gate.out.03", "text": "This page... Madam President. He should hear it from us."},
         "ward|Now we owe you an explanation.",
@@ -419,6 +438,31 @@
               "shaw|Your father’s tape is in good shape. Who stored it?",
               "steve|He did. Cool and dry, and labeled in pencil. He labeled everything.",
               "shaw|Then I would have hired him in a heartbeat."
+            ]
+          },
+          {
+            "topic": "Why believe us?",
+            "lines": [
+              "shaw|Tell me straight, Mercer. How long has this been going on in your town?",
+              "steve|Three years that we know of. Even the federal agent checking passes at the front gate is one of their copies.",
+              "shaw|Two of you standing in my truck is better proof than any briefing I ever got in Washington. Just keep your hands off my cables until I say go."
+            ]
+          },
+          {
+            "topic": "How you found out",
+            "lines": [
+              "shaw|Hold on. How did a night-shift radio engineer even figure out they were replacing people?",
+              "steve|My girlfriend’s copy said good morning the exact same way two mornings in a row. Same breath, same tiny click. Nobody does that twice.",
+              "shaw|You caught an alien operation with a cassette deck and a stopwatch. Your dad really did teach you."
+            ]
+          },
+          {
+            "topic": "Your girlfriend",
+            "after": "map",
+            "lines": [
+              "shaw|Wait. You said your girlfriend’s copy. Is she the one in the service tunnel with your sheriff right now?",
+              "steve|Yeah. She chose her own name, Iris. She’s helping us save the real Nora, and the President.",
+              "shaw|That is the strangest crew list I’ve ever worked with, Mercer. Let’s bring them both back in one piece."
             ]
           }
         ],

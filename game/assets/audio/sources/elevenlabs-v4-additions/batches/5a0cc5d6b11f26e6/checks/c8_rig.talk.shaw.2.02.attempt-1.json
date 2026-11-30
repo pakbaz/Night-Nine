@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_rig.talk.shaw.2.02",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "6a9a2c2628ab0f8603f0d308734b123e115c1085260d38fef532237cf0cae247",
+  "expected": "Nine years ago we staged a lie to stop a war. Tonight we’re staging a live show to bring three hundred people home. I can live with that credit.",
+  "recognized": "Nine years ago, we staged a lie to stop a war. Tonight, we're staging a live show to bring 300 people home. I can live with that credit.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.0,
+  "sample_rate": 48000,
+  "peak": 0.380828857421875,
+  "rms": 0.035490453978142975,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

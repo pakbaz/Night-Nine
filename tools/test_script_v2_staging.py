@@ -121,6 +121,13 @@ class ScriptV2StagingTests(unittest.TestCase):
             staging['c6_iris']['leave_after']['stephen'] = 'c3_house.crossword'
         self.assertTrue(any('c3_house.crossword' in error for error in self.errors(change)))
 
+    def test_return_after_needs_a_lead_or_line_of_its_scene(self):
+        def change(staging):
+            staging['c1_flat']['return_after']['iris'] = 'c3_house.crossword'
+        self.assertTrue(any('c3_house.crossword' in error for error in self.errors(change)))
+        self.assertEqual(self.staging['c1_flat']['leave_after']['iris'], 'c1_flat.sunday.06')
+        self.assertEqual(self.staging['c1_flat']['return_after']['iris'], 'c1_flat.control.02')
+
     def test_balcony_is_a_lockout_not_a_lock_in(self):
         scene = next(s for s in self.content['scenes'] if s['id'] == 'c1_escape')
         lines = {k: v for k, v in self.content['lines'].items() if k.startswith('c1_escape.')}
@@ -410,12 +417,25 @@ class ScriptV2StagingTests(unittest.TestCase):
                 and ('case' in line['text'].lower() or 'owes me' in line['text'].lower())}
         self.assertEqual(ages, {'twenty'})
 
-    def test_shaw_knows_nothing_about_copies_until_the_president_tells_her(self):
-        for line_id, line in self.lines_of('c7_gate', 'c7_swap').items():
-            if line['speaker'] == 'shaw' and not line_id.startswith('c7_swap.out.'):
+    def test_shaw_is_onboarded_in_the_truck_and_learns_about_the_ship_in_the_locked_room(self):
+        # Before onboarding at the end of c7_gate.truck, Shaw knows nothing about copies or the ship.
+        for line_id, line in self.lines_of('c7_gate').items():
+            if line['speaker'] == 'shaw' and line_id not in ('c7_gate.truck.05', 'c7_gate.truck.08'):
                 text = line['text'].lower()
                 for word in ('copy', 'copies', 'saren', 'prefect', 'ship'):
-                    self.assertNotRegex(text, rf'\b{word}\b', f'{line_id}: Shaw is told in the locked room')
+                    self.assertNotRegex(text, rf'\b{word}\b', f'{line_id}: Shaw has not been onboarded yet')
+        # In the truck onboarding beat, Steve and Stephen explain the copies and President swap to Shaw.
+        onboard = ' '.join(self.content['lines'][lid]['text'].lower()
+                           for lid in ('c7_gate.truck.05', 'c7_gate.truck.06', 'c7_gate.truck.07', 'c7_gate.truck.08'))
+        self.assertIn('two of you', onboard)
+        self.assertIn('copy', onboard)
+        self.assertIn('hand me your tape', onboard)
+        # In c7_swap before the locked room, Shaw knows about copies but not Saren, the Prefect, or the ship.
+        for line_id, line in self.lines_of('c7_swap').items():
+            if line['speaker'] == 'shaw' and not line_id.startswith('c7_swap.out.'):
+                text = line['text'].lower()
+                for word in ('saren', 'prefect', 'ship'):
+                    self.assertNotRegex(text, rf'\b{word}\b', f'{line_id}: Shaw learns that in the locked room')
         self.assertIn('stephen', self.content['lines']['c7_swap.recap.02']['text'].lower(),
                       'Stephen is a copy at the desk when the tone plays')
 

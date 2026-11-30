@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c1_flat.compare.05",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "c188ba9e2a3da7ec244c8743f550399bac6074c5818b79e22be3c06b284df1a2",
+  "expected": "I’m back! Admiral stole a whole mackerel straight out of my bucket and stared right at me while he ate it.",
+  "recognized": "I'm back. Admiral stole a whole mackerel straight out of my bucket and stared right at me while he ate it.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 7.2,
+  "sample_rate": 48000,
+  "peak": 0.612823486328125,
+  "rms": 0.07015955086521611,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -130,7 +130,9 @@ Before I could protest, she walked straight down to the crowded fish stalls in N
 
 Just before four that afternoon, the search for Nora was over. Over the Sheriff's office front-desk radio, June's copy spoke from the harbor while she and Lyle's copy called the boats in: *"All boats, stand down. Nora Reyes is safe. The search is closed."*
 
-Stephen and Iris waited behind Gus's bakery next door. I walked straight in the front door.
+Stephen and Iris waited behind Gus's bakery next door. Before I walked through the front door, I locked Mom's notebook in Gus's bakery safe behind the flour bins. If June's copy caught me, she wasn't getting it.
+
+Then I pushed open the front door of the Sheriff's office.
 
 ![Late afternoon sunlight slants across the Sheriff's office, the mail-sorting case, and the twin barred cells beyond.](art/environments/campaign/masters/c6_jail.png)
 

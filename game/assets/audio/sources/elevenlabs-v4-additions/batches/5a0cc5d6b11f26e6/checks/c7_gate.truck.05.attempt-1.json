@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_gate.truck.05",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "c181ec8bea3bfd94bfc41147575a2b3eaf9d1343a1dcb0b31149fb25773a83e5",
+  "expected": "Wait a minute. That wanted poster at the gate has your face on it, and the man in my driver’s seat has the exact same face. Why are there two of you?",
+  "recognized": "Wait a minute. That wanted poster at the gate has your face on it, and the man in my driver's seat has the exact same face. Why are there two of you?",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.0,
+  "sample_rate": 48000,
+  "peak": 0.320159912109375,
+  "rms": 0.037832351784389553,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

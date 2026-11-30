@@ -114,13 +114,42 @@ class NarrativeContinuityTests(unittest.TestCase):
 
     def test_helen_is_on_the_optional_recorder_not_the_critical_path(self):
         kitchen = self.scenes["c1_flat"]
-        recorder = self.task("c1_flat", "control")
+        recorder = self.task("c1_flat", "compare")
         self.assertIn("c1_flat.in.01", recorder.get("optional_playback", {}).get("lines", []))
         mandatory = kitchen["context"] + kitchen["intro"] + kitchen["outro"]
         for task in kitchen["tasks"]:
             mandatory += task["lead"] + task["lines"]
         self.assertNotIn("c1_flat.in.01", mandatory)
         self.assertNotIn("Three in the morning.", self.text(mandatory))
+
+    def test_nora_morning_departure_return_and_pier_walk_are_consistent(self):
+        kitchen = self.scenes["c1_flat"]
+        task_ids = [task["id"] for task in kitchen["tasks"]]
+        self.assertEqual(task_ids, ["c1_flat.saturday", "c1_flat.sunday", "c1_flat.compare", "c1_flat.walk"])
+        walk = self.task("c1_flat", "walk")
+        self.assertEqual(walk["requires"], ["c1_flat.compare"])
+        compare_text = self.text(self.task("c1_flat", "compare")["lines"])
+        self.assertIn("whole morning while Nora was away", compare_text)
+        self.assertIn("I’m back!", compare_text)
+        self.assertIn("under the newspaper", compare_text)
+
+    def test_shaw_onboarding_wen_backstory_notebook_custody_and_vault_security(self):
+        opening_text = " ".join(line for panel in self.edits["storybooks"]["opening"]["panels"] for line in panel)
+        self.assertIn("pocket notebook", opening_text)
+        self.assertIn("locked tin box", opening_text)
+        self.assertIn("bakery safe", self.scene_text("c6_jail"))
+        gate_text = self.scene_text("c7_gate")
+        self.assertIn("Dr. Lin Wen", gate_text)
+        self.assertIn("registered mail pouch", gate_text)
+        self.assertIn("Why are there two of you?", gate_text)
+        self.assertIn("Hand me your tape, Mercer", gate_text)
+        self.assertIn("Chinese delegation", self.scene_text("c7_swap"))
+        lab_text = self.scene_text("c8_lab")
+        self.assertIn("Secret Service checkpoints", lab_text)
+        self.assertIn("locked diplomatic case", lab_text)
+        self.assertIn("Meridian annex", lab_text)
+        self.assertIn("Sentinel Point vault", self.scene_text("c8_beach"))
+        self.assertIn("Sentinel Point check-in", [t["topic"] for t in self.scenes["c9_gallery"]["talk"]])
 
     def test_resync_wake_and_missing_companions_are_explained(self):
         self.assertIn("boathouse phone rang once", self.scene_text("c3_archive"))

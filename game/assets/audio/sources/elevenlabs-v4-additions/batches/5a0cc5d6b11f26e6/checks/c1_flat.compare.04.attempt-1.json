@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c1_flat.compare.04",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "9e391bd5490b12da8f1e5677daa9d38b46d15a8d0ffa2e71733faed4299d8a00",
+  "expected": "I spent the whole morning while Nora was away comparing those tapes again and again, testing Dad’s recorder to make sure I wasn’t imagining it.",
+  "recognized": "I spent the whole morning while Nora was away comparing those tapes again and again, testing Dad's recorder to make sure I wasn't imagining it.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.04,
+  "sample_rate": 48000,
+  "peak": 0.341033935546875,
+  "rms": 0.041396254985192754,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

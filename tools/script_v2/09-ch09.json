@@ -2,7 +2,7 @@
   "scenes": {
     "c9_gallery": {
       "when": "Friday, November 9, four in the morning: the end of the third ninth night",
-      "present": ["steve", "stephen", "nora", "iris", "calder", "guard", "pell"],
+      "present": ["steve", "stephen", "nora", "iris", "calder", "guard", "pell", "shaw"],
       "card": {"chapter": {"kicker": "Chapter 9", "title": "The Long Patience", "when": "The third ninth night", "goal": "Steve wants to wake the sleepers and get the signal into the ship."}},
       "objective": "Free Nora. Get Stephen and the rig on their way to the antenna.",
       "changes": ["C24", "C23", "C36", "critic C36", "C22", "U-relationships", "U-narration"],
@@ -208,6 +208,16 @@
               "guard|Would you like to be scanned while you wait?",
               "steve|Still no, thank you. Very kind of you to ask again.",
               "guard|Your answer has been noted. The offer remains open."
+            ]
+          }
+        ],
+        "shaw": [
+          {
+            "topic": "Sentinel Point check-in",
+            "lines": [
+              {"new": "shaw|Mercer, you copy? Wen and I have the lamps hot up on the ridge. Tell me you found your people.", "delivery": "radio"},
+              {"new": "steve|We’re in the Gallery now, Dr. Shaw. We’re getting Nora free, and Stephen has Coupler C ready for the antenna.", "delivery": "radio"},
+              {"new": "shaw|Good. Get your mother and father out of there, Steve. The second Stephen plugs in, we light up the whole coast.", "delivery": "radio"}
             ]
           }
         ]

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c6_jail.ctx.03",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "e896fc1bd9ed33ca84c233b9aede42e0a41ee9bfe03f4114ea710b252951aa92",
+  "expected": "Before I walked through the front door, I locked Mom’s notebook in Gus’s bakery safe behind the flour bins. If June’s copy caught me, she wasn’t getting it.",
+  "recognized": "Before I walked through the front door, I locked Mom's notebook in Gus's bakery safe behind the flour bins. If June's copy caught me, she wasn't getting it.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.76,
+  "sample_rate": 48000,
+  "peak": 0.36151123046875,
+  "rms": 0.036482827765378006,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

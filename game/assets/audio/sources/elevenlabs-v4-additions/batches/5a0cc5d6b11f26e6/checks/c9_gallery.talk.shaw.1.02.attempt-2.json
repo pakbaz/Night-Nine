@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "c9_gallery.talk.shaw.1.02",
+  "attempt": 2,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "7ea204bc8bd6499c38f39494967712d11991ee518571e3040d2d415e84f789b6",
+  "expected": "We’re in the Gallery now, Dr. Shaw. We’re getting Nora free, and Stephen has Coupler C ready for the antenna.",
+  "recognized": "We're in the gallery now, Dr. Shaw. We're getting Nora free, and Steven has coupler C ready for the antenna.",
+  "local_recognized": "We're in the gallery now, Dr. Shah. We're getting Nora free, and Steven has coupler C ready for the antenna.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.24,
+  "sample_rate": 48000,
+  "peak": 0.417633056640625,
+  "rms": 0.04686883961027911,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c9_gallery.talk.shaw.1.02.json",
+    "sha256": "7c708c2042dde9a8eea89c8f396ab4e06c793424aab36f6bb097a601a5e4e081",
+    "model": "scribe_v3",
+    "word_edits": 0,
+    "listening_reviewed": false
+  },
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

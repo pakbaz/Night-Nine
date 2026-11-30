@@ -92,10 +92,10 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 	elif event is InputEventMouseMotion and dragging:
 		var seconds: float = (event.position.x - drag_start) / (size.x - LEFT - RIGHT) * (recording.timeline_end - recording.timeline_start)
-		offset_changed.emit(clampf(snappedf(drag_offset + seconds, 0.01), -0.75, 0.75))
+		offset_changed.emit(clampf(snappedf(drag_offset + seconds, 0.01), recording.min_offset, recording.max_offset))
 		accept_event()
 	elif event is InputEventKey and event.pressed:
 		if event.keycode in [KEY_LEFT, KEY_RIGHT]:
 			var amount := 0.05 if event.shift_pressed else 0.01
-			offset_changed.emit(clampf(offset + amount * (-1 if event.keycode == KEY_LEFT else 1), -0.75, 0.75))
+			offset_changed.emit(clampf(offset + amount * (-1 if event.keycode == KEY_LEFT else 1), recording.min_offset, recording.max_offset))
 			accept_event()

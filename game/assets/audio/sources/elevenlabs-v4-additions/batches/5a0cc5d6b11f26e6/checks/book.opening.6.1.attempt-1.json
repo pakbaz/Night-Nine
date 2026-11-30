@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "book.opening.6.1",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "dfdf10f35b2056694895b5b921c3f6d1c231e6e2e3cfdd728289270a61f634c9",
+  "expected": "Eighteen months ago, they rowed out into the bay after dark. They said the water was making a sound.",
+  "recognized": "18 months ago, they rode out into the bay after dark. They said the water was making a sound.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 7.04,
+  "sample_rate": 48000,
+  "peak": 0.42266845703125,
+  "rms": 0.03993543024033789,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.05263157894736842,
+  "status": "retake_required",
+  "failure_reason": "asr_mismatch"
+}

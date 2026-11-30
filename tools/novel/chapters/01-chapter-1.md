@@ -102,13 +102,19 @@ I put her cassette safely away and pulled out my notebook. "I need evidence," I 
 
 I loaded the blue tape, pressed record, and spoke clearly: "Testing. One, two." Then I shifted hard so my wooden chair let out a sharp squeak, and repeated, "Testing... one, two." On playback, the squeak appeared on the second pass only, with zero ghost of Saturday underneath.
 
-I drew a line through the top item. Crossed out: the tape. It held only what happened in the room. That left my ears, my grief, or Nora.
+I spent the whole morning while Nora was away comparing those tapes again and again, testing Dad's recorder to make sure I wasn't imagining it. Crossed out: the tape. It held only what happened in the room. That left my ears, my grief, or Nora.
 
 I tried to remember our last real conversation and couldn't. Before the boat, she never said anything the same way twice.
 
-When she came back at noon smelling of salt and herring, I pocketed my notebook. "Nor? Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral."
+At noon the front latch clicked open and Nora stepped back inside smelling of salt and herring, setting her canvas bag by the door.
 
-"Whatever you like, sleepyhead," she said brightly. "And Mamá kept your plate warm again. Dinner at six, if you want."
+"I'm back!" she called brightly. "Admiral stole a whole mackerel straight out of my bucket and stared right at me while he ate it."
+
+I slipped the cassettes under the newspaper before she reached the table. Better not let her wonder what I was doing all morning.
+
+"Nor?" I asked casually, pocketing my notebook. "Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral."
+
+"Whatever you like, sleepyhead," she said warmly. "And Mamá kept your plate warm again. Dinner at six, if you want."
 
 * * *
 

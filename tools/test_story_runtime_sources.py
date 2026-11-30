@@ -211,7 +211,7 @@ class StoryRuntimeSourceTests(unittest.TestCase):
         self.assertEqual(scenes['epilogue']['place'], 'Bellwether, the next morning')
         self.assertNotIn('thumbprint', tasks['c1_escape.power']['puzzle']['rows'][0]['feedback'])
         self.assertIn('ready light', tasks['c1_escape.power']['puzzle']['rows'][1]['feedback'])
-        self.assertIn('recorder', tasks['c1_flat.control']['background'])
+        self.assertIn('recorder', tasks['c1_flat.compare']['background'])
 
     def test_assets_consolidated_and_unused_media_removed(self):
         root = script_v2.ROOT

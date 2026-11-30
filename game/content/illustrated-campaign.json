@@ -18,8 +18,8 @@
       "c1_flat.in.01"
     ],
     "inserts": {
-      "c1_flat.in.01": "c1_flat.control",
-      "c1_flat.in.03": "c1_flat.control"
+      "c1_flat.in.01": "c1_flat.compare",
+      "c1_flat.in.03": "c1_flat.compare"
     },
     "bridge": "res://assets/illustrated/campaign/bridges/c1_flat-c1_pier.webp",
     "arrival_walk": [
@@ -43,6 +43,12 @@
     "reveal_after": {
       "iris": "c1_flat.in.04"
     },
+    "leave_after": {
+      "iris": "c1_flat.sunday.06"
+    },
+    "return_after": {
+      "iris": "c1_flat.control.02"
+    },
     "stills": [
       {
         "file": "res://assets/illustrated/campaign/stills/c1_flat-same-waveform.webp",
@@ -50,6 +56,7 @@
           "c1_flat.compare.01",
           "c1_flat.compare.02",
           "c1_flat.compare.03",
+          "c1_flat.compare.04",
           "c1_flat.compare.find"
         ]
       }
@@ -1095,7 +1102,8 @@
           "c7_gate.in.03",
           "c7_gate.in.04",
           "c7_gate.in.05",
-          "c7_gate.in.06"
+          "c7_gate.in.06",
+          "c7_gate.in.08"
         ],
         "flashback": true
       },
@@ -1213,6 +1221,7 @@
         "lines": [
           "c7_swap.out.04",
           "c7_swap.out.02",
+          "c7_swap.out.07",
           "c7_gate.out.01",
           "c7_gate.out.02",
           "c7_gate.out.03",
@@ -1254,6 +1263,13 @@
       ]
     },
     "stills": [
+      {
+        "file": "res://assets/illustrated/campaign/stills/c8_lab-vault-security.webp",
+        "lines": [
+          "c8_lab.ctx.03",
+          "c8_lab.ctx.04"
+        ]
+      },
       {
         "file": "res://assets/illustrated/campaign/stills/p_meeting-sentinel.webp",
         "lines": [
@@ -1303,6 +1319,7 @@
           "c8_beach.in.02",
           "c8_beach.in.04",
           "c8_beach.refuse.01",
+          "c8_beach.refuse.02",
           "c8_beach.refuse.find",
           "c8_beach.out.01",
           "c8_beach.out.04",

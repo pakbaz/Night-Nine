@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.out.07",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "5e4e4164e722a972366d2f20910716be2640368af4155bbe5c4524e83b17d4d5",
+  "expected": "June sealed your mother’s notebook inside the registered pouch Pell handed me. When her letter named Meridian, I brought Dr. Lin Wen over from the Chinese delegation. She is the only other person on this hill who was in that room nine years ago.",
+  "recognized": "June sealed your mother's notebook inside the registered pouch Pell handed me. When her letter named Meridian, I brought Dr. Lin Wen over from the Chinese delegation. She is the only other person on this hill who was in that room nine years ago.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 16.08,
+  "sample_rate": 48000,
+  "peak": 0.435302734375,
+  "rms": 0.03891731880569763,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -86,11 +86,15 @@ In her own spiral notebook, however, Helen kept writing until her wrist ached. D
 
 There is no engine.
 
-For a long moment after Dr. Evelyn Shaw spoke those four words, nobody in the locked briefing room under Sentinel Point said anything at all. Two countries had faked a miracle nine years ago, and an alien fleet had crossed the dark to steal it. Then Dr. Lin Wen opened Mom's notebook and read Helen's shorthand aloud, and when she finished, Shaw stood up and led us out into the Meridian laboratory.
+For a long moment after Dr. Evelyn Shaw spoke those four words, nobody in the locked briefing room under Sentinel Point said anything at all. Two countries had faked a miracle nine years ago, and an alien fleet had crossed the dark to steal it. Then Dr. Lin Wen opened Mom's notebook and read Helen's shorthand aloud, and when she finished, President Ward sealed the notebook inside a locked black diplomatic case and led us down the subterranean corridor to the Meridian laboratory.
+
+![Beneath Sentinel Point, armed Secret Service guards stand aside at the heavy steel blast door as President Ward clears Steve, Dr. Evelyn Shaw, and Dr. Lin Wen into the classified Meridian vault.](art/cinematics/campaign/stills/c8_lab-vault-security.png)
+
+Under the array, three badge doors, a thick steel blast vault, and two armed Secret Service checkpoints guarded the Meridian facility. President Ward had to clear every one of us through the palm scanner herself while armed agents watched from both sides of the gate. Nine years of federal secrecy, biometric locks, and armed guards, all to protect a room whose biggest secret was that nothing inside was real.
+
+When the inner hangar doors finally rolled open beyond the vault, we stepped onto a film set.
 
 ![Inside the corrugated-iron hangar at Sentinel Point, the "Meridian reactor" reveals itself as theater lamps, a fog machine, and six washing-machine drums from Reno.](art/environments/campaign/masters/c8_lab.png)
-
-It was a film set.
 
 Late afternoon sunlight poured through the open sliding doors of the corrugated-iron hangar, framing the coastal headland and the white radome outside in salt gold. Along the shadowed side walls, heavy steel laboratory doors turned out to be painted straight onto flat plywood. At the center of the concrete floor rose a low wooden stage draped in faded canvas curtains, holding the legendary Meridian space-fold reactor: a towering metal column bolted together out of perforated washing-machine drums, ringed with theatrical par-can spotlights and flanked by a squat fog machine on casters.
 
@@ -111,6 +115,10 @@ Dr. Wen adjusted her glasses and peered up into the scaffolding. "Your mother wr
 I couldn't help a small laugh despite the knot in my stomach. "How long have you two known each other?"
 
 "Nine years," Wen said warmly. "We were enemies for one week and friends ever since. She still owes me a dinner. She lost a bet about the fog machine."
+
+"Why did Beijing send you back to Sentinel Point after nine years, Dr. Wen?" I asked.
+
+"After that week, my ministry kept me in charge of the Meridian annex so no new official would look behind the curtain," she answered quietly. "I flew here to sign the accord and lock the door for good. I never expected to open your mother's handwriting again, or learn that something in the dark had been listening to both of us."
 
 She spread Helen's loose shorthand pages under the desk lamp, and together we set the fragments back in order. One scrap marked H logged the American staging: two heavy drum strikes, a deliberate missing beat, and then a blinding lamp flare. The second scrap, marked W, logged the Chinese test; before Wen's team ever built their rig, intelligence had handed them a recording of the American test to study, so they duplicated its cadence right down to the missing beat. Both teams had preceded their staged pulse with the exact same public radio handshake so observers knew when to listen, and both performances had gone out over open radio where any receiver on Earth or above it could record them. The Sentinel Point meeting minutes quoted both tests after the fact.
 
@@ -178,7 +186,7 @@ Silence hung for two heartbeats. Then the voice dropped lower, meant for one set
 
 Thursday morning arrived in cold gray rain slanting sideways off the Pacific.
 
-I walked down onto the dark shingle beach below the headland alone, rain soaking through my hair and dripping off the frames of my glasses, Frank's thick knit cardigan buttoned tight beneath my wet jacket. My studio headphones hung cold around my neck. Inside my coat sat Helen's notebook; inside my cardigan pocket lay Dad's silver reel-to-reel recorder.
+I walked down onto the dark shingle beach below the headland alone, rain soaking through my hair and dripping off the frames of my glasses, Frank's thick knit cardigan buttoned tight beneath my wet jacket. My studio headphones hung cold around my neck. Before I came down to the shore, President Ward had locked Mom's notebook inside the Sentinel Point vault with her Secret Service detail; all I carried in my cardigan pocket was Dad's silver reel-to-reel recorder and Mom's voicemail cassette.
 
 Far out beyond the foaming surf, a pale greenish-gold glow pulsed faintly beneath the storm clouds. Prefect Saren waited at the edge of the wet stones, tall and slender, wrapped in pearlescent translucent robes clasped at the throat with a circular silver brooch. Rain beaded off his pale shoulders as though he were made of polished glass. On a flat dark rock between us he had placed a miniature chrome Newton's cradle. As I stopped ten feet away, he lifted one small steel sphere and let it drop.
 
@@ -222,9 +230,9 @@ Saren had no word from my mother. He had only the personal copy Adrian Rook's du
 
 The Newton's cradle clacked steadily on the wet rock. Saren waited, perfectly still, watching the silver beads swing back and forth.
 
-I pressed my free hand flat over Helen's notebook inside my coat and met the Prefect's pale eyes.
+I met the Prefect's pale eyes across the wet stones.
 
-"That's my voicemail," I told him, my voice steady over the breaking waves. "You cut my mother out of her own message. No. You don't get to trade the whole town for my family."
+"That's my voicemail," I told him, my voice steady over the breaking waves. "You cut my mother out of her own message. No. You don't get to trade the whole town for my family. Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren't taking a single page off this beach."
 
 He did not flinch, yet the rhythm of the beach seemed to sharpen around us. For the first time, looking at that glowing brass cylinder in his hand, a colder question rose in my mind.
 

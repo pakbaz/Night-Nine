@@ -42,7 +42,7 @@
         "c1_flat.saturday",
         "c1_flat.sunday",
         "c1_flat.compare",
-        "c1_flat.control",
+        "c1_flat.walk",
         "c1_dinner.family",
         "c1_escape.order",
         "c2_aquarium.intercom",
@@ -550,7 +550,13 @@
           "lines": [
             "c1_flat.compare.01",
             "c1_flat.compare.02",
-            "c1_flat.compare.03"
+            "c1_flat.compare.03",
+            "c1_flat.compare.04",
+            "c1_flat.out.02",
+            "c1_flat.control.01",
+            "c1_flat.control.02",
+            "c1_flat.compare.05",
+            "c1_flat.compare.06"
           ],
           "note": "The ident matches, so the recorder is fine. AutoRick and I change from day to day, like anyone would. Nora’s good morning matches perfectly. People don’t do that. Recordings do.",
           "requires": [
@@ -621,7 +627,7 @@
             ]
           },
           "goal": "Line the two cassettes up on the ident and time Dad’s recorder.",
-          "background": "Steve puts the red cassette in one ear and the blue in the other. If the recorder runs true, the two idents will line up. Both tapes also caught AutoRick on the radio, Nora’s greeting and Steve’s reply.",
+          "background": "Nora has left for the aquarium to feed the otters. Steve puts the red cassette in one ear and the blue in the other. If the recorder runs true, the two idents will line up. Both tapes also caught AutoRick on the radio, Nora’s greeting and Steve’s reply.",
           "difficulty": 3,
           "type": "tape",
           "hints": [
@@ -630,46 +636,6 @@
             "Only a recording repeats every breath and click. Compare each voice with the ident."
           ],
           "lead": [],
-          "finding": "c1_flat.compare.find"
-        },
-        {
-          "id": "c1_flat.control",
-          "title": "Dad’s recorder",
-          "prompt": "Steve says “one, two” twice onto the blue cassette, and a chair squeaks only during the second pass. On playback the squeak is there once, and nothing of Saturday plays underneath. Which explanation can he cross out?",
-          "options": [
-            "The blue tape carried Saturday’s sound over",
-            "I was tired and heard a match that was never there",
-            "Since the boat, I’ve been reading too much into ordinary things"
-          ],
-          "answer": 0,
-          "lines": [
-            "c1_flat.control.01",
-            "c1_flat.control.02"
-          ],
-          "note": "Crossed out: the tape. It holds only what happened in the room. That leaves my ears, my grief, or Nora.",
-          "requires": [
-            "c1_flat.compare"
-          ],
-          "actor": "",
-          "kind": "choice",
-          "sounds": [],
-          "hints": [
-            "Which explanation is about the machine?",
-            "A tape carrying old sound would play Saturday underneath, or repeat the first pass. It did neither.",
-            "A ghost of Saturday would sound like Saturday. Did anything from Saturday play under the test?"
-          ],
-          "goal": "Rule out the most boring explanation first.",
-          "background": "Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape, or a fault in the recorder, can carry a ghost of an earlier recording.",
-          "difficulty": 2,
-          "type": "choice",
-          "wrong": {
-            "1": "The squeak tests the tape, not my ears. Tiredness stays on the list for now.",
-            "2": "The squeak says nothing about grief. It’s about the tape. That one stays on the list too."
-          },
-          "lead": [
-            "c1_flat.out.02",
-            "c1_flat.control.lead.01"
-          ],
           "optional_playback": {
             "title": "Play Mom’s voicemail (optional)",
             "objective": "Optional: play Mom’s voicemail on the silver recorder.",
@@ -678,7 +644,38 @@
               "c1_flat.in.05"
             ]
           },
-          "finding": "c1_flat.control.find"
+          "finding": "c1_flat.compare.find"
+        },
+        {
+          "id": "c1_flat.walk",
+          "title": "Walk the pier this afternoon",
+          "prompt": "Nora sets her bag by the door. Ask her to walk the pier when you are ready to leave.",
+          "options": [
+            "Ask Nora to walk the pier"
+          ],
+          "answer": 0,
+          "lines": [
+            "c1_flat.out.03",
+            "c1_flat.out.04",
+            "c1_flat.out.05"
+          ],
+          "note": "Nora agreed to walk the pier this afternoon and said Carmen is keeping a plate warm for dinner at six.",
+          "requires": [
+            "c1_flat.compare"
+          ],
+          "actor": "",
+          "kind": "choice",
+          "sounds": [],
+          "hints": [
+            "There is nothing to solve here.",
+            "There is nothing to solve here.",
+            "Ask Nora to walk the pier."
+          ],
+          "goal": "Ask Nora to walk the pier with you this afternoon.",
+          "background": "Nora is back from feeding the otters, acting like it is any other Sunday. Steve wants to take her down to the pier and see how she acts around Admiral and the harbor.",
+          "difficulty": 1,
+          "type": "beat",
+          "lead": []
         }
       ],
       "intro": [
@@ -688,11 +685,7 @@
         "c1_flat.saturday.04",
         "c1_flat.saturday.05"
       ],
-      "outro": [
-        "c1_flat.out.03",
-        "c1_flat.out.04",
-        "c1_flat.out.05"
-      ],
+      "outro": [],
       "shots": [
         {
           "duration": 5.0,
@@ -6385,7 +6378,8 @@
       ],
       "context": [
         "c6_jail.ctx.01",
-        "c6_jail.ctx.02"
+        "c6_jail.ctx.02",
+        "c6_jail.ctx.03"
       ],
       "talk": [
         {
@@ -7011,7 +7005,11 @@
           "answer": 2,
           "lines": [
             "c7_gate.truck.03",
-            "c7_gate.truck.04"
+            "c7_gate.truck.04",
+            "c7_gate.truck.05",
+            "c7_gate.truck.06",
+            "c7_gate.truck.07",
+            "c7_gate.truck.08"
           ],
           "note": "Sound covers 170 meters in half a second. The fence-line strip in the Halcyon truck shows the click at 0.5 s, so the fence hears the desk. Every speaker on the site is mine.",
           "requires": [
@@ -7049,7 +7047,8 @@
         "c7_gate.in.04",
         "c7_gate.in.05",
         "c7_gate.in.06",
-        "c7_gate.in.07"
+        "c7_gate.in.07",
+        "c7_gate.in.08"
       ],
       "outro": [
         "c7_gate.out.04",
@@ -7088,7 +7087,8 @@
       ],
       "next": "The ceremony (c7_swap).",
       "context": [
-        "c7_gate.ctx.01"
+        "c7_gate.ctx.01",
+        "c7_gate.ctx.02"
       ],
       "talk": [
         {
@@ -7193,6 +7193,17 @@
             "c7_gate.talk.shaw.2.01",
             "c7_gate.talk.shaw.2.02",
             "c7_gate.talk.shaw.2.03"
+          ]
+        },
+        {
+          "id": "c7_gate.talk.shaw.3",
+          "speaker": "shaw",
+          "topic": "The Chinese delegation",
+          "after": "c7_gate.truck.02",
+          "lines": [
+            "c7_gate.talk.shaw.3.01",
+            "c7_gate.talk.shaw.3.02",
+            "c7_gate.talk.shaw.3.03"
           ]
         }
       ],
@@ -7354,7 +7365,8 @@
           ],
           "answer": 0,
           "lines": [
-            "c7_swap.bus.01"
+            "c7_swap.bus.01",
+            "c7_swap.bus.02"
           ],
           "note": "The tone goes out on Blue: the lectern, the back fence and the service steps, but not the press van. June’s reply comes back on Slate, to Stephen and me alone.",
           "requires": [],
@@ -7468,6 +7480,7 @@
         "c7_swap.out.06",
         "c7_swap.out.04",
         "c7_swap.out.02",
+        "c7_swap.out.07",
         "c7_gate.out.01",
         "c7_gate.out.02",
         "c7_gate.out.03",
@@ -7546,6 +7559,39 @@
             "c7_swap.talk.shaw.2.01",
             "c7_swap.talk.shaw.2.02",
             "c7_swap.talk.shaw.2.03"
+          ]
+        },
+        {
+          "id": "c7_swap.talk.shaw.3",
+          "speaker": "shaw",
+          "topic": "Why believe us?",
+          "after": "",
+          "lines": [
+            "c7_swap.talk.shaw.3.01",
+            "c7_swap.talk.shaw.3.02",
+            "c7_swap.talk.shaw.3.03"
+          ]
+        },
+        {
+          "id": "c7_swap.talk.shaw.4",
+          "speaker": "shaw",
+          "topic": "How you found out",
+          "after": "",
+          "lines": [
+            "c7_swap.talk.shaw.4.01",
+            "c7_swap.talk.shaw.4.02",
+            "c7_swap.talk.shaw.4.03"
+          ]
+        },
+        {
+          "id": "c7_swap.talk.shaw.5",
+          "speaker": "shaw",
+          "topic": "Your girlfriend",
+          "after": "c7_swap.map",
+          "lines": [
+            "c7_swap.talk.shaw.5.01",
+            "c7_swap.talk.shaw.5.02",
+            "c7_swap.talk.shaw.5.03"
           ]
         },
         {
@@ -8103,6 +8149,8 @@
       ],
       "next": "The beach at dawn (c8_beach).",
       "context": [
+        "c8_lab.ctx.03",
+        "c8_lab.ctx.04",
         "c8_lab.ctx.01",
         "c8_lab.ctx.02"
       ],
@@ -8141,6 +8189,17 @@
           ]
         },
         {
+          "id": "c8_lab.talk.wen.4",
+          "speaker": "wen",
+          "topic": "Coming back to Sentinel Point",
+          "after": "",
+          "lines": [
+            "c8_lab.talk.wen.4.01",
+            "c8_lab.talk.wen.4.02",
+            "c8_lab.talk.wen.4.03"
+          ]
+        },
+        {
           "id": "c8_lab.talk.shaw.1",
           "speaker": "shaw",
           "topic": "The washing machines",
@@ -8160,6 +8219,28 @@
             "c8_lab.talk.shaw.2.01",
             "c8_lab.talk.shaw.2.02",
             "c8_lab.talk.shaw.2.03"
+          ]
+        },
+        {
+          "id": "c8_lab.talk.shaw.3",
+          "speaker": "shaw",
+          "topic": "Helen Mercer",
+          "after": "",
+          "lines": [
+            "c8_lab.talk.shaw.3.01",
+            "c8_lab.talk.shaw.3.02",
+            "c8_lab.talk.shaw.3.03"
+          ]
+        },
+        {
+          "id": "c8_lab.talk.shaw.4",
+          "speaker": "shaw",
+          "topic": "The safe house",
+          "after": "",
+          "lines": [
+            "c8_lab.talk.shaw.4.01",
+            "c8_lab.talk.shaw.4.02",
+            "c8_lab.talk.shaw.4.03"
           ]
         }
       ],
@@ -8219,7 +8300,7 @@
             "2": "Every sound in it comes from the voicemail, down to the breath."
           },
           "puzzle": {
-            "instruction": "Line up “Come out with us, kiddo.” Compare the breath before “kiddo” and the gap before “Tonight.”",
+            "instruction": "Line up “Come out with us, kiddo” near the start, or slide right to line up “Tonight.” Compare the breath before “kiddo” and the gap before “Tonight.”",
             "rows": [
               {
                 "label": "The breath before “kiddo”",
@@ -8267,11 +8348,52 @@
               1
             ],
             "presentation": "tape_alignment",
-            "offset_feedback": "The word “kiddo” is still doubled. Steve lines up the shared breath first.",
+            "offset_feedback": "Line up either “Come out with us, kiddo” near the start or “Tonight” near the end so the matching phrase sounds as one voice.",
             "workbench_title": "DAD’S RECORDER  /  MOM’S VOICEMAIL",
             "label_a": "Voicemail, the night of the boat",
             "label_b": "Saren’s tape",
             "expected_offset": 0.035,
+            "accepted_offsets": [
+              0.035,
+              1.605
+            ],
+            "min_offset": -0.75,
+            "max_offset": 2.25,
+            "tolerance": 0.025,
+            "segments_a": [
+              {
+                "label": "Come out with us, kiddo",
+                "start": 0.0,
+                "end": 1.25
+              },
+              {
+                "label": "The bay is singing",
+                "start": 1.75,
+                "end": 2.84
+              },
+              {
+                "label": "tonight",
+                "start": 2.85,
+                "end": 3.35
+              }
+            ],
+            "segments_b": [
+              {
+                "label": "Come out with us, kiddo",
+                "start": 0.0,
+                "end": 1.22
+              },
+              {
+                "label": "Cut",
+                "start": 1.22,
+                "end": 1.35
+              },
+              {
+                "label": "Tonight",
+                "start": 1.35,
+                "end": 1.8
+              }
+            ],
             "alignment_required": true,
             "hints": [
               "Play both tapes and listen for “kiddo” on each one.",
@@ -8294,7 +8416,8 @@
           ],
           "answer": 0,
           "lines": [
-            "c8_beach.refuse.01"
+            "c8_beach.refuse.01",
+            "c8_beach.refuse.02"
           ],
           "note": "I kept the notebook. Saren had a promise, my mother’s voice cut to fit it, and nothing else.",
           "requires": [
@@ -8347,7 +8470,8 @@
       ],
       "next": "Back at Sentinel Point (c8_rig).",
       "context": [
-        "c8_beach.ctx.01"
+        "c8_beach.ctx.01",
+        "c8_beach.ctx.02"
       ],
       "talk": [],
       "recap": [
@@ -8770,6 +8894,16 @@
           ]
         },
         {
+          "id": "c8_rig.talk.shaw.2",
+          "speaker": "shaw",
+          "topic": "Why do it again?",
+          "after": "",
+          "lines": [
+            "c8_rig.talk.shaw.2.01",
+            "c8_rig.talk.shaw.2.02"
+          ]
+        },
+        {
           "id": "c8_rig.talk.wen.1",
           "speaker": "wen",
           "topic": "A call home",
@@ -9012,7 +9146,8 @@
         "iris",
         "calder",
         "guard",
-        "pell"
+        "pell",
+        "shaw"
       ],
       "next": "Row nine, and the beds around it (c9_wake).",
       "context": [
@@ -9129,6 +9264,17 @@
             "c9_gallery.talk.guard.1.01",
             "c9_gallery.talk.guard.1.02",
             "c9_gallery.talk.guard.1.03"
+          ]
+        },
+        {
+          "id": "c9_gallery.talk.shaw.1",
+          "speaker": "shaw",
+          "topic": "Sentinel Point check-in",
+          "after": "",
+          "lines": [
+            "c9_gallery.talk.shaw.1.01",
+            "c9_gallery.talk.shaw.1.02",
+            "c9_gallery.talk.shaw.1.03"
           ]
         }
       ],
@@ -10551,6 +10697,16 @@
             "c10_town.talk.shaw.1.01",
             "c10_town.talk.shaw.1.02",
             "c10_town.talk.shaw.1.03"
+          ]
+        },
+        {
+          "id": "c10_town.talk.shaw.2",
+          "speaker": "shaw",
+          "topic": "After tonight",
+          "after": "",
+          "lines": [
+            "c10_town.talk.shaw.2.01",
+            "c10_town.talk.shaw.2.02"
           ]
         }
       ],
@@ -12086,6 +12242,24 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c1_flat.in.01": {
+      "id": "c1_flat.in.01",
+      "speaker": "helen",
+      "text": "Come out with us, kiddo. The bay is singing tonight.",
+      "audio": "recording.voicemail",
+      "delivery": "recorded_playback",
+      "direction": "Mom’s voicemail, on Dad’s recorder",
+      "display": "Helen Mercer",
+      "display_speaker": "Helen Mercer"
+    },
+    "c1_flat.in.05": {
+      "id": "c1_flat.in.05",
+      "speaker": "steve",
+      "text": "Your tape’s wearing thin, Mom. I’ll move you to a fresh one. Just as soon as Dad’s recorder runs true.",
+      "audio": "c1_flat.in.05",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
     "c1_flat.compare.01": {
       "id": "c1_flat.compare.01",
       "speaker": "steve",
@@ -12110,11 +12284,11 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
-    "c1_flat.compare.find": {
-      "id": "c1_flat.compare.find",
+    "c1_flat.compare.04": {
+      "id": "c1_flat.compare.04",
       "speaker": "steve",
-      "text": "The ident matches, so the recorder is fine. AutoRick and I change from day to day, like anyone would. Nora’s good morning matches perfectly. People don’t do that. Recordings do.",
-      "audio": "c1_flat.compare.find",
+      "text": "I spent the whole morning while Nora was away comparing those tapes again and again, testing Dad’s recorder to make sure I wasn’t imagining it.",
+      "audio": "c1_flat.compare.04",
       "delivery": "narration",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
@@ -12124,32 +12298,6 @@
       "speaker": "steve",
       "text": "I need evidence. Being afraid of something doesn’t make it true.",
       "audio": "c1_flat.out.02",
-      "display": "Steve Mercer",
-      "display_speaker": "Steve Mercer"
-    },
-    "c1_flat.control.lead.01": {
-      "id": "c1_flat.control.lead.01",
-      "speaker": "steve",
-      "text": "Let’s not panic yet. Let’s make a list.",
-      "audio": "c1_flat.control.lead.01",
-      "display": "Steve Mercer",
-      "display_speaker": "Steve Mercer"
-    },
-    "c1_flat.in.01": {
-      "id": "c1_flat.in.01",
-      "speaker": "helen",
-      "text": "Come out with us, kiddo. The bay is singing tonight.",
-      "audio": "recording.voicemail",
-      "delivery": "recorded_playback",
-      "direction": "Mom’s voicemail, on Dad’s recorder",
-      "display": "Helen Mercer",
-      "display_speaker": "Helen Mercer"
-    },
-    "c1_flat.in.05": {
-      "id": "c1_flat.in.05",
-      "speaker": "steve",
-      "text": "Your tape’s wearing thin, Mom. I’ll move you to a fresh one. Just as soon as Dad’s recorder runs true.",
-      "audio": "c1_flat.in.05",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
@@ -12169,14 +12317,56 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
-    "c1_flat.control.find": {
-      "id": "c1_flat.control.find",
+    "c1_flat.compare.05": {
+      "id": "c1_flat.compare.05",
+      "speaker": "iris",
+      "text": "I’m back! Admiral stole a whole mackerel straight out of my bucket and stared right at me while he ate it.",
+      "audio": "c1_flat.compare.05",
+      "direction": "returning through the front door, setting her bag down",
+      "display_speaker": "Nora Reyes",
+      "display": "Nora Reyes"
+    },
+    "c1_flat.compare.06": {
+      "id": "c1_flat.compare.06",
       "speaker": "steve",
-      "text": "Crossed out: the tape. It holds only what happened in the room. That leaves my ears, my grief, or Nora.",
-      "audio": "c1_flat.control.find",
+      "text": "I slipped the cassettes under the newspaper before she reached the table. Better not let her wonder what I was doing all morning.",
+      "audio": "c1_flat.compare.06",
       "delivery": "narration",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
+    },
+    "c1_flat.compare.find": {
+      "id": "c1_flat.compare.find",
+      "speaker": "steve",
+      "text": "The ident matches, so the recorder is fine. AutoRick and I change from day to day, like anyone would. Nora’s good morning matches perfectly. People don’t do that. Recordings do.",
+      "audio": "c1_flat.compare.find",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c1_flat.out.03": {
+      "id": "c1_flat.out.03",
+      "speaker": "steve",
+      "text": "Nor? Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral.",
+      "audio": "c1_flat.out.03",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c1_flat.out.04": {
+      "id": "c1_flat.out.04",
+      "speaker": "iris",
+      "text": "Whatever you like, sleepyhead.",
+      "audio": "c1_flat.out.04",
+      "display_speaker": "Nora Reyes",
+      "display": "Nora Reyes"
+    },
+    "c1_flat.out.05": {
+      "id": "c1_flat.out.05",
+      "speaker": "iris",
+      "text": "And Mamá kept your plate warm again. Dinner at six, if you want.",
+      "audio": "c1_flat.out.05",
+      "display_speaker": "Nora Reyes",
+      "display": "Nora Reyes"
     },
     "c1_flat.talk.iris.1.01": {
       "id": "c1_flat.talk.iris.1.01",
@@ -12323,30 +12513,6 @@
       "delivery": "narration",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
-    },
-    "c1_flat.out.03": {
-      "id": "c1_flat.out.03",
-      "speaker": "steve",
-      "text": "Nor? Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral.",
-      "audio": "c1_flat.out.03",
-      "display": "Steve Mercer",
-      "display_speaker": "Steve Mercer"
-    },
-    "c1_flat.out.04": {
-      "id": "c1_flat.out.04",
-      "speaker": "iris",
-      "text": "Whatever you like, sleepyhead.",
-      "audio": "c1_flat.out.04",
-      "display_speaker": "Nora Reyes",
-      "display": "Nora Reyes"
-    },
-    "c1_flat.out.05": {
-      "id": "c1_flat.out.05",
-      "speaker": "iris",
-      "text": "And Mamá kept your plate warm again. Dinner at six, if you want.",
-      "audio": "c1_flat.out.05",
-      "display_speaker": "Nora Reyes",
-      "display": "Nora Reyes"
     },
     "c1_pier.ctx.01": {
       "id": "c1_pier.ctx.01",
@@ -18485,6 +18651,15 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c6_jail.ctx.03": {
+      "id": "c6_jail.ctx.03",
+      "speaker": "steve",
+      "text": "Before I walked through the front door, I locked Mom’s notebook in Gus’s bakery safe behind the flour bins. If June’s copy caught me, she wasn’t getting it.",
+      "audio": "c6_jail.ctx.03",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
     "c6_jail.in.04": {
       "id": "c6_jail.in.04",
       "speaker": "calder",
@@ -19328,6 +19503,15 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c7_gate.ctx.02": {
+      "id": "c7_gate.ctx.02",
+      "speaker": "steve",
+      "text": "The Chinese delegation had arrived an hour early for the accord signing, with their chief technical envoy, Dr. Lin Wen, who had worked the Meridian talks nine years ago.",
+      "audio": "c7_gate.ctx.02",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
     "c7_gate.in.03": {
       "id": "c7_gate.in.03",
       "speaker": "steve",
@@ -19369,6 +19553,15 @@
       "speaker": "steve",
       "text": "Gus had two catering passes for the press tent. June and Iris would use them at the red window, at ten past eleven, on foot, in his aprons and hairnets, carrying croissants.",
       "audio": "c7_gate.in.07",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_gate.in.08": {
+      "id": "c7_gate.in.08",
+      "speaker": "steve",
+      "text": "June also sealed Mom’s notebook inside the same registered mail pouch. Pell was the one courier Rook’s copy would never search, and he would put it straight into President Ward’s hands.",
+      "audio": "c7_gate.in.08",
       "delivery": "narration",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
@@ -19626,6 +19819,38 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c7_gate.truck.05": {
+      "id": "c7_gate.truck.05",
+      "speaker": "shaw",
+      "text": "Wait a minute. That wanted poster at the gate has your face on it, and the man in my driver’s seat has the exact same face. Why are there two of you?",
+      "audio": "c7_gate.truck.05",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_gate.truck.06": {
+      "id": "c7_gate.truck.06",
+      "speaker": "stephen",
+      "text": "Long story, Dr. Shaw. Short version: I’m the copy, he’s the original, and in twenty minutes they’re going to put a copy of President Ward at that podium.",
+      "audio": "c7_gate.truck.06",
+      "display": "Stephen",
+      "display_speaker": "Stephen"
+    },
+    "c7_gate.truck.07": {
+      "id": "c7_gate.truck.07",
+      "speaker": "steve",
+      "text": "Every copy on this hill turns toward the water when Dad’s tape plays. Sheriff Calder is already heading into the tunnel for the real President, and we need every speaker on this site.",
+      "audio": "c7_gate.truck.07",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_gate.truck.08": {
+      "id": "c7_gate.truck.08",
+      "speaker": "shaw",
+      "text": "Two identical radio engineers in my truck, and a fake President at the lectern. Fine. I built the last show at Sentinel Point. Hand me your tape, Mercer, and let’s wreck theirs.",
+      "audio": "c7_gate.truck.08",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
     "c7_gate.truck.find": {
       "id": "c7_gate.truck.find",
       "speaker": "steve",
@@ -19872,6 +20097,30 @@
       "speaker": "shaw",
       "text": "The government pays worse. But the sandwiches are better.",
       "audio": "c7_gate.talk.shaw.2.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_gate.talk.shaw.3.01": {
+      "id": "c7_gate.talk.shaw.3.01",
+      "speaker": "shaw",
+      "text": "I saw an old acquaintance step out of the Chinese delegation van an hour ago. Dr. Lin Wen.",
+      "audio": "c7_gate.talk.shaw.3.01",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_gate.talk.shaw.3.02": {
+      "id": "c7_gate.talk.shaw.3.02",
+      "speaker": "steve",
+      "text": "You know their envoy?",
+      "audio": "c7_gate.talk.shaw.3.02",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_gate.talk.shaw.3.03": {
+      "id": "c7_gate.talk.shaw.3.03",
+      "speaker": "shaw",
+      "text": "We worked opposite sides of the Meridian talks nine years ago. Sharpest engineer I ever met, and twice as stubborn. If she’s back on this hill today, this accord means more than a photo op.",
+      "audio": "c7_gate.talk.shaw.3.03",
       "display": "Dr. Evelyn Shaw",
       "display_speaker": "Dr. Evelyn Shaw"
     },
@@ -20129,6 +20378,14 @@
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
+    "c7_swap.bus.02": {
+      "id": "c7_swap.bus.02",
+      "speaker": "shaw",
+      "text": "Press van’s isolated, Slate return is live, and the board is locked to my switch. Nobody cuts your audio before you finish.",
+      "audio": "c7_swap.bus.02",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
     "c7_swap.bus.find": {
       "id": "c7_swap.bus.find",
       "speaker": "steve",
@@ -20305,6 +20562,78 @@
       "display": "Dr. Evelyn Shaw",
       "display_speaker": "Dr. Evelyn Shaw"
     },
+    "c7_swap.talk.shaw.3.01": {
+      "id": "c7_swap.talk.shaw.3.01",
+      "speaker": "shaw",
+      "text": "Tell me straight, Mercer. How long has this been going on in your town?",
+      "audio": "c7_swap.talk.shaw.3.01",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_swap.talk.shaw.3.02": {
+      "id": "c7_swap.talk.shaw.3.02",
+      "speaker": "steve",
+      "text": "Three years that we know of. Even the federal agent checking passes at the front gate is one of their copies.",
+      "audio": "c7_swap.talk.shaw.3.02",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_swap.talk.shaw.3.03": {
+      "id": "c7_swap.talk.shaw.3.03",
+      "speaker": "shaw",
+      "text": "Two of you standing in my truck is better proof than any briefing I ever got in Washington. Just keep your hands off my cables until I say go.",
+      "audio": "c7_swap.talk.shaw.3.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_swap.talk.shaw.4.01": {
+      "id": "c7_swap.talk.shaw.4.01",
+      "speaker": "shaw",
+      "text": "Hold on. How did a night-shift radio engineer even figure out they were replacing people?",
+      "audio": "c7_swap.talk.shaw.4.01",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_swap.talk.shaw.4.02": {
+      "id": "c7_swap.talk.shaw.4.02",
+      "speaker": "steve",
+      "text": "My girlfriend’s copy said good morning the exact same way two mornings in a row. Same breath, same tiny click. Nobody does that twice.",
+      "audio": "c7_swap.talk.shaw.4.02",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_swap.talk.shaw.4.03": {
+      "id": "c7_swap.talk.shaw.4.03",
+      "speaker": "shaw",
+      "text": "You caught an alien operation with a cassette deck and a stopwatch. Your dad really did teach you.",
+      "audio": "c7_swap.talk.shaw.4.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_swap.talk.shaw.5.01": {
+      "id": "c7_swap.talk.shaw.5.01",
+      "speaker": "shaw",
+      "text": "Wait. You said your girlfriend’s copy. Is she the one in the service tunnel with your sheriff right now?",
+      "audio": "c7_swap.talk.shaw.5.01",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c7_swap.talk.shaw.5.02": {
+      "id": "c7_swap.talk.shaw.5.02",
+      "speaker": "steve",
+      "text": "Yeah. She chose her own name, Iris. She’s helping us save the real Nora, and the President.",
+      "audio": "c7_swap.talk.shaw.5.02",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c7_swap.talk.shaw.5.03": {
+      "id": "c7_swap.talk.shaw.5.03",
+      "speaker": "shaw",
+      "text": "That is the strangest crew list I’ve ever worked with, Mercer. Let’s bring them both back in one piece.",
+      "audio": "c7_swap.talk.shaw.5.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
     "c7_swap.talk.calder.1.01": {
       "id": "c7_swap.talk.calder.1.01",
       "speaker": "calder",
@@ -20383,12 +20712,20 @@
       "display": "President Elena Ward",
       "display_speaker": "President Elena Ward"
     },
+    "c7_swap.out.07": {
+      "id": "c7_swap.out.07",
+      "speaker": "ward",
+      "text": "June sealed your mother’s notebook inside the registered pouch Pell handed me. When her letter named Meridian, I brought Dr. Lin Wen over from the Chinese delegation. She is the only other person on this hill who was in that room nine years ago.",
+      "audio": "c7_swap.out.07",
+      "display": "President Elena Ward",
+      "display_speaker": "President Elena Ward"
+    },
     "c7_gate.out.01": {
       "id": "c7_gate.out.01",
       "speaker": "wen",
       "text": "Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she?",
       "audio": "c7_gate.out.01",
-      "direction": "seeing the notebook in Steve’s hand",
+      "direction": "seeing the notebook President Ward sets on the table",
       "display": "Dr. Lin Wen",
       "display_speaker": "Dr. Lin Wen"
     },
@@ -20712,6 +21049,24 @@
       "display": "Helen Mercer",
       "display_speaker": "Helen Mercer"
     },
+    "c8_lab.ctx.03": {
+      "id": "c8_lab.ctx.03",
+      "speaker": "steve",
+      "text": "Under the array, three badge doors, a steel blast vault, and two armed Secret Service checkpoints guarded the Meridian laboratory. President Ward cleared us through herself, carrying Mom’s notebook in a locked diplomatic case.",
+      "audio": "c8_lab.ctx.03",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_lab.ctx.04": {
+      "id": "c8_lab.ctx.04",
+      "speaker": "steve",
+      "text": "Nine years of armed federal security, all to protect a room whose biggest secret was that nothing inside was real.",
+      "audio": "c8_lab.ctx.04",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
     "c8_lab.ctx.01": {
       "id": "c8_lab.ctx.01",
       "speaker": "steve",
@@ -21013,6 +21368,30 @@
       "display": "Dr. Lin Wen",
       "display_speaker": "Dr. Lin Wen"
     },
+    "c8_lab.talk.wen.4.01": {
+      "id": "c8_lab.talk.wen.4.01",
+      "speaker": "steve",
+      "text": "Why did Beijing send you back to Sentinel Point after nine years, Dr. Wen?",
+      "audio": "c8_lab.talk.wen.4.01",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_lab.talk.wen.4.02": {
+      "id": "c8_lab.talk.wen.4.02",
+      "speaker": "wen",
+      "text": "After that week, my ministry kept me in charge of the Meridian annex so no new official would look behind the curtain. I flew here to sign the accord and lock the door for good.",
+      "audio": "c8_lab.talk.wen.4.02",
+      "display": "Dr. Lin Wen",
+      "display_speaker": "Dr. Lin Wen"
+    },
+    "c8_lab.talk.wen.4.03": {
+      "id": "c8_lab.talk.wen.4.03",
+      "speaker": "wen",
+      "text": "I never expected to open your mother’s handwriting again, or learn that something in the dark had been listening to both of us.",
+      "audio": "c8_lab.talk.wen.4.03",
+      "display": "Dr. Lin Wen",
+      "display_speaker": "Dr. Lin Wen"
+    },
     "c8_lab.talk.shaw.1.01": {
       "id": "c8_lab.talk.shaw.1.01",
       "speaker": "steve",
@@ -21058,6 +21437,54 @@
       "speaker": "shaw",
       "text": "Sit in the back row. Nobody coughs in the back row.",
       "audio": "c8_lab.talk.shaw.2.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c8_lab.talk.shaw.3.01": {
+      "id": "c8_lab.talk.shaw.3.01",
+      "speaker": "shaw",
+      "text": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn’t even blink.",
+      "audio": "c8_lab.talk.shaw.3.01",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c8_lab.talk.shaw.3.02": {
+      "id": "c8_lab.talk.shaw.3.02",
+      "speaker": "steve",
+      "text": "She used to say yelling is just bad audio.",
+      "audio": "c8_lab.talk.shaw.3.02",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_lab.talk.shaw.3.03": {
+      "id": "c8_lab.talk.shaw.3.03",
+      "speaker": "shaw",
+      "text": "She was right. And keeping that notebook locked away for nine years may have just saved all of us.",
+      "audio": "c8_lab.talk.shaw.3.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c8_lab.talk.shaw.4.01": {
+      "id": "c8_lab.talk.shaw.4.01",
+      "speaker": "shaw",
+      "text": "So the FBI agent at the front gate locked you and the sheriff in a mountain house, and you escaped in a van?",
+      "audio": "c8_lab.talk.shaw.4.01",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c8_lab.talk.shaw.4.02": {
+      "id": "c8_lab.talk.shaw.4.02",
+      "speaker": "steve",
+      "text": "With a dog and a fake alarm drill, yes.",
+      "audio": "c8_lab.talk.shaw.4.02",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_lab.talk.shaw.4.03": {
+      "id": "c8_lab.talk.shaw.4.03",
+      "speaker": "shaw",
+      "text": "Honestly, Mercer, I’ve worked on worse productions. At least nobody lost the sound equipment.",
+      "audio": "c8_lab.talk.shaw.4.03",
       "display": "Dr. Evelyn Shaw",
       "display_speaker": "Dr. Evelyn Shaw"
     },
@@ -21138,6 +21565,15 @@
       "speaker": "steve",
       "text": "The Prefect met me alone at dawn. He set a little Newton’s cradle on a flat rock and let one ball drop. He watched it instead of looking at me.",
       "audio": "c8_beach.ctx.01",
+      "delivery": "narration",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_beach.ctx.02": {
+      "id": "c8_beach.ctx.02",
+      "speaker": "steve",
+      "text": "Before I came down to the shore, President Ward locked Mom’s notebook in the Sentinel Point vault with her Secret Service detail. All I brought in my coat was Dad’s recorder and Mom’s voicemail.",
+      "audio": "c8_beach.ctx.02",
       "delivery": "narration",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
@@ -21225,6 +21661,14 @@
       "speaker": "steve",
       "text": "That’s my voicemail. You cut my mother out of her own message. No. You don’t get to trade the whole town for my family.",
       "audio": "c8_beach.refuse.01",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_beach.refuse.02": {
+      "id": "c8_beach.refuse.02",
+      "speaker": "steve",
+      "text": "Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren’t taking a single page off this beach.",
+      "audio": "c8_beach.refuse.02",
       "display": "Steve Mercer",
       "display_speaker": "Steve Mercer"
     },
@@ -21699,6 +22143,22 @@
       "speaker": "shaw",
       "text": "In my business, it means the show is nearly ready.",
       "audio": "c8_rig.talk.shaw.1.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c8_rig.talk.shaw.2.01": {
+      "id": "c8_rig.talk.shaw.2.01",
+      "speaker": "steve",
+      "text": "Nine years ago you built a bluff to fool generals. Does it feel strange building another one tonight?",
+      "audio": "c8_rig.talk.shaw.2.01",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c8_rig.talk.shaw.2.02": {
+      "id": "c8_rig.talk.shaw.2.02",
+      "speaker": "shaw",
+      "text": "Nine years ago we staged a lie to stop a war. Tonight we’re staging a live show to bring three hundred people home. I can live with that credit.",
+      "audio": "c8_rig.talk.shaw.2.02",
       "display": "Dr. Evelyn Shaw",
       "display_speaker": "Dr. Evelyn Shaw"
     },
@@ -22279,6 +22739,33 @@
       "audio": "c9_gallery.talk.guard.1.03",
       "display": "Veyri attendant",
       "display_speaker": "Veyri attendant"
+    },
+    "c9_gallery.talk.shaw.1.01": {
+      "id": "c9_gallery.talk.shaw.1.01",
+      "speaker": "shaw",
+      "text": "Mercer, you copy? Wen and I have the lamps hot up on the ridge. Tell me you found your people.",
+      "audio": "c9_gallery.talk.shaw.1.01",
+      "delivery": "radio",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c9_gallery.talk.shaw.1.02": {
+      "id": "c9_gallery.talk.shaw.1.02",
+      "speaker": "steve",
+      "text": "We’re in the Gallery now, Dr. Shaw. We’re getting Nora free, and Stephen has Coupler C ready for the antenna.",
+      "audio": "c9_gallery.talk.shaw.1.02",
+      "delivery": "radio",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c9_gallery.talk.shaw.1.03": {
+      "id": "c9_gallery.talk.shaw.1.03",
+      "speaker": "shaw",
+      "text": "Good. Get your mother and father out of there, Steve. The second Stephen plugs in, we light up the whole coast.",
+      "audio": "c9_gallery.talk.shaw.1.03",
+      "delivery": "radio",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
     },
     "c9_gallery.recap.01": {
       "id": "c9_gallery.recap.01",
@@ -24128,6 +24615,22 @@
       "speaker": "shaw",
       "text": "In case it needs to look impressive. It always needs to look impressive.",
       "audio": "c10_town.talk.shaw.1.03",
+      "display": "Dr. Evelyn Shaw",
+      "display_speaker": "Dr. Evelyn Shaw"
+    },
+    "c10_town.talk.shaw.2.01": {
+      "id": "c10_town.talk.shaw.2.01",
+      "speaker": "steve",
+      "text": "If we pull this off, Dr. Shaw, what do you build next?",
+      "audio": "c10_town.talk.shaw.2.01",
+      "display": "Steve Mercer",
+      "display_speaker": "Steve Mercer"
+    },
+    "c10_town.talk.shaw.2.02": {
+      "id": "c10_town.talk.shaw.2.02",
+      "speaker": "shaw",
+      "text": "No more washing machines and no more fake reactors. If there’s really something singing out past the bay, I want to build real antennas and listen.",
+      "audio": "c10_town.talk.shaw.2.02",
       "display": "Dr. Evelyn Shaw",
       "display_speaker": "Dr. Evelyn Shaw"
     },

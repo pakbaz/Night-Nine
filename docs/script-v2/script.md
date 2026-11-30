@@ -14,9 +14,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve: Ham radio, every night. Strangers from all over the world, all of them his friends.* **REV** `book.opening.3.2`
 - *Steve: My mom, Helen, was an interpreter. Government work, rooms with no windows. She never talked about it.* `book.opening.4.1`
 - *Steve: She could hear what people meant, even when they said something else.* `book.opening.4.2`
-- *Steve: Eighteen months ago, they rowed out into the bay after dark. They said the water was making a sound.* `book.opening.5.1`
-- *Steve: They asked me to come along.* `book.opening.5.2`
-- *Steve: I said no. I had a shift.* `book.opening.5.3`
+- *Steve: She kept one pocket notebook from that work in a locked tin box. The afternoon they went out to the bay, she moved it somewhere no stranger would think to look.* `book.opening.5.1`
+- *Steve: I didn’t know it existed until the week everyone came asking for it.* `book.opening.5.2`
+- *Steve: Eighteen months ago, they rowed out into the bay after dark. They said the water was making a sound.* `book.opening.6.1`
+- *Steve: They asked me to come along.* `book.opening.6.2`
+- *Steve: I said no. I had a shift.* `book.opening.6.3`
 
 ## Prologue: The bay is singing (`p_bay`)
 
@@ -225,9 +227,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Lead 3: Two mornings, side by side (`c1_flat.compare`) · tape · difficulty 3
 *Unlocks after:* c1_flat.sunday
 
+**Play Mom’s voicemail (optional):**
+- **Helen Mercer** (recorded_playback) [Mom’s voicemail, on Dad’s recorder]: Come out with us, kiddo. The bay is singing tonight. **MOV** `c1_flat.in.01`
+- **Steve Mercer**: Your tape’s wearing thin, Mom. I’ll move you to a fresh one. Just as soon as Dad’s recorder runs true. **NEW** `c1_flat.in.05`
+
 **Goal:** Line the two cassettes up on the ident and time Dad’s recorder.
 
-**What Steve knows:** Steve puts the red cassette in one ear and the blue in the other. If the recorder runs true, the two idents will line up. Both tapes also caught AutoRick on the radio, Nora’s greeting and Steve’s reply.
+**What Steve knows:** Nora has left for the aquarium to feed the otters. Steve puts the red cassette in one ear and the blue in the other. If the recorder runs true, the two idents will line up. Both tapes also caught AutoRick on the radio, Nora’s greeting and Steve’s reply.
 
 **Prompt:** Slide Sunday until the two idents line up. Then play both tapes and compare every voice on them.
 
@@ -246,51 +252,42 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: Twelve seconds, both days. Dad’s recorder runs true. **REV** `c1_flat.compare.01`
 - **Steve Mercer**: And Nora... lines up too. The breath. The little click before “morning.” **NEW** `c1_flat.compare.02`
 - **Steve Mercer**: Nobody says a sentence the same way twice. I spent twelve years listening for exactly that. **NEW** `c1_flat.compare.03`
+- *Steve Mercer: I spent the whole morning while Nora was away comparing those tapes again and again, testing Dad’s recorder to make sure I wasn’t imagining it.* **NEW** `c1_flat.compare.04`
+- **Steve Mercer**: I need evidence. Being afraid of something doesn’t make it true. **MOV** `c1_flat.out.02`
+- **Steve Mercer**: Testing. One, two. Testing... one, two. **MOV** `c1_flat.control.01`
+- **Steve Mercer**: The squeak made the second pass only. Nothing of Saturday underneath. So the tape is clean. Cross that one out. **REV** `c1_flat.control.02`
+- **Nora Reyes** [returning through the front door, setting her bag down]: I’m back! Admiral stole a whole mackerel straight out of my bucket and stared right at me while he ate it. **NEW** `c1_flat.compare.05`
+- *Steve Mercer: I slipped the cassettes under the newspaper before she reached the table. Better not let her wonder what I was doing all morning.* **NEW** `c1_flat.compare.06`
 
 **Finding:**
 - *Steve Mercer: The ident matches, so the recorder is fine. AutoRick and I change from day to day, like anyone would. Nora’s good morning matches perfectly. People don’t do that. Recordings do.* **NEW** `c1_flat.compare.find`
 
-### Lead 4: Dad’s recorder (`c1_flat.control`) · choice · difficulty 2
+### Lead 4: Walk the pier this afternoon (`c1_flat.walk`) · beat · difficulty 1 **NEW LEAD**
 *Unlocks after:* c1_flat.compare
 
-**Play Mom’s voicemail (optional):**
-- **Helen Mercer** (recorded_playback) [Mom’s voicemail, on Dad’s recorder]: Come out with us, kiddo. The bay is singing tonight. **MOV** `c1_flat.in.01`
-- **Steve Mercer**: Your tape’s wearing thin, Mom. I’ll move you to a fresh one. Just as soon as Dad’s recorder runs true. **NEW** `c1_flat.in.05`
+**Goal:** Ask Nora to walk the pier with you this afternoon.
 
-**When the lead opens:**
-- **Steve Mercer**: I need evidence. Being afraid of something doesn’t make it true. **MOV** `c1_flat.out.02`
-- **Steve Mercer**: Let’s not panic yet. Let’s make a list. **NEW** `c1_flat.control.lead.01`
+**What Steve knows:** Nora is back from feeding the otters, acting like it is any other Sunday. Steve wants to take her down to the pier and see how she acts around Admiral and the harbor.
 
-**Goal:** Rule out the most boring explanation first.
+**Prompt:** Nora sets her bag by the door. Ask her to walk the pier when you are ready to leave.
 
-**What Steve knows:** Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape, or a fault in the recorder, can carry a ghost of an earlier recording.
-
-**Prompt:** Steve says “one, two” twice onto the blue cassette, and a chair squeaks only during the second pass. On playback the squeak is there once, and nothing of Saturday plays underneath. Which explanation can he cross out?
-
-- ✓ The blue tape carried Saturday’s sound over
-- I was tired and heard a match that was never there. *Wrong:* The squeak tests the tape, not my ears. Tiredness stays on the list for now.
-- Since the boat, I’ve been reading too much into ordinary things. *Wrong:* The squeak says nothing about grief. It’s about the tape. That one stays on the list too.
+- ✓ Ask Nora to walk the pier
 
 **Hints:**
-1. Which explanation is about the machine?
-2. A tape carrying old sound would play Saturday underneath, or repeat the first pass. It did neither.
-3. A ghost of Saturday would sound like Saturday. Did anything from Saturday play under the test?
+1. There is nothing to solve here.
+2. There is nothing to solve here.
+3. Ask Nora to walk the pier.
 
 **On success:**
-- **Steve Mercer**: Testing. One, two. Testing... one, two. `c1_flat.control.01`
-- **Steve Mercer**: The squeak made the second pass only. Nothing of Saturday underneath. So the tape is clean. Cross that one out. **REV** `c1_flat.control.02`
+- **Steve Mercer**: Nor? Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral. **NEW** `c1_flat.out.03`
+- **Nora Reyes**: Whatever you like, sleepyhead. **NEW** `c1_flat.out.04`
+- **Nora Reyes**: And Mamá kept your plate warm again. Dinner at six, if you want. **NEW** `c1_flat.out.05`
 
-**Finding:**
-- *Steve Mercer: Crossed out: the tape. It holds only what happened in the room. That leaves my ears, my grief, or Nora.* **NEW** `c1_flat.control.find`
+*Removed leads:* c1_flat.control
 
 ### Scene complete
 - *Steve Mercer: Dad’s recorder runs true, and the tape is clean. And the woman I love said good morning twice, the way a cassette would.* **NEW** `c1_flat.recap.01`
 - *Steve Mercer: I tried to remember our last real conversation. I couldn’t. Before the boat, she never said anything the same way twice.* **NEW** `c1_flat.recap.02`
-
-### Departure
-- **Steve Mercer**: Nor? Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral. **NEW** `c1_flat.out.03`
-- **Nora Reyes**: Whatever you like, sleepyhead. **NEW** `c1_flat.out.04`
-- **Nora Reyes**: And Mamá kept your plate warm again. Dinner at six, if you want. **NEW** `c1_flat.out.05`
 
 **Next:** Sunday afternoon on the pier (c1_pier).
 
@@ -2753,6 +2750,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 ### Opening
 - *Steve Mercer: The Sheriff’s office, just before four. Since Iris spoke up at the market, the search for Nora was over. June’s copy and Lyle’s copy were out on the harbor, calling the boats in.* **NEW** `c6_jail.ctx.01`
 - *Steve Mercer: Stephen and Iris waited behind Gus’s bakery next door. I walked in the front door. The mail carrier was sorting the afternoon mail.* **NEW** `c6_jail.ctx.02`
+- *Steve Mercer: Before I walked through the front door, I locked Mom’s notebook in Gus’s bakery safe behind the flour bins. If June’s copy caught me, she wasn’t getting it.* **NEW** `c6_jail.ctx.03`
 - **June on the radio** (radio) [over the front-desk radio, from the harbor]: All boats, stand down. Nora Reyes is safe. The search is closed. **NEW** `c6_jail.in.04`
 - **Dale Kittredge?**: I am required to report your location. `c6_jail.in.01`
 - **Dale Kittredge?**: Biscuit, Steve Mercer is here. My duty is complete. `c6_jail.in.02`
@@ -3099,11 +3097,13 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Opening
 - *Steve Mercer: Sentinel Point. An old antenna field in the fog north of town, flags on every mast, and the President of the United States due at noon.* **NEW** `c7_gate.ctx.01`
+- *Steve Mercer: The Chinese delegation had arrived an hour early for the accord signing, with their chief technical envoy, Dr. Lin Wen, who had worked the Meridian talks nine years ago.* **NEW** `c7_gate.ctx.02`
 - *Steve Mercer: We spent Tuesday in the back room of Gus’s bakery, planning on flour sacks.* **NEW** `c7_gate.in.03`
 - *Steve Mercer: We couldn’t call anyone. The FBI’s man at the signing was Rook’s copy, and Rook’s list had names in Washington.* **NEW** `c7_gate.in.04`
 - *Steve Mercer: So we used what we had. Halcyon runs the sound for the signing, Stephen still has their crew pass, and Dad’s tape has the tone.* **NEW** `c7_gate.in.05`
 - *Steve Mercer: June wrote to the President in her own hand. Pell would deliver it the way he delivers everything: into the right hand, on time.* **NEW** `c7_gate.in.06`
 - *Steve Mercer: Gus had two catering passes for the press tent. June and Iris would use them at the red window, at ten past eleven, on foot, in his aprons and hairnets, carrying croissants.* **NEW** `c7_gate.in.07`
+- *Steve Mercer: June also sealed Mom’s notebook inside the same registered mail pouch. Pell was the one courier Rook’s copy would never search, and he would put it straight into President Ward’s hands.* **NEW** `c7_gate.in.08`
 
 ### Small talk
 **The fog** · Stephen · after `c7_gate.badge`
@@ -3153,6 +3153,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Dr. Evelyn Shaw**: Before this, I built explosions for the movies. Six films, and never one real fire. **NEW** `c7_gate.talk.shaw.2.01`
 - **Steve Mercer**: And now you run sound checks in the fog? **NEW** `c7_gate.talk.shaw.2.02`
 - **Dr. Evelyn Shaw**: The government pays worse. But the sandwiches are better. **NEW** `c7_gate.talk.shaw.2.03`
+
+**The Chinese delegation** · Dr. Evelyn Shaw · after `c7_gate.truck.02`
+- **Dr. Evelyn Shaw**: I saw an old acquaintance step out of the Chinese delegation van an hour ago. Dr. Lin Wen. **NEW** `c7_gate.talk.shaw.3.01`
+- **Steve Mercer**: You know their envoy? **NEW** `c7_gate.talk.shaw.3.02`
+- **Dr. Evelyn Shaw**: We worked opposite sides of the Meridian talks nine years ago. Sharpest engineer I ever met, and twice as stubborn. If she’s back on this hill today, this accord means more than a photo op. **NEW** `c7_gate.talk.shaw.3.03`
 
 ### Lead 1: The checkpoint (`c7_gate.badge`) · rows · difficulty 2 · played as Stephen
 
@@ -3253,6 +3258,10 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **On success:**
 - **Dr. Evelyn Shaw**: Half a second. Good ears. Who taught you? **NEW** `c7_gate.truck.03`
 - **Steve Mercer**: My dad. **NEW** `c7_gate.truck.04`
+- **Dr. Evelyn Shaw**: Wait a minute. That wanted poster at the gate has your face on it, and the man in my driver’s seat has the exact same face. Why are there two of you? **NEW** `c7_gate.truck.05`
+- **Stephen**: Long story, Dr. Shaw. Short version: I’m the copy, he’s the original, and in twenty minutes they’re going to put a copy of President Ward at that podium. **NEW** `c7_gate.truck.06`
+- **Steve Mercer**: Every copy on this hill turns toward the water when Dad’s tape plays. Sheriff Calder is already heading into the tunnel for the real President, and we need every speaker on this site. **NEW** `c7_gate.truck.07`
+- **Dr. Evelyn Shaw**: Two identical radio engineers in my truck, and a fake President at the lectern. Fine. I built the last show at Sentinel Point. Hand me your tape, Mercer, and let’s wreck theirs. **NEW** `c7_gate.truck.08`
 
 **Finding:**
 - *Steve Mercer: Sound covers 170 meters in half a second. The fence-line strip in the Halcyon truck shows the click at 0.5 s, so the fence hears the desk. Every speaker on the site is mine.* **NEW** `c7_gate.truck.find`
@@ -3311,6 +3320,21 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Dr. Evelyn Shaw**: Your father’s tape is in good shape. Who stored it? **NEW** `c7_swap.talk.shaw.2.01`
 - **Steve Mercer**: He did. Cool and dry, and labeled in pencil. He labeled everything. **NEW** `c7_swap.talk.shaw.2.02`
 - **Dr. Evelyn Shaw**: Then I would have hired him in a heartbeat. **NEW** `c7_swap.talk.shaw.2.03`
+
+**Why believe us?** · Dr. Evelyn Shaw
+- **Dr. Evelyn Shaw**: Tell me straight, Mercer. How long has this been going on in your town? **NEW** `c7_swap.talk.shaw.3.01`
+- **Steve Mercer**: Three years that we know of. Even the federal agent checking passes at the front gate is one of their copies. **NEW** `c7_swap.talk.shaw.3.02`
+- **Dr. Evelyn Shaw**: Two of you standing in my truck is better proof than any briefing I ever got in Washington. Just keep your hands off my cables until I say go. **NEW** `c7_swap.talk.shaw.3.03`
+
+**How you found out** · Dr. Evelyn Shaw
+- **Dr. Evelyn Shaw**: Hold on. How did a night-shift radio engineer even figure out they were replacing people? **NEW** `c7_swap.talk.shaw.4.01`
+- **Steve Mercer**: My girlfriend’s copy said good morning the exact same way two mornings in a row. Same breath, same tiny click. Nobody does that twice. **NEW** `c7_swap.talk.shaw.4.02`
+- **Dr. Evelyn Shaw**: You caught an alien operation with a cassette deck and a stopwatch. Your dad really did teach you. **NEW** `c7_swap.talk.shaw.4.03`
+
+**Your girlfriend** · Dr. Evelyn Shaw · after `c7_swap.map`
+- **Dr. Evelyn Shaw**: Wait. You said your girlfriend’s copy. Is she the one in the service tunnel with your sheriff right now? **NEW** `c7_swap.talk.shaw.5.01`
+- **Steve Mercer**: Yeah. She chose her own name, Iris. She’s helping us save the real Nora, and the President. **NEW** `c7_swap.talk.shaw.5.02`
+- **Dr. Evelyn Shaw**: That is the strangest crew list I’ve ever worked with, Mercer. Let’s bring them both back in one piece. **NEW** `c7_swap.talk.shaw.5.03`
 
 **Iris in the tunnel** · Sheriff June Calder · after `c7_swap.map`
 - **Sheriff June Calder** (radio): Iris is right beside me. She’s counting her steps out loud. **NEW** `c7_swap.talk.calder.1.01`
@@ -3387,6 +3411,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **On success:**
 - **Steve Mercer**: All-call. Enough level to reach the back fence. Leave the microphone clear. `c7_swap.bus.01`
+- **Dr. Evelyn Shaw**: Press van’s isolated, Slate return is live, and the board is locked to my switch. Nobody cuts your audio before you finish. **NEW** `c7_swap.bus.02`
 
 **Finding:**
 - *Steve Mercer: The tone goes out on Blue: the lectern, the back fence and the service steps, but not the press van. June’s reply comes back on Slate, to Stephen and me alone.* **NEW** `c7_swap.bus.find`
@@ -3432,7 +3457,8 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve Mercer: In the confusion, Rook’s copy slipped off into the fog. Ward’s agents led the physician and the woman at the microphone away.* **NEW** `c7_swap.out.06`
 - *Steve Mercer: An hour later, in a locked room under the array, the President of the United States thanked me.* **NEW** `c7_swap.out.04`
 - **President Elena Ward**: Thank you, Mr. Mercer. June’s letter says their Prefect wants our space-fold engine. **REV** `c7_swap.out.02`
-- **Dr. Lin Wen** [seeing the notebook in Steve’s hand]: Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she? **REV** `c7_gate.out.01`
+- **President Elena Ward**: June sealed your mother’s notebook inside the registered pouch Pell handed me. When her letter named Meridian, I brought Dr. Lin Wen over from the Chinese delegation. She is the only other person on this hill who was in that room nine years ago. **NEW** `c7_swap.out.07`
+- **Dr. Lin Wen** [seeing the notebook President Ward sets on the table]: Lin Wen. I was the other side’s engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she? **REV** `c7_gate.out.01`
 - **Steve Mercer**: Asleep under the bay. Can you read it? **MOV** `c7_gate.out.02`
 - **Dr. Lin Wen**: This page... Madam President. He should hear it from us. **REV** `c7_gate.out.03`
 - **President Elena Ward**: Now we owe you an explanation. **NEW** `c7_swap.out.05`
@@ -3579,6 +3605,8 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 > Implementation: Saren’s ultimatum goes out on every screen and radio in the county (broadcast).
 
 ### Opening
+- *Steve Mercer: Under the array, three badge doors, a steel blast vault, and two armed Secret Service checkpoints guarded the Meridian laboratory. President Ward cleared us through herself, carrying Mom’s notebook in a locked diplomatic case.* **NEW** `c8_lab.ctx.03`
+- *Steve Mercer: Nine years of armed federal security, all to protect a room whose biggest secret was that nothing inside was real.* **NEW** `c8_lab.ctx.04`
 - *Steve Mercer: Shaw took us into the Meridian laboratory. It was a film set. The doors were painted on the walls.* **NEW** `c8_lab.ctx.01`
 - *Steve Mercer: The reactor was a stack of washing-machine drums, theater lights and a fog machine.* **NEW** `c8_lab.ctx.02`
 - **Dr. Lin Wen**: Your mother wrote ‘heard this before’ beside a drum beat that isn’t there. I want to know where she heard it. **REV** `c8_lab.in.01`
@@ -3603,6 +3631,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Dr. Lin Wen**: Nine years. We were enemies for one week and friends ever since. **NEW** `c8_lab.talk.wen.3.02`
 - **Dr. Lin Wen**: She still owes me a dinner. She lost a bet about the fog machine. **NEW** `c8_lab.talk.wen.3.03`
 
+**Coming back to Sentinel Point** · Dr. Lin Wen
+- **Steve Mercer**: Why did Beijing send you back to Sentinel Point after nine years, Dr. Wen? **NEW** `c8_lab.talk.wen.4.01`
+- **Dr. Lin Wen**: After that week, my ministry kept me in charge of the Meridian annex so no new official would look behind the curtain. I flew here to sign the accord and lock the door for good. **NEW** `c8_lab.talk.wen.4.02`
+- **Dr. Lin Wen**: I never expected to open your mother’s handwriting again, or learn that something in the dark had been listening to both of us. **NEW** `c8_lab.talk.wen.4.03`
+
 **The washing machines** · Dr. Evelyn Shaw
 - **Steve Mercer**: Are those really washing-machine drums? **NEW** `c8_lab.talk.shaw.1.01`
 - **Dr. Evelyn Shaw**: Six of them, from a laundromat in Reno. The owner thought I was starting a business. **NEW** `c8_lab.talk.shaw.1.02`
@@ -3612,6 +3645,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Dr. Evelyn Shaw**: Thirty years of explosions, and I can still hear a mouse cough in the next room. **NEW** `c8_lab.talk.shaw.2.01`
 - **Steve Mercer**: So can I. It makes the cinema very hard. **NEW** `c8_lab.talk.shaw.2.02`
 - **Dr. Evelyn Shaw**: Sit in the back row. Nobody coughs in the back row. **NEW** `c8_lab.talk.shaw.2.03`
+
+**Helen Mercer** · Dr. Evelyn Shaw
+- **Dr. Evelyn Shaw**: Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn’t even blink. **NEW** `c8_lab.talk.shaw.3.01`
+- **Steve Mercer**: She used to say yelling is just bad audio. **NEW** `c8_lab.talk.shaw.3.02`
+- **Dr. Evelyn Shaw**: She was right. And keeping that notebook locked away for nine years may have just saved all of us. **NEW** `c8_lab.talk.shaw.3.03`
+
+**The safe house** · Dr. Evelyn Shaw
+- **Dr. Evelyn Shaw**: So the FBI agent at the front gate locked you and the sheriff in a mountain house, and you escaped in a van? **NEW** `c8_lab.talk.shaw.4.01`
+- **Steve Mercer**: With a dog and a fake alarm drill, yes. **NEW** `c8_lab.talk.shaw.4.02`
+- **Dr. Evelyn Shaw**: Honestly, Mercer, I’ve worked on worse productions. At least nobody lost the sound equipment. **NEW** `c8_lab.talk.shaw.4.03`
 
 ### Lead 1: Helen’s shorthand (`c8_lab.notebook`) · board · difficulty 2
 
@@ -3741,6 +3784,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ### Opening
 - *Steve Mercer: The Prefect met me alone at dawn. He set a little Newton’s cradle on a flat rock and let one ball drop. He watched it instead of looking at me.* **NEW** `c8_beach.ctx.01`
+- *Steve Mercer: Before I came down to the shore, President Ward locked Mom’s notebook in the Sentinel Point vault with her Secret Service detail. All I brought in my coat was Dad’s recorder and Mom’s voicemail.* **NEW** `c8_beach.ctx.02`
 - **Prefect Saren**: Give me the notebook. Helen and Frank will walk out of the sea tomorrow morning. `c8_beach.in.01`
 - **Steve Mercer** [barely audible, to himself]: Mom. Dad. Home by breakfast. **NEW** `c8_beach.in.03`
 - **Steve Mercer**: I need a moment. `c8_beach.in.02`
@@ -3758,7 +3802,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Prompt:** Saren’s tape says: “Come out with us, kiddo. Tonight.” Play it next to Mom’s voicemail from the night of the boat. What is Saren’s tape?
 
-**Instruction:** Line up “Come out with us, kiddo.” Compare the breath before “kiddo” and the gap before “Tonight.”
+**Instruction:** Line up “Come out with us, kiddo” near the start, or slide right to line up “Tonight.” Compare the breath before “kiddo” and the gap before “Tonight.”
 - The breath before “kiddo”: ✓ The same breath as the voicemail / A fresh breath, recorded new / No breath at all
 - The gap before “Tonight”: The pause Mom left in the voicemail / ✓ A cut where words were taken out / Mom stopping to think
 - Saren’s message: A new message from Mom / ✓ Words cut from the voicemail and stitched together / Mom reading words Saren wrote
@@ -3793,6 +3837,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **On success:**
 - **Steve Mercer**: That’s my voicemail. You cut my mother out of her own message. No. You don’t get to trade the whole town for my family. **REV** `c8_beach.refuse.01`
+- **Steve Mercer**: Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren’t taking a single page off this beach. **NEW** `c8_beach.refuse.02`
 
 **Finding:**
 - *Steve Mercer: I kept the notebook. Saren had a promise, my mother’s voice cut to fit it, and nothing else.* **NEW** `c8_beach.refuse.find`
@@ -3867,6 +3912,10 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Dr. Evelyn Shaw**: I’ve used eleven rolls of gaffer tape today. That’s a personal record. **NEW** `c8_rig.talk.shaw.1.01`
 - **Steve Mercer**: Is that good news or bad news? **NEW** `c8_rig.talk.shaw.1.02`
 - **Dr. Evelyn Shaw**: In my business, it means the show is nearly ready. **NEW** `c8_rig.talk.shaw.1.03`
+
+**Why do it again?** · Dr. Evelyn Shaw
+- **Steve Mercer**: Nine years ago you built a bluff to fool generals. Does it feel strange building another one tonight? **NEW** `c8_rig.talk.shaw.2.01`
+- **Dr. Evelyn Shaw**: Nine years ago we staged a lie to stop a war. Tonight we’re staging a live show to bring three hundred people home. I can live with that credit. **NEW** `c8_rig.talk.shaw.2.02`
 
 **A call home** · Dr. Lin Wen
 - **Dr. Lin Wen**: I called my daughter last night. She asked what I’m building this time. **NEW** `c8_rig.talk.wen.1.01`
@@ -4014,7 +4063,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 ## Chapter 9: The Long Patience (`c9_gallery`)
 
-**Where:** The Gallery · **When:** Friday, November 9, four in the morning: the end of the third ninth night · **Present:** Steve Mercer, Stephen, Nora Reyes, Iris, Sheriff June Calder, Veyri attendant, Pell
+**Where:** The Gallery · **When:** Friday, November 9, four in the morning: the end of the third ninth night · **Present:** Steve Mercer, Stephen, Nora Reyes, Iris, Sheriff June Calder, Veyri attendant, Pell, Dr. Evelyn Shaw
 
 **Chapter card:** Chapter 9, *The Long Patience* · The third ninth night · Steve wants to wake the sleepers and get the signal into the ship.
 
@@ -4089,6 +4138,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Veyri attendant**: Would you like to be scanned while you wait? **NEW** `c9_gallery.talk.guard.1.01`
 - **Steve Mercer**: Still no, thank you. Very kind of you to ask again. **NEW** `c9_gallery.talk.guard.1.02`
 - **Veyri attendant**: Your answer has been noted. The offer remains open. **NEW** `c9_gallery.talk.guard.1.03`
+
+**Sentinel Point check-in** · Dr. Evelyn Shaw
+- **Dr. Evelyn Shaw** (radio): Mercer, you copy? Wen and I have the lamps hot up on the ridge. Tell me you found your people. **NEW** `c9_gallery.talk.shaw.1.01`
+- **Steve Mercer** (radio): We’re in the Gallery now, Dr. Shaw. We’re getting Nora free, and Stephen has Coupler C ready for the antenna. **NEW** `c9_gallery.talk.shaw.1.02`
+- **Dr. Evelyn Shaw** (radio): Good. Get your mother and father out of there, Steve. The second Stephen plugs in, we light up the whole coast. **NEW** `c9_gallery.talk.shaw.1.03`
 
 ### Lead 1: Nora’s bed (`c9_gallery.link`) · beat · difficulty 1 · played as Steve Mercer
 
@@ -4807,6 +4861,10 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Dr. Evelyn Shaw**: I brought the fog machine. Just in case. **NEW** `c10_town.talk.shaw.1.01`
 - **Steve Mercer**: In case of what, exactly? **NEW** `c10_town.talk.shaw.1.02`
 - **Dr. Evelyn Shaw**: In case it needs to look impressive. It always needs to look impressive. **NEW** `c10_town.talk.shaw.1.03`
+
+**After tonight** · Dr. Evelyn Shaw
+- **Steve Mercer**: If we pull this off, Dr. Shaw, what do you build next? **NEW** `c10_town.talk.shaw.2.01`
+- **Dr. Evelyn Shaw**: No more washing machines and no more fake reactors. If there’s really something singing out past the bay, I want to build real antennas and listen. **NEW** `c10_town.talk.shaw.2.02`
 
 ### Lead 1: Phone tree (`c10_town.lights`) · rows · difficulty 1 · played as Nora Reyes
 

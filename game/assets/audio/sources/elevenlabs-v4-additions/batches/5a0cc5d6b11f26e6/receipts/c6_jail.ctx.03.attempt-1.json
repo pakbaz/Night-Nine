@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "audio_id": "c6_jail.ctx.03",
+  "attempt": 1,
+  "voice_id": "vveagfomyMCJLZsOPRP2",
+  "model_id": "eleven_v4",
+  "text_sha256": "8ce68fbbd733797a7bc81ff338e4054669905335875cc3a8df1e327652cc553f",
+  "synthesis_text_sha256": "8ce68fbbd733797a7bc81ff338e4054669905335875cc3a8df1e327652cc553f",
+  "request_id": "ZxnkANH89ZN8Q6Hiv89d",
+  "trace_id": "c52f244b055a061c7db8422c489eff6e",
+  "character_cost": 69,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "6bd951952b0a16aaff56bb58819c48edc320003cd53a279ef791fed0ae14d28a",
+  "response_bytes": 235772,
+  "seed": 734619770
+}

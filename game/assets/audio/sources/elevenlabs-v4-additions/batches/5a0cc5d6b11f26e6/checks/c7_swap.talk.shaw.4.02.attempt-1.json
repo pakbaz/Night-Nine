@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.talk.shaw.4.02",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "d252a2123f461e9e2ef4e8d04ffb0f03cb7b6df0d293e074968ec06b416ab4f6",
+  "expected": "My girlfriend’s copy said good morning the exact same way two mornings in a row. Same breath, same tiny click. Nobody does that twice.",
+  "recognized": "My girlfriend's copy said good morning the exact same way two mornings in a row. Same breath, same tiny click. Nobody does that twice.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.52,
+  "sample_rate": 48000,
+  "peak": 0.4569091796875,
+  "rms": 0.03970153662930703,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

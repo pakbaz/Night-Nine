@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_gate.truck.06",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "9d05f6ddb5a8ed41ddf3a7b0b148c640b3b6faa1728cad1adaef52b96c7fb8bc",
+  "expected": "Long story, Dr. Shaw. Short version: I’m the copy, he’s the original, and in twenty minutes they’re going to put a copy of President Ward at that podium.",
+  "recognized": "Long story, Dr. Shaw. Short version, I'm the copy, he's the original, and in 20 minutes, they're going to put a copy of President Ward at that podium.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.68,
+  "sample_rate": 48000,
+  "peak": 0.296295166015625,
+  "rms": 0.03839763076446312,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

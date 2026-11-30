@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "book.opening.5.2",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "51cff368869ca935d70223e61f89d1b74e56234f4f7f23181acc0f7f918c2b4c",
+  "expected": "I didn’t know it existed until the week everyone came asking for it.",
+  "recognized": "I didn't know it existed until the week everyone came asking for it.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 4.16,
+  "sample_rate": 48000,
+  "peak": 0.263885498046875,
+  "rms": 0.04077221317174256,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

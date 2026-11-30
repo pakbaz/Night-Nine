@@ -10,11 +10,11 @@ opener_caption: Coastal fog hangs over Sentinel Point's radome, perimeter fence,
 
 On Wednesday morning, every television in Bellwether showed the same field of old antennas north of town.
 
-Flags snapped wetly on every mast along the headland above the Pacific, white canvas tents shivering in the wind while black sedans crawled up the coastal highway from the airfield. President Elena Ward was coming up the coast to sign a peace accord at noon. Under the bay, a glass bed was already made up for her.
+Flags snapped wetly on every mast along the headland above the Pacific, white canvas tents shivering in the wind while black sedans crawled up the coastal highway from the airfield. President Elena Ward was coming up the coast to sign a peace accord at noon, and the Chinese delegation had already arrived an hour early with their chief technical envoy, Dr. Lin Wen, who had worked the Meridian talks nine years ago. Under the bay, a glass bed was already made up for the President.
 
 Nobody in Washington would believe us if we called them. In fact, calling anyone in Washington was the quickest way to get ourselves put in handcuffs or glass. The FBI agent running site security at Sentinel Point was Adrian Rook's copy, and the real Rook's list had names inside federal offices three thousand miles east. So we decided not to tell them. We decided to show them.
 
-Monday night, five fugitives and a beagle had slept folded together in the back of Gus Albano's bakery van, which smelled permanently of warm cinnamon and wet dog. All day Tuesday we sat behind the ovens in Gus's back room, spreading maps over fifty-pound flour sacks and adding up what little we owned. Halcyon ran the sound for the signing ceremony, and Stephen still carried his Halcyon crew pass. In my cardigan pocket sat Dad's silver reel-to-reel recorder, holding the tape of the ninth-night tone that pulled every copy near Bellwether down toward the water. June wrote a letter to President Ward in her own steady hand, and Pell swore he would put it straight into the President's palm the way he delivered everything, on time and by the book.
+Monday night, five fugitives and a beagle had slept folded together in the back of Gus Albano's bakery van, which smelled permanently of warm cinnamon and wet dog. All day Tuesday we sat behind the ovens in Gus's back room, spreading maps over fifty-pound flour sacks and adding up what little we owned. Halcyon ran the sound for the signing ceremony, and Stephen still carried his Halcyon crew pass. In my cardigan pocket sat Dad's silver reel-to-reel recorder, holding the tape of the ninth-night tone that pulled every copy near Bellwether down toward the water. June wrote a letter to President Ward in her own steady hand and sealed Mom's notebook inside the same registered mail pouch. Pell was the one courier Rook's copy would never search, and he swore he would put both straight into the President's hands on time and by the book.
 
 Gus himself solved the last piece. He held two catering passes for the press tent. At ten past eleven on Wednesday morning, June Calder and Iris walked through the pedestrian gate at the Red window in starched white aprons and hairnets, carrying warm sheet pans of croissants. Iris knew every maintenance passage under Sentinel Point because she used to walk them in another life.
 
@@ -136,7 +136,19 @@ Shaw's mouth twitched into a brief, approving smile. "Half a second. Good ears. 
 
 "My dad."
 
-She gave a single brisk nod and stepped aside from the master console, waving me toward the folding chair. "Then you've got the desk, Mercer. Don't blow my speakers."
+Her eyes narrowed as Stephen poked his head back through the cab partition to check on us, pausing half a beat before flicking between both of our faces.
+
+"Wait a minute," Shaw said sharply. "That wanted poster at the gate has your face on it, and the man in my driver's seat has the exact same face. Why are there two of you?"
+
+"Long story, Dr. Shaw," Stephen answered calmly from the cab doorway. "Short version: I'm the copy, he's the original, and in twenty minutes they're going to put a copy of President Ward at that podium."
+
+"Every copy on this hill turns toward the water when Dad's tape plays," I added quickly, holding up Frank's reel. "Sheriff Calder is already heading into the tunnel for the real President, and we need every speaker on this site."
+
+Shaw studied us for two hard seconds, looking from my glasses to Stephen's identical glasses, and then out toward the foggy dais. "Two identical radio engineers in my truck, and a fake President at the lectern," she said grimly. "Fine. I built the last show at Sentinel Point. Hand me your tape, Mercer, and let's wreck theirs."
+
+She glanced toward the VIP tents as we stepped out into the canvas sound booth. "I saw an old acquaintance step out of the Chinese delegation van an hour ago. Dr. Lin Wen. We worked opposite sides of the Meridian talks nine years ago. Sharpest engineer I ever met, and twice as stubborn. If she's back on this hill today, this accord means more than a photo op."
+
+Then she stepped aside from the master console and waved me toward the folding chair. "You've got the desk, Mercer. Don't blow my speakers."
 
 We were in. Stephen as a loyal asset, Pell as the post, June and Iris already inside in bakery hairnets somewhere near the service corridor, and me sitting at the master desk controlling every speaker across Sentinel Point with Frank's tape ready in my pocket. Ward had signed for June's letter at 11:54 with a fresh bandage on her left wrist. The public signing ceremony was set to begin at 11:58.
 
@@ -274,7 +286,9 @@ An hour later, inside a locked concrete briefing room beneath the Sentinel Point
 
 "Thank you, Mr. Mercer," she said steadily, meeting my eyes without a trace of performance. "June's letter says their Prefect wants our space-fold engine."
 
-Standing beside Dr. Evelyn Shaw at the far end of the table was a composed Chinese woman in a dark wool coat who had been introduced only as a technical advisor from the visiting delegation. As I set Mom's worn spiral notebook on the table, her gaze dropped to the dense rows of curved shorthand on the open page, and all the color drained from her face.
+She lifted Helen's worn clothbound notebook from the open registered pouch beside her elbow and set it carefully on the steel table. "June sealed your mother's notebook inside the registered pouch Pell handed me. When her letter named Meridian, I brought Dr. Lin Wen over from the Chinese delegation. She is the only other person on this hill who was in that room nine years ago."
+
+Standing beside Dr. Evelyn Shaw at the far end of the table, the composed Chinese woman in the dark wool coat stepped closer as her gaze dropped to the dense rows of curved shorthand on the open page, and all the color drained from her face.
 
 "Lin Wen," she said quickly, stepping closer to the table. "I was the other side's engineer at Sentinel Point, nine years ago. Helen wrote this? Where is she?"
 

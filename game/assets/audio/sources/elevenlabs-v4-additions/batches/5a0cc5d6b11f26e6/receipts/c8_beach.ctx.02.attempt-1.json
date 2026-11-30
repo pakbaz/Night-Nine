@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "audio_id": "c8_beach.ctx.02",
+  "attempt": 1,
+  "voice_id": "vveagfomyMCJLZsOPRP2",
+  "model_id": "eleven_v4",
+  "text_sha256": "6fdb220fb678a91d8e0406e464e67da3ce22cb5da5812185aed5972c3442439f",
+  "synthesis_text_sha256": "6fdb220fb678a91d8e0406e464e67da3ce22cb5da5812185aed5972c3442439f",
+  "request_id": "tv3mTlBInX1BHhWiVoqg",
+  "trace_id": "eeeca3ea558e7cfa43c902bc779e2572",
+  "character_cost": 85,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "0c3230182a4088dd29b9b1c27c3fc5a83d333715535accb12a2d9f1bc4a4fa95",
+  "response_bytes": 277776,
+  "seed": 387059235
+}

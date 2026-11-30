@@ -147,17 +147,24 @@ func open_task(id: String, saturday: AudioStreamWAV, sunday: AudioStreamWAV, met
 		goal_text: String = "", background_text: String = "", perspective: String = "Steve",
 		progress: Dictionary = {}) -> bool:
 	puzzle_data = data
+	var pair_meta := {
+		"segments_a": data.get("segments_a", []),
+		"segments_b": data.get("segments_b", []),
+		"label_a": data.get("label_a", "Recording A"),
+		"label_b": data.get("label_b", "Recording B"),
+		"anchor_a": data.get("anchor_a", ""),
+		"anchor_b": data.get("anchor_b", ""),
+		"expected_offset": data.get("expected_offset", 0.0),
+		"accepted_offsets": data.get("accepted_offsets", []),
+		"tolerance": data.get("tolerance", 0.015),
+		"alignment_required": data.get("alignment_required", true)
+	}
+	if data.has("min_offset"):
+		pair_meta["min_offset"] = data.min_offset
+	if data.has("max_offset"):
+		pair_meta["max_offset"] = data.max_offset
 	var configured := recording.configure(saturday, sunday, metadata) if metadata.has("tapes") \
-		else recording.configure_pair(saturday, sunday, {
-			"segments_a": data.get("segments_a", []),
-			"segments_b": data.get("segments_b", []),
-			"label_a": data.get("label_a", "Recording A"),
-			"label_b": data.get("label_b", "Recording B"),
-			"anchor_a": data.get("anchor_a", ""),
-			"anchor_b": data.get("anchor_b", ""),
-			"expected_offset": data.get("expected_offset", 0.0),
-			"alignment_required": data.get("alignment_required", true)
-		})
+		else recording.configure_pair(saturday, sunday, pair_meta)
 	if not configured:
 		return false
 	voice = player
@@ -165,6 +172,8 @@ func open_task(id: String, saturday: AudioStreamWAV, sunday: AudioStreamWAV, met
 	instruction.text=str(data.get("instruction", "Line up the recordings, compare them, then record your finding."))
 	play_a_button.text="Play "+str(data.get("label_a", "recording A"))
 	play_b_button.text="Play "+str(data.get("label_b", "recording B"))
+	slider.min_value = recording.min_offset
+	slider.max_value = recording.max_offset
 	slider.tooltip_text = "Move %s in 0.01-second steps. Arrow keys also work." % recording.label_b.capitalize()
 	goal.text=goal_text
 	background.text=background_text
@@ -197,7 +206,7 @@ func open_task(id: String, saturday: AudioStreamWAV, sunday: AudioStreamWAV, met
 func _set_offset(value: float) -> void:
 	if paused:
 		return
-	var selected := clampf(snappedf(value, 0.01), -0.75, 0.75)
+	var selected := clampf(snappedf(value, 0.01), recording.min_offset, recording.max_offset)
 	if is_instance_valid(active_stream):
 		_stop()
 	slider.set_value_no_signal(selected)

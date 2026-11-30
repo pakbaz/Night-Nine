@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_lab.talk.wen.4.01",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "a1d7a1df3af47347705f0deea290ad088afd9326e2b353d77f02b03d39463c21",
+  "expected": "Why did Beijing send you back to Sentinel Point after nine years, Dr. Wen?",
+  "recognized": "Why did Beijing send you back to Sentinel Point after nine years, Dr. Wen?",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.12,
+  "sample_rate": 48000,
+  "peak": 0.27252197265625,
+  "rms": 0.038889027027515566,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

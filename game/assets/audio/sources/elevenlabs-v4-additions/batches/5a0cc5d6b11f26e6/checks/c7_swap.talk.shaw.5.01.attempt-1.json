@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.talk.shaw.5.01",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "262bb2c971f846f913385f5cbbd9d381074fb742df6c96f952d63abc4cb7a735",
+  "expected": "Wait. You said your girlfriend’s copy. Is she the one in the service tunnel with your sheriff right now?",
+  "recognized": "wait you said your girlfriend's copy is she the one in the service tunnel with your sheriff right now",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.16,
+  "sample_rate": 48000,
+  "peak": 0.276092529296875,
+  "rms": 0.03860553800913699,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

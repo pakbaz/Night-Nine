@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "audio_id": "c7_gate.truck.05",
+  "attempt": 1,
+  "voice_id": "lRGgBdmdfHYNiqPVpbiS",
+  "model_id": "eleven_v4",
+  "text_sha256": "6e00afd8f748a5669dfb8086c36ca08f19eae65a150ce638c57aee29cf69325c",
+  "synthesis_text_sha256": "6e00afd8f748a5669dfb8086c36ca08f19eae65a150ce638c57aee29cf69325c",
+  "request_id": "JaHbl2tzr1BnmMCmieNH",
+  "trace_id": "89819b5b8853a610402115fc03f6ebf6",
+  "character_cost": 66,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "41a64bb526fd1797dd682415eb6e3ccfe3242413817877cfe12fa49d38de57ef",
+  "response_bytes": 241414,
+  "seed": 2488261289
+}

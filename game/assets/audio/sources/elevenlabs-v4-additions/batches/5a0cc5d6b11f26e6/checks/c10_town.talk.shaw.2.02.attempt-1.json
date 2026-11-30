@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_town.talk.shaw.2.02",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "c83b8e766cbdd3679a0f8eb0681cc3d590b904947bff01577d1cc78de0114fa2",
+  "expected": "No more washing machines and no more fake reactors. If there’s really something singing out past the bay, I want to build real antennas and listen.",
+  "recognized": "No more washing machines and no more fake reactors. If there's really something singing out past the bay, I want to build real antennas and listen.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.6,
+  "sample_rate": 48000,
+  "peak": 0.415191650390625,
+  "rms": 0.04604947201043805,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_lab.talk.shaw.4.02",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "a407776110f48c344863a2231d8e03c113467392f61f668fb210a36c74571267",
+  "expected": "With a dog and a fake alarm drill, yes.",
+  "recognized": "With a dog and a fake alarm drill, yes.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 3.2,
+  "sample_rate": 48000,
+  "peak": 0.3778076171875,
+  "rms": 0.04972833128885784,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

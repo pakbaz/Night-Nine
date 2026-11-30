@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.talk.shaw.4.01",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "35410cc268a3753713a40e935282eda4ea5b742c899a328b17b7bb1ba6dad478",
+  "expected": "Hold on. How did a night-shift radio engineer even figure out they were replacing people?",
+  "recognized": "Hold on, how did a night shift radio engineer even figure out they were replacing people?",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 5.44,
+  "sample_rate": 48000,
+  "peak": 0.326263427734375,
+  "rms": 0.0419727911416109,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

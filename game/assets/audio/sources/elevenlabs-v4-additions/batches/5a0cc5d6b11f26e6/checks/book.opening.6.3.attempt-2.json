@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "book.opening.6.3",
+  "attempt": 2,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "38e6dc99559c7726efc94aaf93d9f078c0ee3af24c954fa09d40c800f300f112",
+  "expected": "I said no. I had a shift.",
+  "recognized": "I said no. I had a shift.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 2.24,
+  "sample_rate": 48000,
+  "peak": 0.385772705078125,
+  "rms": 0.0477126787505093,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

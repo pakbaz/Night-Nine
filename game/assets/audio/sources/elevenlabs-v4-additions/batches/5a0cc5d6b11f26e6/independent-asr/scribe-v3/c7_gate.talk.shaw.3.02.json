@@ -1,0 +1,81 @@
+{
+  "audio_id": "c7_gate.talk.shaw.3.02",
+  "audio_sha256": "e9e3b1492ec555d37f4c18274e28c90f5c0ccd4ca85f4c64d83e98e1fd173d1f",
+  "file": "game/assets/audio/sources/elevenlabs-v4-additions/masters/c7_gate.talk.shaw.3.02.attempt-1.wav",
+  "production_plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "You know their envoy?",
+  "recognized": "You know their envoy?",
+  "word_edits": 0,
+  "request_id": null,
+  "trace_id": "4383ddfe98a6902328a1980bd0d89d9a",
+  "character_cost": "0",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "You know their envoy?",
+    "words": [
+      {
+        "text": "You",
+        "start": 0.1,
+        "end": 0.18,
+        "type": "word",
+        "logprob": -2.861018856492592e-06
+      },
+      {
+        "text": " ",
+        "start": 0.18,
+        "end": 0.24,
+        "type": "spacing",
+        "logprob": -0.00011240804451517761
+      },
+      {
+        "text": "know",
+        "start": 0.24,
+        "end": 0.4,
+        "type": "word",
+        "logprob": -0.00011240804451517761
+      },
+      {
+        "text": " ",
+        "start": 0.4,
+        "end": 0.44,
+        "type": "spacing",
+        "logprob": -7.438383181579411e-05
+      },
+      {
+        "text": "their",
+        "start": 0.44,
+        "end": 0.58,
+        "type": "word",
+        "logprob": -7.438383181579411e-05
+      },
+      {
+        "text": " ",
+        "start": 0.58,
+        "end": 0.72,
+        "type": "spacing",
+        "logprob": -0.0027367540169507265
+      },
+      {
+        "text": "envoy?",
+        "start": 0.72,
+        "end": 1.18,
+        "type": "word",
+        "logprob": -0.0022899661471456056
+      }
+    ],
+    "transcription_id": "PHMnsOnctQqvnFqcxsLz",
+    "audio_duration_secs": 1.6
+  },
+  "listening_reviewed": false
+}

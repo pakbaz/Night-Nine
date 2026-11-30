@@ -20,6 +20,10 @@
           "She could hear what people meant, even when they said something else."
         ],
         [
+          "She kept one pocket notebook from that work in a locked tin box. The afternoon they went out to the bay, she moved it somewhere no stranger would think to look.",
+          "I didn’t know it existed until the week everyone came asking for it."
+        ],
+        [
           "Eighteen months ago, they rowed out into the bay after dark. They said the water was making a sound.",
           "They asked me to come along.",
           "I said no. I had a shift."
@@ -202,7 +206,7 @@
         "saturday",
         "sunday",
         "compare",
-        "control"
+        "walk"
       ],
       "tasks": {
         "saturday": {
@@ -283,11 +287,19 @@
         "compare": {
           "difficulty": 3,
           "title": "Two mornings, side by side",
+          "optional_playback": {
+            "title": "Play Mom’s voicemail (optional)",
+            "objective": "Optional: play Mom’s voicemail on the silver recorder.",
+            "lines": [
+              {"id": "c1_flat.in.01", "delivery": "recorded_playback", "direction": "Mom’s voicemail, on Dad’s recorder"},
+              {"id": "c1_flat.in.05", "new": "steve|Your tape’s wearing thin, Mom. I’ll move you to a fresh one. Just as soon as Dad’s recorder runs true."}
+            ]
+          },
           "requires": [
             "sunday"
           ],
           "goal": "Line the two cassettes up on the ident and time Dad’s recorder.",
-          "background": "Steve puts the red cassette in one ear and the blue in the other. If the recorder runs true, the two idents will line up. Both tapes also caught AutoRick on the radio, Nora’s greeting and Steve’s reply.",
+          "background": "Nora has left for the aquarium to feed the otters. Steve puts the red cassette in one ear and the blue in the other. If the recorder runs true, the two idents will line up. Both tapes also caught AutoRick on the radio, Nora’s greeting and Steve’s reply.",
           "prompt": "Slide Sunday until the two idents line up. Then play both tapes and compare every voice on them.",
           "instruction": "First line up the ident. Then listen to each voice on both tapes and say how the two days compare.",
           "feedback_voice": "early_awkward",
@@ -350,66 +362,52 @@
               "text": "Twelve seconds, both days. Dad’s recorder runs true."
             },
             "steve|And Nora... lines up too. The breath. The little click before “morning.”",
-            "steve|Nobody says a sentence the same way twice. I spent twelve years listening for exactly that."
-          ],
-          "finding": "steve|The ident matches, so the recorder is fine. AutoRick and I change from day to day, like anyone would. Nora’s good morning matches perfectly. People don’t do that. Recordings do."
-        },
-        "control": {
-          "type": "choice",
-          "difficulty": 2,
-          "title": "Dad’s recorder",
-          "optional_playback": {
-            "title": "Play Mom’s voicemail (optional)",
-            "objective": "Optional: play Mom’s voicemail on the silver recorder.",
-            "lines": [
-              {"id": "c1_flat.in.01", "delivery": "recorded_playback", "direction": "Mom’s voicemail, on Dad’s recorder"},
-              {"id": "c1_flat.in.05", "new": "steve|Your tape’s wearing thin, Mom. I’ll move you to a fresh one. Just as soon as Dad’s recorder runs true."}
-            ]
-          },
-          "requires": [
-            "compare"
-          ],
-          "goal": "Rule out the most boring explanation first.",
-          "background": "Steve’s notebook rule: list every explanation, then cross them out, starting with the dull ones. Dad reused his cassettes for years. An old tape, or a fault in the recorder, can carry a ghost of an earlier recording.",
-          "lead": [
+            "steve|Nobody says a sentence the same way twice. I spent twelve years listening for exactly that.",
+            {"new": "steve|I spent the whole morning while Nora was away comparing those tapes again and again, testing Dad’s recorder to make sure I wasn’t imagining it.", "delivery": "narration"},
             "c1_flat.out.02",
-            "steve|Let’s not panic yet. Let’s make a list."
-          ],
-          "prompt": "Steve says “one, two” twice onto the blue cassette, and a chair squeaks only during the second pass. On playback the squeak is there once, and nothing of Saturday plays underneath. Which explanation can he cross out?",
-          "options": [
-            "The blue tape carried Saturday’s sound over",
-            "I was tired and heard a match that was never there",
-            "Since the boat, I’ve been reading too much into ordinary things"
-          ],
-          "answer": 0,
-          "wrong": {
-            "1": "The squeak tests the tape, not my ears. Tiredness stays on the list for now.",
-            "2": "The squeak says nothing about grief. It’s about the tape. That one stays on the list too."
-          },
-          "hints": [
-            "Which explanation is about the machine?",
-            "A tape carrying old sound would play Saturday underneath, or repeat the first pass. It did neither.",
-            "A ghost of Saturday would sound like Saturday. Did anything from Saturday play under the test?"
-          ],
-          "lines": [
             "c1_flat.control.01",
             {
               "id": "c1_flat.control.02",
               "text": "The squeak made the second pass only. Nothing of Saturday underneath. So the tape is clean. Cross that one out."
-            }
+            },
+            {"new": "iris|I’m back! Admiral stole a whole mackerel straight out of my bucket and stared right at me while he ate it.", "direction": "returning through the front door, setting her bag down"},
+            {"new": "steve|I slipped the cassettes under the newspaper before she reached the table. Better not let her wonder what I was doing all morning.", "delivery": "narration"}
           ],
-          "finding": "steve|Crossed out: the tape. It holds only what happened in the room. That leaves my ears, my grief, or Nora."
+          "finding": "steve|The ident matches, so the recorder is fine. AutoRick and I change from day to day, like anyone would. Nora’s good morning matches perfectly. People don’t do that. Recordings do."
+        },
+        "control": "DELETE",
+        "walk": {
+          "type": "beat",
+          "difficulty": 1,
+          "title": "Walk the pier this afternoon",
+          "requires": [
+            "compare"
+          ],
+          "goal": "Ask Nora to walk the pier with you this afternoon.",
+          "background": "Nora is back from feeding the otters, acting like it is any other Sunday. Steve wants to take her down to the pier and see how she acts around Admiral and the harbor.",
+          "prompt": "Nora sets her bag by the door. Ask her to walk the pier when you are ready to leave.",
+          "options": [
+            "Ask Nora to walk the pier"
+          ],
+          "answer": 0,
+          "hints": [
+            "There is nothing to solve here.",
+            "There is nothing to solve here.",
+            "Ask Nora to walk the pier."
+          ],
+          "lines": [
+            {"id": "c1_flat.out.03", "new": "steve|Nor? Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral."},
+            {"id": "c1_flat.out.04", "new": "iris|Whatever you like, sleepyhead."},
+            {"id": "c1_flat.out.05", "new": "iris|And Mamá kept your plate warm again. Dinner at six, if you want."}
+          ],
+          "note": "Nora agreed to walk the pier this afternoon and said Carmen is keeping a plate warm for dinner at six."
         }
       },
       "recap": [
         "steve|Dad’s recorder runs true, and the tape is clean. And the woman I love said good morning twice, the way a cassette would.",
         "steve|I tried to remember our last real conversation. I couldn’t. Before the boat, she never said anything the same way twice."
       ],
-      "outro": [
-        "steve|Nor? Walk the pier with me this afternoon? Like we used to. We could say hi to Admiral.",
-        "iris|Whatever you like, sleepyhead.",
-        "iris|And Mamá kept your plate warm again. Dinner at six, if you want."
-      ],
+      "outro": [],
       "next": "Sunday afternoon on the pier (c1_pier).",
       "talk": {
         "iris": [

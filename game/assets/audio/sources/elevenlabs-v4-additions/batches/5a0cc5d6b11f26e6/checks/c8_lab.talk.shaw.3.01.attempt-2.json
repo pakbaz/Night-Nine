@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "audio_id": "c8_lab.talk.shaw.3.01",
+  "attempt": 2,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "4d9ce7d657b9115b56167bced420cb1f1b9b2dd484dbb882c03f12f8c4ac7a9f",
+  "expected": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn’t even blink.",
+  "recognized": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn't even blink.",
+  "local_recognized": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across the table, and she didn't even blink.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.72,
+  "sample_rate": 48000,
+  "peak": 0.39752197265625,
+  "rms": 0.0401512559226051,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/c8_lab.talk.shaw.3.01.json",
+    "sha256": "ab44a7c95826027f15d962a28785aae448d995bd722b0d85bac42f7b0c0cf71e",
+    "model": "scribe_v3",
+    "word_edits": 0,
+    "listening_reviewed": false
+  },
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

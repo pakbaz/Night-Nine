@@ -12,6 +12,10 @@ var segments_a: Array = []
 var segments_b: Array = []
 var rate := 48000
 var expected_offset := -0.35
+var accepted_offsets: Array[float] = []
+var min_offset := -0.75
+var max_offset := 0.75
+var tolerance := 0.015
 var alignment_required := true
 var label_a := "SATURDAY"
 var label_b := "SUNDAY"
@@ -69,6 +73,7 @@ func configure_pair(first: AudioStreamWAV, second: AudioStreamWAV, metadata: Dic
 	label_a = str(metadata.get("label_a", "A")).to_upper()
 	label_b = str(metadata.get("label_b", "B")).to_upper()
 	alignment_required = bool(metadata.get("alignment_required", true))
+	tolerance = maxf(0.005, float(metadata.get("tolerance", 0.015)))
 	if metadata.has("expected_offset"):
 		expected_offset = float(metadata.expected_offset)
 	else:
@@ -76,10 +81,23 @@ func configure_pair(first: AudioStreamWAV, second: AudioStreamWAV, metadata: Dic
 		var anchor_b := _segment(segments_b, str(metadata.get("anchor_b", "")))
 		expected_offset = float(anchor_a.start) - float(anchor_b.start) \
 			if not anchor_a.is_empty() and not anchor_b.is_empty() else 0.0
-	timeline_start = floorf((minf(0.0, expected_offset) - 0.25) * 4.0) / 4.0
+	accepted_offsets.clear()
+	for value: Variant in metadata.get("accepted_offsets", []):
+		if is_finite(float(value)):
+			accepted_offsets.append(float(value))
+	if accepted_offsets.is_empty():
+		accepted_offsets.append(expected_offset)
+	var min_target := expected_offset
+	var max_target := expected_offset
+	for target: float in accepted_offsets:
+		min_target = minf(min_target, target)
+		max_target = maxf(max_target, target)
+	min_offset = float(metadata.get("min_offset", minf(-0.75, floorf((min_target - 0.5) * 4.0) / 4.0)))
+	max_offset = float(metadata.get("max_offset", maxf(0.75, ceilf((max_target + 0.5) * 4.0) / 4.0)))
+	timeline_start = floorf((minf(0.0, min_target) - 0.25) * 4.0) / 4.0
 	timeline_end = ceilf((maxf(
 		float(samples_a.size()) / rate,
-		float(samples_b.size()) / rate + maxf(0.0, expected_offset)
+		float(samples_b.size()) / rate + maxf(0.0, max_target)
 	) + 0.25) * 4.0) / 4.0
 	return true
 
@@ -93,6 +111,10 @@ func _clear() -> void:
 	peaks_b.clear()
 	segments_a.clear()
 	segments_b.clear()
+	accepted_offsets.clear()
+	min_offset = -0.75
+	max_offset = 0.75
+	tolerance = 0.015
 	alignment_required = true
 	label_a = "SATURDAY"
 	label_b = "SUNDAY"
@@ -144,15 +166,31 @@ func _peaks(samples: PackedFloat32Array) -> PackedVector2Array:
 			high = 0.0
 	return result
 
+func _matched_offset(offset: float) -> float:
+	if not is_finite(offset):
+		return NAN
+	var targets: Array[float] = accepted_offsets if not accepted_offsets.is_empty() else [expected_offset]
+	var best := NAN
+	var best_gap := INF
+	for target: float in targets:
+		var gap := absf(offset - target)
+		if gap <= tolerance and gap < best_gap:
+			best = target
+			best_gap = gap
+	return best
+
 func aligned(offset: float) -> bool:
-	# One centisecond of adjustment tolerance avoids a pixel-perfect input gate.
-	return not alignment_required or (is_finite(offset) and absf(offset - expected_offset) <= 0.015)
+	# Small centisecond tolerance avoids a pixel-perfect input gate.
+	return not alignment_required or not is_nan(_matched_offset(offset))
 
 ## Inside the accepted tolerance the tapes click into exact alignment, so identical parts
 ## play and draw as one voice instead of two copies a centisecond apart. Unscored
 ## comparisons never snap, so the second take follows the slider.
 func effective_offset(offset: float) -> float:
-	return expected_offset if alignment_required and aligned(offset) else offset
+	if not alignment_required:
+		return offset
+	var matched := _matched_offset(offset)
+	return matched if not is_nan(matched) else offset
 
 func playback(mode: String, offset: float) -> AudioStreamWAV:
 	if samples_a.is_empty() or samples_b.is_empty() \
@@ -162,7 +200,7 @@ func playback(mode: String, offset: float) -> AudioStreamWAV:
 	var out := PackedByteArray()
 	out.resize(count * 2)
 	var start_a := roundi(-timeline_start * rate)
-	var start_b := roundi((clampf(effective_offset(offset), -0.75, 0.75) - timeline_start) * rate)
+	var start_b := roundi((clampf(effective_offset(offset), min_offset, max_offset) - timeline_start) * rate)
 	for index: int in count:
 		var a_index := index - start_a
 		var b_index := index - start_b

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_gate.ctx.02",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "b2d72aad215042692911173fbc14ee1cee169cfa7eb731aa309a191b7bdcb168",
+  "expected": "The Chinese delegation had arrived an hour early for the accord signing, with their chief technical envoy, Dr. Lin Wen, who had worked the Meridian talks nine years ago.",
+  "recognized": "The Chinese delegation had arrived an hour early for the accord signing with their chief technical envoy, Dr. Lin Wen, who had worked the Meridian talks nine years ago.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.16,
+  "sample_rate": 48000,
+  "peak": 0.32562255859375,
+  "rms": 0.04149450056571156,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

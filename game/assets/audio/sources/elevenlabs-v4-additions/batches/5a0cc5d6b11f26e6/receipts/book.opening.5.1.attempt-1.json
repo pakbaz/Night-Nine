@@ -1,0 +1,17 @@
+{
+  "operation": "text_to_speech",
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "audio_id": "book.opening.5.1",
+  "attempt": 1,
+  "voice_id": "vveagfomyMCJLZsOPRP2",
+  "model_id": "eleven_v4",
+  "text_sha256": "2488833603a0f8db47d85d7d51e17b21f12b7e94219cbdd658c3ceb0a0761c76",
+  "synthesis_text_sha256": "2488833603a0f8db47d85d7d51e17b21f12b7e94219cbdd658c3ceb0a0761c76",
+  "request_id": "IWov6yueiC3eF2RiKuVw",
+  "trace_id": "7e527b8699e149013adcd75ba280deb0",
+  "character_cost": 70,
+  "output_format": "mp3_44100_192",
+  "audio_sha256": "f8cd8140f538b5d5db7e0426a3b7a776cfe9bf315291ab6b9de97dfb06f0b247",
+  "response_bytes": 247056,
+  "seed": 363617144
+}

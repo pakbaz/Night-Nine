@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_beach.refuse.02",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "d1f99156bd127cd4ddb8726b4be5fb7c8673f698936747a28b583ae070c553fd",
+  "expected": "Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren’t taking a single page off this beach.",
+  "recognized": "Besides, the notebook is locked behind federal vault doors and secret service guards up on the ridge. You aren't taking a single page off this beach.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 9.2,
+  "sample_rate": 48000,
+  "peak": 0.47149658203125,
+  "rms": 0.0432107187690158,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

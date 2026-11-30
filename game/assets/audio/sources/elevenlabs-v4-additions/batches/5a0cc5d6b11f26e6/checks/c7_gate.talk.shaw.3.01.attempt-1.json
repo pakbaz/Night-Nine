@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_gate.talk.shaw.3.01",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "903c4cf9c5df2c49bd582f29c6d294d961068e97aab6713d566ac54f119b3f61",
+  "expected": "I saw an old acquaintance step out of the Chinese delegation van an hour ago. Dr. Lin Wen.",
+  "recognized": "I saw an old acquaintance step out of the Chinese delegation van an hour ago. Dr. Lin Wen.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.0,
+  "sample_rate": 48000,
+  "peak": 0.348419189453125,
+  "rms": 0.04422204691317393,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

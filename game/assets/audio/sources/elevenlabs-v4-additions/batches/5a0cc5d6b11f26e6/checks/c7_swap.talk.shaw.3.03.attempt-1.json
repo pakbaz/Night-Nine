@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.talk.shaw.3.03",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "49f10309a15a057c678cb51a6d8883925fea9019da259fc8392559748e0ffb2a",
+  "expected": "Two of you standing in my truck is better proof than any briefing I ever got in Washington. Just keep your hands off my cables until I say go.",
+  "recognized": "Two of you standing in my truck is better proof than any briefing I ever got in Washington. Just keep your hands off my cables until I say go.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.88,
+  "sample_rate": 48000,
+  "peak": 0.359283447265625,
+  "rms": 0.04148923946649253,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

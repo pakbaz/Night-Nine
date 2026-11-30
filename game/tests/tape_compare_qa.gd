@@ -117,13 +117,13 @@ func _run() -> void:
 	check("c1_flat.in.01" not in game.campaign.data.seen, "Helen does not play during the entrance")
 	check("Optional:" in game.objective.text, "The voicemail is offered as an optional objective")
 	await frames()
-	var recorder: Dictionary = game.campaign.task_index["c1_flat.control"]
+	var recorder: Dictionary = game.campaign.task_index["c1_flat.compare"]
 	await click(game.hotspots[game.campaign.current().tasks.find(recorder)])
 	await wait_for_approach()
 	check(game.active_line == "c1_flat.in.01" and game.voice.playing and game.voice.stream.resource_path.ends_with("/recording.voicemail.wav"),
 		"The silver recorder plays Helen's recording before its required puzzle unlocks")
 	game._skip_dialogue()
-	check("c1_flat.control" not in game.campaign.data.done and game.campaign.data.done.all(func(id: String): return not id.begins_with("c1_flat.")),
+	check("c1_flat.compare" not in game.campaign.data.done and game.campaign.data.done.all(func(id: String): return not id.begins_with("c1_flat.")),
 		"Listening does not solve any kitchen lead")
 	check(game._load("autosave") and not game.dialogue_panel.visible and game.stage.arrival_step == -1 and "c1_flat.in.01" in game.campaign.data.seen,
 		"Restoring the autosave keeps the listen in the transcript without replaying it or the entrance")

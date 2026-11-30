@@ -95,5 +95,11 @@ func _initialize() -> void:
 	check(not state.validate(corrupt).is_empty(),"Reject an offscreen saved position")
 	corrupt.walk_positions = {"archivist":[.5,.4,false,"upside-down"]}
 	check(not state.validate(corrupt).is_empty(),"Reject an unknown saved facing")
+	check(FLOOR.present("c1_flat.in.04", "c1_flat.sunday.06", "c1_flat.control.02", ["c1_flat.in.04"]),
+		"Nora is present after her entrance before leaving to feed the otters")
+	check(not FLOOR.present("c1_flat.in.04", "c1_flat.sunday.06", "c1_flat.control.02", ["c1_flat.in.04", "c1_flat.sunday.06"]),
+		"Nora leaves the flat while feeding the otters")
+	check(FLOOR.present("c1_flat.in.04", "c1_flat.sunday.06", "c1_flat.control.02", ["c1_flat.in.04", "c1_flat.sunday.06", "c1_flat.control.02"]),
+		"Nora returns to the flat once the morning comparison tape check completes")
 	print("Floor checks: ",checks,"; authored rooms: ",rooms.size(),"; failures: ",errors.size())
 	quit(0 if errors.is_empty() else 1)

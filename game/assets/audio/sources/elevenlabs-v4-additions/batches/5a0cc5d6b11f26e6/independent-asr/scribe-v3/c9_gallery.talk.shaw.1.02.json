@@ -1,0 +1,305 @@
+{
+  "audio_id": "c9_gallery.talk.shaw.1.02",
+  "audio_sha256": "7ea204bc8bd6499c38f39494967712d11991ee518571e3040d2d415e84f789b6",
+  "file": "game/assets/audio/sources/elevenlabs-v4-additions/masters/c9_gallery.talk.shaw.1.02.attempt-2.wav",
+  "production_plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "We’re in the Gallery now, Dr. Shaw. We’re getting Nora free, and Stephen has Coupler C ready for the antenna.",
+  "recognized": "We're in the gallery now, Dr. Shaw. We're getting Nora free, and Steven has coupler C ready for the antenna.",
+  "word_edits": 0,
+  "request_id": null,
+  "trace_id": "6efa7c3d734af690c00dd8c3ed1c02fb",
+  "character_cost": "2",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "We're in the gallery now, Dr. Shaw. We're getting Nora free, and Steven has coupler C ready for the antenna.",
+    "words": [
+      {
+        "text": "We're",
+        "start": 0.06,
+        "end": 0.16,
+        "type": "word",
+        "logprob": -2.3030236297927333e-05
+      },
+      {
+        "text": " ",
+        "start": 0.16,
+        "end": 0.2,
+        "type": "spacing",
+        "logprob": -4.768370445162873e-07
+      },
+      {
+        "text": "in",
+        "start": 0.2,
+        "end": 0.26,
+        "type": "word",
+        "logprob": -4.768370445162873e-07
+      },
+      {
+        "text": " ",
+        "start": 0.26,
+        "end": 0.3,
+        "type": "spacing",
+        "logprob": -1.3470558769768104e-05
+      },
+      {
+        "text": "the",
+        "start": 0.3,
+        "end": 0.38,
+        "type": "word",
+        "logprob": -1.3470558769768104e-05
+      },
+      {
+        "text": " ",
+        "start": 0.38,
+        "end": 0.44,
+        "type": "spacing",
+        "logprob": -0.00048303857329301536
+      },
+      {
+        "text": "gallery",
+        "start": 0.44,
+        "end": 0.78,
+        "type": "word",
+        "logprob": -0.00048303857329301536
+      },
+      {
+        "text": " ",
+        "start": 0.78,
+        "end": 0.86,
+        "type": "spacing",
+        "logprob": -1.5020257706055418e-05
+      },
+      {
+        "text": "now,",
+        "start": 0.86,
+        "end": 1.06,
+        "type": "word",
+        "logprob": -1.3470555359162972e-05
+      },
+      {
+        "text": " ",
+        "start": 1.06,
+        "end": 1.16,
+        "type": "spacing",
+        "logprob": -0.012737583369016647
+      },
+      {
+        "text": "Dr.",
+        "start": 1.16,
+        "end": 1.26,
+        "type": "word",
+        "logprob": -0.008492636182609203
+      },
+      {
+        "text": " ",
+        "start": 1.26,
+        "end": 1.52,
+        "type": "spacing",
+        "logprob": -0.04503753036260605
+      },
+      {
+        "text": "Shaw.",
+        "start": 1.52,
+        "end": 1.78,
+        "type": "word",
+        "logprob": -0.03603155016317032
+      },
+      {
+        "text": " ",
+        "start": 1.78,
+        "end": 2.04,
+        "type": "spacing",
+        "logprob": -4.291525328881107e-06
+      },
+      {
+        "text": "We're",
+        "start": 2.04,
+        "end": 2.16,
+        "type": "word",
+        "logprob": -3.0040688670851522e-06
+      },
+      {
+        "text": " ",
+        "start": 2.16,
+        "end": 2.2,
+        "type": "spacing",
+        "logprob": -1.0251946150674485e-05
+      },
+      {
+        "text": "getting",
+        "start": 2.2,
+        "end": 2.42,
+        "type": "word",
+        "logprob": -1.0251946150674485e-05
+      },
+      {
+        "text": " ",
+        "start": 2.42,
+        "end": 2.46,
+        "type": "spacing",
+        "logprob": -0.004763564094901085
+      },
+      {
+        "text": "Nora",
+        "start": 2.46,
+        "end": 2.68,
+        "type": "word",
+        "logprob": -0.004763564094901085
+      },
+      {
+        "text": " ",
+        "start": 2.68,
+        "end": 2.82,
+        "type": "spacing",
+        "logprob": -8.296622399939224e-05
+      },
+      {
+        "text": "free,",
+        "start": 2.82,
+        "end": 3.08,
+        "type": "word",
+        "logprob": -0.007687852758681402
+      },
+      {
+        "text": " ",
+        "start": 3.08,
+        "end": 3.32,
+        "type": "spacing",
+        "logprob": -1.311301275563892e-06
+      },
+      {
+        "text": "and",
+        "start": 3.32,
+        "end": 3.42,
+        "type": "word",
+        "logprob": -1.311301275563892e-06
+      },
+      {
+        "text": " ",
+        "start": 3.42,
+        "end": 3.56,
+        "type": "spacing",
+        "logprob": -0.18015530705451965
+      },
+      {
+        "text": "Steven",
+        "start": 3.56,
+        "end": 3.86,
+        "type": "word",
+        "logprob": -0.18015530705451965
+      },
+      {
+        "text": " ",
+        "start": 3.86,
+        "end": 3.9,
+        "type": "spacing",
+        "logprob": -1.8715683836489916e-05
+      },
+      {
+        "text": "has",
+        "start": 3.9,
+        "end": 4.08,
+        "type": "word",
+        "logprob": -1.8715683836489916e-05
+      },
+      {
+        "text": " ",
+        "start": 4.08,
+        "end": 4.14,
+        "type": "spacing",
+        "logprob": -0.14522747695446014
+      },
+      {
+        "text": "coupler",
+        "start": 4.14,
+        "end": 4.42,
+        "type": "word",
+        "logprob": -0.14522747695446014
+      },
+      {
+        "text": " ",
+        "start": 4.42,
+        "end": 4.56,
+        "type": "spacing",
+        "logprob": -0.0010364643530920148
+      },
+      {
+        "text": "C",
+        "start": 4.56,
+        "end": 4.82,
+        "type": "word",
+        "logprob": -0.0010364643530920148
+      },
+      {
+        "text": " ",
+        "start": 4.82,
+        "end": 4.9,
+        "type": "spacing",
+        "logprob": -6.615896563744172e-05
+      },
+      {
+        "text": "ready",
+        "start": 4.9,
+        "end": 5.1,
+        "type": "word",
+        "logprob": -6.615896563744172e-05
+      },
+      {
+        "text": " ",
+        "start": 5.1,
+        "end": 5.14,
+        "type": "spacing",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": "for",
+        "start": 5.14,
+        "end": 5.24,
+        "type": "word",
+        "logprob": -2.3841855067985307e-07
+      },
+      {
+        "text": " ",
+        "start": 5.24,
+        "end": 5.28,
+        "type": "spacing",
+        "logprob": 0.0
+      },
+      {
+        "text": "the",
+        "start": 5.28,
+        "end": 5.36,
+        "type": "word",
+        "logprob": 0.0
+      },
+      {
+        "text": " ",
+        "start": 5.36,
+        "end": 5.42,
+        "type": "spacing",
+        "logprob": -9.83428253675811e-05
+      },
+      {
+        "text": "antenna.",
+        "start": 5.42,
+        "end": 5.88,
+        "type": "word",
+        "logprob": -8.736126756048179e-05
+      }
+    ],
+    "transcription_id": "ZJinPq8urqDAprMUWTcD",
+    "audio_duration_secs": 6.24
+  },
+  "listening_reviewed": false
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_lab.talk.shaw.3.01",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "ef55a24e06fc57d25caede20bd625090e8ee5262c3404a2de1f78571efab2886",
+  "expected": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn’t even blink.",
+  "recognized": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across the table, and she didn't even blink.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 8.32,
+  "sample_rate": 48000,
+  "peak": 0.404296875,
+  "rms": 0.03992620989259451,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.04,
+  "status": "retake_required",
+  "failure_reason": "asr_mismatch"
+}

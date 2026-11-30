@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "audio_id": "book.opening.6.1",
+  "attempt": 2,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "94a3bb2b9084798001bd5b83c737cf705fcfe9efcd6f371836cf13ab03465d3a",
+  "expected": "Eighteen months ago, they rowed out into the bay after dark. They said the water was making a sound.",
+  "recognized": "Eighteen months ago, they rode out into the bay after dark. They said the water was making a sound.",
+  "local_recognized": "Eighteen months ago, they rode out into the bay after dark. They said the water was making a sound.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.72,
+  "sample_rate": 48000,
+  "peak": 0.359161376953125,
+  "rms": 0.03954011060070713,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.05263157894736842,
+  "independent_asr": {
+    "file": "independent-asr/scribe-v3/book.opening.6.1.json",
+    "sha256": "69da76d76292c281b71a46cc1010d1112fb1050a232cda9d695fd9f5c7ee6d08",
+    "model": "scribe_v3",
+    "word_edits": 1,
+    "listening_reviewed": false
+  },
+  "status": "manual_review_passed",
+  "failure_reason": null,
+  "manual_review_note": "Verified exact English homophone rowed/rode across both Whisper and Scribe ASR."
+}

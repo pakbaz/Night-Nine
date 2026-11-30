@@ -208,7 +208,7 @@ func _check_script_v2_runtime() -> void:
 	check(state.talk_heard(gated), "A topic is heard after all its lines play")
 	# A topic may instead wait for a line, so it opens once two people have met.
 	var met: Dictionary = gated.duplicate(true)
-	met.after = "c1_flat.control.lead.01"
+	met.after = "c1_flat.in.09"
 	state.current().talk.append(met)
 	state.data.done = []
 	check(met not in state.available_talk(str(met.speaker)), "Small talk waits for the line where two people meet")
@@ -218,7 +218,7 @@ func _check_script_v2_runtime() -> void:
 	state.data.scene = 0
 	state.data.scene_id = state.content.scenes[0].id
 	state.data.done = []
-	var lead_id := "c1_flat.control"
+	var lead_id := "c1_flat.saturday"
 	var lead: Array = state.unseen_lead(lead_id)
 	check(not lead.is_empty(), "A new lead exposes its lead-in lines")
 	state.mark_seen(lead)

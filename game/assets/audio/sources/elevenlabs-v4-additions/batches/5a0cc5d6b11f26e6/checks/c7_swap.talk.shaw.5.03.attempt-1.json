@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c7_swap.talk.shaw.5.03",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "71eadee624a0f3ad135cd88356bca1c8171945ab8e844b2b4d9190ad5aa79262",
+  "expected": "That is the strangest crew list I’ve ever worked with, Mercer. Let’s bring them both back in one piece.",
+  "recognized": "That is the strangest crew list I've ever worked with, Mercer. Let's bring them both back in one piece.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.24,
+  "sample_rate": 48000,
+  "peak": 0.348907470703125,
+  "rms": 0.03940041021684574,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

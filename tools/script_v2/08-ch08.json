@@ -134,8 +134,10 @@
         "Saren’s ultimatum goes out on every screen and radio in the county (broadcast)."
       ],
       "context": [
-        "steve|Shaw took us into the Meridian laboratory. It was a film set. The doors were painted on the walls.",
-        "steve|The reactor was a stack of washing-machine drums, theater lights and a fog machine."
+        {"id": "c8_lab.ctx.03", "new": "steve|Under the array, three badge doors, a steel blast vault, and two armed Secret Service checkpoints guarded the Meridian laboratory. President Ward cleared us through herself, carrying Mom’s notebook in a locked diplomatic case.", "delivery": "narration"},
+        {"id": "c8_lab.ctx.04", "new": "steve|Nine years of armed federal security, all to protect a room whose biggest secret was that nothing inside was real.", "delivery": "narration"},
+        {"id": "c8_lab.ctx.01", "new": "steve|Shaw took us into the Meridian laboratory. It was a film set. The doors were painted on the walls.", "delivery": "narration"},
+        {"id": "c8_lab.ctx.02", "new": "steve|The reactor was a stack of washing-machine drums, theater lights and a fog machine.", "delivery": "narration"}
       ],
       "intro": [
         {"id": "c8_lab.in.01", "text": "Your mother wrote ‘heard this before’ beside a drum beat that isn’t there. I want to know where she heard it."},
@@ -287,6 +289,14 @@
               "wen|Nine years. We were enemies for one week and friends ever since.",
               "wen|She still owes me a dinner. She lost a bet about the fog machine."
             ]
+          },
+          {
+            "topic": "Coming back to Sentinel Point",
+            "lines": [
+              "steve|Why did Beijing send you back to Sentinel Point after nine years, Dr. Wen?",
+              "wen|After that week, my ministry kept me in charge of the Meridian annex so no new official would look behind the curtain. I flew here to sign the accord and lock the door for good.",
+              "wen|I never expected to open your mother’s handwriting again, or learn that something in the dark had been listening to both of us."
+            ]
           }
         ],
         "shaw": [
@@ -305,6 +315,22 @@
               "steve|So can I. It makes the cinema very hard.",
               "shaw|Sit in the back row. Nobody coughs in the back row."
             ]
+          },
+          {
+            "topic": "Helen Mercer",
+            "lines": [
+              "shaw|Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn’t even blink.",
+              "steve|She used to say yelling is just bad audio.",
+              "shaw|She was right. And keeping that notebook locked away for nine years may have just saved all of us."
+            ]
+          },
+          {
+            "topic": "The safe house",
+            "lines": [
+              "shaw|So the FBI agent at the front gate locked you and the sheriff in a mountain house, and you escaped in a van?",
+              "steve|With a dog and a fake alarm drill, yes.",
+              "shaw|Honestly, Mercer, I’ve worked on worse productions. At least nobody lost the sound equipment."
+            ]
           }
         ]
       }
@@ -319,7 +345,8 @@
         "c8_beach.first is cut; line first.01 and second.01 are dropped."
       ],
       "context": [
-        "steve|The Prefect met me alone at dawn. He set a little Newton’s cradle on a flat rock and let one ball drop. He watched it instead of looking at me."
+        "steve|The Prefect met me alone at dawn. He set a little Newton’s cradle on a flat rock and let one ball drop. He watched it instead of looking at me.",
+        {"new": "steve|Before I came down to the shore, President Ward locked Mom’s notebook in the Sentinel Point vault with her Secret Service detail. All I brought in my coat was Dad’s recorder and Mom’s voicemail.", "delivery": "narration"}
       ],
       "intro": [
         "c8_beach.in.01",
@@ -343,13 +370,27 @@
             {"new": "steve|I know every breath of her voicemail. Let me play it right next to this.", "direction": "taking Dad’s recorder out of his cardigan pocket"}
           ],
           "prompt": "Saren’s tape says: “Come out with us, kiddo. Tonight.” Play it next to Mom’s voicemail from the night of the boat. What is Saren’s tape?",
-          "instruction": "Line up “Come out with us, kiddo.” Compare the breath before “kiddo” and the gap before “Tonight.”",
+          "instruction": "Line up “Come out with us, kiddo” near the start, or slide right to line up “Tonight.” Compare the breath before “kiddo” and the gap before “Tonight.”",
           "workbench_title": "DAD’S RECORDER  /  MOM’S VOICEMAIL",
           "label_a": "Voicemail, the night of the boat",
           "label_b": "Saren’s tape",
           "expected_offset": 0.035,
+          "accepted_offsets": [0.035, 1.605],
+          "min_offset": -0.75,
+          "max_offset": 2.25,
+          "tolerance": 0.025,
+          "segments_a": [
+            {"label": "Come out with us, kiddo", "start": 0.0, "end": 1.25},
+            {"label": "The bay is singing", "start": 1.75, "end": 2.84},
+            {"label": "tonight", "start": 2.85, "end": 3.35}
+          ],
+          "segments_b": [
+            {"label": "Come out with us, kiddo", "start": 0.0, "end": 1.22},
+            {"label": "Cut", "start": 1.22, "end": 1.35},
+            {"label": "Tonight", "start": 1.35, "end": 1.80}
+          ],
           "alignment_required": true,
-          "offset_feedback": "The word “kiddo” is still doubled. Steve lines up the shared breath first.",
+          "offset_feedback": "Line up either “Come out with us, kiddo” near the start or “Tonight” near the end so the matching phrase sounds as one voice.",
           "rows": [
             {
               "label": "The breath before “kiddo”",
@@ -413,7 +454,8 @@
           "answer": 0,
           "hints": ["There is nothing to solve here.", "There is nothing to solve here.", "Keep the notebook."],
           "lines": [
-            {"id": "c8_beach.refuse.01", "text": "That’s my voicemail. You cut my mother out of her own message. No. You don’t get to trade the whole town for my family."}
+            {"id": "c8_beach.refuse.01", "text": "That’s my voicemail. You cut my mother out of her own message. No. You don’t get to trade the whole town for my family."},
+            "steve|Besides, the notebook is locked behind federal vault doors and Secret Service guards up on the ridge. You aren’t taking a single page off this beach."
           ],
           "finding": "steve|I kept the notebook. Saren had a promise, my mother’s voice cut to fit it, and nothing else."
         }
@@ -628,6 +670,13 @@
               "shaw|I’ve used eleven rolls of gaffer tape today. That’s a personal record.",
               "steve|Is that good news or bad news?",
               "shaw|In my business, it means the show is nearly ready."
+            ]
+          },
+          {
+            "topic": "Why do it again?",
+            "lines": [
+              "steve|Nine years ago you built a bluff to fool generals. Does it feel strange building another one tonight?",
+              "shaw|Nine years ago we staged a lie to stop a war. Tonight we’re staging a live show to bring three hundred people home. I can live with that credit."
             ]
           }
         ],

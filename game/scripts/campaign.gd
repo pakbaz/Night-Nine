@@ -664,7 +664,8 @@ func _open_talk(id: String, from_list: bool = false) -> void:
 		lead.tooltip_text = campaign.lock_reason(linked) if locked else str(task.goal)
 		if complete:
 			lead.modulate = Color("8aa498")
-		first = lead
+		if not locked:
+			first = lead
 	for topic: Dictionary in campaign.available_talk(id):
 		var heard: bool = campaign.talk_heard(topic)
 		var button := _button(interaction, ("✓ " if heard else "") + str(topic.topic),
@@ -710,7 +711,7 @@ func _open_objects() -> void:
 		if stage.has_method("hotspot_in_view") and not stage.hotspot_in_view(campaign.current().tasks.find(task)):
 			continue
 		var owner_id := _person_for_task(task.id)
-		if not owner_id.is_empty() and stage.talk_body_visible(owner_id):
+		if not owner_id.is_empty() and (stage.talk_body_visible(owner_id) or not stage.actor_present(owner_id)):
 			continue
 		var lead:=_button(interaction,task.title,func():
 			if task.id not in campaign.data.done and not campaign.available(task.id) and not task.has("optional_playback"):
@@ -2669,7 +2670,7 @@ func _process(delta: float) -> void:
 			hotspots[i].visible = stage.hotspot_in_view(i)
 		if hotspots[i].visible:
 			var owner_id := _person_for_task(campaign.current().tasks[i].id)
-			if not owner_id.is_empty() and stage.talk_body_visible(owner_id):
+			if not owner_id.is_empty() and (stage.talk_body_visible(owner_id) or not stage.actor_present(owner_id)):
 				hotspots[i].visible = false
 	object_list.visible = started and not campaign.data.finished and not dialogue_panel.visible and not transitioning and not menu.visible and not journal.visible and not tape_compare.visible and not root.get_node("InteractionPanel").visible
 	person_target.visible = object_list.visible

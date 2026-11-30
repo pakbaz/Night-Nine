@@ -16,6 +16,10 @@ My dad, Frank, taught me how to listen. Every sound has a source, he used to say
 
 My mom, Helen, was an interpreter. Government work, rooms with no windows. She never talked about it, though you could feel the habit in how she tilted her head across the table. She could hear what people meant, even when they said something else.
 
+![Under a brass lamp in the KBWR record alcove, Helen slips her dark pocket shorthand notebook into a plain blue master sleeve beside her locked tin box.](art/cinematics/campaign/stills/book-opening-notebook.png)
+
+She kept one pocket notebook from that work in a locked tin box. The afternoon they went out to the bay, she moved it somewhere no stranger would think to look. I didn't know it existed until the week everyone came asking for it.
+
 Eighteen months ago, they rowed out into the bay after dark. They said the water was making a sound. They stood in my doorway in their wool coats and asked me to come along.
 
 I said no. I had a shift.

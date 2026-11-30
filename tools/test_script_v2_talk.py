@@ -65,7 +65,7 @@ class ScriptV2TalkTests(unittest.TestCase):
     def test_after_must_name_a_lead_that_is_never_solved_last(self):
         # The scene departs on its own after the last lead, so such a topic could never be heard.
         errors = self.errors({'iris': [{
-            'topic': 'After the last lead', 'after': 'control',
+            'topic': 'After the last lead', 'after': 'walk',
             'lines': ['iris|One.', 'steve|Two.'],
         }]})
         self.assertTrue(any('could be the last lead' in error for error in errors))
@@ -77,15 +77,15 @@ class ScriptV2TalkTests(unittest.TestCase):
     def test_after_may_name_a_lead_line_so_a_topic_opens_once_two_people_have_met(self):
         # A lead line is heard while its lead is still open, so even the last lead can open a topic.
         _, scene, _ = self.build({'iris': [{
-            'topic': 'After the call starts', 'after': 'c1_flat.control.lead.01',
+            'topic': 'After the call starts', 'after': 'c1_flat.in.09',
             'lines': ['iris|One.', 'steve|Two.'],
         }]})
-        self.assertEqual(scene['talk'][0]['after'], 'c1_flat.control.lead.01')
+        self.assertEqual(scene['talk'][0]['after'], 'c1_flat.in.09')
         self.assertFalse(self.errors({'iris': [{
-            'topic': 'After the call starts', 'after': 'c1_flat.control.lead.01',
+            'topic': 'After the call starts', 'after': 'c1_flat.in.09',
             'lines': ['iris|One.', 'steve|Two.'],
         }]}))
-        for line_id in ('c1_flat.control.lead.99', 'c1_flat.in.01'):
+        for line_id in ('c1_flat.saturday.lead.99', 'c1_flat.in.01'):
             errors = self.errors({'iris': [{
                 'topic': 'Not a lead line', 'after': line_id,
                 'lines': ['iris|One.', 'steve|Two.'],

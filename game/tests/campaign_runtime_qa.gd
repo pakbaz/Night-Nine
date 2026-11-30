@@ -441,7 +441,7 @@ func verify_room(scene: Dictionary) -> void:
 		var finding: String=task.get("finding","")
 		if not finding.is_empty():
 			check(finding in game.campaign.data.seen,"Play the finding before returning control for "+task.id)
-		if task.id == "c1_flat.control":
+		if task.id == "c1_flat.walk":
 			check("c1_flat.in.01" not in game.campaign.data.seen and game.campaign.can_leave(),
 				"Finish Chapter 1's kitchen without listening to the optional voicemail")
 		if task.id == "c1_flat.compare" and failures.is_empty():

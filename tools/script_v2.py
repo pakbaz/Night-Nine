@@ -227,7 +227,8 @@ class Merge:
                 puzzle['presentation'] = 'receiver'
                 puzzle['receiver'] = copy.deepcopy(edit.get('receiver', keep.get('receiver', {})))
             for field in ('feedback_voice', 'offset_feedback', 'workbench_title', 'label_a', 'label_b',
-                          'expected_offset', 'alignment_required'):
+                          'expected_offset', 'accepted_offsets', 'min_offset', 'max_offset', 'tolerance',
+                          'segments_a', 'segments_b', 'alignment_required'):
                 if field in edit:
                     puzzle[field] = edit[field]
             task['puzzle'] = puzzle
@@ -1072,6 +1073,9 @@ def validate_staging(staging, content, merge):
         for who, wait in scene.get('leave_after', {}).items():
             if wait not in marks:
                 merge.issue('error', scene_id, f"departure of {who} waits for {wait}, which is not a lead or line of {scene_id}")
+        for who, wait in scene.get('return_after', {}).items():
+            if wait not in marks:
+                merge.issue('error', scene_id, f"return of {who} waits for {wait}, which is not a lead or line of {scene_id}")
         for task_key, wait in scene.get('hotspot_after', {}).items():
             if f'{scene_id}.{task_key}' not in marks or wait not in marks:
                 merge.issue('error', scene_id, f"marker for {task_key} waits for {wait}; both must be leads or lines of {scene_id}")

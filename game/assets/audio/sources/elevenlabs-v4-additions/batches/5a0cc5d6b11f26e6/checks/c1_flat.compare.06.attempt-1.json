@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c1_flat.compare.06",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "beee40c9552cfad7a8a25b3e1c4d32aef18b8d1ae98372896778317ed02182a7",
+  "expected": "I slipped the cassettes under the newspaper before she reached the table. Better not let her wonder what I was doing all morning.",
+  "recognized": "I slipped the cassettes under the newspaper before she reached the table. Better not let her wonder what I was doing all morning.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.88,
+  "sample_rate": 48000,
+  "peak": 0.3702392578125,
+  "rms": 0.036988332629136506,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

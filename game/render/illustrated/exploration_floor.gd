@@ -202,18 +202,25 @@ static func revealed(requirement: Variant, completed: Array) -> bool:
 		return requirement.all(func(lead: Variant): return lead in completed)
 	return str(requirement).is_empty() or str(requirement) in completed
 
-## A person who leaves mid-scene is gone once that lead or line is reached.
+## A person who leaves mid-scene is gone once that lead or line is reached, unless a return mark brings them back.
 static func departed(requirement: Variant, reached: Array) -> bool:
 	return not str(requirement).is_empty() and revealed(requirement, reached)
 
-## Arrivals and departures may also wait for a line, so they read `reached`; doors only open on finished leads.
-func set_story(completed: Array, reveal_after: Dictionary, reached: Array = [], leave_after: Dictionary = {}) -> void:
+static func present(reveal_req: Variant, leave_req: Variant, return_req: Variant, reached: Array) -> bool:
+	if not revealed(reveal_req, reached):
+		return false
+	if departed(leave_req, reached):
+		return not str(return_req).is_empty() and revealed(return_req, reached)
+	return true
+
+## Arrivals, departures, and returns may also wait for a line, so they read `reached`; doors only open on finished leads.
+func set_story(completed: Array, reveal_after: Dictionary, reached: Array = [], leave_after: Dictionary = {}, return_after: Dictionary = {}) -> void:
 	var changed := story!=completed
 	if changed:
 		story=completed.duplicate()
 		update_solids(story)
 	for id: String in bodies:
-		var show_person: bool = revealed(reveal_after.get(id,""),completed + reached) and not departed(leave_after.get(id,""),completed + reached)
+		var show_person: bool = present(reveal_after.get(id,""), leave_after.get(id,""), return_after.get(id,""), completed + reached)
 		if bodies[id].body.visible!=show_person:
 			bodies[id].body.visible = show_person
 			changed=true

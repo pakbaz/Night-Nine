@@ -164,6 +164,20 @@ func _initialize() -> void:
 		largest_gap = maxf(largest_gap, absf(beach.samples_b[index] - beach.samples_a[index + shift]))
 	check(shift >= 0 and largest_gap < 0.001,
 		"At the accepted offset, Saren’s “Come out with us, kiddo” lies exactly on the voicemail")
+	# Regression test for Chapter 8 Mom's voicemail alignment blocker:
+	# Saren's splice removes "The bay is singing", so "Come out with us, kiddo" aligns at +0.035 s
+	# while "Tonight" aligns around +1.605 s. Both phrases must be labeled and reachable on the slider
+	# and playback timeline, and aligning either phrase must satisfy the alignment check.
+	check(beach.segments_a.size() >= 3 and beach.segments_b.size() >= 2,
+		"Mom’s voicemail comparison labels the opening phrase, cut section, and “Tonight”")
+	check(beach.max_offset >= 1.75 and beach.timeline_end >= 3.5,
+		"Saren’s tape offset range reaches far enough to align “Tonight” against the voicemail")
+	check(beach.aligned(0.035) and beach.aligned(0.04) and beach.aligned(1.60) and beach.aligned(1.61),
+		"Both “Come out with us, kiddo” and “Tonight” alignments are accepted on Mom’s voicemail")
+	check(not beach.aligned(0.25) and not beach.aligned(-0.4),
+		"Unaligned offsets are still rejected on Mom’s voicemail")
+	check(beach.playback("both", 1.605).data != beach.playback("both", 0.75).data,
+		"Playback honors offsets beyond 0.75 seconds when aligning “Tonight”")
 	_finish(model, metadata)
 
 func _finish(model: NightTapeRecording, metadata: Dictionary) -> void:

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c10_town.talk.shaw.2.01",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "c16ce42baf78cfc6705a500d829163a62cd59cd55f1ea239685fcec7ac2c8b30",
+  "expected": "If we pull this off, Dr. Shaw, what do you build next?",
+  "recognized": "If we pull this off, Dr. Shaw, what do you build next?",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 3.6,
+  "sample_rate": 48000,
+  "peak": 0.323089599609375,
+  "rms": 0.04369018664046411,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

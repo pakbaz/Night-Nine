@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c9_gallery.talk.shaw.1.02",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "ca0ac6be4f446cc086ed8cd5c0c19b833aaed9201d91fa86fcbdf33b128f08ad",
+  "expected": "We’re in the Gallery now, Dr. Shaw. We’re getting Nora free, and Stephen has Coupler C ready for the antenna.",
+  "recognized": "We're in the gallery now, Dr. Shah. We're getting Nora free, and Stephen has coupler C ready for the antenna.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 6.32,
+  "sample_rate": 48000,
+  "peak": 0.431732177734375,
+  "rms": 0.046487568941420906,
+  "level_match_gain_db": 0.0,
+  "word_edits": 1,
+  "word_error_rate": 0.045454545454545456,
+  "status": "retake_required",
+  "failure_reason": "asr_mismatch"
+}

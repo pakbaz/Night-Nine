@@ -1,0 +1,361 @@
+{
+  "audio_id": "c8_lab.talk.shaw.3.01",
+  "audio_sha256": "4d9ce7d657b9115b56167bced420cb1f1b9b2dd484dbb882c03f12f8c4ac7a9f",
+  "file": "game/assets/audio/sources/elevenlabs-v4-additions/masters/c8_lab.talk.shaw.3.01.attempt-2.wav",
+  "production_plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "model_id": "scribe_v3",
+  "request_fields": {
+    "model_id": "scribe_v3",
+    "language_code": "eng",
+    "tag_audio_events": "false",
+    "diarize": "false",
+    "temperature": "0",
+    "timestamps_granularity": "word"
+  },
+  "script_or_keyterm_prompt_sent": false,
+  "expected": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn’t even blink.",
+  "recognized": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn't even blink.",
+  "word_edits": 0,
+  "request_id": null,
+  "trace_id": "800fd978f29715a1a97ccf6125bfcfc8",
+  "character_cost": "3",
+  "response": {
+    "language_code": "eng",
+    "language_probability": 1.0,
+    "text": "Your mother was the calmest person in that room nine years ago, Steve. Four generals shouting across a table, and she didn't even blink.",
+    "words": [
+      {
+        "text": "Your",
+        "start": 0.12,
+        "end": 0.22,
+        "type": "word",
+        "logprob": -0.016071535646915436
+      },
+      {
+        "text": " ",
+        "start": 0.22,
+        "end": 0.32,
+        "type": "spacing",
+        "logprob": -2.7179348762729205e-05
+      },
+      {
+        "text": "mother",
+        "start": 0.32,
+        "end": 0.58,
+        "type": "word",
+        "logprob": -2.7179348762729205e-05
+      },
+      {
+        "text": " ",
+        "start": 0.58,
+        "end": 0.66,
+        "type": "spacing",
+        "logprob": -1.7881377516459906e-06
+      },
+      {
+        "text": "was",
+        "start": 0.66,
+        "end": 0.78,
+        "type": "word",
+        "logprob": -1.7881377516459906e-06
+      },
+      {
+        "text": " ",
+        "start": 0.78,
+        "end": 0.82,
+        "type": "spacing",
+        "logprob": 0.0
+      },
+      {
+        "text": "the",
+        "start": 0.82,
+        "end": 0.96,
+        "type": "word",
+        "logprob": 0.0
+      },
+      {
+        "text": " ",
+        "start": 0.96,
+        "end": 1.04,
+        "type": "spacing",
+        "logprob": -0.0012474621180444956
+      },
+      {
+        "text": "calmest",
+        "start": 1.04,
+        "end": 1.46,
+        "type": "word",
+        "logprob": -0.0007132442133947084
+      },
+      {
+        "text": " ",
+        "start": 1.46,
+        "end": 1.52,
+        "type": "spacing",
+        "logprob": -3.933898824470816e-06
+      },
+      {
+        "text": "person",
+        "start": 1.52,
+        "end": 1.84,
+        "type": "word",
+        "logprob": -3.933898824470816e-06
+      },
+      {
+        "text": " ",
+        "start": 1.84,
+        "end": 1.88,
+        "type": "spacing",
+        "logprob": -3.576278118089249e-07
+      },
+      {
+        "text": "in",
+        "start": 1.88,
+        "end": 1.96,
+        "type": "word",
+        "logprob": -3.576278118089249e-07
+      },
+      {
+        "text": " ",
+        "start": 1.96,
+        "end": 2.02,
+        "type": "spacing",
+        "logprob": 0.0
+      },
+      {
+        "text": "that",
+        "start": 2.02,
+        "end": 2.18,
+        "type": "word",
+        "logprob": 0.0
+      },
+      {
+        "text": " ",
+        "start": 2.18,
+        "end": 2.26,
+        "type": "spacing",
+        "logprob": -8.821448318485636e-06
+      },
+      {
+        "text": "room",
+        "start": 2.26,
+        "end": 2.5,
+        "type": "word",
+        "logprob": -8.821448318485636e-06
+      },
+      {
+        "text": " ",
+        "start": 2.5,
+        "end": 2.54,
+        "type": "spacing",
+        "logprob": -0.0002213471452705562
+      },
+      {
+        "text": "nine",
+        "start": 2.54,
+        "end": 2.74,
+        "type": "word",
+        "logprob": -0.0002213471452705562
+      },
+      {
+        "text": " ",
+        "start": 2.74,
+        "end": 2.78,
+        "type": "spacing",
+        "logprob": -5.006777428206988e-06
+      },
+      {
+        "text": "years",
+        "start": 2.78,
+        "end": 2.98,
+        "type": "word",
+        "logprob": -5.006777428206988e-06
+      },
+      {
+        "text": " ",
+        "start": 2.98,
+        "end": 3.04,
+        "type": "spacing",
+        "logprob": -1.0728830375228426e-06
+      },
+      {
+        "text": "ago,",
+        "start": 3.04,
+        "end": 3.24,
+        "type": "word",
+        "logprob": -1.0728830375228426e-06
+      },
+      {
+        "text": " ",
+        "start": 3.24,
+        "end": 3.38,
+        "type": "spacing",
+        "logprob": -2.0503786799963564e-05
+      },
+      {
+        "text": "Steve.",
+        "start": 3.38,
+        "end": 3.72,
+        "type": "word",
+        "logprob": -3.246377794615304e-05
+      },
+      {
+        "text": " ",
+        "start": 3.72,
+        "end": 4.46,
+        "type": "spacing",
+        "logprob": -0.00010477947944309562
+      },
+      {
+        "text": "Four",
+        "start": 4.46,
+        "end": 4.64,
+        "type": "word",
+        "logprob": -0.00010477947944309562
+      },
+      {
+        "text": " ",
+        "start": 4.64,
+        "end": 4.76,
+        "type": "spacing",
+        "logprob": -0.0007141662063077092
+      },
+      {
+        "text": "generals",
+        "start": 4.76,
+        "end": 5.2,
+        "type": "word",
+        "logprob": -0.0007141662063077092
+      },
+      {
+        "text": " ",
+        "start": 5.2,
+        "end": 5.34,
+        "type": "spacing",
+        "logprob": -6.05564855504781e-05
+      },
+      {
+        "text": "shouting",
+        "start": 5.34,
+        "end": 5.68,
+        "type": "word",
+        "logprob": -6.05564855504781e-05
+      },
+      {
+        "text": " ",
+        "start": 5.68,
+        "end": 5.72,
+        "type": "spacing",
+        "logprob": -2.50339189733495e-06
+      },
+      {
+        "text": "across",
+        "start": 5.72,
+        "end": 6.04,
+        "type": "word",
+        "logprob": -2.50339189733495e-06
+      },
+      {
+        "text": " ",
+        "start": 6.04,
+        "end": 6.08,
+        "type": "spacing",
+        "logprob": -0.061968062072992325
+      },
+      {
+        "text": "a",
+        "start": 6.08,
+        "end": 6.14,
+        "type": "word",
+        "logprob": -0.061968062072992325
+      },
+      {
+        "text": " ",
+        "start": 6.14,
+        "end": 6.2,
+        "type": "spacing",
+        "logprob": -3.814689989667386e-06
+      },
+      {
+        "text": "table,",
+        "start": 6.2,
+        "end": 6.52,
+        "type": "word",
+        "logprob": -0.013152002040442312
+      },
+      {
+        "text": " ",
+        "start": 6.52,
+        "end": 6.76,
+        "type": "spacing",
+        "logprob": -4.768370445162873e-07
+      },
+      {
+        "text": "and",
+        "start": 6.76,
+        "end": 6.86,
+        "type": "word",
+        "logprob": -4.768370445162873e-07
+      },
+      {
+        "text": " ",
+        "start": 6.86,
+        "end": 6.98,
+        "type": "spacing",
+        "logprob": -7.152555099310121e-07
+      },
+      {
+        "text": "she",
+        "start": 6.98,
+        "end": 7.12,
+        "type": "word",
+        "logprob": -7.152555099310121e-07
+      },
+      {
+        "text": " ",
+        "start": 7.12,
+        "end": 7.16,
+        "type": "spacing",
+        "logprob": -1.5497195136049413e-06
+      },
+      {
+        "text": "didn't",
+        "start": 7.16,
+        "end": 7.34,
+        "type": "word",
+        "logprob": -3.258374022152566e-06
+      },
+      {
+        "text": " ",
+        "start": 7.34,
+        "end": 7.4,
+        "type": "spacing",
+        "logprob": -3.0636318115284666e-05
+      },
+      {
+        "text": "even",
+        "start": 7.4,
+        "end": 7.58,
+        "type": "word",
+        "logprob": -3.0636318115284666e-05
+      },
+      {
+        "text": " ",
+        "start": 7.58,
+        "end": 7.72,
+        "type": "spacing",
+        "logprob": -8.284702198579907e-05
+      },
+      {
+        "text": "blink.",
+        "start": 7.72,
+        "end": 8.1,
+        "type": "word",
+        "logprob": -7.666840489643316e-05
+      }
+    ],
+    "transcription_id": "nO2xJV8FZAqWKF2PKTuP",
+    "audio_duration_secs": 8.72
+  },
+  "listening_reviewed": false
+}

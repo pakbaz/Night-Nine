@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "book.opening.6.2",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "6e6fa3b48d277bf9f3c8d41f9d1a24b923130ded1b729fd94d57866fdc2a737f",
+  "expected": "They asked me to come along.",
+  "recognized": "They asked me to come along.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 1.84,
+  "sample_rate": 48000,
+  "peak": 0.413360595703125,
+  "rms": 0.04478432418832972,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

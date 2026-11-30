@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "c8_lab.ctx.03",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "a901d602c12d0b3d9807994ca4e1b082fcb2cdfebf37a26a9a0702fb5ff2618b",
+  "expected": "Under the array, three badge doors, a steel blast vault, and two armed Secret Service checkpoints guarded the Meridian laboratory. President Ward cleared us through herself, carrying Mom’s notebook in a locked diplomatic case.",
+  "recognized": "Under the array, three badge doors, a steel blast vault, and two armed Secret Service checkpoints guarded the Meridian Laboratory. President Ward cleared us through herself, carrying Mom's notebook in a locked diplomatic case.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 13.68,
+  "sample_rate": 48000,
+  "peak": 0.464752197265625,
+  "rms": 0.04625412249827598,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}

@@ -217,6 +217,11 @@ func _run() -> void:
 		"Mom’s voicemail asks about the breath, the gap before “Tonight” and the message itself")
 	check(absf(game.tape_compare.slider.value - game.tape_compare.recording.expected_offset) >= 0.1,
 		"Saren’s tape opens well away from the voicemail so Steve has to line it up")
+	check(game.tape_compare.slider.max_value >= 1.75,
+		"Saren’s tape slider reaches past 1.605 s so the player can align “Tonight”")
+	game.tape_compare._set_offset(1.61)
+	check(is_equal_approx(game.tape_compare.slider.value, 1.61) and game.tape_compare.recording.aligned(game.tape_compare.slider.value),
+		"Aligning “Tonight” on the slider passes Mom’s voicemail alignment check")
 	game.tape_compare.close()
 
 	print(JSON.stringify({"checks": checks, "failures": failures}))

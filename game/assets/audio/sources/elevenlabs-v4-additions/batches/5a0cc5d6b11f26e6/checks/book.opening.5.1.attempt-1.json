@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "audio_id": "book.opening.5.1",
+  "attempt": 1,
+  "plan_sha256": "5a0cc5d6b11f26e6749c90e212d56faec49b1d7b043748a9f54ec9646b3cb8d0",
+  "wav_sha256": "6bf4f897cc59fd1236c52a87f9389bd301c005970cac332498679db7241d9d1c",
+  "expected": "She kept one pocket notebook from that work in a locked tin box. The afternoon they went out to the bay, she moved it somewhere no stranger would think to look.",
+  "recognized": "She kept one pocket notebook from that work in a locked tin box. The afternoon they went out to the bay, she moved it somewhere no stranger would think to look.",
+  "transcript_comparison": "strict normalized English spoken forms",
+  "seconds": 10.24,
+  "sample_rate": 48000,
+  "peak": 0.311553955078125,
+  "rms": 0.03717839784775086,
+  "level_match_gain_db": 0.0,
+  "word_edits": 0,
+  "word_error_rate": 0.0,
+  "status": "automated_qa_passed",
+  "failure_reason": null
+}
