@@ -6,6 +6,7 @@ var checks := 0
 var errors: Array[String] = []
 var recordings := {}
 var report_dir := OS.get_environment("NIGHT_NINE_QA_DIR")
+const FULLSCREEN_BUTTON := preload("res://ui/fullscreen_button.gd")
 const APPROVED_CREDITS := "[b]Original Story, Creative Decisions and Music:[/b]\nSepehr Pakbaz\n\n[b]Built Using:[/b]\nGodot Game Engine\n\n[b]Built Entire Game With AI:[/b]\nGitHub Copilot\n\n[b]Models:[/b]\nGitHub Copilot Fusion\nClaude Opus 5.5\nGemini 4 Neon\n\n[b]Artworks, Characters:[/b]\nGPT Image 2.6\n\n[b]Music Generation:[/b]\nGoogle Lyria 3.5\n\n[b]Voices:[/b]\nElevenLabs 4\n\n[b]Code Deployment, Testing and hosting:[/b]\nGitHub\n\n[b]Game hosting:[/b]\nCloudflare Pages"
 
 func _initialize() -> void:
@@ -20,6 +21,38 @@ func check(condition: bool, label: String) -> void:
 func frames(count: int) -> void:
 	for i in count:
 		await process_frame
+
+## Safari on iPhone has no Fullscreen API; a Home Screen app has no browser bars to hide.
+func verify_fullscreen_modes(corner: Rect2, screen: Vector2) -> void:
+	var button: Button = game.fullscreen_button
+	check(FULLSCREEN_BUTTON.support_from_probe("api") == FULLSCREEN_BUTTON.Support.TOGGLE
+		and FULLSCREEN_BUTTON.support_from_probe("") == FULLSCREEN_BUTTON.Support.TOGGLE
+		and FULLSCREEN_BUTTON.support_from_probe("app") == FULLSCREEN_BUTTON.Support.INSTALLED_APP
+		and FULLSCREEN_BUTTON.support_from_probe("browser") == FULLSCREEN_BUTTON.Support.HOME_SCREEN_TIP,
+		"Choose the full screen mode from what the browser supports")
+	check(button.support == FULLSCREEN_BUTTON.Support.TOGGLE and game.fullscreen_setting.visible,
+		"Outside a browser, the button and setting switch the window mode")
+	var mode := DisplayServer.window_get_mode()
+	button.set_support(FULLSCREEN_BUTTON.Support.HOME_SCREEN_TIP)
+	button.pressed.emit()
+	await frames(2)
+	var tip: Rect2 = button.tip.get_global_rect()
+	check(button.visible and button.tip.visible and DisplayServer.window_get_mode() == mode,
+		"Where full screen is unavailable, explain Add to Home Screen instead of changing the window")
+	check(button.tip.get_node("Text").text.contains("Add to Home Screen") and tip.position.x >= 0
+		and tip.end.x <= screen.x + .5 and tip.position.y >= corner.end.y and tip.end.y < screen.y * .5,
+		"Show the whole Home Screen tip below the corner button")
+	button.tip_timer.timeout.emit()
+	check(not button.tip.visible, "Close the Home Screen tip after a few seconds")
+	game.fullscreen_setting.button_pressed = true
+	await frames(1)
+	check(not game.fullscreen_setting.button_pressed and button.tip.visible and DisplayServer.window_get_mode() == mode,
+		"The Fullscreen setting also explains Add to Home Screen instead of staying on")
+	button.set_support(FULLSCREEN_BUTTON.Support.INSTALLED_APP)
+	check(not button.visible and not button.tip.visible and not game.fullscreen_setting.visible,
+		"Hide full screen controls in a Home Screen app")
+	button.set_support(FULLSCREEN_BUTTON.Support.TOGGLE)
+	check(button.visible and game.fullscreen_setting.visible, "Restore the full screen controls")
 
 func verify_credit_pages() -> void:
 	var reel: Control = game.credit_reel
@@ -127,6 +160,7 @@ func run() -> void:
 	var screen: Vector2 = game.get_viewport().get_visible_rect().size
 	check(game.fullscreen_button.is_visible_in_tree() and game.fullscreen_button.get_parent().layer > game.root.get_parent().layer
 		and corner.end.x > screen.x - 20 and corner.position.y < 20, "Keep the full screen button in the top-right corner, above the story")
+	await verify_fullscreen_modes(corner, screen)
 	for i: int in 240:
 		if game.voice.playing:
 			break
