@@ -312,12 +312,14 @@
 		throw new Error(`${part.name} failed after 3 attempts: ${lastError.message || lastError}`);
 	}
 
+	// Phones stop a page that holds too much memory, so the large files are put
+	// together in one buffer and never copied again. Godot gets that buffer itself.
 	async function assemble(entry, manifest) {
 		if (!cachePromise) {
 			cachePromise = openReleaseCache(manifest);
 		}
 		const cache = await cachePromise;
-		const output = new Uint8Array(entry.size);
+		const output = new Uint8Array(new ArrayBuffer(entry.size));
 		const offsets = [];
 		let offset = 0;
 		for (const part of entry.parts) {
@@ -341,12 +343,52 @@
 			}
 		});
 		await Promise.all(workers);
-		return new Response(output, {
+		return output;
+	}
+
+	// Returns the verified bytes of one large file. The loader keeps no reference
+	// after it hands them over, so the browser can free them when Godot is done.
+	async function loadBytes(name) {
+		try {
+			if (!manifestPromise) {
+				manifestPromise = loadManifest();
+			}
+			const manifest = await manifestPromise;
+			const entry = manifest.files.find((item) => item.name === name);
+			if (!entry) {
+				throw new Error(`${name} is missing from chunks.json.`);
+			}
+			let pending = assemblies.get(name);
+			if (!pending) {
+				pending = assemble(entry, manifest);
+				assemblies.set(name, pending);
+			}
+			try {
+				return await pending;
+			} finally {
+				assemblies.delete(name);
+			}
+		} catch (error) {
+			setTimeout(() => showFailure(error), 0);
+			throw error;
+		}
+	}
+
+	// A stream body hands the buffer to the browser; new Response(bytes) would copy it.
+	function bytesResponse(name, bytes) {
+		let source = bytes;
+		const body = new ReadableStream({
+			pull(controller) {
+				controller.enqueue(source);
+				source = null;
+				controller.close();
+			},
+		});
+		return new Response(body, {
 			status: 200,
 			headers: {
-				'Content-Length': String(entry.size),
-				'Content-Type': entry.name.endsWith('.wasm')
-					? 'application/wasm' : 'application/octet-stream',
+				'Content-Length': String(bytes.byteLength),
+				'Content-Type': name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream',
 			},
 		});
 	}
@@ -357,25 +399,25 @@
 		if (requestUrl.origin !== location.origin || !bigFiles.has(name)) {
 			return nativeFetch(input, init);
 		}
-		try {
-			if (!manifestPromise) {
-				manifestPromise = loadManifest();
-			}
-			const manifest = await manifestPromise;
-			const entry = manifest.files.find((item) => item.name === name);
-			if (!entry) {
-				throw new Error(`${name} is missing from chunks.json.`);
-			}
-			if (!assemblies.has(name)) {
-				assemblies.set(name, assemble(entry, manifest));
-			}
-			const response = await assemblies.get(name);
-			return response.clone();
-		} catch (error) {
-			setTimeout(() => showFailure(error), 0);
-			throw error;
-		}
+		return bytesResponse(name, await loadBytes(name));
 	};
 
-	window.NightNineChunks = {showFailure, stopLoadingMusic};
+	// Godot normally fetches play.pck, reads the response into a second buffer, then
+	// copies that into its file system. Give Godot the assembled buffer instead;
+	// build-pages.py patches Godot to keep that buffer as the file without a copy.
+	function prepareEngine(engine) {
+		const preloadFile = engine.preloadFile;
+		engine.preloadFile = function (file, path) {
+			if (typeof file === 'string') {
+				const name = new URL(file, document.baseURI).pathname.split('/').pop();
+				if (name === 'play.pck') {
+					return loadBytes(name).then((bytes) => preloadFile.call(this, bytes.buffer, path || file));
+				}
+			}
+			return preloadFile.apply(this, arguments);
+		};
+		return engine;
+	}
+
+	window.NightNineChunks = {showFailure, stopLoadingMusic, prepareEngine};
 }());

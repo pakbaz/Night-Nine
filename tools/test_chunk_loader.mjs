@@ -31,6 +31,7 @@ async function makeManifest(parts) {
 
 function browser(serve, {storage = new Map(), play = async () => {}, chunks = manifest, host, release} = {}) {
 	const requests = [];
+	const cacheReads = [];
 	const stored = new Map();
 	const listeners = new Map();
 	const observers = [];
@@ -88,7 +89,10 @@ function browser(serve, {storage = new Map(), play = async () => {}, chunks = ma
 		createElement: element,
 	};
 	const cache = {
-		match: async (url) => stored.get(String(url)),
+		match: async (url) => {
+			cacheReads.push(String(url).split('/').pop());
+			return stored.get(String(url));
+		},
 		put: async (url, response) => stored.set(String(url), response),
 		delete: async (url) => stored.delete(String(url)),
 	};
@@ -114,7 +118,7 @@ function browser(serve, {storage = new Map(), play = async () => {}, chunks = ma
 		},
 	};
 	const context = {
-		window, URL, Response, Request, Uint8Array, Map, Set, Array, Promise, Error, String,
+		window, URL, Response, Request, ReadableStream, ArrayBuffer, Uint8Array, Map, Set, Array, Promise, Error, String,
 		setTimeout: (callback) => setTimeout(callback, 0),
 		clearTimeout: (timer) => clearTimeout(timer),
 		crypto: globalThis.crypto,
@@ -130,7 +134,7 @@ function browser(serve, {storage = new Map(), play = async () => {}, chunks = ma
 	};
 	vm.runInNewContext(source, context);
 	return {
-		fetch: window.fetch, requests, progress, label, created, storage, warnings, document,
+		fetch: window.fetch, chunks: window.NightNineChunks, requests, cacheReads, progress, label, created, storage, warnings, document,
 		gesture() {
 			for (const callback of [...(listeners.get('pointerdown') || [])]) callback();
 		},
@@ -213,6 +217,47 @@ const tests = {
 	async 'assembles verified parts'() {
 		const {bytes} = await load(() => good);
 		assert.deepEqual(bytes, good);
+	},
+	async 'gives Godot the assembled game file buffer instead of a response'() {
+		const pckDigest = createHash('sha256').update(good).digest('hex');
+		const pckPart = `play.pck.0001.${pckDigest.slice(0, 8)}.part`;
+		const chunks = {
+			version: 1,
+			release: 'test-release',
+			files: [{name: 'play.pck', size: good.length, sha256: pckDigest,
+				parts: [{name: pckPart, size: good.length, sha256: pckDigest}]}, ...manifest.files],
+		};
+		const page = browser(() => good, {chunks});
+		const calls = [];
+		const engine = {
+			marker: 'engine',
+			preloadFile(file, path) {
+				calls.push({self: this.marker, file, path});
+				return Promise.resolve();
+			},
+		};
+		assert.equal(page.chunks.prepareEngine(engine), engine);
+		await engine.preloadFile('play.pck', 'play.pck');
+		assert.equal(calls.length, 1);
+		assert.equal(calls[0].self, 'engine');
+		assert.equal(calls[0].path, 'play.pck');
+		// An ArrayBuffer, so Godot's copyToFS views it with new Uint8Array(buffer) and keeps it.
+		assert.ok(calls[0].file instanceof ArrayBuffer, 'Pass the buffer itself, not a typed-array copy');
+		assert.equal(calls[0].file.byteLength, good.length);
+		assert.deepEqual(new Uint8Array(calls[0].file), good);
+		assert.ok(!page.requests.some((item) => item.name === 'play.pck'), 'Never fetch the unsplit file');
+		await engine.preloadFile('other.pck', 'other.pck');
+		assert.equal(calls[1].file, 'other.pck', 'Other files keep the normal Godot path');
+	},
+	async 'a second request after a completed load assembles the file again'() {
+		// The loader must not keep the finished buffer; it would hold a second copy in memory.
+		const page = browser(() => good);
+		const first = await page.fetch('https://night-nine.test/play.wasm');
+		assert.deepEqual(new Uint8Array(await first.arrayBuffer()), good);
+		const before = page.cacheReads.filter((name) => name === partName).length;
+		const second = await page.fetch('https://night-nine.test/play.wasm');
+		assert.deepEqual(new Uint8Array(await second.arrayBuffer()), good);
+		assert.equal(page.cacheReads.filter((name) => name === partName).length, before + 1);
 	},
 	async 'retries bypass a corrupt copy in the browser HTTP cache'() {
 		// A revalidated request can return the same bad cached bytes; only a reload reaches the network.
