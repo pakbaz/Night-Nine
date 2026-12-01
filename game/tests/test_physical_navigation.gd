@@ -112,6 +112,7 @@ func run() -> void:
 		isolated.free()
 	floor_stage.free()
 	verify_props(rooms)
+	verify_town_mixer(rooms.c10_town)
 	verify_ship_attendant(rooms.c2_ship)
 	verify_gallery_aisle(rooms.i2_nora)
 	verify_campaign(campaign,rooms)
@@ -129,6 +130,7 @@ func run() -> void:
 ## Painted furniture is solid where it meets the floor, and nobody stands in front of a
 ## prop at a depth where the occluder would still paint the prop over them.
 const PROP_SOLID := {
+	"c10_town":[[.38,.49]],
 	"c2_ship":[[.50,.74],[.46,.745],[.545,.74]],
 	"c4_safe":[[.19,.89]],
 	"c7_gate":[[.615,.66],[.60,.635]],
@@ -137,6 +139,7 @@ const PROP_SOLID := {
 	"c8_lab":[[.07,.92],[.935,.90]],
 }
 const PROP_CLEAR := {
+	"c10_town":[[.38,.56]],
 	"c2_ship":[[.56,.79],[.62,.76]],
 	"c4_safe":[[.20,.915]],
 	"c7_gate":[[.66,.67]],
@@ -144,6 +147,25 @@ const PROP_CLEAR := {
 	"epilogue":[[.83,.74]],
 	"c8_lab":[[.12,.90],[.90,.90]],
 }
+
+func verify_town_mixer(layout: Dictionary) -> void:
+	var isolated := FLOOR.new()
+	isolated.configure_navigation(layout)
+	var mixer: Array = layout.occluders.filter(func(layer: Dictionary): return layer.id == "harbor_side_mixer")
+	check(mixer.size() == 1, "The pier mixer has a depth-sorted cutout for walkers behind its tabletop")
+	if mixer.size() == 1:
+		check(Geometry2D.is_point_in_polygon(isolated.point([.38,.40]), isolated.points(mixer[0].polygon)),
+			"The mixer cutout covers the tabletop where Nora used to appear to stand")
+		check(float(mixer[0].behind_y) >= .518,
+			"The mixer stays in front of Nora until her feet clear its front edge")
+	var people: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/scene-people.json"))
+	var ward: Array = people.c10_town.figures.ward
+	var feet := isolated.point([ward[1], ward[2]])
+	var width := float(ward[3]) * ART.y * .45
+	var silhouette := Rect2(feet - Vector2(width * .5, float(ward[3]) * ART.y), Vector2(width, float(ward[3]) * ART.y))
+	var console := Rect2(isolated.point([.604,.382]), isolated.point([.147,.164]))
+	check(not silhouette.intersects(console), "The President's standing silhouette leaves the effects console unobstructed")
+	isolated.free()
 
 func verify_props(rooms: Dictionary) -> void:
 	for id: String in rooms:
