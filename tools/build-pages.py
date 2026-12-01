@@ -149,11 +149,32 @@ def patch_web_audio_position(site):
     library.write_text(text)
 
 
+# Godot copies each preloaded file into its in-memory file system with a full copy. For
+# the 755 MiB game file that copy pushed phone browsers past their memory limit, so iOS
+# Safari stopped the page at 100%. canOwn lets the file system keep the loader's buffer.
+PRELOAD_COPY_PATCH = (
+    "FS.writeFile(path,new Uint8Array(buffer))}",
+    "FS.writeFile(path,new Uint8Array(buffer),{canOwn:true})}",
+)
+ENGINE_START = "const engine = new Engine(GODOT_CONFIG);"
+
+
+def patch_preload_copy(site):
+    library = site / "play.js"
+    text = library.read_text()
+    original, patched = PRELOAD_COPY_PATCH
+    if text.count(original) != 1:
+        raise ValueError("Unexpected Godot file system code; cannot remove the game file copy.")
+    library.write_text(text.replace(original, patched, 1))
+
+
 def inject_chunk_loader(page, release):
     marker = '<script src="play.js"></script>'
-    if page.count(marker) != 1:
+    if page.count(marker) != 1 or page.count(ENGINE_START) != 1:
         raise ValueError("Unexpected Godot HTML shell; cannot install the chunk loader.")
     loader = f'<script src="night-nine-loader.js" data-release="{html.escape(release, quote=True)}"></script>'
+    page = page.replace(ENGINE_START,
+                        "const engine = NightNineChunks.prepareEngine(new Engine(GODOT_CONFIG));", 1)
     return page.replace(marker, loader + '\n\t\t' + marker, 1)
 
 
@@ -228,6 +249,7 @@ def build(repo, output, godot, template, source_url, archive_path, source_archiv
         page = (snapshot / "site/index.html").read_text().replace("@@SIZE@@", str(round(size)))
         page = page.replace("@@EDITABLE_SOURCE@@", html.escape(source_url, quote=True))
         patch_web_audio_position(site)
+        patch_preload_copy(site)
         for name in ("night-nine-loader.js", "loading-screen-music.mp3", "_headers"):
             shutil.copyfile(snapshot / "site" / name, site / name)
         shutil.copyfile(snapshot / "art/night-nine.jpg", site / "cover.jpg")

@@ -316,10 +316,36 @@ ctx.currentTime = 6.75; near(music.getPlaybackPosition(), 2 + 0.2 * 2, 'offset a
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_post_processed_html_loads_chunk_loader_before_engine(self):
-        source = '<script src="play.js"></script>'
+        source = ('<script src="play.js"></script>\n<script>\n'
+                  'const engine = new Engine(GODOT_CONFIG);\n</script>')
         result = build_pages.inject_chunk_loader(source, "abc123")
         self.assertIn('<script src="night-nine-loader.js" data-release="abc123"></script>', result)
         self.assertLess(result.index("night-nine-loader.js"), result.index("play.js"))
+        # The loader gives Godot the game file buffer instead of a fetch response.
+        self.assertIn("const engine = NightNineChunks.prepareEngine(new Engine(GODOT_CONFIG));", result)
+        self.assertNotIn("const engine = new Engine(GODOT_CONFIG);", result)
+
+    def test_chunk_loader_refuses_an_unexpected_shell(self):
+        with self.assertRaisesRegex(ValueError, "Unexpected Godot HTML shell"):
+            build_pages.inject_chunk_loader('<script src="play.js"></script>', "abc123")
+
+    def test_preloaded_game_file_is_kept_without_a_copy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory)
+            (site / "play.js").write_text(
+                'var GodotFS={copy_to_fs:function(path,buffer){FS.mkdirTree(dir)}'
+                'FS.writeFile(path,new Uint8Array(buffer))}};')
+            build_pages.patch_preload_copy(site)
+            result = (site / "play.js").read_text()
+            self.assertIn("FS.writeFile(path,new Uint8Array(buffer),{canOwn:true})}", result)
+            self.assertNotIn("FS.writeFile(path,new Uint8Array(buffer))}", result)
+
+    def test_preload_copy_patch_refuses_an_unexpected_engine(self):
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory)
+            (site / "play.js").write_text("var GodotFS={};")
+            with self.assertRaisesRegex(ValueError, "cannot remove the game file copy"):
+                build_pages.patch_preload_copy(site)
 
     def test_landing_and_game_pages_name_the_release_for_the_loading_music(self):
         # The loading music plays again whenever a release must be downloaded again.
