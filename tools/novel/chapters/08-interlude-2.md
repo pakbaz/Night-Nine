@@ -48,6 +48,8 @@ I swung my legs over the rim of Bed Three and dropped my boots onto wet, gleamin
 
 Lyle stood up slowly, checking his empty belt and smoothing the star on his chest as though the habit might bring the rest of Bellwether back around him. "My boys have a game on Sunday," he said, quiet and hollow. "I've missed most of their games this year."
 
+![Lyle stands with his boots on the Gallery deck beside Dale and the opened sleeping pods.](art/environments/campaign/layers/i2_nora-pods-open.png)
+
 "Then you'll make the next one, Lyle."
 
 He looked down at his boots, then met my eyes. "Every single one, when I get out of here. I swear it." After a beat he shook his head. "I should be at work. Somebody must be covering my shifts."

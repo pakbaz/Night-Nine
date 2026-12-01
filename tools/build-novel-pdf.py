@@ -148,6 +148,10 @@ def optimize_image(rel_path: str, cache_dir: Path, max_width: int = 1350, qualit
     dest = cache_dir / slug
     if not dest.exists():
         with Image.open(src) as im:
+            if rel_path.startswith("art/environments/campaign/layers/"):
+                background = src.parent.parent / "masters" / (src.stem.split("-", 1)[0] + ".png")
+                with Image.open(background) as room:
+                    im = Image.alpha_composite(room.convert("RGBA"), im.convert("RGBA"))
             rgb = im.convert("RGB")
             if rgb.width > max_width:
                 new_h = round(rgb.height * (max_width / rgb.width))
@@ -941,6 +945,9 @@ def build_front_matter(
     page_map: dict[str, int] | None = None,
 ) -> str:
     page_map = page_map or {}
+    version = re.search(
+        r'^config/version="(\d+\.\d+\.\d+)"',
+        (ROOT / "game/project.godot").read_text(), re.M).group(1)
     toc_rows = []
     for ch in chapters:
         meta = ch["meta"]
@@ -1023,7 +1030,7 @@ def build_front_matter(
   <p>Story, text, and illustrations are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0): you may read, copy, share, and adapt freely under the same license, but commercial use or selling copies is not permitted without written permission. Original Night Nine game code is licensed under GNU AGPL-3.0-only.</p>
   <p>Original Story, Creative Decisions, and Music: Sepehr Pakbaz.<br/>
   Paintings and Concept Art: GPT Image 2.6, adapted from the Night Nine illustrated production library.</p>
-  <p>Edition 0.9.6 &middot; November 2026 &middot; Set in Iowan Old Style and Baskerville.</p>
+  <p>Edition {version} &middot; November 2026 &middot; Set in Iowan Old Style and Baskerville.</p>
 </div>
 
 <!-- EPIGRAPH -->

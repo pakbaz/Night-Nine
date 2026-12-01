@@ -4,7 +4,7 @@ label: Chapter Nine
 title: The Long Patience
 dateline: Friday, November 9, four in the morning
 running_title: Chapter Nine · The Long Patience
-opener_art: art/environments/campaign/masters/c9_gallery.png
+opener_art: art/environments/campaign/layers/c9_gallery-nora-held.png
 opener_caption: Inside the Gallery at four in the morning, on the end of the third ninth night.
 ---
 

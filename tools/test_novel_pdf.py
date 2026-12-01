@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Verify the Night Nine illustrated novel sources and built PDF."""
 
+import importlib.util
 import re
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = ROOT / "tools/novel/chapters"
@@ -32,6 +36,34 @@ class NovelBookTests(unittest.TestCase):
     @staticmethod
     def chapter_text(name):
         return (CHAPTERS / name).read_text(encoding="utf-8").lower()
+
+    def test_transparent_room_illustration_keeps_the_room_and_repaired_figure(self):
+        spec = importlib.util.spec_from_file_location("novel", ROOT / "tools/build-novel-pdf.py")
+        novel = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(novel)
+        except ImportError as error:
+            self.skipTest(f"PDF build dependencies unavailable: {error}")
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            art = root / "art/environments/campaign"
+            (art / "masters").mkdir(parents=True)
+            (art / "layers").mkdir()
+            cache = root / "cache"
+            cache.mkdir()
+            Image.new("RGB", (40, 40), (30, 60, 90)).save(art / "masters/room.png")
+            layer = Image.new("RGBA", (40, 40), (255, 0, 0, 0))
+            layer.paste((0, 100, 200, 255), (10, 10, 30, 30))
+            layer.save(art / "layers/room-repaired.png")
+            with patch.object(novel, "ROOT", root):
+                uri = novel.optimize_image(
+                    "art/environments/campaign/layers/room-repaired.png", cache, quality=100)
+            with Image.open(unquote(urlparse(uri).path)) as result:
+                for point, expected in [((2, 2), (30, 60, 90)), ((20, 20), (0, 100, 200))]:
+                    self.assertTrue(all(abs(a - b) <= 2 for a, b in zip(result.getpixel(point), expected)),
+                                    f"Incorrect illustration pixel at {point}: {result.getpixel(point)}")
 
     def test_all_fifteen_chapters_exist_and_follow_fiction_standards(self):
         actual = sorted(p.name for p in CHAPTERS.glob("*.md"))
