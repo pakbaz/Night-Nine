@@ -8,7 +8,7 @@ A painted point-and-click mystery set in Bellwether. Steve Mercer hears the same
 
 ## Play
 
-**[Play the Cloudflare Pages review build](https://review.night-nine.pages.dev)**. The preview is deployed from `main` to a separate `review` branch. It includes the approved character voices and storybook narration, with the opening music mixed beneath the narration.
+**[Play Night Nine 1.0](https://night9.pages.dev)**. The release includes the approved character voices, storybook narration and revised scene artwork. Stable `v1.*.*` tags publish the production site; pushes to `main` update the separate [review build](https://review.night9.pages.dev).
 
 Cloudflare Pages is the only game host. GitHub hosts the source and runs the build/deployment workflow; GitHub Pages is retired.
 
@@ -69,4 +69,4 @@ You can play the official release for free. The Night Nine contributors license 
 
 When publishing downloads, provide the matching complete corresponding source alongside the binaries. See [the Cloudflare publishing guide](PUBLISHING.md) for the build and deployment steps.
 
-The review site is a public preview, not a final release. The approved voice set and storybook narration are enabled; historical recordings remain preserved. [The full story (spoilers)](docs/story/README.md) · [All documentation](docs/README.md)
+The review site remains a public preview separate from the versioned release. Historical recordings remain preserved. [Illustrated novel PDF](docs/Night-Nine.pdf) · [The full story (spoilers)](docs/story/README.md) · [All documentation](docs/README.md)

@@ -62,6 +62,34 @@ func press_control(control: Button) -> void:
 		await wait_frames(2)
 	await click(control)
 
+func lead_person_point(id: String) -> Vector2:
+	var stage: Node = game.stage
+	var sprite: Sprite2D
+	if stage.get("talk_figures") is Dictionary:
+		sprite = stage.talk_figures.get(id)
+	if not sprite and stage.get("floor_stage") and stage.floor_stage.bodies.has(id):
+		sprite = stage.floor_stage.bodies[id].sprite
+	if not sprite and stage.actors.has(id) and not stage.painted_people.has(id):
+		sprite = stage.actors[id].body
+	if sprite:
+		var bounds := sprite.get_rect()
+		for y: float in [.2, .34, .5, .68, .82]:
+			for x: float in [.5, .4, .6]:
+				var point := sprite.to_global(bounds.position + bounds.size * Vector2(x, y))
+				if stage.talk_body_at_screen(point) == id:
+					return point
+	elif stage.painted_people.has(id):
+		var outline: PackedVector2Array = stage.painted_people[id]
+		var bounds := Rect2(outline[0], Vector2.ZERO)
+		for vertex: Vector2 in outline:
+			bounds = bounds.expand(vertex)
+		for y: float in [.2, .35, .5, .65, .8]:
+			for x: float in [.5, .35, .65]:
+				var point: Vector2 = stage.distant.to_global(bounds.position + bounds.size * Vector2(x, y))
+				if stage.talk_body_at_screen(point) == id:
+					return point
+	return Vector2.INF
+
 func watch_dialogue(location: String) -> void:
 	while game.dialogue_panel.visible and game.campaign.current().id==location and failures.is_empty():
 		# RichTextLabel wraps after its caption container has completed layout.
@@ -218,9 +246,18 @@ func operate(task: Dictionary) -> void:
 		for step: int in task.puzzle.cues.size():
 			var cue: Dictionary = task.puzzle.cues[step]
 			var deadline := Time.get_ticks_msec() + 20000
+			var furthest_playback: float = desk.monitor.get_playback_position()
 			while desk.lamp.text != cue.lamp and Time.get_ticks_msec() < deadline:
 				await get_tree().process_frame
-			check(desk.lamp.text == cue.lamp, "Live return for " + task.id)
+				# The Dummy driver can play slower than wall time; time out stalled audio.
+				var playback: float = desk.monitor.get_playback_position()
+				if cue.get("monitor", false) and playback > furthest_playback:
+					furthest_playback = playback
+					deadline = Time.get_ticks_msec() + 20000
+			check(desk.lamp.text == cue.lamp,
+				"Live return for %s (monitor %.2fs, playing=%s, paused=%s, wait=%.2fs)" % [
+					task.id, desk.monitor.get_playback_position(), desk.monitor.playing,
+					desk.monitor.stream_paused, desk.remaining])
 			await press_control(desk.keys[int(task.puzzle.solution[step])])
 	elif task.has("puzzle"):
 		for i: int in task.puzzle.rows.size():
@@ -379,8 +416,10 @@ func verify_room(scene: Dictionary) -> void:
 		if not owner_id.is_empty() and game.stage.talk_body_visible(owner_id):
 			check(not pin.visible, "Person-linked lead hides separate floating marker " + task.id)
 			details.hits[task.id]=[snappedf(point.x,.1),snappedf(point.y,.1)]
-			var figure: Sprite2D = game.stage.talk_figures[owner_id]
-			var click_at := figure.to_global(figure.get_rect().get_center())
+			var click_at := lead_person_point(owner_id)
+			check(click_at.is_finite(), "Find the visible painted or walking body for " + owner_id)
+			if not click_at.is_finite():
+				return
 			var motion := InputEventMouseMotion.new()
 			motion.position = click_at
 			get_viewport().push_input(motion, true)

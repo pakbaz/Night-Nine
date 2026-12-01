@@ -26,15 +26,24 @@
     },
     {
       "master": "verdict.png",
-      "master_sha256": "1fa4f7dc14ab740482c25fda20950410913c9f2491a9103015d0283ed9038768",
+      "master_sha256": "51cddd8b245f1d694f109c0736f10fc8a11cf86f9ecb430d32258516bbc609d8",
       "runtime": "game/assets/illustrated/campaign/stills/c9_choir-awakening.webp",
-      "runtime_sha256": "27efc96d3f51a57845f954ff3c89c4efc06684d34f1465d7bf4c6bd6fa3987ac",
-      "node_id": "2D7pfRPZJVaJH6wRkIP2",
-      "generation_id": "6bOQdzSoXRR9YhAOcEoI",
-      "session_id": "Snu1HGM17frcm8t1iY5H",
-      "variations_generated": 4,
-      "selected_variation": 2,
-      "prompt_summary": "After the verdict, preserving the established scan painting's likenesses, costumes and hall. Steve rises beside the chair with empty open wrist restraints. Stephen stands nearby, relieved but frail. Saren's console is dark and the guards have lowered their weapons. The observation hatch opens for June, Helen, Frank and Nora; remaining sleepers sit up in the Gallery beyond it. Soft gold light, compassionate but unsettled rescue. Full-frame 16:9 painting; no text, fleet defeat, battle or victory explosion."
+      "runtime_sha256": "9b891eaefd7c78711304ed1f125585cfeff7d43f61942fb897d38fe2bfdeadd0",
+      "provider": "GitHub Copilot image generation",
+      "image_id": "sha256:51cddd8b245f1d694f109c0736f10fc8a11cf86f9ecb430d32258516bbc609d8",
+      "revised": "2026-11-30",
+      "references": [
+        "art/characters/campaign/masters/frank_standing.png",
+        "art/characters/campaign/masters/helen_field.png",
+        "art/characters/campaign/masters/nora.png",
+        "art/characters/campaign/references/calder.png"
+      ],
+      "original_generation": {
+        "node_id": "2D7pfRPZJVaJH6wRkIP2",
+        "generation_id": "6bOQdzSoXRR9YhAOcEoI",
+        "session_id": "Snu1HGM17frcm8t1iY5H"
+      },
+      "prompt_summary": "Approved replacement after the verdict. Preserve the foreground action, open restraints, crystalline figures and hall. Frank and Helen wear their established brown cardigan and olive field coat with checked scarf. The other two family members are recognizably Nora in her navy marine-pin fleece and Sheriff June Calder in her tan uniform with grey braid. Exactly those four enter through the observation hatch; remove unrelated people from the distant berths and corridor. The remaining sleepers stay off camera."
     }
   ],
   "previous_masters_preserved": [

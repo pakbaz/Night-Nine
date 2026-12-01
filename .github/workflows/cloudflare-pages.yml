@@ -67,7 +67,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           if [[ ! "$RELEASE_TAG" =~ ^v1\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Production deploys require a stable v1.MAJOR.MINOR.PATCH tag." >&2
+            echo "Production deploys require a stable v1.MINOR.PATCH tag." >&2
             exit 1
           fi
 
@@ -89,7 +89,7 @@ jobs:
           python tools/test_bay_hum.py
           python tools/test-voice-additions.py
 
-      - name: Build and verify the static review site
+      - name: Build and verify the static site
         run: |
           python3 tools/build-pages.py \
             --godot "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" \
@@ -102,21 +102,41 @@ jobs:
             exit 1
           fi
 
-      - name: Check Cloudflare deployment secrets
-        id: cloudflare
+      - name: Verify the Cloudflare night9 project
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          if [[ -n "$CLOUDFLARE_API_TOKEN" && -n "$CLOUDFLARE_ACCOUNT_ID" ]]; then
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          fi
+          : "${CLOUDFLARE_API_TOKEN:?Add the CLOUDFLARE_API_TOKEN repository secret.}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Add the CLOUDFLARE_ACCOUNT_ID repository secret.}"
+          python3 - <<'PY'
+          import json
+          import os
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}/pages/projects"
+          headers = {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}",
+                     "Content-Type": "application/json"}
+          try:
+              with urlopen(Request(url + "/night9", headers=headers), timeout=30) as response:
+                  result = json.load(response)
+          except HTTPError as error:
+              if error.code != 404:
+                  raise
+              body = json.dumps({"name": "night9", "production_branch": "main"}).encode()
+              with urlopen(Request(url, data=body, headers=headers), timeout=30) as response:
+                  result = json.load(response)
+          if not result["success"]:
+              raise RuntimeError(f"Cloudflare project setup failed: {result['errors']}")
+          project = result["result"]
+          if project["subdomain"] != "night9.pages.dev" or project["production_branch"] != "main":
+              raise RuntimeError("The night9 project must use night9.pages.dev and production branch main.")
+          print("Cloudflare project ready: https://night9.pages.dev")
+          PY
 
       - name: Deploy the review or production branch
-        if: steps.cloudflare.outputs.configured == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -127,22 +147,15 @@ jobs:
             branch=main
           fi
           npx --yes wrangler@4.166.0 pages deploy builds/web \
-            --project-name night-nine \
+            --project-name night9 \
             --branch "$branch"
 
-      - name: Report that Cloudflare setup is required
-        if: steps.cloudflare.outputs.configured != 'true'
-        run: |
-          echo "Build passed, but no deployment was made. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository Actions secrets." >> "$GITHUB_STEP_SUMMARY"
-          echo "Create the night-nine Pages project first; see PUBLISHING.md."
-
       - name: Publish deployment URL
-        if: steps.cloudflare.outputs.configured == 'true'
         env:
           GITHUB_REF_TYPE: ${{ github.ref_type }}
         run: |
           if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
-            echo "Production: https://night-nine.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+            echo "Production: https://night9.pages.dev" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "Review: https://review.night-nine.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+            echo "Review: https://review.night9.pages.dev" >> "$GITHUB_STEP_SUMMARY"
           fi

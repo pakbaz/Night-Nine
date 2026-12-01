@@ -1,6 +1,6 @@
 # Publish Night Nine on Cloudflare Pages
 
-Night Nine is a static web game. The release target is Cloudflare Pages on the free plan. There are no installers, Pages Functions or Workers.
+Night Nine is a static web game. Version 1 is published at **https://night9.pages.dev** on Cloudflare Pages. There are no installers, Pages Functions or Workers.
 
 ## Build and preview
 
@@ -42,13 +42,13 @@ Cloudflare Pages free-plan limits verified on 2026-11-20 are **25 MiB per file**
 The automated deployment is configured in `.github/workflows/cloudflare-pages.yml`. Every relevant push to `main` runs the voice-pipeline and campaign tests and build checks, then uploads only `builds/web` to the Cloudflare `review` branch. A stable version tag such as `v1.0.0` runs the same checks and deploys to Cloudflare's `main` production branch. Prerelease tags do not deploy production. The workflow does not publish `source.zip`, editor caches, test output, screenshots, logs or other development artifacts. The stable review URL is:
 
 ```text
-https://review.night-nine.pages.dev
+https://review.night9.pages.dev
 ```
 
-The `night-nine` project uses `main` as its production branch. Push a stable version tag in `v1.MAJOR.MINOR.PATCH` form to deploy production automatically; regular pushes to `main` update only the review URL. The public repository has both required Actions secrets. For a new repository:
+The `night9` project uses `main` as its production branch. Push a stable version tag in `v1.MINOR.PATCH` form, starting with `v1.0.0`, to deploy production automatically; regular pushes to `main` update only the review URL. The workflow verifies the project and creates it if it does not exist, using the existing account and token. It stops on missing credentials, API errors or a mismatched project configuration. The public repository has both required Actions secrets. For a new repository:
 
-1. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository Actions secrets. Use a Cloudflare API token scoped to **Cloudflare Pages: Edit** for the selected account; do not use the broad Wrangler OAuth token. Missing secrets cause the workflow to report that deployment was skipped.
-2. Push a game, art, site, asset, media-credit, license or deployment-workflow change to `main` to refresh the review site. Push a stable `v1.MAJOR.MINOR.PATCH` tag to run the production deployment.
+1. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository Actions secrets. Use a Cloudflare API token scoped to **Cloudflare Pages: Edit** for the selected account; do not use the broad Wrangler OAuth token.
+2. Push a game, art, site, asset, media-credit, license or deployment-workflow change to `main` to refresh the review site. Push a stable `v1.MINOR.PATCH` tag to run the production deployment.
 
 The workflow builds from the checked-out Git commit, downloads the official Godot 4.7.2 editor and matching template, verifies their SHA-512 hashes, runs the campaign test suite and site integrity and size checks, then uploads the browser package. The approved character voices and storybook narration are enabled. The review deployment does not make the game release-ready.
 
@@ -58,10 +58,12 @@ To build and upload manually after configuring Wrangler authentication:
 
 ```sh
 python3 tools/check-site.py builds/web
-npx wrangler@4.166.0 pages deploy builds/web --project-name night-nine --branch review
+npx wrangler@4.166.0 pages deploy builds/web --project-name night9 --branch review
 ```
 
 The portable ZIP and `source.zip` are optional local artifacts and are not uploaded to Pages. The site builder exports a committed Git snapshot and excludes local `tmp/`, `builds/`, engine caches, account data and debug reports.
+
+The previous `night-nine.pages.dev` project is no longer a deployment target. It is not deleted by this change. Browser saves from that address do not transfer automatically to `night9.pages.dev`; export a backup from the old site and import it through **Menu → Browser storage** on the new site.
 
 ## GitHub Pages retirement
 

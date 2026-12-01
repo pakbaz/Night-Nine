@@ -13,6 +13,13 @@ func check(ok: bool, message: String) -> void:
 	if not ok:
 		failures.append(message)
 		push_error(message)
+		print("Tape input failure state: ", JSON.stringify({
+			"check": message, "line": game.active_line, "status": game.status.text,
+			"menu": game.menu.visible, "dialogue": game.dialogue_panel.visible,
+			"paused": game.tape_compare.paused,
+			"voice": game.voice.stream.resource_path if game.voice.stream else ""}))
+		RenderingServer.force_draw(false)
+		get_viewport().get_texture().get_image().save_png(folder.path_join("failure-%d.png" % checks))
 
 func frames(count: int = 3) -> void:
 	for index: int in count:
@@ -45,14 +52,14 @@ func click(control: Control) -> void:
 	var move := InputEventMouseMotion.new()
 	move.position = point
 	control.get_viewport().push_input(move, true)
-	await frames(1)
+	# Keep native pointer motion from splitting the synthetic press and release.
 	for pressed: bool in [true, false]:
 		var event := InputEventMouseButton.new()
 		event.position = point
 		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
 		event.pressed = pressed
 		control.get_viewport().push_input(event, true)
-		await frames(1)
 	await frames(2)
 
 func key(code: Key, target: Window = null) -> void:

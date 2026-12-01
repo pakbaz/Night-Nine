@@ -302,6 +302,8 @@ There was a brief, undignified scuffle, a surprised shout, a metallic clatter, a
 
 "And Admiral has stolen his command crystal," Stephen called out, laughing for the first time all night. "He thinks it's a sandwich."
 
+![Mateo sits squarely on Saren's lap on the pier, keeping the Prefect in place.](art/cinematics/campaign/stills/c10_live-pier.png)
+
 Down on the pier, pinned squarely beneath a Bellwether firefighter while a dark sea lion bounded down the dock ramp clutching an iridescent Veyri key in his jaws, Prefect Saren spoke through clenched teeth into the open pickup.
 
 "Take me back to the ship. I will not sign anything."
