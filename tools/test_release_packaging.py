@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -325,6 +326,64 @@ ctx.currentTime = 6.75; near(music.getPlaybackPosition(), 2 + 0.2 * 2, 'offset a
         self.assertIn("const engine = NightNineChunks.prepareEngine(new Engine(GODOT_CONFIG));", result)
         self.assertNotIn("const engine = new Engine(GODOT_CONFIG);", result)
 
+    def test_web_app_installs_on_phones_with_the_n9_icons(self):
+        def png(path):
+            data = path.read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", path.name)
+            width, height = struct.unpack(">II", data[16:24])
+            return width, height, data[25]
+
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory)
+            # Godot's own manifest and icons, as the Web export writes them.
+            (site / "play.manifest.json").write_text(json.dumps({
+                "display": "standalone", "start_url": "./play.html", "icons": [
+                    {"sizes": "144x144", "src": "play.144x144.png", "type": "image/png"}]}))
+            for name in ("play.144x144.png", "play.180x180.png", "play.512x512.png", "play.apple-touch-icon.png"):
+                (site / name).write_bytes(b"godot")
+            build_pages.install_web_app(site, ROOT / "site/app-icons")
+            manifest = json.loads((site / "play.manifest.json").read_text())
+            self.assertEqual((manifest["name"], manifest["short_name"]), ("Night Nine", "Night Nine"))
+            self.assertEqual(manifest["display"], "fullscreen", "The installed game hides the phone's bars")
+            self.assertEqual(manifest["orientation"], "landscape")
+            self.assertEqual((manifest["start_url"], manifest["scope"]), ("./play.html", "./"))
+            sizes = {(icon["sizes"], icon["purpose"]) for icon in manifest["icons"]}
+            # Android installs a web app only with 192 and 512 px icons, and masks maskable ones.
+            for size in ("192x192", "512x512"):
+                self.assertIn((size, "any"), sizes)
+                self.assertIn((size, "maskable"), sizes)
+            for icon in manifest["icons"]:
+                width, height, color = png(site / icon["src"])
+                self.assertEqual(f"{width}x{height}", icon["sizes"], icon["src"])
+                if icon["purpose"] == "maskable":
+                    self.assertEqual(color, 2, "Maskable icons fill every corner with no transparency")
+            # iPhone paints transparent corners black, so its icon is an opaque square.
+            self.assertEqual(png(site / "play.apple-touch-icon.png"), (180, 180, 2))
+            for name in build_pages.UNUSED_GODOT_ICONS:
+                self.assertFalse((site / name).exists(), name)
+
+    def test_web_app_needs_the_godot_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "play.manifest.json"):
+                build_pages.install_web_app(Path(directory), ROOT / "site/app-icons")
+
+    def test_game_page_opens_as_a_home_screen_app(self):
+        page = '<head>\n<link rel="manifest" href="play.manifest.json">\n</head>'
+        result = build_pages.add_apple_web_app_tags(page)
+        self.assertIn('<meta name="apple-mobile-web-app-capable" content="yes">', result)
+        self.assertIn('<meta name="apple-mobile-web-app-title" content="Night Nine">', result)
+        self.assertLess(result.index("apple-mobile-web-app-capable"), result.index('rel="manifest"'))
+        with self.assertRaisesRegex(ValueError, "Home Screen app tags"):
+            build_pages.add_apple_web_app_tags("<head></head>")
+
+    def test_landing_page_adds_to_the_home_screen_as_the_game(self):
+        landing = (ROOT / "site/index.html").read_text()
+        for tag in ('<link rel="manifest" href="play.manifest.json">',
+                    '<link rel="apple-touch-icon" href="play.apple-touch-icon.png">',
+                    '<meta name="apple-mobile-web-app-capable" content="yes">',
+                    '<meta name="apple-mobile-web-app-title" content="Night Nine">'):
+            self.assertIn(tag, landing)
+
     def test_chunk_loader_refuses_an_unexpected_shell(self):
         with self.assertRaisesRegex(ValueError, "Unexpected Godot HTML shell"):
             build_pages.inject_chunk_loader('<script src="play.js"></script>', "abc123")
@@ -363,6 +422,9 @@ ctx.currentTime = 6.75; near(music.getPlaybackPosition(), 2 + 0.2 * 2, 'offset a
             self.assertIn("const CACHEABLE_FILES = [];", result)
             self.assertIn("'chunks.json', 'night-nine-loader.js'", result)
             self.assertIn("'loading-screen-music.mp3'", result)
+            # An installed app opens offline with its manifest and N9 icons.
+            for name in ["play.manifest.json", *build_pages.WEB_APP_ICONS]:
+                self.assertIn(f"'{name}'", result)
             self.assertNotIn('["play.wasm","play.pck"]', result)
             first_version = re.search(r"const CACHE_VERSION = '[^']+';", result).group()
             (site / "loading-screen-music.mp3").write_bytes(b"replacement-take")

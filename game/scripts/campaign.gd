@@ -813,9 +813,18 @@ func _build_menu() -> void:
 	fullscreen_setting.text="Fullscreen"
 	fullscreen_setting.button_pressed = FULLSCREEN_BUTTON.is_fullscreen()
 	fullscreen_setting.toggled.connect(func(on: bool):
+		if fullscreen_button.support == FULLSCREEN_BUTTON.Support.HOME_SCREEN_TIP:
+			# Safari on iPhone: explain the Home Screen app instead of a switch that does nothing.
+			fullscreen_setting.set_pressed_no_signal(false)
+			fullscreen_button.show_tip()
+			return
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 		fullscreen_button.refresh())
 	menu_settings.add_child(fullscreen_setting)
+	# A Home Screen app on iPhone is already as full as the screen allows.
+	var show_fullscreen_setting := func(): fullscreen_setting.visible = fullscreen_button.support != FULLSCREEN_BUTTON.Support.INSTALLED_APP
+	show_fullscreen_setting.call()
+	fullscreen_button.support_changed.connect(show_fullscreen_setting)
 	# Esc or the corner button can change the mode; keep the setting truthful.
 	get_viewport().size_changed.connect(func(): fullscreen_setting.set_pressed_no_signal(FULLSCREEN_BUTTON.is_fullscreen()))
 	_volume_control("Overall volume","master",1.0,func(value: float):

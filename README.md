@@ -12,7 +12,7 @@ A painted point-and-click mystery set in Bellwether. Steve Mercer hears the same
 
 Cloudflare Pages is the only game host. GitHub hosts the source and runs the build/deployment workflow; GitHub Pages is retired.
 
-Play in a desktop browser with WebGL 2. There is no installer. The small button in the top-right corner switches to full screen; press Esc to leave it. To edit or test the source, open `game/project.godot` in Godot 4.7.2, wait for import, then press F5.
+Play in a desktop or phone browser with WebGL 2. There is no installer. The small button in the top-right corner switches to full screen; press Esc to leave it. Safari on iPhone cannot show a web game full screen, so the button there explains the alternative: tap **Share**, then **Add to Home Screen**, and open Night Nine from its N9 icon. Android can also install it with **Install app**. The installed game opens full screen in landscape. On iPhone, the Home Screen app keeps its own saves, separate from Safari; use **Menu → Browser storage** to move a backup. To edit or test the source, open `game/project.godot` in Godot 4.7.2, wait for import, then press F5.
 
 Select **New game**. **Play Chapters** unlocks each chapter when you reach it, and replays do not replace the **Continue** position or your current autosave. Click a marked object to investigate. Hover over a person in the scene to see who you can talk to, then click their figure for optional small talk. Or press **I** for **Objects**, use **Tab** to reach an object, person, or remote contact, and press **Enter**. In rooms with a walkable floor, click a spot or use WASD to move. Open the notebook to review evidence, case theories and the transcript. After initial setup, you can play the full story offline.
 

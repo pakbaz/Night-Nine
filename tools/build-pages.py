@@ -52,7 +52,8 @@ def prepare_offline_cache(site):
     shell_push = (
         "CACHED_FILES.push('./', 'index.html', 'cover.jpg', 'LICENSE.txt', "
         "'LICENSE-MEDIA.txt', 'MEDIA.txt', 'THIRD-PARTY.txt', 'chunks.json', "
-        "'night-nine-loader.js', 'loading-screen-music.mp3');")
+        "'night-nine-loader.js', 'loading-screen-music.mp3', 'play.manifest.json', "
+        + ", ".join(f"'{name}'" for name in WEB_APP_ICONS) + ");")
     if "CACHED_FILES.push(" in text:
         text, push_count = re.subn(r"CACHED_FILES\.push\([^\n]+\);", shell_push, text)
         if push_count != 1:
@@ -168,6 +169,66 @@ def patch_preload_copy(site):
     library.write_text(text.replace(original, patched, 1))
 
 
+# Phones install the game from this manifest: Add to Home Screen on iPhone, Install
+# app on Android. Android needs 192 and 512 px icons and masks "maskable" ones to
+# its own shape; iPhone uses the opaque apple-touch icon and paints any transparent
+# corner black. tools/render-app-icons.gd draws all of them from game/icon.svg.
+WEB_APP_ICONS = {
+    "play.192x192.png": "n9-192.png",
+    "play.512x512.png": "n9-512.png",
+    "play.maskable-192x192.png": "n9-maskable-192.png",
+    "play.maskable-512x512.png": "n9-maskable-512.png",
+    "play.apple-touch-icon.png": "n9-apple-touch-180.png",
+}
+# Godot icons that the manifest below replaces.
+UNUSED_GODOT_ICONS = ("play.144x144.png", "play.180x180.png")
+WEB_APP_MANIFEST = {
+    "name": "Night Nine",
+    "short_name": "Night Nine",
+    "description": "A painted point-and-click mystery set in Bellwether.",
+    "lang": "en",
+    "start_url": "./play.html",
+    "scope": "./",
+    "display": "fullscreen",
+    "orientation": "landscape",
+    "background_color": "#0b2027",
+    "theme_color": "#10191b",
+    "icons": [
+        {"src": "play.192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "play.512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "play.maskable-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "play.maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ],
+}
+WEB_APP_MANIFEST_LINK = '<link rel="manifest" href="play.manifest.json">'
+# iPhone opens a Home Screen site as an app only with these tags. With a
+# black-translucent status bar the game also draws under the status bar.
+APPLE_WEB_APP_TAGS = (
+    '<meta name="theme-color" content="#10191b">\n'
+    '<meta name="mobile-web-app-capable" content="yes">\n'
+    '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+    '<meta name="apple-mobile-web-app-title" content="Night Nine">\n'
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+)
+
+
+def install_web_app(site, icons):
+    manifest = site / "play.manifest.json"
+    if not manifest.is_file():
+        raise ValueError("Godot did not export play.manifest.json; enable the Web preset's Progressive Web App option.")
+    for published, source in WEB_APP_ICONS.items():
+        shutil.copyfile(icons / source, site / published)
+    for name in UNUSED_GODOT_ICONS:
+        (site / name).unlink(missing_ok=True)
+    manifest.write_text(json.dumps(WEB_APP_MANIFEST, indent=2) + "\n", encoding="utf-8")
+
+
+def add_apple_web_app_tags(page):
+    if page.count(WEB_APP_MANIFEST_LINK) != 1:
+        raise ValueError("Unexpected Godot HTML shell; cannot add the Home Screen app tags.")
+    return page.replace(WEB_APP_MANIFEST_LINK, APPLE_WEB_APP_TAGS + WEB_APP_MANIFEST_LINK, 1)
+
+
 def inject_chunk_loader(page, release):
     marker = '<script src="play.js"></script>'
     if page.count(marker) != 1 or page.count(ENGINE_START) != 1:
@@ -250,6 +311,7 @@ def build(repo, output, godot, template, source_url, archive_path, source_archiv
         page = page.replace("@@EDITABLE_SOURCE@@", html.escape(source_url, quote=True))
         patch_web_audio_position(site)
         patch_preload_copy(site)
+        install_web_app(site, snapshot / "site/app-icons")
         for name in ("night-nine-loader.js", "loading-screen-music.mp3", "_headers"):
             shutil.copyfile(snapshot / "site" / name, site / name)
         shutil.copyfile(snapshot / "art/night-nine.jpg", site / "cover.jpg")
@@ -261,7 +323,8 @@ def build(repo, output, godot, template, source_url, archive_path, source_archiv
         run(sys.executable, snapshot / "tools/split-site.py", site)
         release = json.loads((site / "chunks.json").read_text())["release"]
         (site / "index.html").write_text(page.replace("@@RELEASE@@", html.escape(release, quote=True)))
-        (site / "play.html").write_text(inject_chunk_loader((site / "play.html").read_text(), release))
+        (site / "play.html").write_text(
+            add_apple_web_app_tags(inject_chunk_loader((site / "play.html").read_text(), release)))
         prepare_offline_cache(site)
         run(sys.executable, snapshot / "tools/check-site.py", site)
         if archive_path:
@@ -276,7 +339,7 @@ def build(repo, output, godot, template, source_url, archive_path, source_archiv
                         else:
                             archive.write(item, "Night-Nine/" + item.name)
                     archive.writestr("README.txt",
-                        f"Night Nine {version} for desktop web browsers\n\n"
+                        f"Night Nine {version} for web browsers\n\n"
                         "Extract the archive. In the folder containing Night-Nine, run:\n\n"
                         "    python3 -m http.server 8000 --bind 127.0.0.1\n\n"
                         "On Windows you can use py in place of python3. Open http://localhost:8000/Night-Nine/ "

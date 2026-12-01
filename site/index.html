@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10191b">
   <link rel="icon" href="play.icon.png">
+  <!-- Add to Home Screen opens the game as an app with the N9 icon (see build-pages.py). -->
+  <link rel="manifest" href="play.manifest.json">
+  <link rel="apple-touch-icon" href="play.apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Night Nine">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Play Night Nine</title>
   <style>
     :root { color-scheme: dark; font-family: Georgia, serif; background: #10191b; color: #fff6e6; }
@@ -39,7 +46,8 @@
       <a href="MEDIA.txt">Art and audio credits</a>
       <a href="THIRD-PARTY.txt">Third-party notices</a>
     </nav>
-    <small>Free to play · @@SIZE@@ MiB first load · Desktop browser with WebGL 2<br>
+    <small>Free to play · @@SIZE@@ MiB first load · Desktop or phone browser with WebGL 2<br>
+      On iPhone, tap Share, then Add to Home Screen, to play full screen.<br>
       No installer. Resources are cached for repeat visits and offline play.<br>
       Saves stay in this browser. Use Menu → Browser storage for backups and persistent storage.
       Clearing site data removes both saves and cached resources.<br>
