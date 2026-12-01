@@ -246,9 +246,18 @@ func operate(task: Dictionary) -> void:
 		for step: int in task.puzzle.cues.size():
 			var cue: Dictionary = task.puzzle.cues[step]
 			var deadline := Time.get_ticks_msec() + 20000
+			var furthest_playback: float = desk.monitor.get_playback_position()
 			while desk.lamp.text != cue.lamp and Time.get_ticks_msec() < deadline:
 				await get_tree().process_frame
-			check(desk.lamp.text == cue.lamp, "Live return for " + task.id)
+				# The Dummy driver can play slower than wall time; time out stalled audio.
+				var playback: float = desk.monitor.get_playback_position()
+				if cue.get("monitor", false) and playback > furthest_playback:
+					furthest_playback = playback
+					deadline = Time.get_ticks_msec() + 20000
+			check(desk.lamp.text == cue.lamp,
+				"Live return for %s (monitor %.2fs, playing=%s, paused=%s, wait=%.2fs)" % [
+					task.id, desk.monitor.get_playback_position(), desk.monitor.playing,
+					desk.monitor.stream_paused, desk.remaining])
 			await press_control(desk.keys[int(task.puzzle.solution[step])])
 	elif task.has("puzzle"):
 		for i: int in task.puzzle.rows.size():
