@@ -128,11 +128,13 @@ func _run() -> void:
 	check(game.stage.actors.steve.voice==null, "Clear Steve's voice binding on speaker change")
 	await shot("nora-reunion")
 	check(game.words.get_content_height() <= game.words.size.y + 1, "Fit Nora's entire subtitle inside the dialogue panel")
+	# Exploration prunes incidental portraits; check every participant before that cleanup.
+	var reunion_people: Array = game.stage.actors.values()
 	game._skip_dialogue()
+	for character: Node in reunion_people:
+		check(character.voice==null, "Clear voice binding after skipping "+str(character.name))
 	await wait_frames(8)
 	check(not game.dialogue_panel.visible and game.stage.dialogue_shot.is_empty(), "Restore exploration after skipping")
-	for character: Node in game.stage.actors.values():
-		check(character.voice==null, "Clear voice binding after skipping "+str(character.name))
 	await shot("gallery-exploration")
 	game._speak(["c9_gallery.out.03"], Callable())
 	await wait_frames(3)
