@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="Night Nine"
-config/version="1.0.3"
+config/version="1.0.4"
 config/use_custom_user_dir.web=true
 config/custom_user_dir_name.web="NightNineCommunity/chapter-10"
 run/main_scene="res://scenes/start.tscn"

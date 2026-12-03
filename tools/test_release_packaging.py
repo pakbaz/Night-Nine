@@ -399,6 +399,28 @@ ctx.currentTime = 6.75; near(music.getPlaybackPosition(), 2 + 0.2 * 2, 'offset a
                      "@@SIZE@@ MiB the first time"):
             self.assertIn(text, details)
 
+    def test_landing_page_has_link_preview_tags_for_the_cover(self):
+        landing = (ROOT / "site/index.html").read_text()
+        tags = dict(re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]*)">', landing))
+        for name in ("description", "og:title", "og:description", "og:url", "og:image",
+                     "og:image:alt", "twitter:card"):
+            self.assertTrue(tags.get(name), name)
+        self.assertEqual(tags["og:description"], tags["description"])
+        self.assertEqual(tags["twitter:card"], "summary_large_image")
+        # Preview cards need absolute URLs, and the build publishes the cover as cover.jpg.
+        self.assertEqual(tags["og:url"], "https://night9.pages.dev/")
+        self.assertEqual(tags["og:image"], "https://night9.pages.dev/cover.jpg")
+        build = (ROOT / "tools/build-pages.py").read_text()
+        self.assertIn('shutil.copyfile(snapshot / "art/night-nine.jpg", site / "cover.jpg")', build)
+        data = (ROOT / "art/night-nine.jpg").read_bytes()
+        offset = 2
+        while data[offset + 1] not in (0xC0, 0xC1, 0xC2):
+            offset += 2 + struct.unpack(">H", data[offset + 2:offset + 4])[0]
+        height, width = struct.unpack(">HH", data[offset + 5:offset + 9])
+        self.assertEqual((tags["og:image:width"], tags["og:image:height"]), (str(width), str(height)))
+        # LinkedIn refuses preview images of 5 MB or more.
+        self.assertLess(len(data), 5 * 1000 * 1000)
+
     def test_chunk_loader_refuses_an_unexpected_shell(self):
         with self.assertRaisesRegex(ValueError, "Unexpected Godot HTML shell"):
             build_pages.inject_chunk_loader('<script src="play.js"></script>', "abc123")
