@@ -384,6 +384,21 @@ ctx.currentTime = 6.75; near(music.getPlaybackPosition(), 2 + 0.2 * 2, 'offset a
                     '<meta name="apple-mobile-web-app-title" content="Night Nine">'):
             self.assertIn(tag, landing)
 
+    def test_landing_page_shows_age_guidance_and_system_requirements(self):
+        landing = (ROOT / "site/index.html").read_text()
+        self.assertIn('<a href="#details">Age guidance and system requirements</a>', landing)
+        details = landing[landing.index('<div class="details" id="details">'):]
+        # The panels stay below the hero, so the cover art keeps the size of one screen.
+        self.assertGreater(landing.index('<div class="details"'), landing.index("</main>"))
+        for text in ('<h2 id="age-heading">Age guidance</h2>',
+                     "Everyone. Best for ages 7 and up.",
+                     "not an official ESRB, PEGI or IARC rating",
+                     '<h2 id="requirements-heading">Minimum system requirements</h2>',
+                     "Chrome or Edge 95, Firefox 100, or Safari 16.4",
+                     "WebGL 2",
+                     "@@SIZE@@ MiB the first time"):
+            self.assertIn(text, details)
+
     def test_chunk_loader_refuses_an_unexpected_shell(self):
         with self.assertRaisesRegex(ValueError, "Unexpected Godot HTML shell"):
             build_pages.inject_chunk_loader('<script src="play.js"></script>', "abc123")

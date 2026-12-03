@@ -25,8 +25,29 @@
     a { color: #f7e6c7; text-underline-offset: .2em; }
     .play { padding: 12px 23px; font-weight: 650; color: #142222; background: #f6dcac; text-decoration: none; border-radius: 4px; }
     a:focus-visible { outline: 3px solid #82e8ed; outline-offset: 5px; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     .brand-mark { width: 80px; height: 80px; margin-bottom: 20px; }
     small { display: block; margin-top: 18px; color: #d1d9d5; font: 14px/1.6 system-ui, sans-serif; }
+    /* Below the hero, so the cover art keeps the size of one screen. */
+    .details { padding: 8px clamp(24px,7vw,120px) clamp(32px,6vw,80px); background: #071316; }
+    .facts { display: grid; gap: 16px; max-width: 1040px; font: 15px/1.5 system-ui, sans-serif; }
+    .fact { padding: 18px 20px; background: #071316d9; border: 1px solid #f6dcac40; border-radius: 6px; }
+    .fact h2 { margin: 0 0 12px; font: 500 21px/1.2 Georgia, serif; color: #f6dcac; }
+    .fact p { max-width: none; margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: #e4e8e5; }
+    .fact .fine { margin: 12px 0 0; font-size: 13px; color: #aebbb6; }
+    .rating { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .rating p { margin: 0; font-size: 17px; color: #fff6e6; }
+    .age { display: grid; flex: none; place-items: center; width: 54px; height: 54px; border: 2px solid #f6dcac;
+      border-radius: 8px; font: 700 21px/1 system-ui, sans-serif; color: #f6dcac; }
+    .fact dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 18px; margin: 0; }
+    .fact dt { font-weight: 650; color: #f7e6c7; }
+    .fact dd { margin: 0; color: #e4e8e5; }
+    @media (min-width: 900px) { .facts { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+    @media (max-width: 520px) {
+      .fact dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .fact dd { margin-bottom: 8px; }
+    }
     @media (min-aspect-ratio: 4/3) {
       h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     }
@@ -46,7 +67,7 @@
       <a href="MEDIA.txt">Art and audio credits</a>
       <a href="THIRD-PARTY.txt">Third-party notices</a>
     </nav>
-    <small>Free to play · @@SIZE@@ MiB first load · Desktop or phone browser with WebGL 2<br>
+    <small>Free to play · @@SIZE@@ MiB first load · <a href="#details">Age guidance and system requirements</a><br>
       On iPhone, tap Share, then Add to Home Screen, to play full screen.<br>
       No installer. Resources are cached for repeat visits and offline play.<br>
       Saves stay in this browser. Use Menu → Browser storage for backups and persistent storage.
@@ -57,6 +78,40 @@
       Artworks, Characters: GPT Image 2.6. Music Generation: Google Lyria 3.5. Voices: ElevenLabs 4.<br>
       Code Deployment, Testing and hosting: GitHub. Game hosting: Cloudflare Pages.</small>
   </main>
+  <div class="details" id="details">
+    <div class="facts">
+      <section class="fact" aria-labelledby="age-heading">
+        <h2 id="age-heading">Age guidance</h2>
+        <div class="rating">
+          <span class="age" aria-hidden="true">7+</span>
+          <p><strong>Everyone. Best for ages 7 and up.</strong></p>
+        </div>
+        <p>No violence, blood, sexual content, bad language or drug use. No ads, in-game purchases, accounts or chat.</p>
+        <p>Mild suspense: aliens copy people and take the originals away while they sleep, the hero is briefly strapped into a chair, and a hidden threat is stopped before it happens. Younger players may need help with the reading and the puzzles.</p>
+        <p class="fine">This is our own content review, not an official ESRB, PEGI or IARC rating.</p>
+      </section>
+      <section class="fact" aria-labelledby="requirements-heading">
+        <h2 id="requirements-heading">Minimum system requirements</h2>
+        <dl>
+          <dt>Browser</dt>
+          <dd>Chrome or Edge 95, Firefox 100, or Safari 16.4 (Mac, iPhone, iPad) or later, with WebGL 2 and hardware acceleration turned on</dd>
+          <dt>Computer</dt>
+          <dd>Any Windows, Mac, Linux or ChromeOS desktop or laptop that runs one of these browsers, with 4 GB of memory</dd>
+          <dt>Phone or tablet</dt>
+          <dd>iOS or iPadOS 16.4, or Android with Chrome 95, and 4 GB of memory. 6 GB or more is recommended: with less, the game can close while it loads. Play in landscape.</dd>
+          <dt>Download</dt>
+          <dd>@@SIZE@@ MiB the first time. Later visits and offline play use the browser's copy.</dd>
+          <dt>Storage</dt>
+          <dd>1 GB free for the browser's copy and your saves</dd>
+          <dt>Controls</dt>
+          <dd>Mouse and keyboard, or touch</dd>
+          <dt>Sound</dt>
+          <dd>Recommended. Captions and visual clues let you play without it.</dd>
+        </dl>
+        <p class="fine">Smart TV browsers and other low-power devices can load the game, but they are too slow to play it.</p>
+      </section>
+    </div>
+  </div>
   <script>
     (function () {
       'use strict';
