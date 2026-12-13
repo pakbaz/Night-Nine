@@ -248,6 +248,19 @@ func build_talk_figures() -> void:
 		furniture.uv = uv
 		distant.add_child(furniture)
 
+## Standing visitors share the floor with the walker, so a route bends around them.
+func refresh_floor_company() -> void:
+	if floor_stage == null:
+		return
+	var feet := PackedVector2Array()
+	for id: String in talk_figures:
+		var sprite: Sprite2D = talk_figures[id]
+		if sprite.visible:
+			feet.append(sprite.position)
+	if floor_stage.company != feet:
+		floor_stage.company = feet
+		floor_stage.navigation_key = -1
+
 func exploring_room() -> bool:
 	return not cinematic and active_id.is_empty() and focus < 0 and cut_progress < 0 and not in_cutaway()
 
@@ -782,6 +795,7 @@ func update_inserts() -> void:
 	show_room_state()
 	for id: String in talk_figures:
 		talk_figures[id].visible = exploring_room() and person_in_room(id)
+	refresh_floor_company()
 	if furniture:
 		furniture.visible = exploring_room()
 	if is_instance_valid(chair_scan):

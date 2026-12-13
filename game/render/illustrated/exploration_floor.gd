@@ -38,6 +38,8 @@ var wide: Sprite2D
 var occluders: Array[Polygon2D] = []
 var steps: AudioStreamPlayer2D
 var footfalls: Array[AudioStream] = []
+## Feet of people drawn in the room who are not one of the walking bodies.
+var company := PackedVector2Array()
 
 func configure(room: Dictionary, roles: Array, plate: Texture2D, wide_file: String, tint: Color) -> void:
 	configure_navigation(room)
@@ -232,6 +234,7 @@ func sync_navigation() -> bool:
 	for id: String in bodies:
 		if id!=active_actor and bodies[id].body.visible:
 			neighbours.append(bodies[id].body.position)
+	neighbours.append_array(company)
 	var key := hash([active_actor,neighbours])
 	if key==navigation_key and navigation.mesh!=null:
 		return false
