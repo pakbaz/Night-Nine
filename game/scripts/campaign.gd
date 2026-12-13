@@ -854,6 +854,13 @@ func _build_menu() -> void:
 		_button(box,"Quit",_quit)
 	_build_chapter_menu()
 	menu.visibility_changed.connect(func():
+		var puzzle: Control = root.get_node("InteractionPanel")
+		if menu.visible and puzzle.visible:
+			puzzle.hide()
+			puzzle.set_meta("resume_after_menu", true)
+		elif not menu.visible and bool(puzzle.get_meta("resume_after_menu", false)):
+			puzzle.remove_meta("resume_after_menu")
+			puzzle.show()
 		if not menu.visible:
 			get_viewport().gui_release_focus()
 			_close_chapter_view()
@@ -1562,7 +1569,10 @@ func _load_stage(play_intro: bool) -> void:
 	selected_task=""
 	dialogue_panel.hide()
 	_dialogue_layout(false)
-	root.get_node("InteractionPanel").hide()
+	var puzzle: Control = root.get_node("InteractionPanel")
+	if puzzle.has_meta("resume_after_menu"):
+		puzzle.remove_meta("resume_after_menu")
+	puzzle.hide()
 	transitioning=false
 	for button: Button in hotspots:
 		button.queue_free()
