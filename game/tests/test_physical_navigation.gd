@@ -75,7 +75,11 @@ func run() -> void:
 		"The investigators face each other across a speaking distance")
 	floor_stage.set_story(["test.lever"],{})
 	check(floor_stage.finish_now("test.far") and body.position.x>.725*ART.x,"After the registered event, direct access can pass the opened door")
+	floor_stage.restore({"steve":[.62,.5,false]})
+	check(floor_stage.walk_to(floor_stage.point([.85,.5])),"Start an approach through the open door")
 	floor_stage.set_story([],{})
+	floor_stage.step(3.0,Vector2.ZERO)
+	check(floor_stage.route.is_empty() and body.position.x<.71*ART.x,"Cancel stale paths after a door closes")
 	floor_stage.restore({"steve":[.45,.50,true]})
 	check(floor_stage.on_floor(body.position) and not Geometry2D.is_point_in_polygon(body.position,floor_stage.points(fixture.blockers[0].polygon)),
 		"An older save inside newly solid furniture returns to accessible ground")
@@ -92,6 +96,38 @@ func run() -> void:
 	check(sheet.texture.resource_path.ends_with("steve-toward.webp"),"Moving toward the camera selects its own painted cycle")
 	floor_stage.restore(saved)
 	check(sheet.texture.resource_path.ends_with("steve-away.webp") and sheet.frame==1,"Saving and restoring retains the depth-facing stance")
+	var visit := floor_stage.point([.20,.6])
+	floor_stage.set_story([],{},[],{},{},PackedVector2Array([visit]))
+	floor_stage.restore({"steve":[.20,.6,false]})
+	check(floor_stage.on_floor(body.position) and body.position.distance_to(visit)>10,
+		"Restore Steve beside a visitor who now occupies his saved position")
+	floor_stage.set_story([],{})
+	floor_stage.restore({"steve":[.17,.70,false]})
+	var landing := floor_stage.point([.17,.30])
+	check(floor_stage.walk_to(landing), "Begin a clear walk before a visitor arrives")
+	visit = (landing+body.position)*.5
+	floor_stage.set_story([],{},[],{},{},PackedVector2Array([visit]))
+	check(not floor_stage.on_floor(visit), "Reserve the new visitor's standing position before the next step")
+	min_gap = INF
+	for frame: int in 180:
+		floor_stage.step(.025,Vector2.ZERO)
+		min_gap=minf(min_gap,((body.position-visit)*floor_stage.navigation.FLATTEN).length())
+		if floor_stage.route.is_empty():
+			break
+	check(min_gap >= floor_stage.navigation.radius(visit)*3.3 and body.position.distance_to(landing)<.5,
+		"Replan around an arriving visitor even after another floor query")
+	floor_stage.step(3.0,Vector2.LEFT)
+	check(body.position.x >= floor_stage.height_at(body.position)*.35+21.5,
+		"Keep the longest stride inside the left camera edge on a long frame")
+	# A silhouette behind the leading edge of a desk must not be clickable through it.
+	var front := Polygon2D.new()
+	front.position=body.position+Vector2(0,1)
+	front.polygon=PackedVector2Array([Vector2(-65,-240),Vector2(65,-240),Vector2(65,0),Vector2(-65,0)])
+	floor_stage.cast.add_child(front)
+	var vest := body.position-Vector2(0,145)
+	check(floor_stage.body_at(vest).is_empty(),"Block picking a walker through the foreground")
+	front.position.y-=2
+	check(floor_stage.body_at(vest)=="steve","Pick the walker when he steps in front of the same prop")
 	var rooms: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://content/illustrated-floor.json"))
 	var campaign := NightCampaign.new()
 	var n_solids:=0
@@ -320,6 +356,7 @@ func verify_campaign(campaign: NightCampaign, layouts: Dictionary) -> void:
 						route_start=waypoint
 					check(route_clear,label+" planned segments clear props and standing characters")
 					var on_ground := true
+					var in_frame := true
 					var acted := false
 					var min_peer_margin := INF
 					var trace: Array = []
@@ -332,6 +369,11 @@ func verify_campaign(campaign: NightCampaign, layouts: Dictionary) -> void:
 						stage.tick_walk(.025,Vector2.ZERO)
 						var foot: Vector2=floor_stage.bodies[id].body.position
 						on_ground=on_ground and floor_stage.on_floor(foot)
+						var reach: float = .35*floor_stage.height_at(foot)+21.5
+						in_frame = in_frame and foot.x >= reach and foot.x <= ART.x-reach
+						for visitor: Vector2 in floor_stage.company:
+							var clearance: float = ((foot-visitor)*floor_stage.navigation.FLATTEN).length()
+							min_peer_margin=minf(min_peer_margin,clearance-floor_stage.navigation.radius(visitor)*3.3)
 						for peer: String in floor_stage.bodies:
 							if peer==id or not floor_stage.bodies[peer].body.visible:
 								continue
@@ -342,6 +384,7 @@ func verify_campaign(campaign: NightCampaign, layouts: Dictionary) -> void:
 							roundf(foot.y/ART.y*10000.0)/10000.0])
 						acted=acted or not floor_stage.performance_action.is_empty()
 					check(on_ground,label+" feet clear solids and other people throughout")
+					check(in_frame,label+" leaves room for either shoe at full stride")
 					if min_peer_margin<INF:
 						check(min_peer_margin>=-.5,label+" keeps personal space from every standing character")
 					check(acted and last_arrival==task.id,label+" action and arrival callback")

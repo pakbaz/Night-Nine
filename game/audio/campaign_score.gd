@@ -39,6 +39,7 @@ var trim_rate := 0.0
 var elapsed := 0.0
 var duration := 0.0
 var film_paused := false
+var departure_start := -1.0
 
 func _ready() -> void:
 	if FileAccess.file_exists(BOOK):
@@ -88,11 +89,13 @@ func play_theme(chapter_id: String) -> bool:
 ## Start the music for a departure film and return its length in whole bars,
 ## or 0 when the departure keeps the current music.
 func play_departure(scene_id: String, chapter_id: String, chapter_ending: bool, minimum: float) -> float:
+	departure_start = -1.0
 	var cue: Dictionary = manifest.get("departures",{}).get(scene_id,{})
 	if not cue.is_empty():
 		# A departure can move within the music already playing; start it on a fresh deck and crossfade.
 		if not select_track(cue,"theme",chapter_id,bar_time(cue,float(cue.bar)),true):
 			return 0.0
+		departure_start = bar_time(cue,float(cue.bar))
 		return float(cue.bars) * bar_length(cue)
 	if not chapter_ending:
 		return 0.0
@@ -107,6 +110,7 @@ func play_departure(scene_id: String, chapter_id: String, chapter_ending: bool, 
 		start = bar_time(theme, float(theme.climax_bar))
 	if not select_track(theme,"theme",chapter_id,start,true):
 		return 0.0
+	departure_start = start
 	if not theme.has("bpm"):
 		return maxf(minimum,8.0)
 	# Round up to whole bars, trimming at most a few percent, so a film is never rushed.
@@ -118,12 +122,10 @@ func play_story(file: String, bar: float, keep_playing: bool) -> bool:
 	if track.is_empty():
 		return false
 	var start := bar_time(track,bar)
-	if current_file == file and active_index >= 0:
-		# Carry on into the book's first bar, or bring the recording back to it.
-		if not keep_playing or position() < start - .25:
-			seek(start)
-		return true
-	return select_track(track,"story","",start)
+	# After an uninterrupted film the first page is already on its downbeat.
+	# After a skip, crossfade to that bar without seeking the audible deck.
+	var continuing := keep_playing and current_file == file and absf(position() - start) <= .25
+	return select_track(track,"story","",start,not continuing)
 
 func track_for_file(file: String) -> Dictionary:
 	if manifest.get("title",{}).get("file","") == file:
@@ -167,23 +169,23 @@ func select_track(track: Dictionary, kind: String, chapter_id: String, start: fl
 	if path.is_empty() or players.is_empty():
 		silence()
 		return false
-	if current_file == path and active_index >= 0 and not fresh:
-		if kind != cue:
-			# A storybook's recording carries on under its scene: keep playing, settle to the scene's level.
-			current_track = track
-			chapter = chapter_id
-			cue = kind
-			trim_target[active_index] = _trim_for(track, kind)
-			trim_rate = absf(trim_target[active_index] - trim[active_index]) / float(FADE_SECONDS[kind])
+	if current_file == path and active_index >= 0 and players[active_index].playing and not fresh:
+		# Preserve the playhead through a book, card and room on the same recording.
+		current_track = track
+		chapter = chapter_id
+		cue = kind
+		if not is_equal_approx(trim_target[active_index],_trim_for(track,kind)):
+			set_trim_target(active_index,track,kind)
 		return true
 	# If the player reverses a transition, bring the still-playing deck back
 	# without restarting it. Otherwise replace the quieter deck.
 	var next := -1
 	if not fresh:
 		for i: int in players.size():
-			if players[i].stream and players[i].stream.resource_path == path:
+			if players[i].playing and players[i].stream and players[i].stream.resource_path == path:
 				next = i
 				break
+	var reversing := next >= 0
 	if next < 0:
 		if not ResourceLoader.exists(path):
 			silence()
@@ -193,8 +195,6 @@ func select_track(track: Dictionary, kind: String, chapter_id: String, start: fl
 			silence()
 			return false
 		next = 0 if powers[0] <= powers[1] else 1
-		if fresh and next == active_index:
-			next = 1 - active_index
 		var player := players[next]
 		player.stop()
 		player.stream = stream
@@ -203,45 +203,52 @@ func select_track(track: Dictionary, kind: String, chapter_id: String, start: fl
 		powers[next] = 0.0
 		var from := start if start >= 0.0 else float(track.get("entry_seconds",0.0))
 		player.play(clampf(from,0.0,maxf(0.0,stream.get_length()-.1)))
-	elif start >= 0.0 and kind != "bgm":
-		players[next].seek(clampf(start,0.0,maxf(0.0,players[next].stream.get_length()-.1)))
+		player.stream_paused = film_paused
+	# Keep the outgoing deck at its actual level. Dropping the quiet-bar
+	# correction or a chapter-card lift here makes an audible step.
+	retire_mix(next)
 	current_file = path
 	current_track = track
 	chapter = chapter_id
 	cue = kind
-	if next != active_index:
-		ride_db = 0.0
-		ride_target_db = 0.0
-		ride_bar = -1
 	active_index = next
-	trim[next] = _trim_for(track, kind)
-	trim_target[next] = trim[next]
+	if not reversing:
+		trim[next] = _trim_for(track, kind)
+	set_trim_target(next,track,kind)
 	begin_fade(float(FADE_SECONDS[kind]))
 	return true
+
+func set_trim_target(index: int, track: Dictionary, kind: String) -> void:
+	var target := _trim_for(track,kind)
+	trim_target[index] = target
+	trim_rate = absf(target - trim[index]) / float(FADE_SECONDS[kind])
+
+func retire_mix(next: int) -> void:
+	if active_index >= 0 and active_index != next:
+		trim[active_index] += ride_db + lift_db
+	ride_db = 0.0
+	ride_target_db = 0.0
+	ride_bar = -1
+	lift_db = 0.0
+	lift_target_db = 0.0
 
 func _trim_for(track: Dictionary, kind: String) -> float:
 	return clampf(float(TARGET_LUFS[kind]) - float(track.get("lufs",-16.0)),-24.0,6.0)
 
 func silence() -> void:
-	if active_index < 0:
-		return
-	current_file = ""
-	current_track = {}
-	chapter = ""
-	cue = "silence"
-	active_index = -1
-	begin_fade(.10)
+	fade_out(.10)
 
 ## Let a storybook's last bar ring out instead of cutting it.
 func fade_out(seconds: float) -> void:
 	if active_index < 0:
 		return
+	retire_mix(-1)
 	current_file = ""
 	current_track = {}
 	chapter = ""
 	cue = "silence"
 	active_index = -1
-	begin_fade(seconds)
+	begin_fade(maxf(.01,seconds))
 
 func begin_fade(seconds: float) -> void:
 	starting_power = powers.duplicate()
@@ -329,12 +336,13 @@ func apply_levels() -> void:
 	for i: int in players.size():
 		var weight := volume * sqrt(maxf(0.0,powers[i]))
 		if weight > 0.0:
-			var ride := ride_db if i == active_index else 0.0
-			players[i].volume_db = maxf(SILENT_DB,trim[i] + duck_db + lift_db + ride + linear_to_db(weight))
+			var boost := ride_db + lift_db if i == active_index else 0.0
+			players[i].volume_db = maxf(SILENT_DB,trim[i] + duck_db + boost + linear_to_db(weight))
 		else:
 			players[i].volume_linear = 0.0
 
 func stop_all() -> void:
+	retire_mix(-1)
 	for i: int in players.size():
 		players[i].stop()
 		players[i].stream = null

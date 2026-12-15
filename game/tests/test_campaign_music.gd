@@ -127,6 +127,73 @@ func solve(task: Dictionary) -> void:
 	check(answer.ok, "Prepare " + str(task.id))
 	game.campaign.mark_seen(task.lines)
 
+func verify_transitions() -> void:
+	# Tick the fades independently of the audio thread for exact level checks.
+	game.set_process(false)
+	var score: Node = game.score
+	score.set_process(false)
+	score.stop_all()
+	score.set_mix(false,false,false)
+	score.play_scene({"id":"c1_dinner","chapter":"Chapter 1"})
+	score._process(3.0)
+	var first := player()
+	first.seek(42.0)
+	await frames(8)
+	score.ride_db = 3.0
+	score.lift_db = 4.0
+	score.apply_levels()
+	var before := first.volume_db
+	score.play_title()
+	score.apply_levels()
+	check(is_equal_approx(first.volume_db,before),"Hold the outgoing level across a card lift and quiet bar")
+	score._process(.3)
+	score.pause_film(true)
+	var frozen: float = score.elapsed
+	score._process(.75)
+	check(first.stream_paused and player().stream_paused and score.elapsed == frozen,"Freeze both recordings and the crossfade in a paused film")
+	score.pause_film(false)
+	score.play_scene({"id":"c1_dinner","chapter":"Chapter 1"})
+	await frames(4)
+	check(player() == first and score.position() > 41.0,"Return to a fading track without rewinding it")
+	score._process(3.0)
+	check(score.players[1-score.active_index].stream == null,"Release the old stream after the return")
+	var length: float = score.play_departure("p_bay","Prologue",true,8.0)
+	score._process(2.0)
+	var film := player()
+	var music: String = score.current_file
+	var downbeat: float = score.departure_start + length
+	score.seek(downbeat)
+	await frames(6)
+	score.play_story(music,37,true)
+	check(player()==film and score.cue=="story","Continue the completed bay film directly into Eighteen months")
+	score.seek(downbeat-6.0)
+	await frames(6)
+	score.play_story(music,37,true)
+	await frames(6)
+	check(player()!=film and film.playing and absf(score.position()-downbeat)<.5,
+		"After a skip, enter the book on bar 37 on a second deck")
+	score._process(2.0)
+	score.play_finale()
+	score._process(2.0)
+	player().stop()
+	score.play_finale()
+	check(player().playing and not player().stream.loop,"Restart an ended one-shot when replaying the ending")
+	game.cut_duration = 10.0
+	game.light_remaining = 10.0
+	game.cut_play_time = 0.0
+	score.departure_start = 30.0
+	game._advance_cut(.01,33.0)
+	check(is_equal_approx(game.light_remaining,7.0),"Catch up to the recorded bar after a slow frame")
+	for frame: int in 10:
+		game._advance_cut(.1,33.0)
+	var remaining: float = game.light_remaining
+	game._advance_cut(.1,33.1)
+	check(remaining < 6.6 and game.light_remaining <= remaining,"Continue through a stalled audio clock without a backward cut")
+	for frame: int in 74:
+		game._advance_cut(.1,33.1+frame*.01)
+	check(game.light_remaining==0.0,"Finish the shot even if the mixer advances at a fraction of normal speed")
+	game.light_remaining = -1.0
+
 func run() -> void:
 	if report_dir.is_empty() or OS.get_environment("NIGHT_NINE_SAVE_DIR").is_empty():
 		push_error("Set empty QA and save directories for the score test")
@@ -302,6 +369,7 @@ func run() -> void:
 		if name.ends_with(".mp3"):
 			mp3s += 1
 	check(recordings.size()==mp3s and mp3s==32, "Hear all 32 supplied in-game recordings")
+	await verify_transitions()
 	var file := FileAccess.open(report_dir.path_join("score-route.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify({"checks":checks,"failures":errors,"stream_count":recordings.size(),"recordings":recordings.keys(),"audio_driver":AudioServer.get_driver_name()},"  ")+"\n")
 	file.close()

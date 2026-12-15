@@ -4,6 +4,10 @@ extends RefCounted
 const FLATTEN := Vector2(1.0, 2.65)
 const METRIC_EPSILON := .28
 const RING_POINTS := 12
+# The widest contact pose extends .346 body heights either side of the pivot.
+# Allow 22 art pixels for the exploration camera's zoom and pointer drift.
+const STRIDE_REACH := .35
+const FRAME_INSET := 22.0
 var footprint_depth: Array = []
 var mesh: NavigationPolygon
 var graph := AStar2D.new()
@@ -13,11 +17,27 @@ var portals := {}
 var edges: Array[PackedVector2Array] = []
 var floor_outline := PackedVector2Array()
 
-func radius(at: Vector2) -> float:
+func height_at(y: float) -> float:
 	if footprint_depth.size()!=4:
 		return 0.0
-	var t := clampf(inverse_lerp(footprint_depth[0],footprint_depth[2],at.y/900.0),0.0,1.0)
-	return clampf(lerpf(footprint_depth[1],footprint_depth[3],t)*900.0*.05,4.0,30.0)
+	var t := clampf(inverse_lerp(footprint_depth[0],footprint_depth[2],y/900.0),0.0,1.0)
+	return lerpf(footprint_depth[1],footprint_depth[3],t)*900.0
+
+func radius(at: Vector2) -> float:
+	return clampf(height_at(at.y)*.05,4.0,30.0)
+
+func add_frame_clearance(source: NavigationMeshSourceGeometryData2D) -> void:
+	for side: float in [0.0,1600.0]:
+		var sign_x := 1.0 if side == 0.0 else -1.0
+		var border := PackedVector2Array([Vector2(side,-1)])
+		for y: float in [-1.0, footprint_depth[0]*900.0, footprint_depth[2]*900.0, 901.0]:
+			var inset := FRAME_INSET + STRIDE_REACH * height_at(y)
+			border.append(Vector2(side + sign_x * inset, y))
+		border.append(Vector2(side,901))
+		# Match the winding of the other solids where the outlines intersect.
+		if Geometry2D.is_polygon_clockwise(border):
+			border.reverse()
+		source.add_obstruction_outline(metric(border))
 
 func circle(center: Vector2, width: float) -> PackedVector2Array:
 	var ring := PackedVector2Array()
@@ -43,12 +63,14 @@ func add_edge_clearance(source: NavigationMeshSourceGeometryData2D, line: Packed
 		hull.resize(hull.size()-1)
 		source.add_obstruction_outline(hull)
 
-func bake(outline: PackedVector2Array, depth: Array, solids: Array, people: PackedVector2Array) -> void:
+func bake(outline: PackedVector2Array, depth: Array, solids: Array, people: PackedVector2Array, walking: bool = false) -> void:
 	floor_outline = outline
 	footprint_depth = depth
 	var source := NavigationMeshSourceGeometryData2D.new()
 	source.add_traversable_outline(metric(outline))
 	add_edge_clearance(source,outline)
+	if walking and depth.size() == 4:
+		add_frame_clearance(source)
 	for solid: PackedVector2Array in solids:
 		source.add_obstruction_outline(metric(solid))
 		add_edge_clearance(source,solid)
