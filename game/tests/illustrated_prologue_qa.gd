@@ -134,6 +134,15 @@ func _run() -> void:
 			check(pin.is_visible_in_tree() and not pin.disabled,"Enabled evidence "+task.id)
 			var position_on_screen: Vector2 = game.stage.project_target(t)
 			check(pin.get_global_rect().has_point(position_on_screen),"Painted prop hit test "+task.id)
+			# Check landmarks on the original bay plate independently of the button centre.
+			if task.id == "p_bay.tune":
+				for point: Vector2 in [Vector2(436,570),Vector2(610,580),Vector2(682,630),Vector2(438,680)]:
+					check(pin.get_global_rect().has_point(game.stage.props.to_global(game.stage.plate_point(point))),
+						"Reach the receiver scale and controls at "+str(point))
+			elif task.id == "p_bay.message":
+				for point: Vector2 in [Vector2(1126,709),Vector2(1200,681),Vector2(1260,679)]:
+					check(pin.get_global_rect().has_point(game.stage.props.to_global(game.stage.plate_point(point))),
+						"Reach Helen's phone at "+str(point))
 			hit_locations[task.id] = [snappedf(position_on_screen.x,0.1),snappedf(position_on_screen.y,0.1)]
 			await click(pin)
 			if game.dialogue_panel.visible:
