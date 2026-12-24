@@ -390,3 +390,29 @@ Two full read-throughs of the script, small talk, puzzle text and notebook fixed
 
 54 new or rewritten lines are recorded through `tools/voice_additions.py` (ElevenLabs v4). `tools/script_v2.py --apply` also generates the readable story pages under `docs/story/`.
 
+## (m) December 23 revision: hands-on puzzles
+
+Most leads asked the player to match cards or pick one choice per row. Seventeen of them are now panels the player operates. The story, the spoken lines, the findings and the order of leads are unchanged.
+
+| Lead | Was | Now |
+| --- | --- | --- |
+| `c1_pier.bait` | board | Mark where the low note starts and ends on the dock's sound strip. |
+| `c1_dinner.podcast` | board | Space rings over a calendar until they fit three reels, then mark the next night. |
+| `c1_escape.power` | rows | Work Mr. Bell's selector and hold the thumb pad while the motor starts. |
+| `c2_aquarium.plan` | rows | Turn pieces of the torn plan until the pump reaches its outlet. |
+| `c2_ship.command` | board | Cut the Prefect's command from the tape, from the lamp to the click. |
+| `c2_ship.nora` | board | Measure the one gap that falls behind the ship's beat. |
+| `c3_archive.cycle` | rows | Plan the stakeout on a timeline of what each spot can see. |
+| `c4_safe.screens` | board | Freeze two frames forty seconds apart and find the feed that does not loop. |
+| `c4_escape.tube` | rows | Turn the brass bends to send the blue capsule to June's room. |
+| `c5_station.automation` | rows | Queue two carts against a fifteen-second walk. |
+| `c6_iris.alibi` | board | Turn three clocks to radio time and choose Stephen's errand. |
+| `i2_nora.pump` | rows | Run both pressure tests and pick a branch from the gauges. |
+| `c7_swap.bus` | rows | Run two separate lines through the sound desk. |
+| `c8_rig.source` | board | Send two fresh cues and find the feed that follows both. |
+| `c8_rig.rig` | board | Test each coupler for the cue going out and the hum coming back. |
+| `c9_choir.wick` | rows | Sing Wick's phrase back in its own notes, then start it again. |
+| `c10_station.route` | rows | Wire Elm to the return measured aboard the ship. |
+
+Seventeen case boards and 21 settings puzzles stay, where sorting evidence is the point of the scene. Wrong tries still explain themselves, hint 3 still names the deciding fact and not the answer, and nothing new is recorded. A save made in the middle of one of these leads opens the new panel with its hints and journal intact; only the old card or row positions are dropped.
+

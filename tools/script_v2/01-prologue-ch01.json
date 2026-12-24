@@ -463,7 +463,7 @@
         "calder"
       ],
       "objective": "Spend the afternoon on the pier with Nora.",
-      "coach": "Click people to chat. Some leads open a case board: pick a card, then pick the question it answers, and press Check.",
+      "coach": "Click people to chat. At the bait stall, mark two points on the same sound strip. You can change either mark.",
       "changes": [
         "C06",
         "C09",
@@ -567,6 +567,7 @@
           "finding": "steve|Lyle Boone has gone to every game since June. Before that he missed them all. And he apologized to me."
         },
         "bait": {
+          "type": "instrument",
           "difficulty": 1,
           "title": "Agnes’s bait stall",
           "goal": "Work out where the low note is coming from.",
@@ -588,45 +589,26 @@
               "direction": "quiet, to himself"
             }
           ],
-          "prompt": "Every sound has a source. Is the low note Agnes, or something else?",
-          "board": {
-            "instruction": "Agnes keeps a tide book in her bait tin. Help her answer four questions about the low note.",
-            "evidence": [
-              "June was in the fish-shed line. She heard the low note before Agnes started humming.",
-              "June could not hear Agnes from the fish shed.",
-              "June heard the note best by the water, under the floating dock.",
-              "The winch stopped halfway through the note. The note kept going."
+          "prompt": "June heard the note before Agnes joined in. It kept going after the winch stopped.",
+          "instruction": "Mark the first and last lit beats of that sound on one strip.",
+          "instrument": {
+            "mode": "trace",
+            "action": "Isolate the note",
+            "axis": "Beat",
+            "ticks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "legend": ["Quiet", "Sound"],
+            "tracks": [
+              {"name": "Agnes", "samples": "0001111111", "miss": "June could hear the note before Agnes took her first breath."},
+              {"name": "Under the dock", "samples": "0111111100", "miss": ""},
+              {"name": "Winch", "samples": "1111100000", "miss": "The winch stopped. June could still hear the note."}
             ],
-            "stages": [
-              {
-                "mode": "match",
-                "prompt": "Put one card on each question.",
-                "slots": [
-                  "Where does the low note come from?",
-                  "Who is only humming along?",
-                  "What stopped before the note did?",
-                  "Who heard the note without Agnes?"
-                ],
-                "pieces": [
-                  "Something in the water",
-                  "Agnes",
-                  "The harbor winch",
-                  "June Calder"
-                ],
-                "answer": [
-                  0,
-                  1,
-                  2,
-                  3
-                ]
-              }
-            ],
-            "wrong_text": "Something here doesn’t match Agnes’s tide book yet."
+            "solution": [1, 1, 7],
+            "feedback": "Keep the whole note, from the first lit beat through the last. Leave out the quiet beats."
           },
           "hints": [
-            "Start with June. What did she hear, and where was she?",
-            "A sound that stops early can’t be making a note that keeps going.",
-            "June never heard Agnes, but she heard the note by the water. Where does that put the note?"
+            "Read from left to right. Each lit block means there was sound on that beat.",
+            "Look for a strip that starts before Agnes and ends after the winch.",
+            "On that strip, put one pin just after the first quiet block and the other just before the quiet blocks at the end."
           ],
           "lines": [
             {
@@ -881,6 +863,7 @@
           "finding": "steve|Nora stopped arguing with her family between the end of May and the first Sunday in June. Lyle changed in June too. I was on nights. I never noticed."
         },
         "podcast": {
+          "type": "instrument",
           "difficulty": 3,
           "title": "Tomás’s field reels",
           "goal": "Find out whether the hum in the bay keeps a schedule.",
@@ -890,63 +873,25 @@
             "steve|I heard it today. On the pier.",
             "tomas|...You heard it?"
           ],
-          "prompt": "Tomás will lend Steve his field reels if Steve can file them back by date. If the hum keeps a schedule, the dates will show it.",
-          "board": {
-            "instruction": "Match each reel to its date. Then count the nights between dates to find the next loud night.",
-            "evidence": [
-              "September 24: the bell buoy was in the water, ringing at low tide.",
-              "October 3: the buoy was ashore for repair, with a cracked clapper. It could not ring.",
-              "October 12: the repair crew tapped the buoy twice, then put it back in the water.",
-              "Each reel starts with whatever was making noise when Tomás pressed record.",
-              "Tomás only goes out on the nights the hum is loudest. September has thirty days."
+          "prompt": "Three field reels, three loud nights. What date should Tomás pencil in next?",
+          "instruction": "Use − and + to space the rings so they land on all three reels with no extra nights. Then tap the next date.",
+          "instrument": {
+            "mode": "calendar",
+            "action": "Mark the next night",
+            "dates": [
+              "Sep 24", "Sep 25", "Sep 26", "Sep 27", "Sep 28", "Sep 29", "Sep 30",
+              "Oct 1", "Oct 2", "Oct 3", "Oct 4", "Oct 5", "Oct 6", "Oct 7",
+              "Oct 8", "Oct 9", "Oct 10", "Oct 11", "Oct 12", "Oct 13", "Oct 14",
+              "Oct 15", "Oct 16", "Oct 17", "Oct 18", "Oct 19", "Oct 20", "Oct 21",
+              "Oct 22", "Oct 23", "Oct 24", "Oct 25", "Oct 26", "Oct 27", "Oct 28"
             ],
-            "stages": [
-              {
-                "mode": "match",
-                "prompt": "Match each date to the first sound on its reel.",
-                "slots": [
-                  "September 24",
-                  "October 3",
-                  "October 12"
-                ],
-                "pieces": [
-                  "One bell",
-                  "Two knocks",
-                  "A gull, and no bell"
-                ],
-                "answer": [
-                  0,
-                  2,
-                  1
-                ]
-              },
-              {
-                "mode": "match",
-                "prompt": "Count the nights between the dates. When is the next loud night?",
-                "slots": [
-                  "Nights between the dates",
-                  "The next loud night"
-                ],
-                "pieces": [
-                  "Seven",
-                  "Nine",
-                  "Twelve",
-                  "October 19",
-                  "October 21, tonight",
-                  "October 24"
-                ],
-                "answer": [
-                  1,
-                  4
-                ]
-              }
-            ],
-            "wrong_text": "Tomás squints at the crate. Something here doesn’t match his log."
+            "recorded": [0, 9, 18],
+            "solution": [9, 27]
           },
           "hints": [
-            "Where was the buoy on October 3? Could it ring that night?",
-            "Count the nights from one date to the next. September has thirty days.",
-            "September 24 to October 3 is the same count as October 3 to October 12. Add that count once more."
+            "Each reel is one loud night. A ring between two reels means the gap is too short.",
+            "Count from October 3 to October 12. Start counting on the night after the 3rd.",
+            "Set the gap to that count. Follow the rings past the last reel and tap the very next ring."
           ],
           "lines": [
             "c1_dinner.podcast.01",
@@ -1046,7 +991,7 @@
         "iris",
         "agnes"
       ],
-      "coach": "Steve’s notebook keeps every clue you have found. Press J to look things up when a case board needs an earlier fact.",
+      "coach": "Press J to review clues. On the case board, pick a card and then the question it answers. Check keeps the right cards in place.",
       "objective": "Check Nora’s dripping raincoat on the hooks.",
       "objective_steps": [
         "Get off the balcony."
@@ -1157,13 +1102,15 @@
           "note": "Someone used Nora’s name and staff credential in the north wing while she was at dinner. Nora locked Steve out on the balcony."
         },
         "power": {
+          "type": "instrument",
           "difficulty": 3,
           "title": "Mr. Bell’s gate",
           "lead": ["steve|Mr. Bell’s gate. It’s the only way down from here."],
           "goal": "Open Mr. Bell’s balcony gate without turning off his stair light.",
           "background": "The only way off the balcony is along the shared rail to Mr. Bell’s gate. Mr. Bell is eighty-four and halfway down the dark communal stairs with his groceries. Steve rewired this gate last winter and was paid in fruitcake.",
-          "prompt": "Open Mr. Bell’s gate without ever darkening the stair light. The service selector has three positions.",
-          "instruction": "NORMAL: stair light on, gate motor on. SERVICE: light on, motor off. OFF: everything off. The gate pad only holds a press while the motor is off and your thumb stays down. The motor checks the pad when it switches on.",
+          "prompt": "The pad only takes a thumb press while the motor is off. The motor reads the pad as it starts.",
+          "instruction": "Tap a switch to change power. Tap the pad once to hold it down and again to let go.",
+          "instrument": {"mode": "gate"},
           "rows": [
             {
               "label": "Selector before touching the pad",

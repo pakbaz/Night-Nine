@@ -8,7 +8,7 @@ A painted point-and-click mystery set in Bellwether. Steve Mercer hears the same
 
 ## Play
 
-**[Play Night Nine 1.0](https://night9.pages.dev)**. The release includes the approved character voices, storybook narration and revised scene artwork. Stable `v1.*.*` tags publish the production site; pushes to `main` update the separate [review build](https://review.night9.pages.dev).
+**[Play Night Nine 1.1](https://night9.pages.dev)**. The release includes the approved character voices, storybook narration and revised scene artwork. Stable `v1.*.*` tags publish the production site; pushes to `main` update the separate [review build](https://review.night9.pages.dev).
 
 Cloudflare Pages is the only game host. GitHub hosts the source and runs the build/deployment workflow; GitHub Pages is retired.
 
@@ -16,7 +16,9 @@ Play in a desktop or phone browser with WebGL 2. There is no installer. The smal
 
 Select **New game**. **Play Chapters** unlocks each chapter when you reach it, and replays do not replace the **Continue** position or your current autosave. Click a marked object to investigate. Hover over a person in the scene to see who you can talk to, then click their figure for optional small talk. Or press **I** for **Objects**, use **Tab** to reach an object, person, or remote contact, and press **Enter**. In rooms with a walkable floor, click a spot or use WASD to move. Open the notebook to review evidence, case theories and the transcript. After initial setup, you can play the full story offline.
 
-At a case board, read the case notes, pick a card, then pick the question or place where it belongs. You can also drag cards or use Tab and Enter. Press **Check**: right cards turn green and stay, and wrong ones are marked so you can move them. Settings puzzles mark each row the same way. Your placements and confirmed steps are saved as you work. Use **Hint** for another clue.
+Many leads are hands-on. Mark a sound on a strip, turn pieces of pipe or cable until the line connects, run two tests and compare the meters, turn clocks to the right time, or sing a phrase back. Tap or click the controls, or use **Tab** and **Enter**. A wrong try tells you what to look at next, and **Reset** starts that puzzle again.
+
+At a case board, read the case notes, pick a card, then pick the question or place where it belongs. You can also drag cards or use Tab and Enter. Press **Check**: right cards turn green and stay, and wrong ones are marked so you can move them. Settings puzzles mark each row the same way. Your controls, placements and confirmed steps are saved as you work. Use **Hint** for another clue.
 
 The recorder, receiver and case boards return throughout the story. Compare voices on tape, follow a trail of documents and tune in a live reply. In the sleeping gallery you can audition family recordings; at KBWR you work the broadcast fader and wait for each return lamp before sending the next cue. Sound captions and visual clues support play without audio. Small talk is optional. We have yet to measure first-time players, so we do not give a playing-time estimate.
 

@@ -320,7 +320,7 @@
           "finding": "steve|The woman at the lectern has a bare wrist, so she was made from the old scan. The real Ward, with this morning’s bandage, went down the east stair with the physician into the service tunnel. June and Iris are going after her."
         },
         "bus": {
-          "type": "rows",
+          "type": "instrument",
           "difficulty": 2,
           "title": "Sound desk routing",
           "requires": [],
@@ -335,16 +335,26 @@
             "shaw|Slate goes to you and Stephen. Pearl goes to you alone.",
             "steve|June’s reply is for Stephen and me. Nobody else."
           ],
-          "prompt": "Pick the send for the tone, and the return for June’s reply.",
-          "instruction": "The tone must reach the lectern and the back fence, but not the press van. June’s reply must reach Steve and Stephen, and nobody else. Sends: Amber goes to the lectern and the press van. Blue goes to the lectern, back fence and service steps. Green goes to the back fence and service steps. Returns: Copper goes to Steve, Stephen and the lectern. Slate goes to Steve and Stephen. Pearl goes to Steve alone.",
-          "rows": [
-            {"label": "Send for the tone", "feedback": "Trace the lectern and the back fence together. Reject any send that also feeds the press van.", "options": ["Amber", "Green", "Blue"], "answer": 2},
-            {"label": "Return for June’s reply", "feedback": "Count both headsets. If the lectern gets June too, the return isn't private.", "options": ["Slate", "Pearl", "Copper"], "answer": 0}
-          ],
+          "prompt": "Blue feeds all site speakers. Amber reaches the press van. Copper plays June over the lectern. Slate reaches just the two headsets.",
+          "instruction": "Tap the connectors to turn them. Run two separate lines, one for the tone and one for June. Leave the other outputs silent.",
+          "instrument": {
+            "mode": "patch",
+            "action": "Lock the desk",
+            "inputs": ["", "Dad’s tone", "", "June"],
+            "outputs": ["Blue", "Amber", "Copper", "Slate"],
+            "links": [1, -1, -1, 3],
+            "grid": [
+              ["SE", "NE", "EW", "NS"],
+              ["EW", "SW", "SE", "SW"],
+              ["NS", "NW", "SE", "NS"],
+              ["NS", "NW", "NW", "EW"]
+            ],
+            "solution": [0, 1, 0, 1, 0, 1, 0, 0, 0, 2, 1, 0, 1, 0, 1, 0]
+          },
           "hints": [
-            "Do one row at a time. Start with where the tone must go.",
-            "The tone needs the lectern and the fence. One send misses the lectern, and one reaches the press van.",
-            "For June’s reply, count who hears each return. One reaches too many people, and one leaves Stephen out."
+            "Take one signal at a time. You can also start at an output and work backward.",
+            "The tone only has to climb one row. June starts and ends on the same row.",
+            "June’s row has bends in the middle, so her line can’t run straight across. It has to step off the row and come back."
           ],
           "lines": [
             "c7_swap.bus.01",

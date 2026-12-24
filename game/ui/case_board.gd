@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends "res://ui/investigation_panel.gd"
 ## One case file, with a bank of movable evidence shared by mouse and keyboard.
 signal draft_changed(draft: Dictionary)
 signal submitted(values: Array)
@@ -8,14 +8,6 @@ signal attempt_scored(right: int, total: int)
 signal answer_requested
 signal closed
 
-const INK := Color("f1ead8")
-const MUTED := Color("b7c3b9")
-const GOLD := Color("e9c276")
-const TEAL := Color("72bdb4")
-const RIGHT := Color("8fd19e")
-const WRONG := Color("ec8f7c")
-const PAPER := Color("d9d2ba")
-const PAPER_INK := Color("242b28")
 const STEPS := ["Pick a card.", "Pick the place where it belongs.", "Press Check."]
 const EMPTY_SLOT := "Drop a card here"
 ## Checked results stay marked when the board is closed and reopened in one session.
@@ -200,14 +192,7 @@ func configure(id: String, title: String, puzzle: Dictionary, progress: Dictiona
 	actions.add_theme_constant_override("h_separation", 10)
 	actions.add_theme_constant_override("v_separation", 8)
 	right.add_child(actions)
-	confirm = button_at(actions, "Check", "CheckBoard", func(): check_step())
-	var primary := box(GOLD, Color("fff0c8"), 1, 5)
-	confirm.add_theme_stylebox_override("normal", primary)
-	confirm.add_theme_stylebox_override("hover", box(Color("f4d394"), Color("fff6dc"), 2, 5))
-	confirm.add_theme_stylebox_override("pressed", box(Color("c9a55f"), Color("fff0c8"), 1, 5))
-	confirm.add_theme_stylebox_override("focus", outline())
-	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		confirm.add_theme_color_override(state, Color("1c1a12"))
+	confirm = primary_button(actions, "Check", "CheckBoard", check_step)
 	button_at(actions, "Clear this step", "ClearBoard", func(): clear_step())
 	hint_button = button_at(actions, "Hint 1 of 3", "BoardHint", func(): hint_requested.emit())
 	answer_button = button_at(actions, "Show answer", "BoardAnswer", func(): answer_requested.emit())
@@ -269,55 +254,6 @@ func add_notes(parent: Node, evidence: Array) -> void:
 		note_numbers.append(number)
 		notes.append(note)
 
-func label_at(parent: Node, value: String, font_size: int, color: Color) -> Label:
-	var item := Label.new()
-	item.text = value
-	item.add_theme_font_size_override("font_size", font_size)
-	item.add_theme_color_override("font_color", color)
-	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	parent.add_child(item)
-	return item
-
-func column(parent: Node, width: int) -> VBoxContainer:
-	var stack := VBoxContainer.new()
-	stack.custom_minimum_size.x = width
-	stack.add_theme_constant_override("separation", 8)
-	parent.add_child(stack)
-	return stack
-
-func box(bg: Color, border: Color, width: int = 1, radius: int = 6, margin: int = -1) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = bg
-	style.border_color = border
-	style.set_border_width_all(width)
-	style.set_corner_radius_all(radius)
-	if margin >= 0:
-		style.set_content_margin_all(margin)
-	else:
-		style.content_margin_left = 14
-		style.content_margin_right = 14
-		style.content_margin_top = 9
-		style.content_margin_bottom = 9
-	return style
-
-func outline() -> StyleBoxFlat:
-	var style := box(Color(0, 0, 0, 0), Color("fff0c8"), 2, 7)
-	style.draw_center = false
-	style.expand_margin_left = 3
-	style.expand_margin_right = 3
-	style.expand_margin_top = 3
-	style.expand_margin_bottom = 3
-	return style
-
-func button_at(parent: Node, caption: String, id: String, action: Callable) -> Button:
-	var button := Button.new()
-	button.name = id
-	button.text = caption
-	button.add_theme_font_size_override("font_size", 18)
-	button.pressed.connect(action)
-	parent.add_child(button)
-	return button
-
 func evidence_button(parent: Node, id: String) -> EvidenceButton:
 	var b := EvidenceButton.new()
 	b.name = id
@@ -329,14 +265,6 @@ func evidence_button(parent: Node, id: String) -> EvidenceButton:
 	b.add_theme_font_size_override("font_size", 18)
 	parent.add_child(b)
 	return b
-
-func paint(button: Button, bg: Color, border: Color, width: int, text: Color) -> void:
-	button.add_theme_stylebox_override("normal", box(bg, border, width))
-	button.add_theme_stylebox_override("pressed", box(bg, border, width))
-	button.add_theme_stylebox_override("hover", box(bg.lightened(.1), GOLD, 2))
-	button.add_theme_stylebox_override("focus", outline())
-	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-		button.add_theme_color_override(state, text)
 
 func empty(holder: Node) -> void:
 	for child: Node in holder.get_children():
