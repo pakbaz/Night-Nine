@@ -231,6 +231,12 @@ func operate(task: Dictionary) -> void:
 		await wait_frames(3)
 		check(not investigation_receiver.record.disabled,"Tune the authored receiver for "+task.id)
 		await press_control(investigation_receiver.record)
+	elif task.type == "instrument":
+		var panel := game.interaction.get_node("Instrument") as Control
+		for step: String in preload("res://tests/test_case_boards.gd").instrument_steps(task.puzzle):
+			await press_control(panel.find_child(step, true, false) as Button)
+			check(task.id in game.campaign.data.done or game.campaign.puzzle_draft(task.id).get("controls") == panel.values,
+				"Operate and save " + step + " on " + task.id)
 	elif task.get("puzzle",{}).get("presentation","")=="case_board":
 		if case_boards_played.is_empty() or task.id=="c8_beach.first":
 			await snapshot(str(task.id)+"-case-board")

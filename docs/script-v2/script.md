@@ -297,7 +297,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Objective:** Spend the afternoon on the pier with Nora.
 
-**Coach tip:** Click people to chat. Some leads open a case board: pick a card, then pick the question it answers, and press Check.
+**Coach tip:** Click people to chat. At the bait stall, mark two points on the same sound strip. You can change either mark.
 
 **Revision notes:** C06, C09, U-relationships, U-narration
 
@@ -424,7 +424,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: Lyle Boone has gone to every game since June. Before that he missed them all. And he apologized to me.* **NEW** `c1_pier.door.find`
 
-### Lead 3: Agnes’s bait stall (`c1_pier.bait`) · board · difficulty 1
+### Lead 3: Agnes’s bait stall (`c1_pier.bait`) · instrument · difficulty 1
 
 **When the lead opens:**
 - **Agnes Penhallow**: Fish don’t sing, Steven. Something under them does. **MOV** `c1_pier.in.02`
@@ -441,24 +441,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Mrs. Agnes Penhallow taught Steve in third grade. She is ninety-one and sells bait that nobody buys. Today a low note is drifting in off the water, and she is humming along. Steve knows that note. It is under Mom’s voicemail.
 
-**Prompt:** Every sound has a source. Is the low note Agnes, or something else?
+**Prompt:** June heard the note before Agnes joined in. It kept going after the winch stopped.
 
-**Instruction:** Agnes keeps a tide book in her bait tin. Help her answer four questions about the low note.
+**Instruction:** Mark the first and last lit beats of that sound on one strip.
 
-**Case notes:**
-1. June was in the fish-shed line. She heard the low note before Agnes started humming.
-2. June could not hear Agnes from the fish shed.
-3. June heard the note best by the water, under the floating dock.
-4. The winch stopped halfway through the note. The note kept going.
-
-**Stage 1 (match):** Put one card on each question.
-- Cards: Something in the water, Agnes, The harbor winch, June Calder
-- Answer: Where does the low note come from? → Something in the water; Who is only humming along? → Agnes; What stopped before the note did? → The harbor winch; Who heard the note without Agnes? → June Calder
+**Instrument (trace):** Under the dock: mark 2 and 8.
 
 **Hints:**
-1. Start with June. What did she hear, and where was she?
-2. A sound that stops early can’t be making a note that keeps going.
-3. June never heard Agnes, but she heard the note by the water. Where does that put the note?
+1. Read from left to right. Each lit block means there was sound on that beat.
+2. Look for a strip that starts before Agnes and ends after the winch.
+3. On that strip, put one pin just after the first quiet block and the other just before the quiet blocks at the end.
 
 **On success:**
 - **Agnes Penhallow**: Count the nights, Steven. And when you record them, leave room for the loud parts. **REV** `c1_pier.bait.01`
@@ -602,7 +594,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: Nora stopped arguing with her family between the end of May and the first Sunday in June. Lyle changed in June too. I was on nights. I never noticed.* **NEW** `c1_dinner.family.find`
 
-### Lead 3: Tomás’s field reels (`c1_dinner.podcast`) · board · difficulty 3
+### Lead 3: Tomás’s field reels (`c1_dinner.podcast`) · instrument · difficulty 3
 
 **When the lead opens:**
 - **Tomás Reyes**: Steve. You’re the sound guy. Settle something. There’s a hum in the bay. Three years of tape, and nobody listens. **NEW** `c1_dinner.podcast.lead.01`
@@ -613,29 +605,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Nora’s brother Tomás, twenty-nine, has said for three years that something is hiding in the bay. Nobody listens, Steve included. His podcast is cut up for drama, but his field reels are dated in pencil, and he only goes out on the nights the hum is loudest.
 
-**Prompt:** Tomás will lend Steve his field reels if Steve can file them back by date. If the hum keeps a schedule, the dates will show it.
+**Prompt:** Three field reels, three loud nights. What date should Tomás pencil in next?
 
-**Instruction:** Match each reel to its date. Then count the nights between dates to find the next loud night.
+**Instruction:** Use − and + to space the rings so they land on all three reels with no extra nights. Then tap the next date.
 
-**Case notes:**
-1. September 24: the bell buoy was in the water, ringing at low tide.
-2. October 3: the buoy was ashore for repair, with a cracked clapper. It could not ring.
-3. October 12: the repair crew tapped the buoy twice, then put it back in the water.
-4. Each reel starts with whatever was making noise when Tomás pressed record.
-5. Tomás only goes out on the nights the hum is loudest. September has thirty days.
-
-**Stage 1 (match):** Match each date to the first sound on its reel.
-- Cards: One bell, Two knocks, A gull, and no bell
-- Answer: September 24 → One bell; October 3 → A gull, and no bell; October 12 → Two knocks
-
-**Stage 2 (match):** Count the nights between the dates. When is the next loud night?
-- Cards: Seven, Nine, Twelve, October 19, October 21, tonight, October 24
-- Answer: Nights between the dates → Nine; The next loud night → October 21, tonight
+**Instrument (calendar):** Set the interval to 9 nights and mark Oct 21.
 
 **Hints:**
-1. Where was the buoy on October 3? Could it ring that night?
-2. Count the nights from one date to the next. September has thirty days.
-3. September 24 to October 3 is the same count as October 3 to October 12. Add that count once more.
+1. Each reel is one loud night. A ring between two reels means the gap is too short.
+2. Count from October 3 to October 12. Start counting on the night after the 3rd.
+3. Set the gap to that count. Follow the rings past the last reel and tap the very next ring.
 
 **On success:**
 - **Tomás Reyes**: You can borrow them. You could also have listened any time in the last three years. `c1_dinner.podcast.01`
@@ -661,7 +640,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Objective:** Check Nora’s dripping raincoat on the hooks.
 - then: Get off the balcony.
 
-**Coach tip:** Steve’s notebook keeps every clue you have found. Press J to look things up when a case board needs an earlier fact.
+**Coach tip:** Press J to review clues. On the case board, pick a card and then the question it answers. Check keeps the right cards in place.
 
 **Revision notes:** C08, C09, critic C08/C03, U-relationships, U-narration
 
@@ -718,7 +697,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Notebook:** Someone used Nora’s name and staff credential in the north wing while she was at dinner. Nora locked Steve out on the balcony.
 
-### Lead 2: Mr. Bell’s gate (`c1_escape.power`) · rows · difficulty 3
+### Lead 2: Mr. Bell’s gate (`c1_escape.power`) · instrument · difficulty 3
 *Unlocks after:* c1_escape.order
 
 **When the lead opens:**
@@ -728,12 +707,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** The only way off the balcony is along the shared rail to Mr. Bell’s gate. Mr. Bell is eighty-four and halfway down the dark communal stairs with his groceries. Steve rewired this gate last winter and was paid in fruitcake.
 
-**Prompt:** Open Mr. Bell’s gate without ever darkening the stair light. The service selector has three positions.
+**Prompt:** The pad only takes a thumb press while the motor is off. The motor reads the pad as it starts.
 
-**Instruction:** NORMAL: stair light on, gate motor on. SERVICE: light on, motor off. OFF: everything off. The gate pad only holds a press while the motor is off and your thumb stays down. The motor checks the pad when it switches on.
-- Selector before touching the pad: NORMAL / OFF / ✓ SERVICE
-- At the thumb pad: Tap and let go / ✓ Press and keep pressure / Rest a hand beside it
-- While the pad is still pressed: ✓ Switch to NORMAL / Switch to OFF / Stay in SERVICE
+**Instruction:** Tap a switch to change power. Tap the pad once to hold it down and again to let go.
+
+**Instrument (gate):** Switch to SERVICE, hold the pad, then switch to NORMAL without releasing the pad.
 
 **Hints:**
 1. Track two things separately: the stair bulb and the gate motor.
@@ -811,7 +789,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve Mercer: There was one place in town with Nora’s name on it that night. The north wing of her aquarium.* **NEW** `c2_aquarium.in.03`
 - *Steve Mercer: I knew the back way in. Four years of visiting her at work.* **NEW** `c2_aquarium.in.04`
 
-### Lead 1: The old exhibit plan (`c2_aquarium.plan`) · rows · difficulty 1
+### Lead 1: The old exhibit plan (`c2_aquarium.plan`) · instrument · difficulty 1
 
 **When the lead opens:**
 - **Steve Mercer**: Nora showed me this plan the week I fixed the underwater speakers. She said the pumps were the heartbeat of the place. **REV** `c2_aquarium.plan.01`
@@ -823,16 +801,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** The north wing has been closed to the public for two years. On the old plan, the café and the public tank lead to the visitor hall, and door 1 goes from there to the north wing. A newer notice taped over the plan says door 1 is bricked up. The service door opens into the pump room, which has three pipes.
 
-**Prompt:** The old plan and the newer notice disagree. Which route still reaches the north wing?
+**Prompt:** The notice says to follow the pipe that carries water away from the pump. N and S flow in. E flows out.
 
-**Instruction:** Trust the newer notice. Door 1 is bricked up, so the visitor hall goes nowhere. The service door opens into the pump room. Pump arrows: pipe N flows in, pipe E flows out, pipe S flows in.
-- Which way in?: Public tank entrance / ✓ Service door / Café door
-- Which pump-room pipe?: Pipe N / Pipe S / ✓ Pipe E
+**Instruction:** Tap a piece of the torn plan to turn it clockwise. Extend the lit pipe from the pump to the outlet.
+
+**Instrument (patch):** Reset, then turn B2 once, C2 once, B3 once.
 
 **Hints:**
-1. Where the old plan and the new notice disagree, trust the notice.
-2. Door 1 is bricked up, so the visitor hall is a dead end. Which entrance skips the visitor hall?
-3. In the pump room, look for the one arrow that points away from the pump.
+1. Start where the lit pipe ends. The next piece has to open toward it.
+2. Work backward from pipe E too. Which way does its last piece have to open?
+3. The middle piece is a bend, so the water can’t go straight across. It has to leave the pump’s row and come back to it.
 
 **On success:**
 - **Steve Mercer**: Service door, pump room, the outgoing pipe. Into the north wing. **NEW** `c2_aquarium.plan.02`
@@ -984,7 +962,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: Then get me out of this chair. **NEW** `c2_ship.talk.lyle_copy.2.03`
 - **Lyle Boone**: I am helping you, Steve. This is the easy way. **NEW** `c2_ship.talk.lyle_copy.2.04`
 
-### Lead 1: The intercom (`c2_ship.command`) · board · difficulty 2
+### Lead 1: The intercom (`c2_ship.command`) · instrument · difficulty 2
 
 **When the lead opens:**
 - **Ship attendant**: This restraint is sticking. Release, please. **NEW** `c2_ship.command.lead.01`
@@ -1000,19 +978,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Steve is strapped into the chair, and Dad’s recorder is running in his cardigan pocket. When a strap sticks, the attendant asks for a release and nothing happens. Then a calm voice on the intercom, the Prefect, gives the command, and the buckle opens. The cassette keeps turning onto blank tape after the click.
 
-**Prompt:** Steve has the moment on tape. Which voice opens the chair, and how long is the command?
+**Prompt:** The lamp came on at the first word. The buckle clicked just after the last one. Each tick is one second.
 
-**Instruction:** Use the chair’s lamp and the tape counter to answer four questions.
+**Instruction:** On the voice the chair obeyed, tap the start and end of the command. Leave out the blank tape.
 
-**Case notes:**
-1. When the attendant asked for a release, the chair’s lamp stayed dark.
-2. The lamp lit at tick 3, on the Prefect’s first word, “Release.”
-3. The buckle clicked at tick 7, just after his last word, “authorization.”
-4. The tape counter ticks once a second.
-
-**Stage 1 (match):** Put one card on each question.
-- Cards: The Prefect, The attendant, Tick 3, Tick 7, Four seconds
-- Answer: Which voice does the chair obey? → The Prefect; Where does the command start? → Tick 3; Where does the command end? → Tick 7; How long is the command? → Four seconds
+**Instrument (trace):** Intercom: mark 3 and 7.
 
 **Hints:**
 1. The lamp only lights for one of the two voices.
@@ -1061,7 +1031,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: The Prefect’s own voice opened the chair at the notch marked sixty-one. The memory index stopped at sixty-one percent; whatever it could bind would come later.* **NEW** `c2_ship.escape.find`
 
-### Lead 3: The amber sleeper (`c2_ship.nora`) · board · difficulty 1
+### Lead 3: The amber sleeper (`c2_ship.nora`) · instrument · difficulty 1
 *Unlocks after:* c2_ship.escape
 
 **When the lead opens:**
@@ -1076,24 +1046,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Beyond the chair is a hall of sleepers in amber light, hundreds of them. In one bed lies Nora. A light flashes down the corridor on a steady beat, and a pickup on the rail repeats each flash one second later. Steve can’t touch the glass without disturbing whatever keeps her there, so he timed three rhythms with his stopwatch.
 
-**Prompt:** Three timing rubbings lost their labels. Which one is Nora breathing?
+**Prompt:** The lamp and pickup pulse every four seconds. The fog above Nora’s mouth fell behind that beat.
 
-**Instruction:** Two rhythms keep the ship’s beat. One keeps its own time.
+**Instruction:** Tap two neighboring pulses on one strip to measure the gap. Find the one interval longer than four seconds.
 
-**Case notes:**
-1. The corridor light flashed at seconds 2, 6 and 10.
-2. The pickup on the rail repeats each flash one second later.
-3. Fog above Nora’s mouth appeared at seconds 3, 7 and 12.
-4. Strip A reads 2, 6, 10, strip B reads 3, 7, 11, and strip C reads 3, 7, 12.
-
-**Stage 1 (match):** Put a label on each rhythm.
-- Cards: Strip B, Strip C, Strip A
-- Answer: Which strip is the corridor light? → Strip A; Which strip is the rail pickup? → Strip B; Which strip is Nora’s breath? → Strip C
+**Instrument (trace):** Strip C: mark 7 and 12.
 
 **Hints:**
-1. Compare each strip with the flash times.
-2. The rail pickup is each flash plus one second.
-3. Nora’s breath is the one strip with an uneven gap at the end.
+1. The first two pulses on every strip are four seconds apart.
+2. Two strips start together but finish a second apart. Look at the last pulse on each.
+3. Measure the last two pulses on the strip that finishes late.
 
 **On success:**
 - **Steve Mercer**: I can’t move you without stopping whatever keeps you breathing. I’m coming back for you. **NEW** `c2_ship.nora.02`
@@ -1504,7 +1466,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record.* **NEW** `c3_archive.power.find`
 
-### Lead 3: Tomás’s tapes (`c3_archive.cycle`) · rows · difficulty 2
+### Lead 3: Tomás’s tapes (`c3_archive.cycle`) · instrument · difficulty 2
 *Unlocks after:* c3_archive.paper, c3_archive.power
 
 **When the lead opens:**
@@ -1520,12 +1482,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** On Sunday, Tomás’s reels showed the loud nights coming every nine nights. Each box has two dates: when he recorded and when the episode aired. His field notes say what he saw, and from where.
 
-**Prompt:** When should June and Steve watch, from where, and from what time?
+**Prompt:** Tomás recorded on October 3, 12 and 21. The shows aired later, on October 4, 15 and 23. June wants to see faces on the path without being seen.
 
-**Instruction:** The bay sings on the nights Tomás recorded: October 3, 12 and 21. The shows aired later, on October 4, 15 and 23. The pier lamp dims at 23:42, footsteps pass at 23:53, and the water glows at 00:04.
-- When is the next loud night?: October 29 / ✓ October 30 / October 31
-- Where should they watch from?: The sea wall / ✓ The boathouse window / The end of the pier
-- When should they be in place?: ✓ 23:40 / 23:55 / 00:05
+**Instruction:** Choose a night and a place. On that strip, mark when to be there and the last thing to wait for.
+
+**Instrument (trace):** Oct 30 · Boathouse: mark 23:40 and 00:04.
 
 **Hints:**
 1. Count from the nights Tomás recorded, not the days the shows aired.
@@ -1842,7 +1803,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Revision notes:** C21, C22, C28 (record and match), critic C02, U-relationships, U-narration
 
-> Implementation: record becomes a rows puzzle (drop the case board). screens keeps the case board with one stage and decoys.
+> Implementation: record becomes a rows puzzle (drop the case board). screens is a trace instrument: four feeds on one time axis.
 
 > Implementation: The karaoke beat and ‘Adrian hates karaoke’ come from the character bible (the real Rook hates karaoke; the copy is very good at it).
 
@@ -1952,7 +1913,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: June’s voicemail and Rook’s voice through the door are one recording, breath for breath, like Nora’s good morning. The man running this house isn’t Adrian Rook.* **NEW** `c4_safe.match.find`
 
-### Lead 3: Rook’s monitor wall (`c4_safe.screens`) · board · difficulty 2
+### Lead 3: Rook’s monitor wall (`c4_safe.screens`) · instrument · difficulty 2
 *Unlocks after:* c4_safe.match
 
 **When the lead opens:**
@@ -1966,26 +1927,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Rook’s office has a wall of screens the Bureau never installed. A label on the rack reads GALLERY. In the aquarium, Steve learned that a picture looping the same cough on the same beat had nobody in it. The papers in Rook’s drawer name the beds.
 
-**Prompt:** Which feed is live, and who are the beds for?
+**Prompt:** The false feeds loop every 40 seconds. The roster lists Adrian Rook in 41B. A transfer sheet reserves 42B for President Ward.
 
-**Instruction:** Use the screens and the papers in the drawer to answer each question.
+**Instruction:** Freeze two frames on the same feed, exactly 40 seconds apart. Find the one pair that changes.
 
-**Case notes:**
-1. Feeds 1, 2 and 4 show the same attendant limping past every forty seconds, coughing on the same step.
-2. On feed 3, the glass lid of a bed cracks open and seals again, and nobody walks past.
-3. The bed nearest the camera on feed 3 is tagged 41B.
-4. The roster in the drawer says: Bed 41B, Adrian Rook, FBI.
-5. A transfer sheet with both governments’ seals says: Bed 42B, President Ward, signing day.
-6. The placements list starts: Walt Prior, county planner. Taken after the May permit. Placed in Washington in June.
-
-**Stage 1 (match):** Put one card on each question.
-- Cards: Feed 3, Feed 1, Adrian Rook, President Ward
-- Answer: Which feed is live? → Feed 3; Who is asleep in bed 41B? → Adrian Rook; Who is bed 42B waiting for? → President Ward
+**Instrument (trace):** Feed 3 · 41B: mark 20 and 60.
 
 **Hints:**
-1. Which feed never repeats?
-2. Feeds 1, 2 and 4 loop every forty seconds. Read the bed tag on the feed that doesn’t.
-3. Match the live feed’s bed tag to the roster. The transfer sheet names the other bed.
+1. Every column is ten seconds. A loop repeats after four columns.
+2. Three feeds do the same thing again forty seconds later. One of them doesn’t.
+3. Look for something that happens only once. Compare it with the same feed forty seconds earlier.
 
 **On success:**
 - **Steve Mercer**: Adrian Rook, asleep in bed 41B. Both governments’ seals on the transfer. And an empty bed waiting for President Ward on signing day. **REV** `c4_safe.screens.01`
@@ -2023,7 +1974,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - *Steve Mercer: The house was older than the FBI. In the service corridor, there were brass tubes in the wall.* **NEW** `c4_escape.ctx.02`
 - *Steve Mercer: The van for my transfer was already parked in the transport bay, keys in it, waiting for five o’clock.* **NEW** `c4_escape.ctx.03`
 
-### Lead 1: Pneumatic post (`c4_escape.tube`) · rows · difficulty 2
+### Lead 1: Pneumatic post (`c4_escape.tube`) · instrument · difficulty 2
 
 **When the lead opens:**
 - **Steve Mercer**: Pneumatic post. Dad would have loved this. **NEW** `c4_escape.tube.lead.01`
@@ -2036,17 +1987,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** June is in the east wing. The old brass tubes still run between rooms, and a diverter panel picks the room. The panel uses the builders’ room names, not numbers. June was moved out of OAK tonight. She believes what she can hear for herself.
 
-**Prompt:** Which room, which capsule, and what goes inside?
+**Prompt:** Both takes, the recorder and the note are ready. Standard post stops at Rook’s desk. Blue goes straight through. June moved to the room facing the linen cupboard. The plan labels that room ALDER.
 
-**Instruction:** Send the capsule straight to June’s new room, with something she can hear for herself. The builder’s sketch shows ALDER opposite the linen cupboard and PINE facing the lift.
-- Send to: A: OAK / B: PINE / ✓ C: ALDER
-- Capsule: Standard / ✓ Blue maintenance
-- Put inside: Rook’s voicemail only / Steve’s take only / ✓ Recorder, both takes, note
+**Instruction:** Tap the brass bends to turn them. Connect only the direct capsule to June’s room. Keep the other rooms clear.
+
+**Instrument (patch):** Reset, then turn C1 twice, D1 once, A2 once, C2 once, A3 once.
 
 **Hints:**
-1. June isn’t in her first room any more.
-2. Find the linen cupboard on the builder’s sketch. Then think about who opens the standard capsules.
-3. June won’t act on a note alone. She trusts her own ears, and she needs both takes to compare.
+1. Start with the capsule Rook never handles. June has moved out of OAK.
+2. You can also work backward from June’s door. Which pieces could carry a capsule up a row?
+3. The blue tube starts on the bottom row and June’s door is on the top one. It can only turn where there is a bend, so plan around those.
 
 **On success:**
 - **Sheriff June Calder** (recorded_playback) [the capsule comes back with Dad’s recorder; June has recorded a reply at the end of the tape]: I heard both. I’ll keep his attention. You get out. We both know you can’t bluff him in person. **REV** `c4_escape.tube.01`
@@ -2367,7 +2317,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: I wrote that sign-off. My first week on the night desk. **NEW** `c5_station.talk.autorick.3.02`
 - **Steve Mercer**: Dad called the station the next morning just to say he heard it. **NEW** `c5_station.talk.autorick.3.03`
 
-### Lead 1: Unattended console (`c5_station.automation`) · rows · difficulty 2
+### Lead 1: Unattended console (`c5_station.automation`) · instrument · difficulty 2
 
 **When the lead opens:**
 - **Steve Mercer**: AutoRick’s console. I wrote half these carts myself. **NEW** `c5_station.automation.lead.01`
@@ -2378,12 +2328,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Steve built KBWR’s automation schedule before Halcyon replaced him with it. The maintenance door to the record library unlatches only while the station ident plays: twelve seconds, in Steve’s own voice.
 
-**Prompt:** What should Steve queue, and where should he wait?
+**Prompt:** It takes 15 seconds to walk to the door. Steve needs to be there before the first word of the ident.
 
-**Instruction:** Queue two carts so Steve is already at the maintenance door when the ident starts. WEATHER lasts 40 seconds, IDENT 12 seconds and NEWS 1 minute 30. NEWS only plays on the hour. The walk from the console to the door takes 15 seconds.
-- Play first: ✓ WEATHER / IDENT / NEWS
-- Play second: WEATHER / ✓ IDENT / NEWS
-- Wait at: The console / ✓ The maintenance door
+**Instruction:** Tap two carts in play order. Check the walk against the schedule. Tap a queued cart to take it out.
+
+**Instrument (queue):** Queue WEATHER, then IDENT. Start the walk.
 
 **Hints:**
 1. Can Steve cross the room before the ident ends?
@@ -2608,7 +2557,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **DJ AutoRick** (broadcast): Police are still looking for Steve Mercer. If you see him, tell him to smile! **NEW** `c6_iris.talk.autorick.1.01`
 - **Stephen**: He never smiles before ten. I can vouch for that personally. **NEW** `c6_iris.talk.autorick.1.02`
 
-### Lead 1: Gus’s bread window (`c6_iris.alibi`) · board · difficulty 2 · played as Stephen
+### Lead 1: Gus’s bread window (`c6_iris.alibi`) · instrument · difficulty 2 · played as Stephen
 
 **When the lead opens:**
 - **Stephen**: Three errands, three clocks. Nobody in this town agrees what time it is. **NEW** `c6_iris.alibi.lead.01`
@@ -2620,20 +2569,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** At 8:10 Steve meets the texter on the pier. If someone in town sees Steve’s face somewhere else at that same minute, the search goes there instead. Stephen has three errands, and each one runs on a different clock.
 
-**Prompt:** Which errand puts Stephen’s face in front of a witness at exactly 8:10 by the radio?
+**Prompt:** Each slip shows the time on its own clock. At 8:10 by the radio, somebody has to be looking straight at Stephen’s face.
 
-**Instruction:** Put each slip on radio time, then pick the witness who will really see Stephen’s face.
+**Instruction:** Turn the clocks to radio time. Then choose the errand that gets Stephen seen at 8:10.
 
-**Case notes:**
-1. Gus’s oven clock runs four minutes fast.
-2. The bus clock runs two minutes slow, and the florist’s clock matches the radio.
-3. The slips read BREAD 08:14, BUS 08:05 and FLOWERS 08:12.
-4. The bus driver stamps fares without looking up, and the florist takes orders by phone.
-5. Gus has a smudged wanted poster in his window, and he asks customers to help him fix it.
-
-**Stage 1 (match):** Put one card on each question.
-- Cards: 08:10, 08:07, 08:12, Gus at the bread window, The bus driver
-- Answer: Bread slip, by the radio → 08:10; Bus slip, by the radio → 08:07; Flowers slip, by the radio → 08:12; Who will look at Stephen’s face? → Gus at the bread window
+**Instrument (clocks):** Set BREAD to 08:10, BUS to 08:07, FLOWERS to 08:12. Choose BREAD.
 
 **Hints:**
 1. Use the radio as the one true clock.
@@ -3002,7 +2942,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Nora Reyes: The jammed wash chute pulled the guard into the north shaft and locked the bulkhead behind him for six minutes. Lyle and Dale are watching the pods, and the Gallery aisle is clear.* **NEW** `i2_nora.patrol.find`
 
-### Lead 3: Gallery circulation (`i2_nora.pump`) · rows · difficulty 2
+### Lead 3: Gallery circulation (`i2_nora.pump`) · instrument · difficulty 2
 *Unlocks after:* i2_nora.patrol
 
 **When the lead opens:**
@@ -3014,16 +2954,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Nora knows pumps from the aquarium. The Gallery runs on water too: one circuit feeds the beds, another returns it. Opening the deeper Gallery hatch with return pressure high would trip the hall alarm.
 
-**Prompt:** Which branch should Nora open, and which dial should she trust?
+**Prompt:** Keep bed flow at 3 or more. Drop RETURN below 3.
 
-**Instruction:** Pick the branch that keeps bed flow at 3 or more and drops RETURN below 3. Amber: upper 4, RETURN 7, bed flow 4. Blue: upper 1, RETURN 2, bed flow 4. White: upper 3, RETURN 2, bed flow 1.
-- Branch: Amber / White / ✓ Blue
-- Dial to trust: Upper / ✓ Lower RETURN
+**Instruction:** Run both pressure tests. Compare the gauges, then select one branch for the hatch.
+
+**Instrument (meter):** Run both tests. Select Blue.
 
 **Hints:**
-1. The upper dial reads an empty line. Watch the RETURN dial and the bed flow.
-2. Amber keeps the beds fed but the RETURN is high. White drops the pressure but starves the beds.
-3. Ignore the upper dial. You need bed flow of 3 or more and a RETURN below 3. Only one trial does both.
+1. Two things matter: the water going out to the beds, and the pressure coming back.
+2. A low return can also mean the water stopped flowing. Check what reaches the beds.
+3. You need bed flow of 3 or more and a RETURN below 3. Only one branch does both.
 
 **On success:**
 - **Nora Reyes**: Pressure down. Nobody’s breathing changes. That’s our route. `i2_nora.pump.01`
@@ -3388,7 +3328,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: The woman at the lectern has a bare wrist, so she was made from the old scan. The real Ward, with this morning’s bandage, went down the east stair with the physician into the service tunnel. June and Iris are going after her.* **NEW** `c7_swap.map.find`
 
-### Lead 2: Sound desk routing (`c7_swap.bus`) · rows · difficulty 2 · played as Steve Mercer
+### Lead 2: Sound desk routing (`c7_swap.bus`) · instrument · difficulty 2 · played as Steve Mercer
 
 **When the lead opens:**
 - **Steve Mercer**: Dad’s tape. Cued, and ready. **NEW** `c7_swap.bus.lead.01`
@@ -3403,16 +3343,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** Steve has Dad’s tone cued at the sound desk. It must reach the lectern and the back fence, but not the press van, which feeds the national broadcast. June needs a private line back to Steve and Stephen.
 
-**Prompt:** Pick the send for the tone, and the return for June’s reply.
+**Prompt:** Blue feeds all site speakers. Amber reaches the press van. Copper plays June over the lectern. Slate reaches just the two headsets.
 
-**Instruction:** The tone must reach the lectern and the back fence, but not the press van. June’s reply must reach Steve and Stephen, and nobody else. Sends: Amber goes to the lectern and the press van. Blue goes to the lectern, back fence and service steps. Green goes to the back fence and service steps. Returns: Copper goes to Steve, Stephen and the lectern. Slate goes to Steve and Stephen. Pearl goes to Steve alone.
-- Send for the tone: Amber / Green / ✓ Blue
-- Return for June’s reply: ✓ Slate / Pearl / Copper
+**Instruction:** Tap the connectors to turn them. Run two separate lines, one for the tone and one for June. Leave the other outputs silent.
+
+**Instrument (patch):** Reset, then turn B1 once, D1 once, B2 once, B3 twice, C3 once, A4 once, C4 once.
 
 **Hints:**
-1. Do one row at a time. Start with where the tone must go.
-2. The tone needs the lectern and the fence. One send misses the lectern, and one reaches the press van.
-3. For June’s reply, count who hears each return. One reaches too many people, and one leaves Stephen out.
+1. Take one signal at a time. You can also start at an output and work backward.
+2. The tone only has to climb one row. June starts and ends on the same row.
+3. June’s row has bends in the middle, so her line can’t run straight across. It has to step off the row and come back.
 
 **On success:**
 - **Steve Mercer**: All-call. Enough level to reach the back fence. Leave the microphone clear. `c7_swap.bus.01`
@@ -3977,7 +3917,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 - **Steve Mercer**: Try Sunday dinner at La Marea before you leave. Carmen will feed you twice. **NEW** `c8_rig.talk.ward.2.02`
 - **President Elena Ward**: If we’re all still here on Sunday, I’ll book a table. **NEW** `c8_rig.talk.ward.2.03`
 
-### Lead 1: Signal sources (`c8_rig.source`) · board · difficulty 2
+### Lead 1: Signal sources (`c8_rig.source`) · instrument · difficulty 2
 
 **When the lead opens:**
 - **Dr. Lin Wen**: Three feeds, three jacks. Shaw, give me a cue. **NEW** `c8_rig.source.lead.01`
@@ -3990,19 +3930,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** The old tests repeated one recorded pulse, and anyone who compared them could tell. Steve’s show must answer every cue live. Wen has three feeds on three covered jacks: Birch, Ash and Elm.
 
-**Prompt:** Which feed is behind each jack, and which one answers Shaw live?
+**Prompt:** A rehearsal loop flashes on beat 4. The lamp tester always fires on 5. Only Shaw can follow a new cue.
 
-**Instruction:** Match each jack to the feed behind it.
+**Instruction:** Send two fresh cues. The meters show the beat each jack answered on. Select the one that follows both cues.
 
-**Case notes:**
-1. Wen’s lamp tester always flashes on beat 5.
-2. Shaw’s rehearsal film loops on beat 4, whatever she does.
-3. Shaw’s own hand follows whatever cue she gives.
-4. Shaw cued beat 4, then beat 7. Birch flashed on 5 and 5, Ash on 4 and 4, and Elm on 4 and 7.
-
-**Stage 1 (match):** Put one card on each jack.
-- Cards: Shaw’s own hand, Wen’s lamp tester, Shaw’s rehearsal film
-- Answer: What is on Birch? → Wen’s lamp tester; What is on Ash? → Shaw’s rehearsal film; What is on Elm? → Shaw’s own hand
+**Instrument (meter):** Run both tests. Select Elm.
 
 **Hints:**
 1. One trial can’t tell a live feed from a loop. Look at what changed when Shaw changed her cue.
@@ -4049,7 +3981,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: The fleet only trusts what its own ship measures, so the show has to go in through the ship’s antenna. Stephen’s pass opens the antenna passage. The rest of us go to the Gallery and wake everyone.* **NEW** `c8_rig.path.find`
 
-### Lead 3: Props and radio (`c8_rig.rig`) · board · difficulty 1 · played as Stephen
+### Lead 3: Props and radio (`c8_rig.rig`) · instrument · difficulty 1 · played as Stephen
 *Unlocks after:* c8_rig.path
 
 **When the lead opens:**
@@ -4062,19 +3994,11 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** The coupler sits between Shaw’s console and the ship’s antenna. It must send Shaw’s cue out and keep the stage hum from coming back, or the ship will hear a theater instead of a show.
 
-**Prompt:** Which coupler sends the cue and keeps the hum out?
+**Prompt:** A working coupler sends the full cue out and lets no stage hum back.
 
-**Instruction:** Wen tested each coupler twice. Match each one to what it does.
+**Instruction:** Send a cue at level 8, then test for hum coming back. Select the coupler to carry.
 
-**Case notes:**
-1. A good coupler sends Shaw’s cue out and lets no stage hum back.
-2. Cue going out: A reads 8, B reads 0, C reads 8.
-3. Hum coming back: A reads 5, B reads 0, C reads 0.
-4. A dead coupler also lets nothing back, so check both readings.
-
-**Stage 1 (match):** Put one card on each coupler.
-- Cards: Works: cue out, no hum back, Leaks the stage hum, Sends no cue at all
-- Answer: Coupler A → Leaks the stage hum; Coupler B → Sends no cue at all; Coupler C → Works: cue out, no hum back
+**Instrument (meter):** Run both tests. Select Coupler C.
 
 **Hints:**
 1. Read the two tests one at a time: the cue going out, then the hum coming back.
@@ -4516,7 +4440,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 > Implementation: Nora speaks through the observation intercom; Iris remains in the Gallery and speaks through its intercom. The register establishes universal non-consent. Independent working-record binding is voluntary, cannot recover losses, and is never a condition of releasing a source.
 
-> Implementation: wick becomes a rows puzzle; the phrase is given in the shape the player measured at c8_lab.
+> Implementation: wick is a melody instrument: the player sings the phrase back on Helen’s page, then starts it again. Its notes are cut from effect.wick, so nothing new is recorded.
 
 > Implementation: note becomes a non-graded beat.
 
@@ -4614,7 +4538,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The Choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers.* **NEW** `c9_choir.truth.find`
 
-### Lead 2: Row Zero (`c9_choir.wick`) · rows · difficulty 2
+### Lead 2: Row Zero (`c9_choir.wick`) · instrument · difficulty 2
 *Unlocks after:* c9_choir.truth
 
 **When the lead opens:**
@@ -4628,15 +4552,15 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** The frost broke. The sleeper in Row Zero, from Tirel, sat up for the first time in three hundred years. It looked at Helen and bowed. Helen’s last notebook page holds the phrase from Frank’s Reel 11: two joined notes rising, a short gap, then one long low note. Her margin says the phrase starts again after the low note.
 
-**Prompt:** Wick sings 220 rising to 330, joined, then a short gap, then a long 165, lower than both. Which page matches, and how does the next phrase begin?
+**Prompt:** Wick sings its phrase once, then waits for an answer.
 
-**Instruction:** Pick the notebook page with the same shape as Wick’s phrase. Helen’s margin says the phrase starts again after the low note.
-- Which page matches Wick?: Page 9: three separate falling strokes / ✓ Page 12: two joined strokes rising, a gap, one long low stroke / Page 4: one long stroke, a gap, two joined strokes falling
-- How does the next phrase begin?: With the long low stroke / With a gap / ✓ With two joined strokes
+**Instruction:** Tap the notes to sing Wick’s phrase back, gap included. Then add the two notes that come next.
+
+**Instrument (melody):** Play Middle → High → Gap → Low, long → Middle → High.
 
 **Hints:**
-1. Turn the numbers into a shape, the way you did at the lab: up, gap, down.
-2. 220 to 330 climbs, joined. Then a gap, then 165, lower than both. Only one page starts by climbing.
+1. Listen for the shape, the way you did at the lab: up, gap, down.
+2. The first note sits in the middle. The second is joined to it and climbs. The last one drops below both.
 3. Helen’s margin says the phrase starts again after the low note. How did it start the first time?
 
 **On success:**
@@ -4787,7 +4711,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 **Finding:**
 - *Steve Mercer: 06:01 was the ident, 06:03 the traffic and 06:05 the bulletin, the one that hands the air to a human. I signed the bulletin as duty host, and KBWR was mine again.* **NEW** `c10_station.playlist.find`
 
-### Lead 2: Tower patch panel (`c10_station.route`) · rows · difficulty 1
+### Lead 2: Tower patch panel (`c10_station.route`) · instrument · difficulty 1
 *Unlocks after:* c10_station.playlist
 
 **When the lead opens:**
@@ -4799,16 +4723,16 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **What Steve knows:** The KBWR tower already talks to the ship. Until tonight that line was locked under the Prefect’s seal, and the Choir has now opened every seal on the ship. Wen has wired the jacks the way she did at the rig, with the same names. At the rig, Birch was Wen’s fixed tester, Ash was Shaw’s rehearsal loop, and Elm followed Shaw’s hand, live. The fleet trusts only what its own ship measures.
 
-**Prompt:** Which jack is the live source, and which return will the fleet accept?
+**Prompt:** Return A is the booth echo. B is the shore camera. C is measured aboard the ship.
 
-**Instruction:** Pick the jack that follows a live hand, and the return the fleet will believe. The fleet trusts only what its own ship measures.
-- Which jack carries the live show?: ✓ Elm / Ash / Birch
-- Which return will the fleet trust?: ✓ Return C: measured aboard the ship / Return A: booth echo / Return B: shore camera
+**Instruction:** Turn the connectors to carry only the live hand to the ship’s own return. Keep the other two returns dark.
+
+**Instrument (patch):** Reset, then turn A1 once, B1 once, C1 once, C2 once, C3 twice, D3 once.
 
 **Hints:**
-1. A tester and a loop do the same thing every time. Which jack follows a person?
-2. The fleet does not trust anything measured on the shore or in the booth.
-3. Steve said which jack followed Shaw’s hand. Wen said which return is measured aboard the ship.
+1. Shaw’s hand changes with the cue. The other two jacks repeat themselves.
+2. You can work backward too. Start at the return that is measured aboard the ship.
+3. The live jack opens onto a bend, so its line has to leave that row at once. Only one direction has another bend to catch it.
 
 **On success:**
 - **Steve Mercer**: The route was here the whole time. It’s why they bought the station. `c10_station.route.01`

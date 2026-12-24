@@ -66,6 +66,7 @@
       ],
       "tasks": {
         "alibi": {
+          "type": "instrument",
           "difficulty": 2,
           "title": "Gus’s bread window",
           "actor": "stephen",
@@ -78,42 +79,19 @@
             "stephen|The bus clock runs two minutes slow. The florist sets hers by the radio, like a sensible person.",
             "stephen|And Gus has my poster in his window. He asks everyone to help him fix the smudge."
           ],
-          "prompt": "Which errand puts Stephen’s face in front of a witness at exactly 8:10 by the radio?",
-          "board": {
-            "instruction": "Put each slip on radio time, then pick the witness who will really see Stephen’s face.",
-            "evidence": [
-              "Gus’s oven clock runs four minutes fast.",
-              "The bus clock runs two minutes slow, and the florist’s clock matches the radio.",
-              "The slips read BREAD 08:14, BUS 08:05 and FLOWERS 08:12.",
-              "The bus driver stamps fares without looking up, and the florist takes orders by phone.",
-              "Gus has a smudged wanted poster in his window, and he asks customers to help him fix it."
+          "prompt": "Each slip shows the time on its own clock. At 8:10 by the radio, somebody has to be looking straight at Stephen’s face.",
+          "instruction": "Turn the clocks to radio time. Then choose the errand that gets Stephen seen at 8:10.",
+          "instrument": {
+            "mode": "clocks",
+            "action": "Send Stephen",
+            "hour": 8,
+            "slips": [
+              {"name": "BREAD", "printed": 14, "clock": "Gus’s oven clock runs four minutes fast.", "witness": "Gus asks every customer to help fix the smudge on his poster.", "miss": ""},
+              {"name": "BUS", "printed": 5, "clock": "The bus clock runs two minutes slow.", "witness": "The driver stamps fares without looking up.", "miss": "The driver never looks up from the fares. Nobody would remember my face."},
+              {"name": "FLOWERS", "printed": 12, "clock": "The florist sets her clock by the radio.", "witness": "She takes her orders by phone.", "miss": "The florist takes orders by phone. She would never see my face."}
             ],
-            "stages": [
-              {
-                "mode": "match",
-                "prompt": "Put one card on each question.",
-                "slots": [
-                  "Bread slip, by the radio",
-                  "Bus slip, by the radio",
-                  "Flowers slip, by the radio",
-                  "Who will look at Stephen’s face?"
-                ],
-                "pieces": [
-                  "08:10",
-                  "08:07",
-                  "08:12",
-                  "Gus at the bread window",
-                  "The bus driver"
-                ],
-                "answer": [
-                  0,
-                  1,
-                  2,
-                  3
-                ]
-              }
-            ],
-            "wrong_text": "Stephen checks his watch against the radio. Something doesn’t add up yet."
+            "solution": [10, 7, 12, 0],
+            "feedback": "That slip is still on its own clock. Turn it to radio time first."
           },
           "hints": [
             "Use the radio as the one true clock.",
@@ -705,6 +683,7 @@
           "finding": "nora|The jammed wash chute pulled the guard into the north shaft and locked the bulkhead behind him for six minutes. Lyle and Dale are watching the pods, and the Gallery aisle is clear."
         },
         "pump": {
+          "type": "instrument",
           "difficulty": 2,
           "title": "Gallery circulation",
           "requires": [
@@ -717,33 +696,23 @@
             "nora|The top dial reads an empty wash line. Ignore it. Watch the return and the bed flow.",
             "nora|Bed flow has to stay at three or more. The return has to drop below three."
           ],
-          "prompt": "Which branch should Nora open, and which dial should she trust?",
-          "instruction": "Pick the branch that keeps bed flow at 3 or more and drops RETURN below 3. Amber: upper 4, RETURN 7, bed flow 4. Blue: upper 1, RETURN 2, bed flow 4. White: upper 3, RETURN 2, bed flow 1.",
-          "rows": [
-            {
-              "label": "Branch",
-              "feedback": "I can't trade the sleepers' flow for a lower return. Check both readings on the same branch.",
-              "options": [
-                "Amber",
-                "White",
-                "Blue"
-              ],
-              "answer": 2
-            },
-            {
-              "label": "Dial to trust",
-              "feedback": "The upper dial is on an empty line. Check the pressure coming back from the beds.",
-              "options": [
-                "Upper",
-                "Lower RETURN"
-              ],
-              "answer": 1
-            }
-          ],
+          "prompt": "Keep bed flow at 3 or more. Drop RETURN below 3.",
+          "instruction": "Run both pressure tests. Compare the gauges, then select one branch for the hatch.",
+          "instrument": {
+            "mode": "meter",
+            "action": "Open the branch",
+            "tests": ["Measure bed flow", "Measure RETURN"],
+            "channels": [
+              {"name": "Amber", "readings": [4, 7], "miss": "The beds have water, but a return of 7 would trip the alarm."},
+              {"name": "Blue", "readings": [4, 2], "miss": ""},
+              {"name": "White", "readings": [1, 2], "miss": "The pressure falls, but a flow of 1 cannot supply the beds."}
+            ],
+            "solution": [1, 1, 1]
+          },
           "hints": [
-            "The upper dial reads an empty line. Watch the RETURN dial and the bed flow.",
-            "Amber keeps the beds fed but the RETURN is high. White drops the pressure but starves the beds.",
-            "Ignore the upper dial. You need bed flow of 3 or more and a RETURN below 3. Only one trial does both."
+            "Two things matter: the water going out to the beds, and the pressure coming back.",
+            "A low return can also mean the water stopped flowing. Check what reaches the beds.",
+            "You need bed flow of 3 or more and a RETURN below 3. Only one branch does both."
           ],
           "lines": [
             "i2_nora.pump.01"

@@ -149,6 +149,7 @@ const DELIVERY_STYLES := {
 var save_root := ""
 const SETTING_ROW := preload("res://ui/setting_row.gd")
 const CASE_BOARD := preload("res://ui/case_board.gd")
+const INSTRUMENT_PANEL := preload("res://ui/instrument.gd")
 var puzzle_controls: Array[SETTING_ROW] = []
 var case_board: CASE_BOARD
 var closing := false
@@ -1850,10 +1851,34 @@ func _open_task(id: String) -> void:
 		interaction.remove_child(child)
 		child.queue_free()
 	task_art=null
-	_investigation_size(use_board)
+	_investigation_size(use_board or task.type == "instrument")
 	if use_board:
 		_add_task_art(task,interaction)
 		_open_case_board(task)
+		return
+	if task.type == "instrument":
+		var instrument := INSTRUMENT_PANEL.new()
+		interaction.add_child(instrument)
+		instrument.configure(task, campaign.puzzle_draft(id), campaign.perspective_name(id))
+		puzzle_response = instrument.response
+		instrument.draft_changed.connect(func(draft: Dictionary):
+			if campaign.store_puzzle_draft(id, draft):
+				_save("autosave")
+			else:
+				puzzle_response.text = "Could not save these controls. Reset the instrument and try again.")
+		instrument.submitted.connect(func(values: Array): _choose(id, int(task.answer), values))
+		instrument.missed.connect(func(reason: String):
+			_ui("wrong")
+			puzzle_response.text = reason
+			campaign.record_miss(id)
+			_update_help_controls(id)
+			_save("autosave"))
+		instrument.note_played.connect(_play_note)
+		_add_task_art(task, instrument.notes)
+		for audio_id: String in task.sounds:
+			_button(instrument.actions, campaign.content.get("sound_labels", {}).get(audio_id, "Listen"), _play_audio.bind(audio_id))
+		_add_task_help(id, instrument.actions)
+		root.get_node("InteractionPanel").show()
 		return
 	_label(interaction,task.title,25)
 	if task.has("optional_playback"):
@@ -1961,17 +1986,20 @@ func _open_task(id: String) -> void:
 		_button(interaction,caption,func():
 			if _play_audio(audio_id)<=0.0:
 				_status("Restore the missing recording from the game download, then reopen this location."))
-	hint_button=_button(interaction,campaign.hint_label(id),_request_hint.bind(id))
-	hint_prompt=_button(interaction,"Need a hint?",_request_hint.bind(id))
-	hint_prompt.visible=int(campaign.data.misses.get(id,0))>=2 and int(campaign.data.hints.get(id,0))==0
-	answer_button=_button(interaction,"Show answer",_request_answer.bind(id))
-	answer_button.visible=campaign.answer_available(id) and id not in campaign.data.revealed
-	if id in campaign.data.revealed:
-		puzzle_response.text=campaign.answer_text(id)
-	_button(interaction,"Back",func(): root.get_node("InteractionPanel").hide(); stage.set_focus(-1))
+	_add_task_help(id, interaction)
 	root.get_node("InteractionPanel").show()
 	if interaction.get_child_count()>2 and interaction.get_child(2) is Button:
 		interaction.get_child(2).grab_focus()
+
+func _add_task_help(id: String, parent: Container) -> void:
+	hint_button=_button(parent,campaign.hint_label(id),_request_hint.bind(id))
+	hint_prompt=_button(parent,"Need a hint?",_request_hint.bind(id))
+	hint_prompt.visible=int(campaign.data.misses.get(id,0))>=2 and int(campaign.data.hints.get(id,0))==0
+	answer_button=_button(parent,"Show answer",_request_answer.bind(id))
+	answer_button.visible=campaign.answer_available(id) and id not in campaign.data.revealed
+	if id in campaign.data.revealed:
+		puzzle_response.text=campaign.answer_text(id)
+	_button(parent,"Back",func(): root.get_node("InteractionPanel").hide(); stage.set_focus(-1))
 
 func _investigation_size(wide: bool) -> void:
 	var panel: PanelContainer=root.get_node("InteractionPanel")
@@ -2240,7 +2268,8 @@ func _choose(id: String, answer: int, puzzle_input: Array = []) -> void:
 			option_buttons[answer].disabled=true
 		var reason: String=result.reason
 		var authored_rows: Array=campaign.task_index[id].get("puzzle",{}).get("rows",[])
-		if result.has("offer_hint") and selected_task==id and not authored_rows.is_empty() and puzzle_input.size()==authored_rows.size():
+		if result.has("offer_hint") and selected_task==id and campaign.task_index[id].type != "instrument" \
+				and not authored_rows.is_empty() and puzzle_input.size()==authored_rows.size():
 			var marks: Array[bool]=campaign.settings_marks(id,puzzle_input)
 			if puzzle_controls.size()==marks.size():
 				for row_index: int in marks.size():
@@ -2259,13 +2288,16 @@ func _choose(id: String, answer: int, puzzle_input: Array = []) -> void:
 		_save("autosave")
 		return
 	var presentation: String=campaign.task_index[id].get("puzzle",{}).get("presentation","")
-	if not puzzle_input.is_empty() and presentation not in ["tape_alignment","case_board"]:
+	if not puzzle_input.is_empty() and presentation not in ["tape_alignment","case_board","instrument"]:
 		campaign.record_puzzle_score(id, puzzle_input.size(), puzzle_input.size())
 	_ui("solved")
 	var keep_art: bool=campaign.task_index[id].has("art") and is_instance_valid(task_art)
 	root.get_node("InteractionPanel").visible=keep_art
 	if keep_art:
 		(interaction.get_parent() as ScrollContainer).ensure_control_visible(task_art)
+		if presentation == "instrument":
+			# The panel stays open for its painting. A stray tap must not play over the finding.
+			interaction.get_node("Instrument").propagate_call("set_disabled", [true])
 	if tape_compare.visible:
 		tape_compare.close()
 	var theories_after := _available_theory_ids()
@@ -2444,6 +2476,20 @@ func _play_audio(id: String, take: Dictionary = {}) -> float:
 	_sync_score_mix(true)
 	voice.play()
 	return voice.stream.get_length()
+
+## Play one note cut from a longer recording, so an instrument sounds like its source.
+func _play_note(note: Dictionary) -> void:
+	var path: String = sound_manifest.get(str(note.sound).trim_prefix("effect."), {}).get("file", "")
+	if not ResourceLoader.exists(path):
+		return
+	var clip := load(path) as AudioStreamWAV
+	var stream := clip.duplicate() as AudioStreamWAV
+	stream.data = clip.data.slice(roundi(note.from * clip.mix_rate) * 2, roundi(note.to * clip.mix_rate) * 2)
+	effect.stop()
+	voice.stop()
+	_set_voice_stream(stream)
+	voice.play()
+	tape_playback = true
 
 ## How far to raise or lower a spoken clip so every voice sits at one level.
 ## Unmeasured sounds, like the tape puzzle's recordings, keep their own level.

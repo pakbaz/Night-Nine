@@ -32,7 +32,7 @@ CONTENT_DIR = ROOT / 'game' / 'content'
 LIVE = {None, 'live'}
 DELIVERIES = {'live', 'narration', 'phone', 'radio', 'intercom', 'broadcast', 'memory', 'voicemail',
               'recorded_playback', 'private_recording'}
-TYPES = {'beat', 'choice', 'rows', 'board', 'tape', 'dial', 'compare', 'receiver', 'desk'}
+TYPES = {'beat', 'choice', 'rows', 'board', 'tape', 'dial', 'compare', 'receiver', 'desk', 'instrument'}
 ALIASES = {'stephen': 'steve', 'iris': 'nora', 'pell': 'dale', 'agnes_original': 'agnes',
            'rook_copy': 'rook', 'lyle_copy': 'lyle'}
 
@@ -255,6 +255,14 @@ class Merge:
                               'channels': channels, 'cues': desk['cues'],
                               'rows': [{'label': cue['lamp'], 'options': channels} for cue in desk['cues']],
                               'solution': [channels.index(cue['send']) for cue in desk['cues']]}
+        if ttype == 'instrument':
+            puzzle = task['puzzle'] if 'rows' in edit else {}
+            puzzle.update(edit['instrument'], presentation='instrument', instruction=edit['instruction'])
+            task['puzzle'] = puzzle
+            try:
+                puzzle['guide'] = instrument_guide(puzzle)
+            except (KeyError, IndexError, TypeError, ValueError) as error:
+                self.issue('error', where, f'invalid instrument: {error}')
         if 'hints' in edit:
             task['hints'] = edit['hints']
             if task.get('puzzle'):
@@ -382,6 +390,84 @@ def apply_display(content, rules):
             line['display_speaker'] = line['display']
 
 
+def instrument_guide(p):
+    """Check the controls and describe the same solution in the game and walkthrough."""
+    mode, solution = p['mode'], p['solution']
+    if not p['instruction'] or not all(type(n) is int and n >= 0 for n in solution):
+        raise ValueError('missing instruction or invalid control settings')
+    if mode == 'trace':
+        track, start, end = solution
+        ticks = p['ticks']
+        # Clock labels such as "00:04" can pass midnight, so only numbers are checked for order.
+        if len(set(ticks)) != len(ticks) or not start < end < len(ticks) \
+                or (type(ticks[0]) is int and sorted(ticks) != ticks):
+            raise ValueError('pins must span two ticks in time order')
+        for index, row in enumerate(p['tracks']):
+            if len(row['samples']) != len(ticks) or any(int(v) >= len(p['legend']) for v in row['samples']):
+                raise ValueError('each tick needs one reading from the legend')
+            if index != track and not row['miss']:
+                raise ValueError('each wrong strip needs a reason')
+        return f"{p['tracks'][track]['name']}: mark {ticks[start]} and {ticks[end]}."
+    if mode == 'patch':
+        width = len(p['grid'][0])
+        height = len(p['grid'])
+        if not width or len(solution) != width * height or any(len(row) != width for row in p['grid']):
+            raise ValueError('the panel needs one rotation per tile')
+        if not len(p['inputs']) == len(p['outputs']) == len(p['links']) == height or not any(
+                n >= 0 for n in p['links']):
+            raise ValueError('missing terminals or connections')
+        if any(n != -1 and not (0 <= n < height and p['inputs'][n]) for n in p['links']):
+            raise ValueError('an output names a missing input')
+        moves = []
+        for i, turns in enumerate(solution):
+            row, column = divmod(i, width)
+            ports = p['grid'][row][column]
+            if len(set(ports)) != 2 or len(ports) != 2 or set(ports) - set('NESW') or turns > 3:
+                raise ValueError('each tile needs two compass ports and zero to three turns')
+            if turns:
+                count = ('', 'once', 'twice', 'three times')[turns]
+                moves.append(f"{chr(65 + column)}{row + 1} {count}")
+        return 'Reset, then turn ' + ', '.join(moves) + '.'
+    if mode == 'meter':
+        if len(p['tests']) != 2 or solution[:2] != [1, 1] or len(solution) != 3:
+            raise ValueError('test both readings before choosing a channel')
+        for index, channel in enumerate(p['channels']):
+            if len(channel['readings']) != 2 or not all(0 <= n <= 8 for n in channel['readings']):
+                raise ValueError('each channel needs two readings on the 0 to 8 scale')
+            if index != solution[2] and not channel['miss']:
+                raise ValueError('each wrong channel needs a reason')
+        return f"Run both tests. Select {p['channels'][solution[2]]['name']}."
+    if mode == 'calendar':
+        period, next_night = solution
+        if not 2 <= period <= 14 or p['recorded'] != list(range(0, next_night, period)) or next_night % period:
+            raise ValueError('the spacing must predict the recorded nights and the following date')
+        return f"Set the interval to {period} nights and mark {p['dates'][next_night]}."
+    if mode == 'gate':
+        return 'Switch to SERVICE, hold the pad, then switch to NORMAL without releasing the pad.'
+    if mode == 'queue':
+        first, second = solution
+        if first == second or p['carts'][first]['seconds'] < p['walk'] or not p['carts'][second]['opens']:
+            raise ValueError('the ident must start after the walk')
+        return f"Queue {p['carts'][first]['name']}, then {p['carts'][second]['name']}. Start the walk."
+    if mode == 'clocks':
+        *minutes, errand = solution
+        slips = p['slips']
+        if len(minutes) != len(slips) or errand >= len(slips) or max(minutes) > 59:
+            raise ValueError('each slip needs a radio time, and one errand must be the answer')
+        if any(index != errand and not slip['miss'] for index, slip in enumerate(slips)):
+            raise ValueError('each wrong errand needs a reason')
+        times = ', '.join(f"{slip['name']} to {p['hour']:02}:{minute:02}" for slip, minute in zip(slips, minutes))
+        return f"Set {times}. Choose {slips[errand]['name']}."
+    if mode == 'melody':
+        phrase = p['phrase']
+        if not 0 < phrase < len(solution) or solution[phrase:] != solution[:len(solution) - phrase]:
+            raise ValueError('the answer must start the phrase again')
+        if len(p['feedback']) != 2 or any('sound' in s and not 0 <= s['from'] < s['to'] for s in p['strokes']):
+            raise ValueError('a melody needs two reasons and a span for each note')
+        return 'Play ' + ' → '.join(p['strokes'][i]['name'] for i in solution) + '.'
+    raise ValueError(f'unknown instrument {mode}')
+
+
 def visible_text(scene, content):
     """Every string a player can read in this scene, with a label for reports."""
     yield 'title', scene['title']
@@ -406,6 +492,8 @@ def visible_text(scene, content):
             yield f"{t['id']}.hint", h
         p = t.get('puzzle') or {}
         yield f"{t['id']}.instruction", p.get('instruction', '')
+        if t['type'] == 'instrument':
+            yield f"{t['id']}.instrument", json.dumps(p, ensure_ascii=False)
         for e in p.get('evidence', []):
             yield f"{t['id']}.evidence", e
         for st in p.get('stages', []):
@@ -995,6 +1083,8 @@ def render(content, books, merge, casting, out_dir):
                         md.append(f"- {o}. *Wrong:* {(t.get('wrong') or {}).get(str(i), '(no feedback yet)')}")
             if p.get('instruction'):
                 md.append(f"\n**Instruction:** {p['instruction']}")
+            if t['type'] == 'instrument':
+                md.append(f"\n**Instrument ({p['mode']}):** {p.get('guide', '')}")
             if p.get('presentation') == 'broadcast_desk':
                 for cue in p['cues']:
                     md.append(f"- {cue['lamp']} → {cue['send']}")
@@ -1118,7 +1208,9 @@ def write_walkthrough(content, path):
                 out.append(f"- {task['title']}: {task['optional_playback']['title']}. Available before the lead unlocks.")
             actor = f" (as {cast.get(task['actor'], task['actor'])})" if task.get('actor') else ''
             puzzle = task.get('puzzle') or {}
-            if puzzle.get('presentation') == 'case_board':
+            if puzzle.get('presentation') == 'instrument':
+                out.append(f"- {task['title']}{actor}: {puzzle['guide']}")
+            elif puzzle.get('presentation') == 'case_board':
                 out.append(f"- {task['title']}{actor}")
                 for stage in puzzle['stages']:
                     pairs = ' · '.join(f"{slot} → {stage['pieces'][index]}"

@@ -529,6 +529,7 @@
           "finding": "steve|Sentinel drew less grid power than the laundry. If an engine exists, its real supply is not in this record."
         },
         "cycle": {
+          "type": "instrument",
           "difficulty": 2,
           "title": "Tomás’s tapes",
           "requires": [
@@ -546,40 +547,23 @@
             "calder|I want to see faces on that path before they reach the water. Without anyone seeing us.",
             "tomas|From the sea wall, the path is behind you. The pier is wide open. The boathouse window faces the path."
           ],
-          "prompt": "When should June and Steve watch, from where, and from what time?",
-          "instruction": "The bay sings on the nights Tomás recorded: October 3, 12 and 21. The shows aired later, on October 4, 15 and 23. The pier lamp dims at 23:42, footsteps pass at 23:53, and the water glows at 00:04.",
-          "rows": [
-            {
-              "label": "When is the next loud night?",
-              "feedback": "Tomás aired the shows when they were ready. The bay kept time on the nights he recorded them.",
-              "options": [
-                "October 29",
-                "October 30",
-                "October 31"
-              ],
-              "answer": 1
-            },
-            {
-              "label": "Where should they watch from?",
-              "feedback": "We need faces, not just the sound of footsteps. Which window overlooks the path without putting us on it?",
-              "options": [
-                "The sea wall",
-                "The boathouse window",
-                "The end of the pier"
-              ],
-              "answer": 1
-            },
-            {
-              "label": "When should they be in place?",
-              "feedback": "If we turn up when the water glows, we've already missed the lamp and the walkers.",
-              "options": [
-                "23:40",
-                "23:55",
-                "00:05"
-              ],
-              "answer": 0
-            }
-          ],
+          "prompt": "Tomás recorded on October 3, 12 and 21. The shows aired later, on October 4, 15 and 23. June wants to see faces on the path without being seen.",
+          "instruction": "Choose a night and a place. On that strip, mark when to be there and the last thing to wait for.",
+          "instrument": {
+            "mode": "trace",
+            "action": "Plan the stakeout",
+            "axis": "Time",
+            "ticks": ["23:40", "23:42", "23:53", "00:04", "00:15"],
+            "legend": ["Quiet", "Lamp dims", "Faces", "Water glows", "Behind you", "They see you"],
+            "tracks": [
+              {"name": "Oct 30 · Sea wall", "samples": "01430", "miss": "From the sea wall the path is behind us. We’d hear the footsteps and see nobody."},
+              {"name": "Oct 30 · Boathouse", "samples": "01230", "miss": ""},
+              {"name": "Oct 30 · Pier", "samples": "01530", "miss": "The pier is wide open. They’d see us before we saw them."},
+              {"name": "Nov 1 · Boathouse", "samples": "01230", "miss": "Tomás aired the shows when they were ready. The bay kept time on the nights he recorded them."}
+            ],
+            "solution": [1, 0, 3],
+            "feedback": "The lamp dims first and the water glows last. Be there before it starts, and stay for all of it."
+          },
           "hints": [
             "Count from the nights Tomás recorded, not the days the shows aired.",
             "June wants to see faces on the path without being seen. Which spot faces the path?",

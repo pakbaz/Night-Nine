@@ -507,6 +507,7 @@
       "task_order": ["source", "path", "rig"],
       "tasks": {
         "source": {
+          "type": "instrument",
           "difficulty": 2,
           "title": "Signal sources",
           "requires": [],
@@ -519,22 +520,18 @@
             "wen|Shaw cued beat four, then beat seven. Birch flashed on five both times. Ash flashed on four both times.",
             "wen|Elm flashed on four, then on seven. It followed her."
           ],
-          "prompt": "Which feed is behind each jack, and which one answers Shaw live?",
-          "board": {
-            "instruction": "Match each jack to the feed behind it.",
-            "evidence": [
-              "Wen’s lamp tester always flashes on beat 5.",
-              "Shaw’s rehearsal film loops on beat 4, whatever she does.",
-              "Shaw’s own hand follows whatever cue she gives.",
-              "Shaw cued beat 4, then beat 7. Birch flashed on 5 and 5, Ash on 4 and 4, and Elm on 4 and 7."
+          "prompt": "A rehearsal loop flashes on beat 4. The lamp tester always fires on 5. Only Shaw can follow a new cue.",
+          "instruction": "Send two fresh cues. The meters show the beat each jack answered on. Select the one that follows both cues.",
+          "instrument": {
+            "mode": "meter",
+            "action": "Patch the live feed",
+            "tests": ["Cue on beat 5", "Cue on beat 2"],
+            "channels": [
+              {"name": "Birch", "readings": [5, 5], "miss": "Birch stays on beat 5 even when Shaw moves the cue."},
+              {"name": "Ash", "readings": [4, 4], "miss": "Ash plays the rehearsal beat every time."},
+              {"name": "Elm", "readings": [5, 2], "miss": ""}
             ],
-            "stages": [
-              {"mode": "match", "prompt": "Put one card on each jack.",
-               "slots": ["What is on Birch?", "What is on Ash?", "What is on Elm?"],
-               "pieces": ["Shaw’s own hand", "Wen’s lamp tester", "Shaw’s rehearsal film"],
-               "answer": [1, 2, 0]}
-            ],
-            "wrong_text": "Wen shakes her head. “Something in there is a recording pretending to listen.”"
+            "solution": [1, 1, 2]
           },
           "hints": [
             "One trial can’t tell a live feed from a loop. Look at what changed when Shaw changed her cue.",
@@ -577,6 +574,7 @@
           "finding": "steve|The fleet only trusts what its own ship measures, so the show has to go in through the ship’s antenna. Stephen’s pass opens the antenna passage. The rest of us go to the Gallery and wake everyone."
         },
         "rig": {
+          "type": "instrument",
           "difficulty": 1,
           "title": "Props and radio",
           "requires": ["path"],
@@ -588,22 +586,18 @@
             "shaw|We need a signal going out and nothing coming back. Otherwise the ship hears my theater.",
             "wen|Careful. A dead coupler also lets nothing back. It looks perfect until you check the cue."
           ],
-          "prompt": "Which coupler sends the cue and keeps the hum out?",
-          "board": {
-            "instruction": "Wen tested each coupler twice. Match each one to what it does.",
-            "evidence": [
-              "A good coupler sends Shaw’s cue out and lets no stage hum back.",
-              "Cue going out: A reads 8, B reads 0, C reads 8.",
-              "Hum coming back: A reads 5, B reads 0, C reads 0.",
-              "A dead coupler also lets nothing back, so check both readings."
+          "prompt": "A working coupler sends the full cue out and lets no stage hum back.",
+          "instruction": "Send a cue at level 8, then test for hum coming back. Select the coupler to carry.",
+          "instrument": {
+            "mode": "meter",
+            "action": "Pack the coupler",
+            "tests": ["Send cue", "Check for hum"],
+            "channels": [
+              {"name": "Coupler A", "readings": [8, 5], "miss": "The cue gets through, but the ship will hear the stage hum too."},
+              {"name": "Coupler B", "readings": [0, 0], "miss": "Both meters are quiet. Nothing will reach the ship."},
+              {"name": "Coupler C", "readings": [8, 0], "miss": ""}
             ],
-            "stages": [
-              {"mode": "match", "prompt": "Put one card on each coupler.",
-               "slots": ["Coupler A", "Coupler B", "Coupler C"],
-               "pieces": ["Works: cue out, no hum back", "Leaks the stage hum", "Sends no cue at all"],
-               "answer": [1, 2, 0]}
-            ],
-            "wrong_text": "Wen checks the meter again. One of those cards doesn’t fit the numbers."
+            "solution": [1, 1, 2]
           },
           "hints": [
             "Read the two tests one at a time: the cue going out, then the hum coming back.",

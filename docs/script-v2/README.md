@@ -60,10 +60,11 @@ Also: `tasks` (by task key), `task_order`, `delete` (base line ids you mean to d
 
 ### Task fields
 
-`title`, `type` (`beat`, `choice`, `compare`, `rows`, `tape`, `dial`, `receiver`, `board`, `desk`), `difficulty`, `actor`, `requires` (task keys in the same scene), `goal`, `background` (shown for the current investigator), `prompt`, `options`, `answer`, `wrong` (feedback per wrong option index), `hints` (exactly three), `lead` (lines played when the lead first opens), `lines` (lines played on success), `finding` (one narration line after success), `note` (notebook text, defaults to the finding), `evidence_labels`, `audition_labels`, `sounds`.
+`title`, `type` (`beat`, `choice`, `compare`, `rows`, `tape`, `dial`, `receiver`, `board`, `desk`, `instrument`), `difficulty`, `actor`, `requires` (task keys in the same scene), `goal`, `background` (shown for the current investigator), `prompt`, `options`, `answer`, `wrong` (feedback per wrong option index), `hints` (exactly three), `lead` (lines played when the lead first opens), `lines` (lines played on success), `finding` (one narration line after success), `note` (notebook text, defaults to the finding), `evidence_labels`, `audition_labels`, `sounds`.
 
 Rows puzzles use `instruction` and `rows`: `[{"label", "options", "answer", "feedback"}]`.
 Case boards use `board`: `{"instruction", "evidence", "stages", "wrong_text"}`. Each stage has `mode` (`order`, `match`, `route`), `prompt`, `slots`, `pieces` and `answer` (one piece index per slot). More pieces than slots means decoys.
+Hands-on puzzles use `"type": "instrument"` with `instruction` and `instrument`: `{"mode", "action", "solution", ...}`. The eight modes and their fields are in [content-schema.md](content-schema.md#instrument). The tool writes the answer line for the walkthrough and **Show answer** from the solution, so never write it by hand.
 
 Optional task `art` is a resource path shown with the lead, puzzle and finding. Both task art and departure paintings are checked for missing files.
 
@@ -95,6 +96,7 @@ Errors:
 - every task has a finding, except the ones listed in `no_finding`;
 - beats have one option; choices have two or more, a valid answer and wrong-answer feedback for every wrong option;
 - rows have a valid answer per row; boards have one to three stages and answers that fit their slots and pieces;
+- instruments have one setting in range for every control, and a reason for every wrong strip, channel or errand (`test_campaign.gd` proves that each solution really solves its puzzle);
 - `requires` points at real tasks; notebook cases point at real tasks;
 - every speaker is in the cast; every delivery is known; no line is used twice;
 - no spoiler pattern appears in any visible text before its allowed scene.

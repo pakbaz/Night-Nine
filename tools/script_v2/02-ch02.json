@@ -48,6 +48,7 @@
       "delete": [],
       "tasks": {
         "plan": {
+          "type": "instrument",
           "difficulty": 1,
           "title": "The old exhibit plan",
           "goal": "Find a way into the sealed north wing.",
@@ -61,16 +62,25 @@
             "steve|But this newer notice says door one is bricked up. The service door still opens into the pump room.",
             "steve|And the notice says to follow the one pipe that carries water away from the pump."
           ],
-          "prompt": "The old plan and the newer notice disagree. Which route still reaches the north wing?",
-          "instruction": "Trust the newer notice. Door 1 is bricked up, so the visitor hall goes nowhere. The service door opens into the pump room. Pump arrows: pipe N flows in, pipe E flows out, pipe S flows in.",
-          "rows": [
-            {"label": "Which way in?", "feedback": "That visitor plan predates the brickwork. Which entrance still opens straight into the pump room?", "options": ["Public tank entrance", "Service door", "Café door"], "answer": 1},
-            {"label": "Which pump-room pipe?", "feedback": "Hang on. The arrows on N and S point back at the pump. I need a pipe leading away from it.", "options": ["Pipe N", "Pipe S", "Pipe E"], "answer": 2}
-          ],
+          "prompt": "The notice says to follow the pipe that carries water away from the pump. N and S flow in. E flows out.",
+          "instruction": "Tap a piece of the torn plan to turn it clockwise. Extend the lit pipe from the pump to the outlet.",
+          "instrument": {
+            "mode": "patch",
+            "action": "Follow the pipe",
+            "inputs": ["", "Pump room", ""],
+            "outputs": ["Pipe N", "Pipe E", "Pipe S"],
+            "links": [-1, 1, -1],
+            "grid": [
+              ["NS", "SW", "SE"],
+              ["EW", "SE", "NE"],
+              ["NW", "NW", "NW"]
+            ],
+            "solution": [0, 0, 0, 0, 1, 1, 0, 1, 0]
+          },
           "hints": [
-            "Where the old plan and the new notice disagree, trust the notice.",
-            "Door 1 is bricked up, so the visitor hall is a dead end. Which entrance skips the visitor hall?",
-            "In the pump room, look for the one arrow that points away from the pump."
+            "Start where the lit pipe ends. The next piece has to open toward it.",
+            "Work backward from pipe E too. Which way does its last piece have to open?",
+            "The middle piece is a bend, so the water can’t go straight across. It has to leave the pump’s row and come back to it."
           ],
           "lines": [
             "steve|Service door, pump room, the outgoing pipe. Into the north wing."
@@ -229,6 +239,7 @@
       ],
       "tasks": {
         "command": {
+          "type": "instrument",
           "difficulty": 2,
           "title": "The intercom",
           "requires": [],
@@ -262,41 +273,20 @@
               "direction": "to Nora’s copy and the deputy, sending them back up the tunnel"
             }
           ],
-          "prompt": "Steve has the moment on tape. Which voice opens the chair, and how long is the command?",
-          "board": {
-            "instruction": "Use the chair’s lamp and the tape counter to answer four questions.",
-            "evidence": [
-              "When the attendant asked for a release, the chair’s lamp stayed dark.",
-              "The lamp lit at tick 3, on the Prefect’s first word, “Release.”",
-              "The buckle clicked at tick 7, just after his last word, “authorization.”",
-              "The tape counter ticks once a second."
+          "prompt": "The lamp came on at the first word. The buckle clicked just after the last one. Each tick is one second.",
+          "instruction": "On the voice the chair obeyed, tap the start and end of the command. Leave out the blank tape.",
+          "instrument": {
+            "mode": "trace",
+            "action": "Save the cut",
+            "axis": "Second",
+            "ticks": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "legend": ["Quiet", "Voice", "Lamp", "Click"],
+            "tracks": [
+              {"name": "Attendant", "samples": "1110000000", "miss": "The attendant asks, but the chair stays dark."},
+              {"name": "Intercom", "samples": "0002111300", "miss": ""}
             ],
-            "stages": [
-              {
-                "mode": "match",
-                "prompt": "Put one card on each question.",
-                "slots": [
-                  "Which voice does the chair obey?",
-                  "Where does the command start?",
-                  "Where does the command end?",
-                  "How long is the command?"
-                ],
-                "pieces": [
-                  "The Prefect",
-                  "The attendant",
-                  "Tick 3",
-                  "Tick 7",
-                  "Four seconds"
-                ],
-                "answer": [
-                  0,
-                  2,
-                  3,
-                  4
-                ]
-              }
-            ],
-            "wrong_text": "Something here doesn’t match the lamp or the counter yet."
+            "solution": [1, 3, 7],
+            "feedback": "Keep every word from the lamp lighting to the buckle clicking. The counter shows the length of your cut."
           },
           "hints": [
             "The lamp only lights for one of the two voices.",
@@ -362,6 +352,7 @@
           "finding": "steve|The Prefect’s own voice opened the chair at the notch marked sixty-one. The memory index stopped at sixty-one percent; whatever it could bind would come later."
         },
         "nora": {
+          "type": "instrument",
           "difficulty": 1,
           "title": "The amber sleeper",
           "requires": [
@@ -380,42 +371,26 @@
             "steve|And there’s fog on the glass above her mouth. Three seconds, seven, then twelve.",
             "steve|I made a rubbing of each rhythm. Now the labels have come off."
           ],
-          "prompt": "Three timing rubbings lost their labels. Which one is Nora breathing?",
-          "board": {
-            "instruction": "Two rhythms keep the ship’s beat. One keeps its own time.",
-            "evidence": [
-              "The corridor light flashed at seconds 2, 6 and 10.",
-              "The pickup on the rail repeats each flash one second later.",
-              "Fog above Nora’s mouth appeared at seconds 3, 7 and 12.",
-              "Strip A reads 2, 6, 10, strip B reads 3, 7, 11, and strip C reads 3, 7, 12."
+          "prompt": "The lamp and pickup pulse every four seconds. The fog above Nora’s mouth fell behind that beat.",
+          "instruction": "Tap two neighboring pulses on one strip to measure the gap. Find the one interval longer than four seconds.",
+          "instrument": {
+            "mode": "trace",
+            "action": "Record a breath",
+            "axis": "Second",
+            "ticks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "legend": ["Still", "Pulse"],
+            "tracks": [
+              {"name": "Strip A", "samples": "010001000100", "miss": "The light flashes every four seconds, even when the fog falls behind."},
+              {"name": "Strip B", "samples": "001000100010", "miss": "The pickup lags one second behind the light, but the gap never changes."},
+              {"name": "Strip C", "samples": "001000100001", "miss": ""}
             ],
-            "stages": [
-              {
-                "mode": "match",
-                "prompt": "Put a label on each rhythm.",
-                "slots": [
-                  "Which strip is the corridor light?",
-                  "Which strip is the rail pickup?",
-                  "Which strip is Nora’s breath?"
-                ],
-                "pieces": [
-                  "Strip B",
-                  "Strip C",
-                  "Strip A"
-                ],
-                "answer": [
-                  2,
-                  0,
-                  1
-                ]
-              }
-            ],
-            "wrong_text": "One of these rhythms doesn’t belong where you put it."
+            "solution": [2, 6, 11],
+            "feedback": "Measure from one pulse to the very next one. Compare the first gap with the second."
           },
           "hints": [
-            "Compare each strip with the flash times.",
-            "The rail pickup is each flash plus one second.",
-            "Nora’s breath is the one strip with an uneven gap at the end."
+            "The first two pulses on every strip are four seconds apart.",
+            "Two strips start together but finish a second apart. Look at the last pulse on each.",
+            "Measure the last two pulses on the strip that finishes late."
           ],
           "lines": [
             "steve|I can’t move you without stopping whatever keeps you breathing. I’m coming back for you.",

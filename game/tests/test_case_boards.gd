@@ -1,11 +1,12 @@
 extends SceneTree
-## Exercise the authored board, a saved in-progress deduction, and the previous save format.
+## Exercise the authored boards, working instruments and saved investigations.
 var game: Node
 var failures: Array[String]=[]
 var checks:=0
 var destination: String
 var examples:= {}
 var case_count:=0
+var instrument_count:=0
 var stage_count:=0
 var placement_count:=0
 var decoy_count:=0
@@ -235,6 +236,163 @@ func settings_rows(id: String) -> void:
 	await mouse(apply)
 	check(id in game.campaign.data.done,"Apply the fixed settings")
 
+## The campaign playthrough uses these same button presses, not a direct submission.
+static func instrument_steps(puzzle: Dictionary) -> Array[String]:
+	var steps: Array[String] = []
+	var answer: Array = puzzle.solution
+	match puzzle.mode:
+		"trace":
+			steps.append("Tick%d_%d" % [answer[0], answer[1]])
+			steps.append("Tick%d_%d" % [answer[0], answer[2]])
+		"calendar":
+			for i: int in absi(int(answer[0]) - 7):
+				steps.append("Later" if answer[0] > 7 else "Earlier")
+			steps.append("Date%d" % answer[1])
+		"gate":
+			return ["Selector2", "Pad", "Selector0"]
+		"queue":
+			for cart: int in answer:
+				steps.append("Cart%d" % cart)
+		"meter":
+			steps.append_array(["Test0", "Test1", "Select%d" % answer[2]])
+		"patch":
+			for index: int in answer.size():
+				for turn: int in int(answer[index]):
+					steps.append("Turn%d" % index)
+		"clocks":
+			for index: int in puzzle.slips.size():
+				var minutes := int(answer[index]) - int(puzzle.slips[index].printed)
+				for turn: int in absi(minutes):
+					steps.append(("Forward%d" if minutes > 0 else "Back%d") % index)
+			steps.append("Select%d" % answer[-1])
+		"melody":
+			for stroke: int in answer:
+				steps.append("Stroke%d" % stroke)
+	steps.append("Commit")
+	return steps
+
+func exercise_instruments() -> void:
+	var scroll := game.interaction.get_parent() as ScrollContainer
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_size = Vector2i.ZERO
+	root.size = Vector2i(960, 600)
+	await frames()
+	for task: Dictionary in game.campaign.task_index.values():
+		if task.type != "instrument":
+			continue
+		var id: String = task.id
+		await fresh_room(id, false)
+		var panel := game.interaction.get_node("Instrument") as Control
+		check(panel.is_visible_in_tree() and game.puzzle_controls.is_empty(), "Open the instrument at " + id)
+		check(root.get_visible_rect().encloses(scroll.get_global_rect()) and panel.size.x <= scroll.size.x,
+			"Fit the instrument without horizontal scrolling at 960 x 600: " + id)
+		check(panel.find_child("Goal", true, false).text == task.goal
+			and panel.find_child("Background", true, false).text == task.background, "Keep the case context for " + id)
+		match task.puzzle.mode:
+			"trace":
+				await enter(panel.find_child("Tick0_2", true, false))
+				check(panel.confirm.disabled, "One pin cannot submit a measurement at " + id)
+				await mouse(panel.find_child("Tick0_0", true, false))
+				check(panel.values == [0, 0, 2], "Measure in either direction at " + id)
+				await mouse(panel.confirm)
+				check(panel.response.text == task.puzzle.tracks[0].miss, "Explain the conflicting evidence at " + id)
+			"calendar":
+				var reels: Array[String] = []
+				for day: Button in panel.keys:
+					if day.text.ends_with("\nREEL"):
+						reels.append(day.text.get_slice("\n", 0))
+				check(reels == ["Sep 24", "Oct 3", "Oct 12"],
+					"Show all three recorded dates before the player predicts the next night")
+				await mouse(panel.find_child("Date27", true, false))
+				await mouse(panel.confirm)
+				check(panel.response.text.contains("gap"), "A lucky date without a pattern is not a forecast")
+			"gate":
+				await mouse(panel.find_child("Selector1", true, false))
+				check(panel.indicators[0].text.contains("ON") and panel.response.text.contains("stairs"),
+					"Stop before cutting the stair light")
+				await mouse(panel.find_child("Selector2", true, false))
+				await enter(panel.find_child("Pad", true, false))
+				check(panel.indicators[2].text.contains("READY"), "Holding the pad lights the ready lamp")
+				await mouse(panel.find_child("Pad", true, false))
+				await mouse(panel.find_child("Selector0", true, false))
+				check(panel.response.text.contains("stayed shut"), "A released pad cannot start the latch")
+			"patch":
+				await mouse(panel.confirm)
+				check(not panel.response.text.is_empty(), "Explain the broken route at " + id)
+			"queue":
+				await mouse(panel.find_child("Cart2", true, false))
+				check(panel.confirm.disabled and panel.response.text.contains("hour"), "The news cart stays locked")
+				await mouse(panel.find_child("Cart1", true, false))
+				await mouse(panel.find_child("Cart0", true, false))
+				await mouse(panel.confirm)
+				check(panel.response.text.contains("before Steve"), "Miss the door if the ident finishes during the walk")
+				await mouse(panel.find_child("Cart1", true, false))
+				check(panel.values == [0, -1], "Removing the first cart keeps the other in the queue")
+			"meter":
+				await mouse(panel.find_child("Test1", true, false))
+				await mouse(panel.find_child("Select0", true, false))
+				check(panel.confirm.disabled and panel.indicators[0].text == "?" and panel.indicators[1].text != "?",
+					"Only measured results are visible at " + id)
+				await mouse(panel.find_child("Test0", true, false))
+				await mouse(panel.confirm)
+				check(panel.response.text == task.puzzle.channels[0].miss, "Explain both readings at " + id)
+			"clocks":
+				await mouse(panel.find_child("Select0", true, false))
+				await mouse(panel.confirm)
+				check(panel.response.text == task.puzzle.feedback, "An uncorrected clock cannot give an alibi")
+				await mouse(panel.find_child("Forward1", true, false))
+				await mouse(panel.find_child("Forward1", true, false))
+				await mouse(panel.find_child("Select1", true, false))
+				await mouse(panel.confirm)
+				check(panel.indicators[1].text == "08:07" and panel.response.text == task.puzzle.slips[1].miss,
+					"The right time still needs a witness who looks up")
+			"melody":
+				for stroke: int in [2, 1, 4, 0, 2, 1]:
+					await mouse(panel.find_child("Stroke%d" % stroke, true, false))
+				check(game.voice.playing and is_equal_approx(game.voice.stream.get_length(), 1.1), "Each note plays from Wick’s own recording")
+				await mouse(panel.find_child("Stroke2", true, false))
+				check(panel.values == [2, 1, 4, 0, 2, 1] and is_equal_approx(game.voice.stream.get_length(), .8),
+					"A full page still plays notes but keeps the drawing")
+				await mouse(panel.confirm)
+				check(panel.response.text == task.puzzle.feedback[0], "Explain a phrase that ends too high")
+				for note: int in 3:
+					await mouse(panel.find_child("Erase", true, false))
+				check(panel.values == [2, 1, 4, -1, -1, -1] and panel.confirm.disabled, "Erase one note at a time")
+				for stroke: int in [3, 3, 2]:
+					await mouse(panel.find_child("Stroke%d" % stroke, true, false))
+				await mouse(panel.confirm)
+				check(panel.response.text == task.puzzle.feedback[1], "Explain a phrase that does not start again")
+		check(id not in game.campaign.data.done and game.campaign.data.misses.get(id, 0) > 0,
+			"A wrong attempt is recoverable at " + id)
+		await mouse(game.hint_button)
+		check(panel.response.text == task.hints[0], "Use the authored hint at " + id)
+		await mouse(panel.find_child("Reset", true, false))
+		var steps := instrument_steps(task.puzzle)
+		await enter(panel.find_child(steps.pop_front(), true, false))
+		var started: Array = panel.values.duplicate()
+		check(game._load("autosave"), "Reload the partially operated instrument at " + id)
+		game._inspect_on_arrival(id)
+		await frames(4)
+		panel = game.interaction.get_node("Instrument")
+		check(panel.values == started and game.hint_button.text == "Hint 2 of 3",
+			"Restore the actual controls and help level at " + id)
+		for target: String in steps:
+			var key := panel.find_child(target, true, false) as Button
+			check(is_instance_valid(key) and key.is_visible_in_tree() and not key.disabled, "Reach " + target + " at " + id)
+			if not is_instance_valid(key):
+				return
+			scroll.ensure_control_visible(key)
+			await frames()
+			check(scroll.get_global_rect().encloses(key.get_global_rect()), "Fit " + target + " at " + id)
+			await mouse(key)
+		check(id in game.campaign.data.done and not game.campaign.data.puzzle_drafts.has(id),
+			"Record the finding and clear the instrument at " + id)
+		if task.has("art"):
+			check(game.task_art.is_visible_in_tree() and panel.find_children("*", "Button", true, false).all(
+				func(button: Button): return button.disabled), "Show the painting but take no more taps during the finding at " + id)
+		var score: Dictionary = game.campaign.data.puzzle_scores[id]
+		check(score.best == score.total, "Score the completed investigation at " + id)
+
 func run() -> void:
 	destination=OS.get_environment("NIGHT_NINE_QA_DIR")
 	if destination.is_empty() or OS.get_environment("NIGHT_NINE_SAVE_DIR").is_empty():
@@ -247,6 +405,8 @@ func run() -> void:
 	game.auto_dialogue=false
 	for task: Dictionary in game.campaign.task_index.values():
 		var p: Dictionary=task.get("puzzle",{})
+		if p.get("presentation") == "instrument":
+			instrument_count += 1
 		if p.get("presentation","")=="case_board":
 			case_count+=1
 			stage_count+=p.stages.size()
@@ -267,9 +427,10 @@ func run() -> void:
 				decoy_count+=row.pieces.size()-row.slots.size()
 				merged.append_array(row.answer)
 			check(merged==p.solution,"Canonical finding for "+str(task.id))
-	check(case_count==25 and stage_count==30 and placement_count==94,"Campaign packages the revised board inventory")
-	check(decoy_count==27,"Campaign packages authored decoy pieces")
-	await fresh_room("c1_pier.bait")
+	check(case_count==17 and stage_count==21 and placement_count==65 and instrument_count==17,
+		"Campaign packages the retained deduction boards and all playable instruments")
+	check(decoy_count==20,"Campaign packages authored decoy pieces")
+	await fresh_room("c2_aquarium.intercom")
 	var id: String=game.case_board.task_id
 	var board: Control=game.case_board
 	var legacy: Dictionary=game.campaign.data.duplicate(true)
@@ -385,9 +546,10 @@ func run() -> void:
 		await mouse(game.case_board.slots[i])
 	await record_view(str(game.case_board.stages[1].mode),game.case_board)
 	await review_layouts()
-	await settings_rows("c1_escape.power")
+	await settings_rows("c1_dinner.family")
+	await exercise_instruments()
 	var out:=FileAccess.open(destination.path_join("case-boards.json"),FileAccess.WRITE)
-	out.store_string(JSON.stringify({"checks":checks,"failures":failures,"boards":case_count,"stages":stage_count,"placements":placement_count,"decoys":decoy_count,"screens":examples,"layouts":layouts},"  ")+"\n")
+	out.store_string(JSON.stringify({"checks":checks,"failures":failures,"boards":case_count,"instruments":instrument_count,"stages":stage_count,"placements":placement_count,"decoys":decoy_count,"screens":examples,"layouts":layouts},"  ")+"\n")
 	out.close()
 	print("Case boards: ",checks," checks, ",failures.size()," failures, ",case_count," cases")
 	await game.drain_audio()
