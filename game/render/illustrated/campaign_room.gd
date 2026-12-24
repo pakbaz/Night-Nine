@@ -206,7 +206,8 @@ func advance_arrival_walk(delta: float) -> void:
 	person.body.show()
 	person.body.position = start.lerp(finish, progress)
 	floor_stage.face_motion(person,finish - start)
-	floor_stage.phase = progress * start.distance_to(finish) / (floor_stage.height_at(finish) * .09)
+	var strides := ((finish - start) / FLOOR.DEPTH_TRAVEL).length() / (floor_stage.height_at(finish) * FLOOR.STEP_LENGTH)
+	floor_stage.phase = progress * strides * 4.0
 	floor_stage.draw_body(id,progress < 1.0)
 	if progress >= 1.0:
 		arrival_clock = 0.0
@@ -229,6 +230,7 @@ func build_talk_figures() -> void:
 		var mark: Array = people.figures[id]
 		var sprite := Sprite2D.new()
 		sprite.name = id
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		sprite.texture = load(FLOOR.WALK + str(mark[0]) + "-idle.webp")
 		sprite.centered = false
 		sprite.offset = sprite.texture.get_size() * Vector2(-.5,-509.0/512.0)
@@ -237,6 +239,9 @@ func build_talk_figures() -> void:
 		sprite.flip_h = mark.size()>4 and mark[4]
 		sprite.modulate = Color.WHITE.lerp(Color.from_string(directions.light,Color.WHITE),.14)
 		parent.add_child(sprite)
+		if floor_stage:
+			var shadow := FLOOR.contact_shadow(sprite)
+			shadow.scale = Vector2(.37,.066) * sprite.texture.get_height()
 		talk_figures[id] = sprite
 	if people.has("behind"):
 		furniture = Polygon2D.new()
@@ -389,15 +394,15 @@ func talk_body_visible(id: String) -> bool:
 func talk_body_at_screen(screen: Vector2) -> String:
 	if not exploring_room() or not frame.get_global_rect().has_point(screen):
 		return ""
+	if foreground and foreground.is_visible_in_tree() and foreground.is_pixel_opaque(foreground.to_local(screen)):
+		return ""
+	if furniture and furniture.visible and Geometry2D.is_point_in_polygon(furniture.to_local(screen),furniture.polygon):
+		return ""
 	if walking_view():
 		var walker: String = floor_stage.body_at(screen,talk_figures)
 		if not walker.is_empty():
 			return walker
 	else:
-		if foreground and foreground.is_visible_in_tree() and foreground.is_pixel_opaque(foreground.to_local(screen)):
-			return ""
-		if furniture and furniture.visible and Geometry2D.is_point_in_polygon(furniture.to_local(screen),furniture.polygon):
-			return ""
 		var ids := talk_figures.keys()
 		ids.reverse()
 		for id: String in ids:
@@ -780,8 +785,13 @@ func hotspot_in_view(index: int) -> bool:
 
 func update_inserts() -> void:
 	show_room_state()
+	var visitors := PackedVector2Array()
 	for id: String in talk_figures:
-		talk_figures[id].visible = exploring_room() and person_in_room(id)
+		# Keep their places reserved through a close-up or an evidence insert.
+		var present := person_in_room(id)
+		talk_figures[id].visible = (exploring_room() or floor_dialogue) and present
+		if present:
+			visitors.append(talk_figures[id].position)
 	if furniture:
 		furniture.visible = exploring_room()
 	if is_instance_valid(chair_scan):
@@ -790,7 +800,7 @@ func update_inserts() -> void:
 	var exploring := walking_view() or floor_dialogue
 	if floor_stage:
 		floor_stage.visible = exploring
-		floor_stage.set_story(done,directions.get("reveal_after",{}),marks,directions.get("leave_after",{}),directions.get("return_after",{}))
+		floor_stage.set_story(done,directions.get("reveal_after",{}),marks,directions.get("leave_after",{}),directions.get("return_after",{}),visitors)
 	if is_instance_valid(illustration_insert):
 		illustration_insert.visible=away
 	for layer: Sprite2D in physical_art:

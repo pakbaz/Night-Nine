@@ -346,6 +346,10 @@ func watch_chapter_insert(slot: String) -> void:
 	var deadline:=Time.get_ticks_msec()+5000
 	while game.campaign.current().id==slot and Time.get_ticks_msec()<deadline:
 		await get_tree().process_frame
+	if game.campaign.current().id==slot:
+		check(false,"Timed out leaving %s at %.3f / %.3f s, score %.3f s from entry, unpaused %.3f s" % [
+			slot,game.cut_duration-game.light_remaining,game.cut_duration,game.score.position()-game.score.departure_start,game.cut_play_time])
+		return
 	if not game._book_before(str(game.campaign.current().id)).is_empty():
 		check(game.storybook.visible,"A storybook follows the film in "+slot)
 		return

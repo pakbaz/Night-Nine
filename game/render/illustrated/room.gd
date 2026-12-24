@@ -188,8 +188,15 @@ func build_bay() -> void:
 	dial_material.shader = HULL
 	prologue_foreground.material = dial_material
 	build_needle()
-	targets.assign([Vector2(595,658),Vector2(1060,654)])
-	hit_sizes.assign([Vector2(190,115),Vector2(210,106)])
+	# Accept the whole receiver, including the luminous scale and tuning knob.
+	var receiver := Rect2(boat_receiver[0],Vector2.ZERO)
+	for point: Vector2 in boat_receiver:
+		receiver = receiver.expand(point)
+	# Allow a little room around the phone on Helen's notebook for touch.
+	var phone := Rect2(466,272,84,48)
+	for bounds: Rect2 in [receiver,phone]:
+		targets.append(bounds.get_center()*ART/BOAT_SIZE)
+		hit_sizes.append(bounds.size*ART/BOAT_SIZE)
 	seat("frank",false)
 	seat("helen",true)
 	direct_attention()
@@ -305,6 +312,7 @@ func talk_body_visible(id: String) -> bool:
 	return cut_progress < 0 and (painted_people.has(id) or (actors.has(id) and actors[id].is_visible_in_tree()))
 
 # Silhouettes from boat_depth.gdshader's 711 × 400 coordinate space.
+const BOAT_SIZE := Vector2(711,400)
 static var boat_receiver := PackedVector2Array([Vector2(123,223),Vector2(147,211),Vector2(283,204),
 	Vector2(313,219),Vector2(315,317),Vector2(125,327)])
 static var boat_notebook := PackedVector2Array([Vector2(404,294),Vector2(463,272),Vector2(596,298),Vector2(564,342)])
@@ -318,7 +326,7 @@ func foreground_covers(screen: Vector2) -> bool:
 	if room_id != "p_bay":
 		return true
 	# Match boat_depth.gdshader: the ribs are drawn *behind* the seated pair.
-	var p := local / prologue_foreground.texture.get_size() * Vector2(711,400)
+	var p := local / prologue_foreground.texture.get_size() * BOAT_SIZE
 	return (p.y >= 290.5 or (1.0-smoothstep(86,120,p.x))*smoothstep(277,289,p.y) >= 0.5
 		or Geometry2D.is_point_in_polygon(p,boat_receiver) or Geometry2D.is_point_in_polygon(p,boat_notebook)
 		or p.distance_to(Geometry2D.get_closest_point_to_segment(p,Vector2(160,205),Vector2(280,197))) <= 3.7

@@ -121,7 +121,7 @@ func _run() -> void:
 	check(FileAccess.get_file_as_string(game.save_root.path_join("autosave.json")) == second_main_file,
 		"Completing a replay preserves the main save byte-for-byte")
 	var chapter_count: int = game.chapter_buttons.size()
-	game.shutdown_audio()
+	await game.drain_audio()
 	game.queue_free()
 	await process_frame
 	var resumed: Node = load("res://scenes/campaign.tscn").instantiate()
@@ -142,7 +142,7 @@ func _run() -> void:
 	output.store_string(JSON.stringify(result, "\t"))
 	output.close()
 	print(JSON.stringify(result))
-	resumed.shutdown_audio()
+	await resumed.drain_audio()
 	resumed.queue_free()
 	await process_frame
 	quit(0 if failures.is_empty() else 1)

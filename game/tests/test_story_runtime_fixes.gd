@@ -225,6 +225,7 @@ func _run() -> void:
 	game.tape_compare.close()
 
 	print(JSON.stringify({"checks": checks, "failures": failures}))
+	await game.drain_audio()
 	game.queue_free()
 	await frames(6)
 	quit(0 if failures.is_empty() else 1)

@@ -74,14 +74,34 @@ def save(image, path):
     image.save(path, quality=94, method=6, exact=True)
 
 
-def pack(role):
+def pack_walk(role):
     walk = poses(SOURCE / f"{role}-walk.png", 4, 2)
     scale = HEIGHT / max(box[3] - box[1] for _, _, box in walk)
+    # Match the near knee to the opposite arm. Nora leads with the other foot.
+    replacements = {}
+    if role == "steve":
+        replacements = dict(enumerate(poses(SOURCE / "steve-passing.png", 2, 1), 6))
+    elif role in ("pell", "nora", "stephen"):
+        start = 2 * ("pell", "nora", "stephen").index(role)
+        pair = poses(SOURCE / "stride-passing.png", 2, 3)[start:start + 2]
+        if role == "stephen":
+            pair[1] = poses(SOURCE / "stephen-lift.png", 1, 1)[0]
+        replacements = dict(enumerate(pair, 2 if role == "nora" else 6))
     atlas = Image.new("RGBA", (4 * CELL[0], 2 * CELL[1]))
     for index, pose in enumerate(walk):
-        frame = registered(pose, scale)
+        if index in replacements:
+            pose = replacements[index]
+            box = pose[2]
+            height = (492, 495)[index % 2] if role == "steve" else (498, 500)[index % 2]
+            frame = registered(pose, height / (box[3] - box[1]))
+        else:
+            frame = registered(pose, scale)
         atlas.paste(frame, (index % 4 * CELL[0], index // 4 * CELL[1]))
     save(atlas, OUTPUT / f"{role}.webp")
+
+
+def pack(role):
+    pack_walk(role)
     acting = poses(SOURCE / f"{role}-acting.png", 3, 1)
     idle = acting[0][2]
     scale = HEIGHT / (idle[3] - idle[1])

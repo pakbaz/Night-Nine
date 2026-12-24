@@ -20,6 +20,8 @@ var words: RichTextLabel
 var interaction: VBoxContainer
 var dialogue_panel: PanelContainer
 var menu: PanelContainer
+var pause_shade: ColorRect
+var scene_focus: Control
 var title_art: TextureRect
 var menu_settings: VBoxContainer
 var menu_resume: Button
@@ -62,6 +64,7 @@ var actor_bar: HBoxContainer
 const LIGHT_BEAT := 2.15
 var light_remaining := -1.0
 var cut_duration := LIGHT_BEAT
+var cut_play_time := 0.0
 var skipping_departure := false
 var object_list: Button
 const PERSON_TARGET := preload("res://render/illustrated/person_target.gd")
@@ -491,6 +494,8 @@ func _build_ui() -> void:
 	cut_skip.offset_top = -91
 	cut_skip.offset_bottom = -45
 	cut_skip.hide()
+	# Keep speech above the scene controls, below every full-screen overlay.
+	dialogue_panel.move_to_front()
 	storybook = STORYBOOK.new()
 	root.add_child(storybook)
 	# Steve narrates the captions one at a time; the score dips under his voice.
@@ -518,6 +523,8 @@ func _build_ui() -> void:
 	casebook.edited.connect(func(): _save("autosave"))
 	_button(jbox,"Return to the scene",func(): journal.hide(); _pause_audio(false))
 	journal.hide()
+	journal.visibility_changed.connect(_sync_pause_shade)
+	_sync_pause_shade()
 	answer_confirmation = ConfirmationDialog.new()
 	answer_confirmation.title = "Show the answer?"
 	answer_confirmation.dialog_text = "Reveal the answer to this lead? This does not solve it for you."
@@ -764,7 +771,30 @@ func _open_objects() -> void:
 	if first:
 		first.grab_focus()
 
+func _sync_pause_shade() -> void:
+	var paused := menu.visible or journal.visible
+	if paused == pause_shade.visible:
+		return
+	pause_shade.visible = paused
+	if paused:
+		scene_focus = get_viewport().gui_get_focus_owner()
+		get_viewport().gui_release_focus()
+	# Keep Tab and keyboard activation inside the open panel, too.
+	root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED if paused else Control.FOCUS_BEHAVIOR_INHERITED
+	menu.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
+	journal.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
+	if not paused:
+		if is_instance_valid(scene_focus) and scene_focus.is_visible_in_tree():
+			scene_focus.grab_focus()
+		scene_focus = null
+
 func _build_menu() -> void:
+	pause_shade = ColorRect.new()
+	pause_shade.color = Color(.012,.024,.03,.47)
+	pause_shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	pause_shade.hide()
+	root.add_child(pause_shade)
+	pause_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	title_art = TextureRect.new()
 	title_art.name = "BellwetherTitle"
 	title_art.texture = preload("res://assets/illustrated/title.webp")
@@ -855,9 +885,19 @@ func _build_menu() -> void:
 		_button(box,"Quit",_quit)
 	_build_chapter_menu()
 	menu.visibility_changed.connect(func():
+		if menu.visible:
+			_sync_pause_shade()
+		var puzzle: Control = root.get_node("InteractionPanel")
+		if menu.visible and puzzle.visible:
+			puzzle.hide()
+			puzzle.set_meta("resume_after_menu", true)
+		elif not menu.visible and bool(puzzle.get_meta("resume_after_menu", false)):
+			puzzle.remove_meta("resume_after_menu")
+			puzzle.show()
 		if not menu.visible:
 			get_viewport().gui_release_focus()
 			_close_chapter_view()
+			_sync_pause_shade()
 		settings_open = false
 		_layout_menu())
 	_layout_menu()
@@ -996,9 +1036,8 @@ func _open_chapters() -> void:
 	chapters_open = true
 	settings_open = false
 	chapter_preview = -1
-	# Dialogue comes to the front when it starts; keep it under the chapter art.
-	if dialogue_panel.get_index() > chapter_backdrop.get_index():
-		root.move_child(dialogue_panel, chapter_backdrop.get_index())
+	if dialogue_panel.get_index() > pause_shade.get_index():
+		root.move_child(dialogue_panel,pause_shade.get_index())
 	_refresh_chapters()
 	_layout_menu()
 	chapter_scroll.scroll_vertical = 0
@@ -1280,6 +1319,7 @@ func _build_credits() -> void:
 	credits_panel.color=Color(.008,.017,.023,.83)
 	credits_panel.mouse_filter=Control.MOUSE_FILTER_STOP
 	root.add_child(credits_panel)
+	credits_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
 	credits_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	credit_reel=CLOSING_CREDITS.new()
 	credits_panel.add_child(credit_reel)
@@ -1476,6 +1516,8 @@ func _enter_with_story(play_intro: bool) -> void:
 	light_remaining = -1.0
 	cut_skip.hide()
 	transitioning = true
+	title_card.cancel()
+	tape_compare.reset_task()
 	voice.stop()
 	effect.stop()
 	dialogue_panel.hide()
@@ -1487,6 +1529,7 @@ func _enter_with_story(play_intro: bool) -> void:
 	storybook.finished.connect(func(): _load_stage(play_intro), CONNECT_ONE_SHOT)
 	# New game and Load from the in-book menu arrive here with the audio still paused.
 	_pause_audio(false)
+	_crossfade_ambience("")
 	storybook.play(book, score)
 
 ## How Steve got here, then what happens on arrival.
@@ -1552,7 +1595,7 @@ func _load_stage(play_intro: bool) -> void:
 	elif campaign.data.finished:
 		score.play_finale()
 	elif campaign.current().id == "postcredits":
-		score.silence()
+		score.fade_out(.85)
 	else:
 		score.play_scene(campaign.current())
 	voice.stop()
@@ -1563,7 +1606,10 @@ func _load_stage(play_intro: bool) -> void:
 	selected_task=""
 	dialogue_panel.hide()
 	_dialogue_layout(false)
-	root.get_node("InteractionPanel").hide()
+	var puzzle: Control = root.get_node("InteractionPanel")
+	if puzzle.has_meta("resume_after_menu"):
+		puzzle.remove_meta("resume_after_menu")
+	puzzle.hide()
 	transitioning=false
 	for button: Button in hotspots:
 		button.queue_free()
@@ -2354,7 +2400,6 @@ func _speak(ids: Array, after: Callable) -> void:
 	queue_done=after
 	stage.cinematic=true
 	dialogue_panel.show()
-	dialogue_panel.move_to_front()
 	next_button.hide()
 	_next_line()
 
@@ -2544,10 +2589,11 @@ func _end_departure_dialogue() -> void:
 	var chapter_ending: bool = next_index >= campaign.content.scenes.size() or chapter_id != campaign.content.scenes[next_index].chapter
 	# The film lasts whole bars of its music, so the next card starts on a bar line.
 	var music_cut: float = score.play_departure(str(campaign.current().id), chapter_id, chapter_ending, cut_duration)
+	cut_play_time = 0.0
 	if music_cut > 0.0:
 		cut_duration = music_cut
-	if chapter_ending:
-		# A chapter film carries its own music; the place falls quiet under it.
+	if chapter_ending or music_cut > 0.0:
+		# Let the film's recording take over from the location ambience.
 		_crossfade_ambience("")
 	elif stage.has_method("bridge_painting") and not stage.bridge_painting().is_empty():
 		var next_scene: Dictionary = campaign.content.scenes[next_index]
@@ -2587,7 +2633,7 @@ func _enter_next_scene(dissolve: bool=false) -> void:
 			_finish_chapter_replay("Chapter replay complete. Continue resumes your saved game.")
 			return
 	var last_frame: Dictionary={}
-	if dissolve and stage.has_method("outgoing_frame"):
+	if dissolve and stage.has_method("outgoing_frame") and not stage.opens_dark:
 		last_frame=stage.outgoing_frame()
 	if campaign.advance():
 		_record_reached_chapters(campaign.data)
@@ -2675,6 +2721,19 @@ func _pause_audio(on: bool) -> void:
 	if is_instance_valid(stage):
 		stage.set_performance_paused(on)
 
+## Follow the recorded passage through frame hitches. If the audio clock stalls,
+## keep the cut moving on game time and never replay a finished part of it.
+func _advance_cut(delta: float, music_position: float) -> void:
+	var elapsed := cut_duration - light_remaining
+	cut_play_time = maxf(cut_play_time,elapsed) + delta
+	var played: float = music_position - score.departure_start
+	if score.departure_start >= 0.0 and played >= 0.0 and played <= cut_duration + 1.0:
+		# Bound total drift, including when the mixer advances in tiny increments.
+		elapsed = maxf(elapsed,maxf(played,cut_play_time-.45))
+	else:
+		elapsed += delta
+	light_remaining = clampf(cut_duration-elapsed,0.0,cut_duration)
+
 func _process(delta: float) -> void:
 	_ride_ambience(delta)
 	for strip: Node in get_tree().get_nodes_in_group("evidence_traces"):
@@ -2694,7 +2753,7 @@ func _process(delta: float) -> void:
 	if light_remaining>=0.0:
 		cut_skip.visible=not menu.visible and not journal.visible
 	if light_remaining>=0.0 and not menu.visible and not journal.visible:
-		light_remaining=maxf(0.0,light_remaining-delta)
+		_advance_cut(delta,score.position())
 		stage.set_departure_progress(1.0-light_remaining/cut_duration)
 		if light_remaining<=0.0:
 			_advance_scene(true)
@@ -2752,13 +2811,13 @@ func _can_explore() -> bool:
 
 func _sync_score_mix(starting_audio: bool = false) -> void:
 	var in_menu := started and (menu.visible or journal.visible or credits_panel.visible)
+	score.set_lift(6.0 if title_card.visible else 0.0)
 	if not started or credits_before_signal or (campaign.data.finished and credits_panel.visible):
 		score.set_mix(false,false,false)
 		return
 	if in_menu:
 		score.set_mix(false,false,true)
 		return
-	score.set_lift(6.0 if title_card.visible else 0.0)
 	if storybook.visible or title_card.visible:
 		score.set_mix(voice.playing,false,false,-14.0 if storybook.visible else -10.0)
 		return

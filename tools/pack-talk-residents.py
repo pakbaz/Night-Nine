@@ -201,6 +201,13 @@ def standing_portrait(name, reference, hips, width, blend=0):
     return out.crop(out.getbbox())
 
 
+def pack_helen():
+    # Helen has a full-length drawing, including her field coat and boots.
+    portrait = Image.open(CAST / "performance" / "helen-field.png")
+    bounds = portrait.getchannel("A").point(lambda a: 255 if a >= 110 else 0).getbbox()
+    register(portrait.crop(bounds), "helen_field")
+
+
 if __name__ == "__main__":
     # Four reference sheets clip the top of the character's hair at y=0; splice their
     # unclipped approved master portrait onto their standing legs from the same sheet.
@@ -218,5 +225,5 @@ if __name__ == "__main__":
             register(cutout(who, box), who)
     # iris_epilogue's standing figure is a full-length painting kept as the runtime sprite.
     # Frank's master ends mid-thigh, so his trousers are blended into Luis's legs.
-    for name, ref, fraction, width, blend in [("frank_standing","luis",.62,.94,24), ("helen_field","wen",.56,.78,0)]:
-        register(standing_portrait(name, cutout(ref, CROPS[ref]), fraction, width, blend), name)
+    register(standing_portrait("frank_standing", cutout("luis", CROPS["luis"]), .62, .94, 24), "frank_standing")
+    pack_helen()

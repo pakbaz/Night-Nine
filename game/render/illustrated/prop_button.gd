@@ -12,6 +12,7 @@ var performing := false:
 
 func _ready() -> void:
 	flat = true
+	set_notify_transform(true)
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state: String in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
@@ -22,6 +23,16 @@ func _ready() -> void:
 	mouse_exited.connect(queue_redraw)
 	focus_entered.connect(queue_redraw)
 	focus_exited.connect(queue_redraw)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and (show_names or is_hovered() or has_focus()):
+		queue_redraw()
+
+func label_origin(extent: Vector2) -> Vector2:
+	var viewport := get_viewport_rect().grow(-6.0)
+	var origin := get_global_rect().position
+	var corner := origin + Vector2((size.x-extent.x)*.5,size.y-extent.y)
+	return corner.clamp(viewport.position,viewport.end-extent) - origin
 
 func _draw() -> void:
 	if performing:
@@ -38,7 +49,7 @@ func _draw() -> void:
 	var text_extent := face.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs)
 	var width := text_extent.x+30.0
 	var h := 31.0
-	var pos := Vector2((size.x-width)*0.5,size.y-h)
+	var pos := label_origin(Vector2(width,h))
 	var active := not disabled
 	var hover := is_hovered() or has_focus()
 	var ink := Color("eee6cd") if active else Color("b4b6a9")

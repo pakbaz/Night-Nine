@@ -6,6 +6,15 @@ const ART := Vector2(1600.0,900.0)
 const WALK := "res://assets/illustrated/campaign/walk/"
 const CONTACT_SHADOW := preload("contact_shadow.gdshader")
 const IDLE_FRAME := 2
+const DEPTH_TRAVEL := Vector2(1.0,.62)
+const STEP_LENGTH := .43
+const CRUISE_SPEED := .77
+const START_SECONDS := .12
+# Match the new passing poses to the exposure of each original contact pose.
+const PASSING_TINT := {
+	"steve": Color(.92,.89,.86), "stephen": Color(.91,.91,.93),
+	"nora": Color(.86,.85,.86), "pell": Color(.92,.92,.93)
+}
 const GROUND := preload("ground_navigation.gd")
 const SOCIAL := preload("social_direction.gd")
 var navigation := GROUND.new()
@@ -13,6 +22,7 @@ var blockers: Array = []
 var solids: Array = []
 var story: Array = []
 var navigation_key := -1
+var obstacle_revision := 0
 var room_id := ""
 var performance_action := ""
 var speaking_partner := ""
@@ -30,6 +40,8 @@ var active_actor := ""
 var route := PackedVector2Array()
 var pending := ""
 var phase := 0.0
+var stride_speed := 0.0
+var route_key := -1
 var pose_time := 0.0
 var marker: Node2D
 var marker_alpha := 0.0
@@ -38,6 +50,25 @@ var wide: Sprite2D
 var occluders: Array[Polygon2D] = []
 var steps: AudioStreamPlayer2D
 var footfalls: Array[AudioStream] = []
+## Feet of people drawn in the room who are not one of the walking bodies.
+var company := PackedVector2Array()
+static var shadow_material: ShaderMaterial
+static var shadow_texture: ImageTexture
+
+static func contact_shadow(parent: Node2D) -> Sprite2D:
+	# A placeholder has no drawable pixels on the Compatibility renderer.
+	if not shadow_texture:
+		var pixel := Image.create(1,1,false,Image.FORMAT_RGBA8)
+		pixel.fill(Color.WHITE)
+		shadow_texture = ImageTexture.create_from_image(pixel)
+		shadow_material = ShaderMaterial.new()
+		shadow_material.shader = CONTACT_SHADOW
+	var shadow := Sprite2D.new()
+	shadow.texture = shadow_texture
+	shadow.material = shadow_material
+	shadow.show_behind_parent = true
+	parent.add_child(shadow)
+	return shadow
 
 func configure(room: Dictionary, roles: Array, plate: Texture2D, wide_file: String, tint: Color) -> void:
 	configure_navigation(room)
@@ -88,15 +119,11 @@ func configure(room: Dictionary, roles: Array, plate: Texture2D, wide_file: Stri
 		body.name = id
 		body.position = point(marks[id])
 		cast.add_child(body)
-		var shadow := Sprite2D.new()
-		var white := PlaceholderTexture2D.new()
-		white.size = Vector2(1,1)
-		shadow.texture = white
-		var shade := ShaderMaterial.new()
-		shade.shader = CONTACT_SHADOW
-		shadow.material = shade
-		body.add_child(shadow)
+		var shadow := contact_shadow(body)
 		var sprite := Sprite2D.new()
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		# The packer registers the soles on row 509 of a 512 pixel cell.
+		sprite.offset.y = 3.0
 		var sheet: Texture2D = load(path) if has_sheet else null
 		var idle: Texture2D = load(idle_file) if ResourceLoader.exists(idle_file) else null
 		sprite.modulate = Color.WHITE.lerp(tint,.11)
@@ -107,6 +134,7 @@ func configure(room: Dictionary, roles: Array, plate: Texture2D, wide_file: Stri
 			if ResourceLoader.exists(pose_file):
 				poses[kind] = load(pose_file)
 		bodies[id] = {"body":body,"sprite":sprite,"shadow":shadow,"sheet":sheet,"idle":idle,"poses":poses,
+			"walk_role":path.get_file().get_basename(),
 			# A mark may name the way someone faces: [x, y, true] looks screen-left.
 			"left":marks[id].size() > 2 and bool(marks[id][2]),"facing":"side"}
 		draw_body(id,false)
@@ -186,6 +214,7 @@ func configure_navigation(room: Dictionary) -> void:
 	update_solids([])
 
 func update_solids(completed: Array) -> void:
+	obstacle_revision += 1
 	solids.clear()
 	for item: Dictionary in blockers:
 		# A doorway the story has opened is painted open by a story layer and can be crossed.
@@ -214,11 +243,14 @@ static func present(reveal_req: Variant, leave_req: Variant, return_req: Variant
 	return true
 
 ## Arrivals, departures, and returns may also wait for a line, so they read `reached`; doors only open on finished leads.
-func set_story(completed: Array, reveal_after: Dictionary, reached: Array = [], leave_after: Dictionary = {}, return_after: Dictionary = {}) -> void:
+func set_story(completed: Array, reveal_after: Dictionary, reached: Array = [], leave_after: Dictionary = {}, return_after: Dictionary = {}, visitors := PackedVector2Array()) -> void:
 	var changed := story!=completed
 	if changed:
 		story=completed.duplicate()
 		update_solids(story)
+	if company != visitors:
+		company = visitors
+		changed = true
 	for id: String in bodies:
 		var show_person: bool = present(reveal_after.get(id,""), leave_after.get(id,""), return_after.get(id,""), completed + reached)
 		if bodies[id].body.visible!=show_person:
@@ -232,15 +264,16 @@ func sync_navigation() -> bool:
 	for id: String in bodies:
 		if id!=active_actor and bodies[id].body.visible:
 			neighbours.append(bodies[id].body.position)
-	var key := hash([active_actor,neighbours])
+	neighbours.append_array(company)
+	var key := hash([active_actor,neighbours,obstacle_revision])
 	if key==navigation_key and navigation.mesh!=null:
 		return false
-	navigation.bake(polygon,depth,solids,neighbours)
+	navigation.bake(polygon,depth,solids,neighbours,has_actor())
 	navigation_key=key
 	return true
 
 func repair_positions(saved: Dictionary) -> void:
-	var occupied := PackedVector2Array()
+	var occupied := company.duplicate()
 	var placement_order: Array[String] = []
 	for id: String in bodies:
 		if id not in playable:
@@ -254,7 +287,7 @@ func repair_positions(saved: Dictionary) -> void:
 		var target := point(saved_foot) if saved_foot.size()>=3 else body.position
 		if id not in playable:
 			target=point(authored_marks[id])
-		navigation.bake(polygon,depth,solids,occupied)
+		navigation.bake(polygon,depth,solids,occupied,id in playable)
 		var settled := navigation.closest(target)
 		if saved_foot.size()>=3:
 			var anchor := navigation.closest(point(authored_marks[id]))
@@ -276,6 +309,7 @@ func cancel() -> void:
 	speaking_partner = ""
 	pose_time = 0.0
 	keyboard_walking = false
+	stride_speed = 0.0
 	marker_alpha = 0.0
 	marker.hide()
 	if has_actor():
@@ -311,12 +345,18 @@ func draw_body(id: String, walking: bool, pose: String = "") -> void:
 	sprite.hframes=columns
 	sprite.vframes=rows
 	sprite.frame=cell
+	var passing := rows == 2 and (cell in [2,3] if person.walk_role == "nora" else cell >= 6)
+	sprite.self_modulate = PASSING_TINT.get(person.walk_role,Color.WHITE) if passing else Color.WHITE
 	var cell_height := float(sprite.texture.get_height())/rows
 	sprite.scale=Vector2.ONE*height/cell_height
 	sprite.flip_h=person.left and not (strip and pose.is_empty() and person.facing!="side")
 	sprite.position=Vector2(0,-height*.5)
-	person.shadow.scale = Vector2(.37,.066)*height
-	person.shadow.position = Vector2(-.012,-.008)*height
+	# The supporting shoe travels back under the hip between heel strikes.
+	var stance := 0.0
+	if walking and rows == 2:
+		stance = [0.0,.075,-.02,-.115][cell % 4]
+	person.shadow.scale = Vector2(.53 if walking and rows == 2 and cell % 4 == 0 else .37,.066)*height
+	person.shadow.position = Vector2(-stance if person.left else stance,-.007)*height
 
 func on_floor(at: Vector2) -> bool:
 	sync_navigation()
@@ -333,9 +373,11 @@ func path_to(start: Vector2, finish: Vector2) -> PackedVector2Array:
 func start_path(next: PackedVector2Array, task: String, partner: String = "") -> bool:
 	if next.is_empty():
 		return false
-	if route.is_empty():
+	if route.is_empty() and not keyboard_walking:
 		phase=0.0
+		stride_speed=0.0
 	route=next
+	route_key=navigation_key
 	keyboard_walking=false
 	desired_foot=next[-1]
 	pose_time=0.0
@@ -344,6 +386,7 @@ func start_path(next: PackedVector2Array, task: String, partner: String = "") ->
 	pending=task
 	marker.position=desired_foot
 	marker_alpha=1.0
+	marker.modulate.a=1.0
 	marker.show()
 	marker.queue_redraw()
 	return true
@@ -464,14 +507,17 @@ func step(delta: float, direction: Vector2) -> void:
 	if changed and not navigation.contains(person.body.position):
 		repair_positions({})
 		sync_navigation()
-	if changed and not route.is_empty():
+	if route_key != navigation_key and not route.is_empty():
+		route_key = navigation_key
 		if not speaking_partner.is_empty():
 			if not walk_to_person(speaking_partner,pending):
 				cancel()
 		else:
-			route=navigation.path(person.body.position,desired_foot)
+			route=navigation.nearby_path(person.body.position,desired_foot,clampf(height_at(desired_foot)*.19,24.0,75.0))
 			if route.is_empty():
 				cancel()
+			else:
+				marker.position = route[-1]
 	if pose_time>0.0 and direction==Vector2.ZERO:
 		pose_time = maxf(0.0,pose_time-delta)
 		if pose_time==0.0:
@@ -483,7 +529,7 @@ func step(delta: float, direction: Vector2) -> void:
 		return
 	var body: Node2D = person.body
 	var height := height_at(body.position)
-	var speed := height*.77
+	var speed := height*CRUISE_SPEED
 	if direction!=Vector2.ZERO:
 		route.clear()
 		pending = ""
@@ -492,8 +538,10 @@ func step(delta: float, direction: Vector2) -> void:
 		pose_time = 0.0
 		keyboard_walking = true
 		marker.hide()
-		var motion := direction.normalized()*Vector2(1.0,.62)*speed*delta
+		var motion := direction.normalized()*DEPTH_TRAVEL*speed*delta
 		route = navigation.slide(body.position,motion)
+		route_key = navigation_key
+		stride_speed = 1.0
 		if route.is_empty():
 			draw_body(active_actor,false)
 	elif keyboard_walking:
@@ -501,15 +549,27 @@ func step(delta: float, direction: Vector2) -> void:
 		draw_body(active_actor,false)
 	if route.is_empty():
 		return
+	if not keyboard_walking:
+		stride_speed = move_toward(stride_speed,1.0,delta/START_SECONDS)
+		speed *= lerpf(.35,1.0,stride_speed)
 	var time_left := delta
 	var travelled := 0.0
+	var heading := Vector2.ZERO
 	while time_left > 0 and not route.is_empty():
 		var movement := route[0]-body.position
-		var remaining := movement.length()
-		var pace := speed * lerpf(1.0,.62,absf(movement.normalized().y))
+		# Measure both cadence and speed in stride lengths, independent of perspective.
+		var remaining := (movement / DEPTH_TRAVEL).length()
+		if remaining < .001:
+			body.position = route[0]
+			route.remove_at(0)
+			continue
+		var pace := speed
+		if not keyboard_walking and route.size() == 1:
+			pace *= lerpf(.35,1.0,smoothstep(0.0,height*.11,remaining))
 		var distance := minf(pace*time_left,remaining)
-		face_motion(person,movement)
-		body.position = body.position.move_toward(route[0],distance)
+		var offset := movement * (distance/remaining)
+		heading += offset
+		body.position += offset
 		travelled += distance
 		time_left -= distance/pace
 		if distance>=remaining:
@@ -517,8 +577,20 @@ func step(delta: float, direction: Vector2) -> void:
 			route.remove_at(0)
 		else:
 			break
+	# Aim along the next few centimetres instead of turning for tiny polygon edges.
+	if not keyboard_walking and route.size() > 1:
+		var look_ahead := height * .09
+		var cursor := body.position
+		for waypoint: Vector2 in route:
+			var ahead := cursor.move_toward(waypoint,look_ahead)
+			look_ahead -= cursor.distance_to(ahead)
+			cursor = ahead
+			if look_ahead <= .001:
+				break
+		heading += cursor - body.position
+	face_motion(person,heading)
 	var previous_step := floori(phase / 4)
-	phase += travelled / (height*.09)
+	phase += travelled * 4.0 / (height*STEP_LENGTH)
 	var next_step := floori(phase / 4)
 	if next_step != previous_step and footfalls.size() == 2 and is_visible_in_tree():
 		steps.position = body.position

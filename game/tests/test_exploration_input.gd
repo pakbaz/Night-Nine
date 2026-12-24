@@ -64,6 +64,15 @@ func test() -> void:
 	var person: Dictionary=floor_stage.bodies.steve
 	check(person.sprite.texture.resource_path.ends_with("steve-idle.webp"),"Actual idle character visible.")
 	check(not game.stage.actors.has("agnes") or not game.stage.actors.agnes.visible,"No detached portrait on the pier.")
+	var edge := preload("res://render/illustrated/prop_button.gd").new()
+	game.root.add_child(edge)
+	edge.size = Vector2(40,36)
+	var extent := Vector2(268,31)
+	for corner: Vector2 in [Vector2.ZERO,root.get_visible_rect().end-edge.size]:
+		edge.position = corner
+		var box := Rect2(edge.global_position+edge.label_origin(extent),extent)
+		check(root.get_visible_rect().grow(-5).encloses(box),"Keep object names inside the viewport at both edges")
+	edge.free()
 	var start: Vector2=person.body.position
 	click(game.stage.distant.to_global(floor_stage.point([.49,.84])))
 	check(game.stage.is_walking(),"An unhandled floor click starts a normal path.")
@@ -98,9 +107,30 @@ func test() -> void:
 	check(action_seen,"Steve observes the whistle on arrival.")
 	if game.dialogue_panel.visible:
 		check(game.active_line in campaign.task_index["c1_pier.whistle"].lead,"The whistle opens with its lead-in")
+		var line_before: String = game.active_line
+		game.menu.show()
+		game._pause_audio(true)
+		await process_frame
+		click(game.dialogue_panel.get_global_rect().get_center())
+		check(game.active_line == line_before and game.menu.visible and game.pause_shade.get_index()>game.dialogue_panel.get_index(),
+			"Block clicks on the dialogue behind the pause menu")
+		game._continue()
 		game._skip_dialogue()
 		await process_frame
 	check(game.selected_task=="c1_pier.whistle" and game.root.get_node("InteractionPanel").visible,"Arrival opens the requested evidence.")
+	var evidence: Control = game.root.get_node("InteractionPanel")
+	var choice: Button = game.interaction.find_children("*","Button",true,false)[0]
+	choice.grab_focus()
+	game.menu.show()
+	game._pause_audio(true)
+	check(not evidence.visible and game.pause_shade.visible,"Suspend an open investigation while paused")
+	game._continue()
+	check(evidence.visible and choice.has_focus() and not game.pause_shade.visible,"Restore the same puzzle choice after continuing")
+	game._open_journal()
+	check(game.pause_shade.visible and choice.get_focus_mode_with_override()==Control.FOCUS_NONE,"Keep keyboard navigation in the notebook")
+	game.journal.hide()
+	game._pause_audio(false)
+	check(choice.has_focus(),"Return focus to the evidence after closing the notebook")
 	check(person.body.position.distance_to(floor_stage.point(floor_stage.approach.whistle))<.1,"Actor stops on the registered prop approach.")
 	game.root.get_node("InteractionPanel").hide()
 	game.stage.set_focus(-1)
