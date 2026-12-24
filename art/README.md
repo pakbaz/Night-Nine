@@ -7,6 +7,7 @@ This directory holds the concept art, cover artwork and editable painted masters
 | `night-nine.jpg` | Web and README cover image |
 | `cover/` | Master cover artwork (`night-nine.png`) and direction |
 | `concepts/characters/` | Character concept artwork and modeling studies |
+| `concepts/gallery/` | Story illustrations of characters and places, made with Nano Banana 3, with their prompts (`prompts/`) and generation records (`*.png.json`). The game does not load them |
 | `environments/` | Location paintings (`bellwether-bay/`, `sentinel-point/`, `veyr/`, `campaign/`), foregrounds and story layers |
 | `characters/` | Portrait masters, references, animation sheets and facial landmarks |
 | `cinematics/campaign/` | Chapter-film artwork, moving subjects, shot directions, story stills and scene bridges (see `cinematics/campaign/stills/README.md`) |
