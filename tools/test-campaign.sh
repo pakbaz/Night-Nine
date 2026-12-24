@@ -43,7 +43,7 @@ for SUITE in animation_handoff campaign_music case_boards social_staging small_t
 done
 python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/animation-handoff.json" 10
 python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/score-route.json" 404
-python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/case-boards.json" 1649
+python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/case-boards.json" 1666
 python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/social-staging.json" 152
 python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/small-talk.json" 345
 python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/story-staging.json" 549
@@ -70,7 +70,7 @@ if [[ "${1:-}" == "--render" ]]; then
     NIGHT_NINE_SAVE_DIR="$NIGHT_NINE_QA_DIR/$SUITE-save" bash "$PROJECT_ROOT/tools/godot.sh" "${AUDIO_ARGUMENTS[@]}" --script "res://tests/test_$SUITE.gd" --log-file "$NIGHT_NINE_QA_DIR/$SUITE.log"
     python3 "$PROJECT_ROOT/tools/check-log.py" "$NIGHT_NINE_QA_DIR/$SUITE.log"
   done
-  python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/case-boards.json" 1649
+  python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/case-boards.json" 1666
   python3 "$PROJECT_ROOT/tools/check-qa-result.py" "$NIGHT_NINE_QA_DIR/social-staging.json" 152
   NIGHT_NINE_SAVE_DIR="$NIGHT_NINE_QA_DIR/staging-save" NIGHT_NINE_QA_DIR="$NIGHT_NINE_QA_DIR/staging" bash "$PROJECT_ROOT/tools/godot.sh" "${AUDIO_ARGUMENTS[@]}" --quit-after 3600 --log-file "$NIGHT_NINE_QA_DIR/staging.log" -- --staging-qa
   python3 "$PROJECT_ROOT/tools/check-log.py" "$NIGHT_NINE_QA_DIR/staging.log"

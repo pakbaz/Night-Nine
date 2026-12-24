@@ -271,6 +271,21 @@ static func instrument_steps(puzzle: Dictionary) -> Array[String]:
 	steps.append("Commit")
 	return steps
 
+func words_on(panel: Control) -> String:
+	var words := ""
+	for kind: String in ["Label", "Button"]:
+		for item: Control in panel.find_children("*", kind, true, false):
+			words += item.text
+	return words
+
+## The browser build has no system fonts, so a symbol missing from the built-in font shows as a box.
+func check_symbols(text: String, id: String) -> void:
+	var missing := ""
+	for letter: String in text:
+		if letter != "\n" and not ThemeDB.fallback_font.has_char(letter.unicode_at(0)) and letter not in missing:
+			missing += letter
+	check(missing.is_empty(), "Every symbol prints in the browser at %s %s" % [id, missing])
+
 func exercise_instruments() -> void:
 	var scroll := game.interaction.get_parent() as ScrollContainer
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
@@ -367,6 +382,7 @@ func exercise_instruments() -> void:
 		await mouse(game.hint_button)
 		check(panel.response.text == task.hints[0], "Use the authored hint at " + id)
 		await mouse(panel.find_child("Reset", true, false))
+		var shown: String = words_on(panel) + "".join(task.hints) + game.campaign.answer_text(id)
 		var steps := instrument_steps(task.puzzle)
 		await enter(panel.find_child(steps.pop_front(), true, false))
 		var started: Array = panel.values.duplicate()
@@ -385,6 +401,8 @@ func exercise_instruments() -> void:
 			await frames()
 			check(scroll.get_global_rect().encloses(key.get_global_rect()), "Fit " + target + " at " + id)
 			await mouse(key)
+			shown += words_on(panel)
+		check_symbols(shown, id)
 		check(id in game.campaign.data.done and not game.campaign.data.puzzle_drafts.has(id),
 			"Record the finding and clear the instrument at " + id)
 		if task.has("art"):
