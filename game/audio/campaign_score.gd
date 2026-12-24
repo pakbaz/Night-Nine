@@ -122,9 +122,9 @@ func play_story(file: String, bar: float, keep_playing: bool) -> bool:
 	if track.is_empty():
 		return false
 	var start := bar_time(track,bar)
-	# After an uninterrupted film the first page is already on its downbeat.
+	# After an uninterrupted film the first page is on its downbeat, or past it if a frame ran long.
 	# After a skip, crossfade to that bar without seeking the audible deck.
-	var continuing := keep_playing and current_file == file and absf(position() - start) <= .25
+	var continuing := keep_playing and current_file == file and position() >= start - .25
 	return select_track(track,"story","",start,not continuing)
 
 func track_for_file(file: String) -> Dictionary:
