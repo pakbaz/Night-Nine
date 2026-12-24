@@ -886,7 +886,7 @@
     {
      "id": "c1_pier.bait",
      "title": "Agnes’s bait stall",
-     "prompt": "Every sound has a source. Is the low note Agnes, or something else?",
+     "prompt": "June heard the note before Agnes joined in. It kept going after the winch stopped.",
      "options": [
       "Ask which part of the bay she hears it from",
       "Ask when she learned the melody",
@@ -902,99 +902,67 @@
      "kind": "record",
      "sounds": [],
      "hints": [
-      "Start with June. What did she hear, and where was she?",
-      "A sound that stops early can’t be making a note that keeps going.",
-      "June never heard Agnes, but she heard the note by the water. Where does that put the note?"
+      "Read from left to right. Each lit block means there was sound on that beat.",
+      "Look for a strip that starts before Agnes and ends after the winch.",
+      "On that strip, put one pin just after the first quiet block and the other just before the quiet blocks at the end."
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Agnes keeps a tide book in her bait tin. Help her answer four questions about the low note.",
-      "evidence": [
-       "June was in the fish-shed line. She heard the low note before Agnes started humming.",
-       "June could not hear Agnes from the fish shed.",
-       "June heard the note best by the water, under the floating dock.",
-       "The winch stopped halfway through the note. The note kept going."
+      "mode": "trace",
+      "action": "Isolate the note",
+      "axis": "Beat",
+      "ticks": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
       ],
-      "stages": [
+      "legend": [
+       "Quiet",
+       "Sound"
+      ],
+      "tracks": [
        {
-        "mode": "match",
-        "prompt": "Put one card on each question.",
-        "slots": [
-         "Where does the low note come from?",
-         "Who is only humming along?",
-         "What stopped before the note did?",
-         "Who heard the note without Agnes?"
-        ],
-        "pieces": [
-         "Something in the water",
-         "Agnes",
-         "The harbor winch",
-         "June Calder"
-        ],
-        "answer": [
-         0,
-         1,
-         2,
-         3
-        ]
+        "name": "Agnes",
+        "samples": "0001111111",
+        "miss": "June could hear the note before Agnes took her first breath."
+       },
+       {
+        "name": "Under the dock",
+        "samples": "0111111100",
+        "miss": ""
+       },
+       {
+        "name": "Winch",
+        "samples": "1111100000",
+        "miss": "The winch stopped. June could still hear the note."
        }
       ],
       "solution": [
-       0,
        1,
-       2,
-       3
+       1,
+       7
       ],
-      "rows": [
-       {
-        "label": "Where does the low note come from?",
-        "options": [
-         "Something in the water",
-         "Agnes",
-         "The harbor winch",
-         "June Calder"
-        ]
-       },
-       {
-        "label": "Who is only humming along?",
-        "options": [
-         "Something in the water",
-         "Agnes",
-         "The harbor winch",
-         "June Calder"
-        ]
-       },
-       {
-        "label": "What stopped before the note did?",
-        "options": [
-         "Something in the water",
-         "Agnes",
-         "The harbor winch",
-         "June Calder"
-        ]
-       },
-       {
-        "label": "Who heard the note without Agnes?",
-        "options": [
-         "Something in the water",
-         "Agnes",
-         "The harbor winch",
-         "June Calder"
-        ]
-       }
-      ],
-      "wrong_text": "Something here doesn’t match Agnes’s tide book yet.",
+      "feedback": "Keep the whole note, from the first lit beat through the last. Leave out the quiet beats.",
+      "presentation": "instrument",
+      "instruction": "Mark the first and last lit beats of that sound on one strip.",
+      "guide": "Under the dock: mark 2 and 8.",
       "hints": [
-       "Start with June. What did she hear, and where was she?",
-       "A sound that stops early can’t be making a note that keeps going.",
-       "June never heard Agnes, but she heard the note by the water. Where does that put the note?"
+       "Read from left to right. Each lit block means there was sound on that beat.",
+       "Look for a strip that starts before Agnes and ends after the winch.",
+       "On that strip, put one pin just after the first quiet block and the other just before the quiet blocks at the end."
       ]
      },
      "status": "revised",
      "goal": "Work out where the low note is coming from.",
      "background": "Mrs. Agnes Penhallow taught Steve in third grade. She is ninety-one and sells bait that nobody buys. Today a low note is drifting in off the water, and she is humming along. Steve knows that note. It is under Mom’s voicemail.",
      "difficulty": 1,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c1_pier.in.02",
       "c1_pier.bait.lead.01",
@@ -1030,7 +998,7 @@
      "direction": "Move toward the active interaction."
     }
    ],
-   "coach": "Click people to chat. Some leads open a case board: pick a card, then pick the question it answers, and press Check.",
+   "coach": "Click people to chat. At the bait stall, mark two points on the same sound strip. You can change either mark.",
    "when": "Sunday the 21st, afternoon",
    "present": [
     "steve",
@@ -1301,7 +1269,7 @@
     {
      "id": "c1_dinner.podcast",
      "title": "Tomás’s field reels",
-     "prompt": "Tomás will lend Steve his field reels if Steve can file them back by date. If the hum keeps a schedule, the dates will show it.",
+     "prompt": "Three field reels, three loud nights. What date should Tomás pencil in next?",
      "options": [
       "The episodes arranged by broadcast date",
       "The field reels with their original labels",
@@ -1318,128 +1286,73 @@
      "kind": "record",
      "sounds": [],
      "hints": [
-      "Where was the buoy on October 3? Could it ring that night?",
-      "Count the nights from one date to the next. September has thirty days.",
-      "September 24 to October 3 is the same count as October 3 to October 12. Add that count once more."
+      "Each reel is one loud night. A ring between two reels means the gap is too short.",
+      "Count from October 3 to October 12. Start counting on the night after the 3rd.",
+      "Set the gap to that count. Follow the rings past the last reel and tap the very next ring."
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Match each reel to its date. Then count the nights between dates to find the next loud night.",
-      "evidence": [
-       "September 24: the bell buoy was in the water, ringing at low tide.",
-       "October 3: the buoy was ashore for repair, with a cracked clapper. It could not ring.",
-       "October 12: the repair crew tapped the buoy twice, then put it back in the water.",
-       "Each reel starts with whatever was making noise when Tomás pressed record.",
-       "Tomás only goes out on the nights the hum is loudest. September has thirty days."
+      "mode": "calendar",
+      "action": "Mark the next night",
+      "dates": [
+       "Sep 24",
+       "Sep 25",
+       "Sep 26",
+       "Sep 27",
+       "Sep 28",
+       "Sep 29",
+       "Sep 30",
+       "Oct 1",
+       "Oct 2",
+       "Oct 3",
+       "Oct 4",
+       "Oct 5",
+       "Oct 6",
+       "Oct 7",
+       "Oct 8",
+       "Oct 9",
+       "Oct 10",
+       "Oct 11",
+       "Oct 12",
+       "Oct 13",
+       "Oct 14",
+       "Oct 15",
+       "Oct 16",
+       "Oct 17",
+       "Oct 18",
+       "Oct 19",
+       "Oct 20",
+       "Oct 21",
+       "Oct 22",
+       "Oct 23",
+       "Oct 24",
+       "Oct 25",
+       "Oct 26",
+       "Oct 27",
+       "Oct 28"
       ],
-      "stages": [
-       {
-        "mode": "match",
-        "prompt": "Match each date to the first sound on its reel.",
-        "slots": [
-         "September 24",
-         "October 3",
-         "October 12"
-        ],
-        "pieces": [
-         "One bell",
-         "Two knocks",
-         "A gull, and no bell"
-        ],
-        "answer": [
-         0,
-         2,
-         1
-        ]
-       },
-       {
-        "mode": "match",
-        "prompt": "Count the nights between the dates. When is the next loud night?",
-        "slots": [
-         "Nights between the dates",
-         "The next loud night"
-        ],
-        "pieces": [
-         "Seven",
-         "Nine",
-         "Twelve",
-         "October 19",
-         "October 21, tonight",
-         "October 24"
-        ],
-        "answer": [
-         1,
-         4
-        ]
-       }
+      "recorded": [
+       0,
+       9,
+       18
       ],
       "solution": [
-       0,
-       2,
-       1,
-       1,
-       4
+       9,
+       27
       ],
-      "rows": [
-       {
-        "label": "September 24",
-        "options": [
-         "One bell",
-         "Two knocks",
-         "A gull, and no bell"
-        ]
-       },
-       {
-        "label": "October 3",
-        "options": [
-         "One bell",
-         "Two knocks",
-         "A gull, and no bell"
-        ]
-       },
-       {
-        "label": "October 12",
-        "options": [
-         "One bell",
-         "Two knocks",
-         "A gull, and no bell"
-        ]
-       },
-       {
-        "label": "Nights between the dates",
-        "options": [
-         "Seven",
-         "Nine",
-         "Twelve",
-         "October 19",
-         "October 21, tonight",
-         "October 24"
-        ]
-       },
-       {
-        "label": "The next loud night",
-        "options": [
-         "Seven",
-         "Nine",
-         "Twelve",
-         "October 19",
-         "October 21, tonight",
-         "October 24"
-        ]
-       }
-      ],
-      "wrong_text": "Tomás squints at the crate. Something here doesn’t match his log.",
+      "presentation": "instrument",
+      "instruction": "Use − and + to space the rings so they land on all three reels with no extra nights. Then tap the next date.",
+      "guide": "Set the interval to 9 nights and mark Oct 21.",
       "hints": [
-       "Where was the buoy on October 3? Could it ring that night?",
-       "Count the nights from one date to the next. September has thirty days.",
-       "September 24 to October 3 is the same count as October 3 to October 12. Add that count once more."
+       "Each reel is one loud night. A ring between two reels means the gap is too short.",
+       "Count from October 3 to October 12. Start counting on the night after the 3rd.",
+       "Set the gap to that count. Follow the rings past the last reel and tap the very next ring."
       ]
      },
      "status": "revised",
      "goal": "Find out whether the hum in the bay keeps a schedule.",
      "background": "Nora’s brother Tomás, twenty-nine, has said for three years that something is hiding in the bay. Nobody listens, Steve included. His podcast is cut up for drama, but his field reels are dated in pencil, and he only goes out on the nights the hum is loudest.",
      "difficulty": 3,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c1_dinner.podcast.lead.01",
       "c1_dinner.podcast.lead.02",
@@ -1761,7 +1674,7 @@
     {
      "id": "c1_escape.power",
      "title": "Mr. Bell’s gate",
-     "prompt": "Open Mr. Bell’s gate without ever darkening the stair light. The service selector has three positions.",
+     "prompt": "The pad only takes a thumb press while the motor is off. The motor reads the pad as it starts.",
      "options": [
       "Cycle the light and motor together",
       "Queue the release and restart the motor with the stair lit",
@@ -1779,7 +1692,7 @@
      "kind": "choice",
      "sounds": [],
      "puzzle": {
-      "instruction": "NORMAL: stair light on, gate motor on. SERVICE: light on, motor off. OFF: everything off. The gate pad only holds a press while the motor is off and your thumb stays down. The motor checks the pad when it switches on.",
+      "instruction": "Tap a switch to change power. Tap the pad once to hold it down and again to let go.",
       "rows": [
        {
         "label": "Selector before touching the pad",
@@ -1814,6 +1727,9 @@
        1,
        0
       ],
+      "mode": "gate",
+      "presentation": "instrument",
+      "guide": "Switch to SERVICE, hold the pad, then switch to NORMAL without releasing the pad.",
       "hints": [
        "Track two things separately: the stair bulb and the gate motor.",
        "The pad only remembers a press while the motor is off, and the motor checks the pad as it switches on. Which position keeps the bulb lit with the motor off?",
@@ -1829,7 +1745,7 @@
      "goal": "Open Mr. Bell’s balcony gate without turning off his stair light.",
      "background": "The only way off the balcony is along the shared rail to Mr. Bell’s gate. Mr. Bell is eighty-four and halfway down the dark communal stairs with his groceries. Steve rewired this gate last winter and was paid in fruitcake.",
      "difficulty": 3,
-     "type": "rows",
+     "type": "instrument",
      "lead": [
       "c1_escape.power.lead.01"
      ],
@@ -1893,7 +1809,7 @@
    "objective_steps": [
     "Get off the balcony."
    ],
-   "coach": "Steve’s notebook keeps every clue you have found. Press J to look things up when a case board needs an earlier fact.",
+   "coach": "Press J to review clues. On the case board, pick a card and then the question it answers. Check keeps the right cards in place.",
    "present": [
     "steve",
     "iris",
@@ -1938,7 +1854,7 @@
     {
      "id": "c2_aquarium.plan",
      "title": "The old exhibit plan",
-     "prompt": "The old plan and the newer notice disagree. Which route still reaches the north wing?",
+     "prompt": "The notice says to follow the pipe that carries water away from the pump. N and S flow in. E flows out.",
      "options": [
       "Reach the outgoing pump route from the service entrance",
       "Use the old visitor-hall plan",
@@ -1954,47 +1870,70 @@
      "kind": "choice",
      "sounds": [],
      "puzzle": {
-      "instruction": "Trust the newer notice. Door 1 is bricked up, so the visitor hall goes nowhere. The service door opens into the pump room. Pump arrows: pipe N flows in, pipe E flows out, pipe S flows in.",
-      "rows": [
-       {
-        "label": "Which way in?",
-        "options": [
-         "Public tank entrance",
-         "Service door",
-         "Café door"
-        ],
-        "feedback": "That visitor plan predates the brickwork. Which entrance still opens straight into the pump room?"
-       },
-       {
-        "label": "Which pump-room pipe?",
-        "options": [
-         "Pipe N",
-         "Pipe S",
-         "Pipe E"
-        ],
-        "feedback": "Hang on. The arrows on N and S point back at the pump. I need a pipe leading away from it."
-       }
+      "mode": "patch",
+      "action": "Follow the pipe",
+      "inputs": [
+       "",
+       "Pump room",
+       ""
+      ],
+      "outputs": [
+       "Pipe N",
+       "Pipe E",
+       "Pipe S"
+      ],
+      "links": [
+       -1,
+       1,
+       -1
+      ],
+      "grid": [
+       [
+        "NS",
+        "SW",
+        "SE"
+       ],
+       [
+        "EW",
+        "SE",
+        "NE"
+       ],
+       [
+        "NW",
+        "NW",
+        "NW"
+       ]
       ],
       "solution": [
+       0,
+       0,
+       0,
+       0,
        1,
-       2
+       1,
+       0,
+       1,
+       0
       ],
+      "presentation": "instrument",
+      "instruction": "Tap a piece of the torn plan to turn it clockwise. Extend the lit pipe from the pump to the outlet.",
+      "guide": "Reset, then turn B2 once, C2 once, B3 once.",
       "hints": [
-       "Where the old plan and the new notice disagree, trust the notice.",
-       "Door 1 is bricked up, so the visitor hall is a dead end. Which entrance skips the visitor hall?",
-       "In the pump room, look for the one arrow that points away from the pump."
+       "Start where the lit pipe ends. The next piece has to open toward it.",
+       "Work backward from pipe E too. Which way does its last piece have to open?",
+       "The middle piece is a bend, so the water can’t go straight across. It has to leave the pump’s row and come back to it."
       ]
      },
      "hints": [
-      "Where the old plan and the new notice disagree, trust the notice.",
-      "Door 1 is bricked up, so the visitor hall is a dead end. Which entrance skips the visitor hall?",
-      "In the pump room, look for the one arrow that points away from the pump."
+      "Start where the lit pipe ends. The next piece has to open toward it.",
+      "Work backward from pipe E too. Which way does its last piece have to open?",
+      "The middle piece is a bend, so the water can’t go straight across. It has to leave the pump’s row and come back to it."
      ],
      "status": "revised",
      "goal": "Find a way into the sealed north wing.",
      "background": "The north wing has been closed to the public for two years. On the old plan, the café and the public tank lead to the visitor hall, and door 1 goes from there to the north wing. A newer notice taped over the plan says door 1 is bricked up. The service door opens into the pump room, which has three pipes.",
      "difficulty": 1,
-     "type": "rows",
+     "type": "instrument",
      "lead": [
       "c2_aquarium.plan.01",
       "c2_aquarium.plan.lead.01",
@@ -2261,7 +2200,7 @@
     {
      "id": "c2_ship.command",
      "title": "The intercom",
-     "prompt": "Steve has the moment on tape. Which voice opens the chair, and how long is the command?",
+     "prompt": "The lamp came on at the first word. The buckle clicked just after the last one. Each tick is one second.",
      "options": [
       "Saren’s reply from first word to last",
       "The attendant’s request before the reply",
@@ -2282,88 +2221,48 @@
       "Count the ticks from the lamp to the buckle. Each tick is one second."
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Use the chair’s lamp and the tape counter to answer four questions.",
-      "evidence": [
-       "When the attendant asked for a release, the chair’s lamp stayed dark.",
-       "The lamp lit at tick 3, on the Prefect’s first word, “Release.”",
-       "The buckle clicked at tick 7, just after his last word, “authorization.”",
-       "The tape counter ticks once a second."
+      "mode": "trace",
+      "action": "Save the cut",
+      "axis": "Second",
+      "ticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
       ],
-      "stages": [
+      "legend": [
+       "Quiet",
+       "Voice",
+       "Lamp",
+       "Click"
+      ],
+      "tracks": [
        {
-        "mode": "match",
-        "prompt": "Put one card on each question.",
-        "slots": [
-         "Which voice does the chair obey?",
-         "Where does the command start?",
-         "Where does the command end?",
-         "How long is the command?"
-        ],
-        "pieces": [
-         "The Prefect",
-         "The attendant",
-         "Tick 3",
-         "Tick 7",
-         "Four seconds"
-        ],
-        "answer": [
-         0,
-         2,
-         3,
-         4
-        ]
+        "name": "Attendant",
+        "samples": "1110000000",
+        "miss": "The attendant asks, but the chair stays dark."
+       },
+       {
+        "name": "Intercom",
+        "samples": "0002111300",
+        "miss": ""
        }
       ],
       "solution": [
-       0,
-       2,
+       1,
        3,
-       4
+       7
       ],
-      "rows": [
-       {
-        "label": "Which voice does the chair obey?",
-        "options": [
-         "The Prefect",
-         "The attendant",
-         "Tick 3",
-         "Tick 7",
-         "Four seconds"
-        ]
-       },
-       {
-        "label": "Where does the command start?",
-        "options": [
-         "The Prefect",
-         "The attendant",
-         "Tick 3",
-         "Tick 7",
-         "Four seconds"
-        ]
-       },
-       {
-        "label": "Where does the command end?",
-        "options": [
-         "The Prefect",
-         "The attendant",
-         "Tick 3",
-         "Tick 7",
-         "Four seconds"
-        ]
-       },
-       {
-        "label": "How long is the command?",
-        "options": [
-         "The Prefect",
-         "The attendant",
-         "Tick 3",
-         "Tick 7",
-         "Four seconds"
-        ]
-       }
-      ],
-      "wrong_text": "Something here doesn’t match the lamp or the counter yet.",
+      "feedback": "Keep every word from the lamp lighting to the buckle clicking. The counter shows the length of your cut.",
+      "presentation": "instrument",
+      "instruction": "On the voice the chair obeyed, tap the start and end of the command. Leave out the blank tape.",
+      "guide": "Intercom: mark 3 and 7.",
       "hints": [
        "The lamp only lights for one of the two voices.",
        "The command starts when the lamp lights and ends when the buckle clicks.",
@@ -2374,7 +2273,7 @@
      "goal": "Get the exact command that opens the chair onto Dad’s tape.",
      "background": "Steve is strapped into the chair, and Dad’s recorder is running in his cardigan pocket. When a strap sticks, the attendant asks for a release and nothing happens. Then a calm voice on the intercom, the Prefect, gives the command, and the buckle opens. The cassette keeps turning onto blank tape after the click.",
      "difficulty": 2,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c2_ship.command.lead.01",
       "c2_ship.command.01",
@@ -2485,7 +2384,7 @@
     {
      "id": "c2_ship.nora",
      "title": "The amber sleeper",
-     "prompt": "Three timing rubbings lost their labels. Which one is Nora breathing?",
+     "prompt": "The lamp and pickup pulse every four seconds. The fog above Nora’s mouth fell behind that beat.",
      "options": [
       "Speak close to the bed and watch her breathing",
       "Use the corridor pulse as Nora’s breathing rate",
@@ -2504,83 +2403,69 @@
      "kind": "record",
      "sounds": [],
      "hints": [
-      "Compare each strip with the flash times.",
-      "The rail pickup is each flash plus one second.",
-      "Nora’s breath is the one strip with an uneven gap at the end."
+      "The first two pulses on every strip are four seconds apart.",
+      "Two strips start together but finish a second apart. Look at the last pulse on each.",
+      "Measure the last two pulses on the strip that finishes late."
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Two rhythms keep the ship’s beat. One keeps its own time.",
-      "evidence": [
-       "The corridor light flashed at seconds 2, 6 and 10.",
-       "The pickup on the rail repeats each flash one second later.",
-       "Fog above Nora’s mouth appeared at seconds 3, 7 and 12.",
-       "Strip A reads 2, 6, 10, strip B reads 3, 7, 11, and strip C reads 3, 7, 12."
+      "mode": "trace",
+      "action": "Record a breath",
+      "axis": "Second",
+      "ticks": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
       ],
-      "stages": [
+      "legend": [
+       "Still",
+       "Pulse"
+      ],
+      "tracks": [
        {
-        "mode": "match",
-        "prompt": "Put a label on each rhythm.",
-        "slots": [
-         "Which strip is the corridor light?",
-         "Which strip is the rail pickup?",
-         "Which strip is Nora’s breath?"
-        ],
-        "pieces": [
-         "Strip B",
-         "Strip C",
-         "Strip A"
-        ],
-        "answer": [
-         2,
-         0,
-         1
-        ]
+        "name": "Strip A",
+        "samples": "010001000100",
+        "miss": "The light flashes every four seconds, even when the fog falls behind."
+       },
+       {
+        "name": "Strip B",
+        "samples": "001000100010",
+        "miss": "The pickup lags one second behind the light, but the gap never changes."
+       },
+       {
+        "name": "Strip C",
+        "samples": "001000100001",
+        "miss": ""
        }
       ],
       "solution": [
        2,
-       0,
-       1
+       6,
+       11
       ],
-      "rows": [
-       {
-        "label": "Which strip is the corridor light?",
-        "options": [
-         "Strip B",
-         "Strip C",
-         "Strip A"
-        ]
-       },
-       {
-        "label": "Which strip is the rail pickup?",
-        "options": [
-         "Strip B",
-         "Strip C",
-         "Strip A"
-        ]
-       },
-       {
-        "label": "Which strip is Nora’s breath?",
-        "options": [
-         "Strip B",
-         "Strip C",
-         "Strip A"
-        ]
-       }
-      ],
-      "wrong_text": "One of these rhythms doesn’t belong where you put it.",
+      "feedback": "Measure from one pulse to the very next one. Compare the first gap with the second.",
+      "presentation": "instrument",
+      "instruction": "Tap two neighboring pulses on one strip to measure the gap. Find the one interval longer than four seconds.",
+      "guide": "Strip C: mark 7 and 12.",
       "hints": [
-       "Compare each strip with the flash times.",
-       "The rail pickup is each flash plus one second.",
-       "Nora’s breath is the one strip with an uneven gap at the end."
+       "The first two pulses on every strip are four seconds apart.",
+       "Two strips start together but finish a second apart. Look at the last pulse on each.",
+       "Measure the last two pulses on the strip that finishes late."
       ]
      },
      "status": "revised",
      "goal": "Find out whether the sleeper is alive.",
      "background": "Beyond the chair is a hall of sleepers in amber light, hundreds of them. In one bed lies Nora. A light flashes down the corridor on a steady beat, and a pickup on the rail repeats each flash one second later. Steve can’t touch the glass without disturbing whatever keeps her there, so he timed three rhythms with his stopwatch.",
      "difficulty": 1,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c2_ship.nora.lead.01",
       "c2_ship.nora.lead.02",
@@ -3491,7 +3376,7 @@
     {
      "id": "c3_archive.cycle",
      "title": "Tomás’s tapes",
-     "prompt": "When should June and Steve watch, from where, and from what time?",
+     "prompt": "Tomás recorded on October 3, 12 and 21. The shows aired later, on October 4, 15 and 23. June wants to see faces on the path without being seen.",
      "options": [
       "Use the broadcast interval",
       "Use the field interval and observe the path before the procession",
@@ -3513,41 +3398,55 @@
      "kind": "compare",
      "sounds": [],
      "puzzle": {
-      "instruction": "The bay sings on the nights Tomás recorded: October 3, 12 and 21. The shows aired later, on October 4, 15 and 23. The pier lamp dims at 23:42, footsteps pass at 23:53, and the water glows at 00:04.",
-      "rows": [
+      "mode": "trace",
+      "action": "Plan the stakeout",
+      "axis": "Time",
+      "ticks": [
+       "23:40",
+       "23:42",
+       "23:53",
+       "00:04",
+       "00:15"
+      ],
+      "legend": [
+       "Quiet",
+       "Lamp dims",
+       "Faces",
+       "Water glows",
+       "Behind you",
+       "They see you"
+      ],
+      "tracks": [
        {
-        "label": "When is the next loud night?",
-        "options": [
-         "October 29",
-         "October 30",
-         "October 31"
-        ],
-        "feedback": "Tomás aired the shows when they were ready. The bay kept time on the nights he recorded them."
+        "name": "Oct 30 · Sea wall",
+        "samples": "01430",
+        "miss": "From the sea wall the path is behind us. We’d hear the footsteps and see nobody."
        },
        {
-        "label": "Where should they watch from?",
-        "options": [
-         "The sea wall",
-         "The boathouse window",
-         "The end of the pier"
-        ],
-        "feedback": "We need faces, not just the sound of footsteps. Which window overlooks the path without putting us on it?"
+        "name": "Oct 30 · Boathouse",
+        "samples": "01230",
+        "miss": ""
        },
        {
-        "label": "When should they be in place?",
-        "options": [
-         "23:40",
-         "23:55",
-         "00:05"
-        ],
-        "feedback": "If we turn up when the water glows, we've already missed the lamp and the walkers."
+        "name": "Oct 30 · Pier",
+        "samples": "01530",
+        "miss": "The pier is wide open. They’d see us before we saw them."
+       },
+       {
+        "name": "Nov 1 · Boathouse",
+        "samples": "01230",
+        "miss": "Tomás aired the shows when they were ready. The bay kept time on the nights he recorded them."
        }
       ],
       "solution": [
        1,
-       1,
-       0
+       0,
+       3
       ],
+      "feedback": "The lamp dims first and the water glows last. Be there before it starts, and stay for all of it.",
+      "presentation": "instrument",
+      "instruction": "Choose a night and a place. On that strip, mark when to be there and the last thing to wait for.",
+      "guide": "Oct 30 · Boathouse: mark 23:40 and 00:04.",
       "hints": [
        "Count from the nights Tomás recorded, not the days the shows aired.",
        "June wants to see faces on the path without being seen. Which spot faces the path?",
@@ -3563,7 +3462,7 @@
      "goal": "Plan a stakeout for the next ninth night.",
      "background": "On Sunday, Tomás’s reels showed the loud nights coming every nine nights. Each box has two dates: when he recorded and when the episode aired. His field notes say what he saw, and from where.",
      "difficulty": 2,
-     "type": "rows",
+     "type": "instrument",
      "lead": [
       "c3_archive.cycle.lead.01",
       "c3_archive.cycle.lead.02",
@@ -4468,7 +4367,7 @@
     {
      "id": "c4_safe.screens",
      "title": "Rook’s monitor wall",
-     "prompt": "Which feed is live, and who are the beds for?",
+     "prompt": "The false feeds loop every 40 seconds. The roster lists Adrian Rook in 41B. A transfer sheet reserves 42B for President Ward.",
      "options": [
       "Check the live Gallery clock against the dated assignment",
       "Compare the two portrait backgrounds",
@@ -4487,89 +4386,72 @@
      "kind": "choice",
      "sounds": [],
      "hints": [
-      "Which feed never repeats?",
-      "Feeds 1, 2 and 4 loop every forty seconds. Read the bed tag on the feed that doesn’t.",
-      "Match the live feed’s bed tag to the roster. The transfer sheet names the other bed."
+      "Every column is ten seconds. A loop repeats after four columns.",
+      "Three feeds do the same thing again forty seconds later. One of them doesn’t.",
+      "Look for something that happens only once. Compare it with the same feed forty seconds earlier."
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Use the screens and the papers in the drawer to answer each question.",
-      "evidence": [
-       "Feeds 1, 2 and 4 show the same attendant limping past every forty seconds, coughing on the same step.",
-       "On feed 3, the glass lid of a bed cracks open and seals again, and nobody walks past.",
-       "The bed nearest the camera on feed 3 is tagged 41B.",
-       "The roster in the drawer says: Bed 41B, Adrian Rook, FBI.",
-       "A transfer sheet with both governments’ seals says: Bed 42B, President Ward, signing day.",
-       "The placements list starts: Walt Prior, county planner. Taken after the May permit. Placed in Washington in June."
+      "mode": "trace",
+      "action": "Save both frames",
+      "axis": "Second",
+      "ticks": [
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70
       ],
-      "stages": [
+      "legend": [
+       "Still",
+       "Step",
+       "Cough",
+       "Lid lifts"
+      ],
+      "tracks": [
        {
-        "mode": "match",
-        "prompt": "Put one card on each question.",
-        "slots": [
-         "Which feed is live?",
-         "Who is asleep in bed 41B?",
-         "Who is bed 42B waiting for?"
-        ],
-        "pieces": [
-         "Feed 3",
-         "Feed 1",
-         "Adrian Rook",
-         "President Ward"
-        ],
-        "answer": [
-         0,
-         2,
-         3
-        ]
+        "name": "Feed 1",
+        "samples": "01210121",
+        "miss": "The attendant coughs on the very same step, forty seconds later."
+       },
+       {
+        "name": "Feed 2",
+        "samples": "12101210",
+        "miss": "The second walk repeats the first, right down to the cough."
+       },
+       {
+        "name": "Feed 3 · 41B",
+        "samples": "00000030",
+        "miss": ""
+       },
+       {
+        "name": "Feed 4",
+        "samples": "21012101",
+        "miss": "The gap after the cough repeats on this feed."
        }
       ],
       "solution": [
-       0,
        2,
-       3
+       2,
+       6
       ],
-      "rows": [
-       {
-        "label": "Which feed is live?",
-        "options": [
-         "Feed 3",
-         "Feed 1",
-         "Adrian Rook",
-         "President Ward"
-        ]
-       },
-       {
-        "label": "Who is asleep in bed 41B?",
-        "options": [
-         "Feed 3",
-         "Feed 1",
-         "Adrian Rook",
-         "President Ward"
-        ]
-       },
-       {
-        "label": "Who is bed 42B waiting for?",
-        "options": [
-         "Feed 3",
-         "Feed 1",
-         "Adrian Rook",
-         "President Ward"
-        ]
-       }
-      ],
-      "wrong_text": "Steve looks again. Something here doesn’t match the screens or the papers yet.",
+      "feedback": "Compare an event with the frame exactly forty seconds earlier. Two still frames prove nothing.",
+      "presentation": "instrument",
+      "instruction": "Freeze two frames on the same feed, exactly 40 seconds apart. Find the one pair that changes.",
+      "guide": "Feed 3 · 41B: mark 20 and 60.",
       "hints": [
-       "Which feed never repeats?",
-       "Feeds 1, 2 and 4 loop every forty seconds. Read the bed tag on the feed that doesn’t.",
-       "Match the live feed’s bed tag to the roster. The transfer sheet names the other bed."
+       "Every column is ten seconds. A loop repeats after four columns.",
+       "Three feeds do the same thing again forty seconds later. One of them doesn’t.",
+       "Look for something that happens only once. Compare it with the same feed forty seconds earlier."
       ]
      },
      "status": "revised",
      "goal": "Find out what Rook’s office is really watching.",
      "background": "Rook’s office has a wall of screens the Bureau never installed. A label on the rack reads GALLERY. In the aquarium, Steve learned that a picture looping the same cough on the same beat had nobody in it. The papers in Rook’s drawer name the beds.",
      "difficulty": 2,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c4_safe.screens.lead.01",
       "c4_safe.screens.lead.02",
@@ -4704,7 +4586,7 @@
     "U-narration"
    ],
    "notes": [
-    "record becomes a rows puzzle (drop the case board). screens keeps the case board with one stage and decoys.",
+    "record becomes a rows puzzle (drop the case board). screens is a trace instrument: four feeds on one time axis.",
     "The karaoke beat and ‘Adrian hates karaoke’ come from the character bible (the real Rook hates karaoke; the copy is very good at it).",
     "Rook’s notebook question pays off Interlude 1, where the Archivist’s report says ‘Engine details in subject’s notebook’.",
     "Walt Prior on the placements list pays off Chapter 3."
@@ -4725,7 +4607,7 @@
     {
      "id": "c4_escape.tube",
      "title": "Pneumatic post",
-     "prompt": "Which room, which capsule, and what goes inside?",
+     "prompt": "Both takes, the recorder and the note are ready. Standard post stops at Rook’s desk. Blue goes straight through. June moved to the room facing the linen cupboard. The plan labels that room ALDER.",
      "options": [
       "Send both takes directly to June’s current room",
       "Send both takes to June’s original room",
@@ -4743,56 +4625,76 @@
      "kind": "choice",
      "sounds": [],
      "puzzle": {
-      "instruction": "Send the capsule straight to June’s new room, with something she can hear for herself. The builder’s sketch shows ALDER opposite the linen cupboard and PINE facing the lift.",
-      "rows": [
-       {
-        "label": "Send to",
-        "options": [
-         "A: OAK",
-         "B: PINE",
-         "C: ALDER"
-        ],
-        "feedback": "June moved. Use the room facing the linen cupboard on the builder's sketch, not her old room."
-       },
-       {
-        "label": "Capsule",
-        "options": [
-         "Standard",
-         "Blue maintenance"
-        ],
-        "feedback": "Anything that goes through the sorting desk goes through Rook. Which capsule skips the desk?"
-       },
-       {
-        "label": "Put inside",
-        "options": [
-         "Rook’s voicemail only",
-         "Steve’s take only",
-         "Recorder, both takes, note"
-        ],
-        "feedback": "A note asks June to trust me. She needs both takes and something to play them on."
-       }
+      "mode": "patch",
+      "action": "Send both takes",
+      "inputs": [
+       "Standard",
+       "",
+       "Blue capsule"
+      ],
+      "outputs": [
+       "ALDER",
+       "OAK",
+       "PINE"
+      ],
+      "links": [
+       2,
+       -1,
+       -1
+      ],
+      "grid": [
+       [
+        "EW",
+        "SW",
+        "NW",
+        "NS"
+       ],
+       [
+        "NE",
+        "EW",
+        "SW",
+        "SW"
+       ],
+       [
+        "SW",
+        "NS",
+        "NE",
+        "EW"
+       ]
       ],
       "solution": [
+       0,
+       0,
        2,
        1,
-       2
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       0
       ],
+      "presentation": "instrument",
+      "instruction": "Tap the brass bends to turn them. Connect only the direct capsule to June’s room. Keep the other rooms clear.",
+      "guide": "Reset, then turn C1 twice, D1 once, A2 once, C2 once, A3 once.",
       "hints": [
-       "June isn’t in her first room any more.",
-       "Find the linen cupboard on the builder’s sketch. Then think about who opens the standard capsules.",
-       "June won’t act on a note alone. She trusts her own ears, and she needs both takes to compare."
+       "Start with the capsule Rook never handles. June has moved out of OAK.",
+       "You can also work backward from June’s door. Which pieces could carry a capsule up a row?",
+       "The blue tube starts on the bottom row and June’s door is on the top one. It can only turn where there is a bend, so plan around those."
       ]
      },
      "hints": [
-      "June isn’t in her first room any more.",
-      "Find the linen cupboard on the builder’s sketch. Then think about who opens the standard capsules.",
-      "June won’t act on a note alone. She trusts her own ears, and she needs both takes to compare."
+      "Start with the capsule Rook never handles. June has moved out of OAK.",
+      "You can also work backward from June’s door. Which pieces could carry a capsule up a row?",
+      "The blue tube starts on the bottom row and June’s door is on the top one. It can only turn where there is a bend, so plan around those."
      ],
      "status": "revised",
      "goal": "Get the warning and both recordings to June without passing Rook’s desk.",
      "background": "June is in the east wing. The old brass tubes still run between rooms, and a diverter panel picks the room. The panel uses the builders’ room names, not numbers. June was moved out of OAK tonight. She believes what she can hear for herself.",
      "difficulty": 2,
-     "type": "rows",
+     "type": "instrument",
      "lead": [
       "c4_escape.tube.lead.01",
       "c4_escape.in.02",
@@ -5524,7 +5426,7 @@
     {
      "id": "c5_station.automation",
      "title": "Unattended console",
-     "prompt": "What should Steve queue, and where should he wait?",
+     "prompt": "It takes 15 seconds to walk to the door. Steve needs to be there before the first word of the ident.",
      "options": [
       "Queue IDENT and enter during playback",
       "Queue NEWS and enter after playback",
@@ -5548,42 +5450,36 @@
      "goal": "Get through the maintenance door into the record library.",
      "background": "Steve built KBWR’s automation schedule before Halcyon replaced him with it. The maintenance door to the record library unlatches only while the station ident plays: twelve seconds, in Steve’s own voice.",
      "difficulty": 2,
-     "type": "rows",
+     "type": "instrument",
      "puzzle": {
-      "instruction": "Queue two carts so Steve is already at the maintenance door when the ident starts. WEATHER lasts 40 seconds, IDENT 12 seconds and NEWS 1 minute 30. NEWS only plays on the hour. The walk from the console to the door takes 15 seconds.",
-      "rows": [
+      "mode": "queue",
+      "action": "Start playback and walk",
+      "walk": 15,
+      "carts": [
        {
-        "label": "Play first",
-        "options": [
-         "WEATHER",
-         "IDENT",
-         "NEWS"
-        ],
-        "feedback": "I need fifteen seconds to walk there. The ident lasts twelve, and the news cart won't play off the hour."
+        "name": "WEATHER",
+        "seconds": 40,
+        "opens": false
        },
        {
-        "label": "Play second",
-        "options": [
-         "WEATHER",
-         "IDENT",
-         "NEWS"
-        ],
-        "feedback": "The door listens for the station ident. I want it to hear that after I've crossed the room."
+        "name": "IDENT",
+        "seconds": 12,
+        "opens": true
        },
        {
-        "label": "Wait at",
-        "options": [
-         "The console",
-         "The maintenance door"
-        ],
-        "feedback": "Automation can run the console without me. Where do I need to be when the ident starts?"
+        "name": "NEWS",
+        "seconds": 90,
+        "opens": false,
+        "locked": "News only plays on the hour. It’s twenty past."
        }
       ],
       "solution": [
        0,
-       1,
        1
       ],
+      "presentation": "instrument",
+      "instruction": "Tap two carts in play order. Check the walk against the schedule. Tap a queued cart to take it out.",
+      "guide": "Queue WEATHER, then IDENT. Start the walk.",
       "hints": [
        "Can Steve cross the room before the ident ends?",
        "Something long has to play while he walks, and it can’t be the locked cart.",
@@ -6025,7 +5921,7 @@
     {
      "id": "c6_iris.alibi",
      "title": "Gus’s bread window",
-     "prompt": "Which errand puts Stephen’s face in front of a witness at exactly 8:10 by the radio?",
+     "prompt": "Each slip shows the time on its own clock. At 8:10 by the radio, somebody has to be looking straight at Stephen’s face.",
      "options": [
       "Buy flowers from the unattended stall at 8:10",
       "Ask the baker to correct the wanted poster during her 8:10 window sale",
@@ -6047,89 +5943,42 @@
       "Only one slip lands on 08:10, and only one witness looks a customer in the face."
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Put each slip on radio time, then pick the witness who will really see Stephen’s face.",
-      "evidence": [
-       "Gus’s oven clock runs four minutes fast.",
-       "The bus clock runs two minutes slow, and the florist’s clock matches the radio.",
-       "The slips read BREAD 08:14, BUS 08:05 and FLOWERS 08:12.",
-       "The bus driver stamps fares without looking up, and the florist takes orders by phone.",
-       "Gus has a smudged wanted poster in his window, and he asks customers to help him fix it."
-      ],
-      "stages": [
+      "mode": "clocks",
+      "action": "Send Stephen",
+      "hour": 8,
+      "slips": [
        {
-        "mode": "match",
-        "prompt": "Put one card on each question.",
-        "slots": [
-         "Bread slip, by the radio",
-         "Bus slip, by the radio",
-         "Flowers slip, by the radio",
-         "Who will look at Stephen’s face?"
-        ],
-        "pieces": [
-         "08:10",
-         "08:07",
-         "08:12",
-         "Gus at the bread window",
-         "The bus driver"
-        ],
-        "answer": [
-         0,
-         1,
-         2,
-         3
-        ]
+        "name": "BREAD",
+        "printed": 14,
+        "clock": "Gus’s oven clock runs four minutes fast.",
+        "witness": "Gus asks every customer to help fix the smudge on his poster.",
+        "miss": ""
+       },
+       {
+        "name": "BUS",
+        "printed": 5,
+        "clock": "The bus clock runs two minutes slow.",
+        "witness": "The driver stamps fares without looking up.",
+        "miss": "The driver never looks up from the fares. Nobody would remember my face."
+       },
+       {
+        "name": "FLOWERS",
+        "printed": 12,
+        "clock": "The florist sets her clock by the radio.",
+        "witness": "She takes her orders by phone.",
+        "miss": "The florist takes orders by phone. She would never see my face."
        }
       ],
       "solution": [
-       0,
-       1,
-       2,
-       3
+       10,
+       7,
+       12,
+       0
       ],
-      "rows": [
-       {
-        "label": "Bread slip, by the radio",
-        "options": [
-         "08:10",
-         "08:07",
-         "08:12",
-         "Gus at the bread window",
-         "The bus driver"
-        ]
-       },
-       {
-        "label": "Bus slip, by the radio",
-        "options": [
-         "08:10",
-         "08:07",
-         "08:12",
-         "Gus at the bread window",
-         "The bus driver"
-        ]
-       },
-       {
-        "label": "Flowers slip, by the radio",
-        "options": [
-         "08:10",
-         "08:07",
-         "08:12",
-         "Gus at the bread window",
-         "The bus driver"
-        ]
-       },
-       {
-        "label": "Who will look at Stephen’s face?",
-        "options": [
-         "08:10",
-         "08:07",
-         "08:12",
-         "Gus at the bread window",
-         "The bus driver"
-        ]
-       }
-      ],
-      "wrong_text": "Stephen checks his watch against the radio. Something doesn’t add up yet.",
+      "feedback": "That slip is still on its own clock. Turn it to radio time first.",
+      "presentation": "instrument",
+      "instruction": "Turn the clocks to radio time. Then choose the errand that gets Stephen seen at 8:10.",
+      "guide": "Set BREAD to 08:10, BUS to 08:07, FLOWERS to 08:12. Choose BREAD.",
       "hints": [
        "Use the radio as the one true clock.",
        "Take four minutes off Gus’s slip, and add two minutes to the bus slip.",
@@ -6140,7 +5989,7 @@
      "goal": "Give the town a sighting of Steve’s face across town at exactly 8:10.",
      "background": "At 8:10 Steve meets the texter on the pier. If someone in town sees Steve’s face somewhere else at that same minute, the search goes there instead. Stephen has three errands, and each one runs on a different clock.",
      "difficulty": 2,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c6_iris.alibi.lead.01",
       "c6_iris.alibi.lead.02",
@@ -6944,7 +6793,7 @@
     {
      "id": "i2_nora.pump",
      "title": "Gallery circulation",
-     "prompt": "Which branch should Nora open, and which dial should she trust?",
+     "prompt": "Keep bed flow at 3 or more. Drop RETURN below 3.",
      "options": [
       "Shut down life support",
       "Use the service bypass",
@@ -6962,46 +6811,62 @@
      "kind": "choice",
      "sounds": [],
      "puzzle": {
-      "instruction": "Pick the branch that keeps bed flow at 3 or more and drops RETURN below 3. Amber: upper 4, RETURN 7, bed flow 4. Blue: upper 1, RETURN 2, bed flow 4. White: upper 3, RETURN 2, bed flow 1.",
-      "rows": [
+      "mode": "meter",
+      "action": "Open the branch",
+      "tests": [
+       "Measure bed flow",
+       "Measure RETURN"
+      ],
+      "channels": [
        {
-        "label": "Branch",
-        "options": [
-         "Amber",
-         "White",
-         "Blue"
+        "name": "Amber",
+        "readings": [
+         4,
+         7
         ],
-        "feedback": "I can't trade the sleepers' flow for a lower return. Check both readings on the same branch."
+        "miss": "The beds have water, but a return of 7 would trip the alarm."
        },
        {
-        "label": "Dial to trust",
-        "options": [
-         "Upper",
-         "Lower RETURN"
+        "name": "Blue",
+        "readings": [
+         4,
+         2
         ],
-        "feedback": "The upper dial is on an empty line. Check the pressure coming back from the beds."
+        "miss": ""
+       },
+       {
+        "name": "White",
+        "readings": [
+         1,
+         2
+        ],
+        "miss": "The pressure falls, but a flow of 1 cannot supply the beds."
        }
       ],
       "solution": [
-       2,
+       1,
+       1,
        1
       ],
+      "presentation": "instrument",
+      "instruction": "Run both pressure tests. Compare the gauges, then select one branch for the hatch.",
+      "guide": "Run both tests. Select Blue.",
       "hints": [
-       "The upper dial reads an empty line. Watch the RETURN dial and the bed flow.",
-       "Amber keeps the beds fed but the RETURN is high. White drops the pressure but starves the beds.",
-       "Ignore the upper dial. You need bed flow of 3 or more and a RETURN below 3. Only one trial does both."
+       "Two things matter: the water going out to the beds, and the pressure coming back.",
+       "A low return can also mean the water stopped flowing. Check what reaches the beds.",
+       "You need bed flow of 3 or more and a RETURN below 3. Only one branch does both."
       ]
      },
      "hints": [
-      "The upper dial reads an empty line. Watch the RETURN dial and the bed flow.",
-      "Amber keeps the beds fed but the RETURN is high. White drops the pressure but starves the beds.",
-      "Ignore the upper dial. You need bed flow of 3 or more and a RETURN below 3. Only one trial does both."
+      "Two things matter: the water going out to the beds, and the pressure coming back.",
+      "A low return can also mean the water stopped flowing. Check what reaches the beds.",
+      "You need bed flow of 3 or more and a RETURN below 3. Only one branch does both."
      ],
      "status": "revised",
      "goal": "Lower the pressure at the deeper Gallery hatch without starving the beds.",
      "background": "Nora knows pumps from the aquarium. The Gallery runs on water too: one circuit feeds the beds, another returns it. Opening the deeper Gallery hatch with return pressure high would trip the hall alarm.",
      "difficulty": 2,
-     "type": "rows",
+     "type": "instrument",
      "lead": [
       "i2_nora.pump.lead.01",
       "i2_nora.pump.lead.02",
@@ -7737,7 +7602,7 @@
     {
      "id": "c7_swap.bus",
      "title": "Sound desk routing",
-     "prompt": "Pick the send for the tone, and the return for June’s reply.",
+     "prompt": "Blue feeds all site speakers. Amber reaches the press van. Copper plays June over the lectern. Slate reaches just the two headsets.",
      "options": [
       "Route Frank’s tone to the all-call bus",
       "Route it only to Steve’s headphones",
@@ -7754,47 +7619,89 @@
      "kind": "choice",
      "sounds": [],
      "puzzle": {
-      "instruction": "The tone must reach the lectern and the back fence, but not the press van. June’s reply must reach Steve and Stephen, and nobody else. Sends: Amber goes to the lectern and the press van. Blue goes to the lectern, back fence and service steps. Green goes to the back fence and service steps. Returns: Copper goes to Steve, Stephen and the lectern. Slate goes to Steve and Stephen. Pearl goes to Steve alone.",
-      "rows": [
-       {
-        "label": "Send for the tone",
-        "options": [
-         "Amber",
-         "Green",
-         "Blue"
-        ],
-        "feedback": "Trace the lectern and the back fence together. Reject any send that also feeds the press van."
-       },
-       {
-        "label": "Return for June’s reply",
-        "options": [
-         "Slate",
-         "Pearl",
-         "Copper"
-        ],
-        "feedback": "Count both headsets. If the lectern gets June too, the return isn't private."
-       }
+      "mode": "patch",
+      "action": "Lock the desk",
+      "inputs": [
+       "",
+       "Dad’s tone",
+       "",
+       "June"
+      ],
+      "outputs": [
+       "Blue",
+       "Amber",
+       "Copper",
+       "Slate"
+      ],
+      "links": [
+       1,
+       -1,
+       -1,
+       3
+      ],
+      "grid": [
+       [
+        "SE",
+        "NE",
+        "EW",
+        "NS"
+       ],
+       [
+        "EW",
+        "SW",
+        "SE",
+        "SW"
+       ],
+       [
+        "NS",
+        "NW",
+        "SE",
+        "NS"
+       ],
+       [
+        "NS",
+        "NW",
+        "NW",
+        "EW"
+       ]
       ],
       "solution": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       0,
        2,
+       1,
+       0,
+       1,
+       0,
+       1,
        0
       ],
+      "presentation": "instrument",
+      "instruction": "Tap the connectors to turn them. Run two separate lines, one for the tone and one for June. Leave the other outputs silent.",
+      "guide": "Reset, then turn B1 once, D1 once, B2 once, B3 twice, C3 once, A4 once, C4 once.",
       "hints": [
-       "Do one row at a time. Start with where the tone must go.",
-       "The tone needs the lectern and the fence. One send misses the lectern, and one reaches the press van.",
-       "For June’s reply, count who hears each return. One reaches too many people, and one leaves Stephen out."
+       "Take one signal at a time. You can also start at an output and work backward.",
+       "The tone only has to climb one row. June starts and ends on the same row.",
+       "June’s row has bends in the middle, so her line can’t run straight across. It has to step off the row and come back."
       ]
      },
      "hints": [
-      "Do one row at a time. Start with where the tone must go.",
-      "The tone needs the lectern and the fence. One send misses the lectern, and one reaches the press van.",
-      "For June’s reply, count who hears each return. One reaches too many people, and one leaves Stephen out."
+      "Take one signal at a time. You can also start at an output and work backward.",
+      "The tone only has to climb one row. June starts and ends on the same row.",
+      "June’s row has bends in the middle, so her line can’t run straight across. It has to step off the row and come back."
      ],
      "status": "revised",
      "goal": "Send the tone to every speaker on the site, but not to the television feed.",
      "background": "Steve has Dad’s tone cued at the sound desk. It must reach the lectern and the back fence, but not the press van, which feeds the national broadcast. June needs a private line back to Steve and Stephen.",
      "difficulty": 2,
-     "type": "rows",
+     "type": "instrument",
      "lead": [
       "c7_swap.bus.lead.01",
       "c7_swap.bus.lead.02",
@@ -8995,7 +8902,7 @@
     {
      "id": "c8_rig.source",
      "title": "Signal sources",
-     "prompt": "Which feed is behind each jack, and which one answers Shaw live?",
+     "prompt": "A rehearsal loop flashes on beat 4. The lamp tester always fires on 5. Only Shaw can follow a new cue.",
      "options": [
       "Feed A",
       "Feed B",
@@ -9016,67 +8923,46 @@
       "Which jack flashed on a different beat when Shaw changed hers?"
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Match each jack to the feed behind it.",
-      "evidence": [
-       "Wen’s lamp tester always flashes on beat 5.",
-       "Shaw’s rehearsal film loops on beat 4, whatever she does.",
-       "Shaw’s own hand follows whatever cue she gives.",
-       "Shaw cued beat 4, then beat 7. Birch flashed on 5 and 5, Ash on 4 and 4, and Elm on 4 and 7."
+      "mode": "meter",
+      "action": "Patch the live feed",
+      "tests": [
+       "Cue on beat 5",
+       "Cue on beat 2"
       ],
-      "stages": [
+      "channels": [
        {
-        "mode": "match",
-        "prompt": "Put one card on each jack.",
-        "slots": [
-         "What is on Birch?",
-         "What is on Ash?",
-         "What is on Elm?"
+        "name": "Birch",
+        "readings": [
+         5,
+         5
         ],
-        "pieces": [
-         "Shaw’s own hand",
-         "Wen’s lamp tester",
-         "Shaw’s rehearsal film"
+        "miss": "Birch stays on beat 5 even when Shaw moves the cue."
+       },
+       {
+        "name": "Ash",
+        "readings": [
+         4,
+         4
         ],
-        "answer": [
-         1,
-         2,
-         0
-        ]
+        "miss": "Ash plays the rehearsal beat every time."
+       },
+       {
+        "name": "Elm",
+        "readings": [
+         5,
+         2
+        ],
+        "miss": ""
        }
       ],
       "solution": [
        1,
-       2,
-       0
+       1,
+       2
       ],
-      "rows": [
-       {
-        "label": "What is on Birch?",
-        "options": [
-         "Shaw’s own hand",
-         "Wen’s lamp tester",
-         "Shaw’s rehearsal film"
-        ]
-       },
-       {
-        "label": "What is on Ash?",
-        "options": [
-         "Shaw’s own hand",
-         "Wen’s lamp tester",
-         "Shaw’s rehearsal film"
-        ]
-       },
-       {
-        "label": "What is on Elm?",
-        "options": [
-         "Shaw’s own hand",
-         "Wen’s lamp tester",
-         "Shaw’s rehearsal film"
-        ]
-       }
-      ],
-      "wrong_text": "Wen shakes her head. “Something in there is a recording pretending to listen.”",
+      "presentation": "instrument",
+      "instruction": "Send two fresh cues. The meters show the beat each jack answered on. Select the one that follows both cues.",
+      "guide": "Run both tests. Select Elm.",
       "hints": [
        "One trial can’t tell a live feed from a loop. Look at what changed when Shaw changed her cue.",
        "A tester and a film do the same thing every time. Only a hand can follow a new cue.",
@@ -9087,7 +8973,7 @@
      "goal": "Find the one feed that answers live.",
      "background": "The old tests repeated one recorded pulse, and anyone who compared them could tell. Steve’s show must answer every cue live. Wen has three feeds on three covered jacks: Birch, Ash and Elm.",
      "difficulty": 2,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c8_rig.source.lead.01",
       "c8_rig.source.lead.02",
@@ -9185,7 +9071,7 @@
     {
      "id": "c8_rig.rig",
      "title": "Props and radio",
-     "prompt": "Which coupler sends the cue and keeps the hum out?",
+     "prompt": "A working coupler sends the full cue out and lets no stage hum back.",
      "options": [
       "Coupler B",
       "Coupler C",
@@ -9209,67 +9095,46 @@
       "A quiet return is only good if the cue also goes out. Which coupler does both?"
      ],
      "puzzle": {
-      "presentation": "case_board",
-      "instruction": "Wen tested each coupler twice. Match each one to what it does.",
-      "evidence": [
-       "A good coupler sends Shaw’s cue out and lets no stage hum back.",
-       "Cue going out: A reads 8, B reads 0, C reads 8.",
-       "Hum coming back: A reads 5, B reads 0, C reads 0.",
-       "A dead coupler also lets nothing back, so check both readings."
+      "mode": "meter",
+      "action": "Pack the coupler",
+      "tests": [
+       "Send cue",
+       "Check for hum"
       ],
-      "stages": [
+      "channels": [
        {
-        "mode": "match",
-        "prompt": "Put one card on each coupler.",
-        "slots": [
-         "Coupler A",
-         "Coupler B",
-         "Coupler C"
+        "name": "Coupler A",
+        "readings": [
+         8,
+         5
         ],
-        "pieces": [
-         "Works: cue out, no hum back",
-         "Leaks the stage hum",
-         "Sends no cue at all"
-        ],
-        "answer": [
-         1,
-         2,
+        "miss": "The cue gets through, but the ship will hear the stage hum too."
+       },
+       {
+        "name": "Coupler B",
+        "readings": [
+         0,
          0
-        ]
+        ],
+        "miss": "Both meters are quiet. Nothing will reach the ship."
+       },
+       {
+        "name": "Coupler C",
+        "readings": [
+         8,
+         0
+        ],
+        "miss": ""
        }
       ],
       "solution": [
        1,
-       2,
-       0
+       1,
+       2
       ],
-      "rows": [
-       {
-        "label": "Coupler A",
-        "options": [
-         "Works: cue out, no hum back",
-         "Leaks the stage hum",
-         "Sends no cue at all"
-        ]
-       },
-       {
-        "label": "Coupler B",
-        "options": [
-         "Works: cue out, no hum back",
-         "Leaks the stage hum",
-         "Sends no cue at all"
-        ]
-       },
-       {
-        "label": "Coupler C",
-        "options": [
-         "Works: cue out, no hum back",
-         "Leaks the stage hum",
-         "Sends no cue at all"
-        ]
-       }
-      ],
-      "wrong_text": "Wen checks the meter again. One of those cards doesn’t fit the numbers.",
+      "presentation": "instrument",
+      "instruction": "Send a cue at level 8, then test for hum coming back. Select the coupler to carry.",
+      "guide": "Run both tests. Select Coupler C.",
       "hints": [
        "Read the two tests one at a time: the cue going out, then the hum coming back.",
        "One coupler sends no cue at all. Another lets the hum back in.",
@@ -9280,7 +9145,7 @@
      "goal": "Pick the coupler Stephen will carry to the antenna.",
      "background": "The coupler sits between Shaw’s console and the ship’s antenna. It must send Shaw’s cue out and keep the stage hum from coming back, or the ship will hear a theater instead of a show.",
      "difficulty": 1,
-     "type": "board",
+     "type": "instrument",
      "lead": [
       "c8_rig.rig.lead.01",
       "c8_rig.rig.lead.02",
@@ -10448,7 +10313,7 @@
     {
      "id": "c9_choir.wick",
      "title": "Row Zero",
-     "prompt": "Wick sings 220 rising to 330, joined, then a short gap, then a long 165, lower than both. Which page matches, and how does the next phrase begin?",
+     "prompt": "Wick sings its phrase once, then waits for an answer.",
      "options": [
       "The final page Helen made from Frank’s hydrophone tape",
       "Frank’s radio call card from the Thursday club",
@@ -10473,8 +10338,8 @@
       "effect.wick"
      ],
      "hints": [
-      "Turn the numbers into a shape, the way you did at the lab: up, gap, down.",
-      "220 to 330 climbs, joined. Then a gap, then 165, lower than both. Only one page starts by climbing.",
+      "Listen for the shape, the way you did at the lab: up, gap, down.",
+      "The first note sits in the middle. The second is joined to it and climbs. The last one drops below both.",
       "Helen’s margin says the phrase starts again after the low note. How did it start the first time?"
      ],
      "status": "revised",
@@ -10482,36 +10347,58 @@
      "background": "The frost broke. The sleeper in Row Zero, from Tirel, sat up for the first time in three hundred years. It looked at Helen and bowed. Helen’s last notebook page holds the phrase from Frank’s Reel 11: two joined notes rising, a short gap, then one long low note. Her margin says the phrase starts again after the low note.",
      "difficulty": 2,
      "art": "res://assets/illustrated/campaign/inserts/c8_lab-last-notebook-page.webp",
-     "type": "rows",
+     "type": "instrument",
      "puzzle": {
-      "instruction": "Pick the notebook page with the same shape as Wick’s phrase. Helen’s margin says the phrase starts again after the low note.",
-      "rows": [
+      "mode": "melody",
+      "action": "Answer Wick",
+      "phrase": 4,
+      "strokes": [
        {
-        "label": "Which page matches Wick?",
-        "options": [
-         "Page 9: three separate falling strokes",
-         "Page 12: two joined strokes rising, a gap, one long low stroke",
-         "Page 4: one long stroke, a gap, two joined strokes falling"
-        ],
-        "feedback": "Trace the two joined notes with your finger. After the gap Wick goes lower, not higher."
+        "name": "Highest, long",
+        "sound": "effect.wick_high_ending",
+        "from": 2.4,
+        "to": 4.4
        },
        {
-        "label": "How does the next phrase begin?",
-        "options": [
-         "With the long low stroke",
-         "With a gap",
-         "With two joined strokes"
-        ],
-        "feedback": "The low note ends the phrase. Read Helen's margin and go back to its first gesture."
+        "name": "High",
+        "sound": "effect.wick",
+        "from": 0.8,
+        "to": 1.9
+       },
+       {
+        "name": "Middle",
+        "sound": "effect.wick",
+        "from": 0,
+        "to": 0.8
+       },
+       {
+        "name": "Low, long",
+        "sound": "effect.wick",
+        "from": 2.4,
+        "to": 4.4
+       },
+       {
+        "name": "Gap"
        }
       ],
       "solution": [
+       2,
        1,
-       2
+       4,
+       3,
+       2,
+       1
       ],
+      "feedback": [
+       "Trace the two joined notes with your finger. After the gap Wick goes lower, not higher.",
+       "The low note ends the phrase. Read Helen’s margin and go back to its first gesture."
+      ],
+      "presentation": "instrument",
+      "instruction": "Tap the notes to sing Wick’s phrase back, gap included. Then add the two notes that come next.",
+      "guide": "Play Middle → High → Gap → Low, long → Middle → High.",
       "hints": [
-       "Turn the numbers into a shape, the way you did at the lab: up, gap, down.",
-       "220 to 330 climbs, joined. Then a gap, then 165, lower than both. Only one page starts by climbing.",
+       "Listen for the shape, the way you did at the lab: up, gap, down.",
+       "The first note sits in the middle. The second is joined to it and climbs. The last one drops below both.",
        "Helen’s margin says the phrase starts again after the low note. How did it start the first time?"
       ]
      },
@@ -10669,7 +10556,7 @@
     "Steve’s incoming memory of Iris freeing Nora triggers a temporary scan hold under the review rule seeded in Interlude 1. Restraints and doors remain closed through the hearing. The second board stage distinguishes Iris’s freely chosen sacrifice from mere drift, which the Choir already knew about through Gus.",
     "Only the verdict ends the scan, suspends Saren aboard Long Patience and releases the remaining Gallery sleepers. Stephen’s failing binding predates this scan. The ruling cannot command the fleet.",
     "Nora speaks through the observation intercom; Iris remains in the Gallery and speaks through its intercom. The register establishes universal non-consent. Independent working-record binding is voluntary, cannot recover losses, and is never a condition of releasing a source.",
-    "wick becomes a rows puzzle; the phrase is given in the shape the player measured at c8_lab.",
+    "wick is a melody instrument: the player sings the phrase back on Helen’s page, then starts it again. Its notes are cut from effect.wick, so nothing new is recorded.",
     "note becomes a non-graded beat.",
     "The Vigil line pays off Interlude 1 (‘Sooner or later, it sends a Vigil to look’)."
    ],
@@ -10794,7 +10681,7 @@
     {
      "id": "c10_station.route",
      "title": "Tower patch panel",
-     "prompt": "Which jack is the live source, and which return will the fleet accept?",
+     "prompt": "Return A is the booth echo. B is the shore camera. C is measured aboard the ship.",
      "options": [
       "Patch the live desk into Halcyon’s uplink",
       "Broadcast only to the car park",
@@ -10812,47 +10699,76 @@
      "kind": "choice",
      "sounds": [],
      "puzzle": {
-      "instruction": "Pick the jack that follows a live hand, and the return the fleet will believe. The fleet trusts only what its own ship measures.",
-      "rows": [
-       {
-        "label": "Which jack carries the live show?",
-        "options": [
-         "Elm",
-         "Ash",
-         "Birch"
-        ],
-        "feedback": "Watch for a change when Shaw moves her hand. A loop or a tester keeps its own time."
-       },
-       {
-        "label": "Which return will the fleet trust?",
-        "options": [
-         "Return C: measured aboard the ship",
-         "Return A: booth echo",
-         "Return B: shore camera"
-        ],
-        "feedback": "Find the measurement taken aboard the ship. Forwarding our shore readings won't convince the fleet."
-       }
+      "mode": "patch",
+      "action": "Go live",
+      "inputs": [
+       "Birch",
+       "Elm",
+       "Ash"
+      ],
+      "outputs": [
+       "Return A",
+       "Return B",
+       "Return C"
+      ],
+      "links": [
+       -1,
+       -1,
+       1
+      ],
+      "grid": [
+       [
+        "NE",
+        "NS",
+        "SE",
+        "EW"
+       ],
+       [
+        "NW",
+        "EW",
+        "EW",
+        "NS"
+       ],
+       [
+        "EW",
+        "NW",
+        "SW",
+        "NS"
+       ]
       ],
       "solution": [
+       1,
+       1,
+       1,
        0,
-       0
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       2,
+       1
       ],
+      "presentation": "instrument",
+      "instruction": "Turn the connectors to carry only the live hand to the ship’s own return. Keep the other two returns dark.",
+      "guide": "Reset, then turn A1 once, B1 once, C1 once, C2 once, C3 twice, D3 once.",
       "hints": [
-       "A tester and a loop do the same thing every time. Which jack follows a person?",
-       "The fleet does not trust anything measured on the shore or in the booth.",
-       "Steve said which jack followed Shaw’s hand. Wen said which return is measured aboard the ship."
+       "Shaw’s hand changes with the cue. The other two jacks repeat themselves.",
+       "You can work backward too. Start at the return that is measured aboard the ship.",
+       "The live jack opens onto a bend, so its line has to leave that row at once. Only one direction has another bend to catch it."
       ]
      },
      "hints": [
-      "A tester and a loop do the same thing every time. Which jack follows a person?",
-      "The fleet does not trust anything measured on the shore or in the booth.",
-      "Steve said which jack followed Shaw’s hand. Wen said which return is measured aboard the ship."
+      "Shaw’s hand changes with the cue. The other two jacks repeat themselves.",
+      "You can work backward too. Start at the return that is measured aboard the ship.",
+      "The live jack opens onto a bend, so its line has to leave that row at once. Only one direction has another bend to catch it."
      ],
      "status": "revised",
      "goal": "Patch a live performance into the tower, on a return the fleet will trust.",
      "background": "The KBWR tower already talks to the ship. Until tonight that line was locked under the Prefect’s seal, and the Choir has now opened every seal on the ship. Wen has wired the jacks the way she did at the rig, with the same names. At the rig, Birch was Wen’s fixed tester, Ash was Shaw’s rehearsal loop, and Elm followed Shaw’s hand, live. The fleet trusts only what its own ship measures.",
      "difficulty": 1,
-     "type": "rows",
+     "type": "instrument",
      "lead": [
       "c10_station.route.lead.01",
       "c10_station.route.lead.02",

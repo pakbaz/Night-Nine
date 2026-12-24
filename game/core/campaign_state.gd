@@ -10,6 +10,7 @@ var task_index: Dictionary = {}
 var task_scene: Dictionary = {}
 var line_scene: Dictionary = {}
 const NOTE_LIMIT := 240
+const INSTRUMENT := preload("res://core/instrument.gd")
 ## Saves made before the story reorder ("campaign-1") count scenes in this order.
 const ORDER_V1 := ["p_veyr", "p_meeting", "p_bay", "c1_flat", "c1_pier", "c1_dinner", "c1_escape", "c2_aquarium", "c2_ship", "c3_house", "c3_archive", "i1_archive", "c4_safe", "c4_escape", "c5_shack", "c5_station", "c6_iris", "c6_jail", "i2_nora", "c7_gate", "c7_swap", "c8_lab", "c8_beach", "c8_rig", "c9_gallery", "c9_wake", "c9_choir", "c10_station", "c10_town", "c10_live", "c10_report", "epilogue", "one_year", "postcredits"]
 
@@ -145,9 +146,17 @@ func choose(task_id: String, answer: int, puzzle_input: Array = []) -> Dictionar
 			"That approach does not resolve this lead. Review the evidence or use a hint.")),
 			"offer_hint": int(data.misses.get(task_id, 0)) >= 2 and int(data.hints.get(task_id, 0)) == 0,
 			"offer_answer": answer_available(task_id)}
-	if task.has("puzzle") and not _settings_match(puzzle_input,task.puzzle.solution):
+	var reason := ""
+	if task.get("type") == "instrument":
+		var attempt := INSTRUMENT.assess(task.puzzle, puzzle_input)
+		if attempt.has("total"):
+			record_puzzle_score(task_id, attempt.right, attempt.total)
+		reason = attempt.reason
+	elif task.has("puzzle") and not _settings_match(puzzle_input,task.puzzle.solution):
+		reason = "Those settings do not satisfy the evidence. Check each connection; you can retry safely."
+	if not reason.is_empty():
 		record_miss(task_id)
-		return {"ok": false, "reason": "Those settings do not satisfy the evidence. Check each connection; you can retry safely.",
+		return {"ok": false, "reason": reason,
 			"offer_hint": int(data.misses.get(task_id, 0)) >= 2 and int(data.hints.get(task_id, 0)) == 0,
 			"offer_answer": answer_available(task_id)}
 	data.done.append(task_id)
@@ -249,7 +258,11 @@ func settings_marks(task_id: String, values: Array) -> Array[bool]:
 
 func puzzle_draft(task_id: String) -> Dictionary:
 	if data.get("puzzle_drafts", {}).has(task_id):
-		return data.puzzle_drafts[task_id].duplicate(true)
+		var draft: Dictionary = data.puzzle_drafts[task_id].duplicate(true)
+		if draft.has("controls"):
+			for i: int in draft.controls.size():
+				draft.controls[i] = int(draft.controls[i])
+		return draft
 	return {}
 
 func store_puzzle_draft(task_id: String, draft: Dictionary) -> bool:
@@ -265,7 +278,7 @@ func record_puzzle_score(task_id: String, right: int, total: int) -> void:
 	var previous: Dictionary = data.get("puzzle_scores", {}).get(task_id, {})
 	data.puzzle_scores[task_id] = {
 		"attempts": int(previous.get("attempts", 0)) + 1,
-		"best": maxi(int(previous.get("best", 0)), right),
+		"best": maxi(int(previous.get("best", 0)), right) if previous.get("total") == total else right,
 		"total": total
 	}
 	changed.emit()
@@ -352,6 +365,8 @@ func answer_text(task_id: String) -> String:
 		return ""
 	var task: Dictionary = task_index[task_id]
 	var puzzle: Dictionary = task.get("puzzle", {})
+	if puzzle.get("presentation") == "instrument":
+		return "Answer: " + str(puzzle.guide)
 	if puzzle.get("presentation", "") == "case_board":
 		var parts: Array[String] = []
 		for stage: Dictionary in puzzle.get("stages", []):
@@ -382,6 +397,20 @@ func migrate(candidate: Variant) -> Variant:
 				if candidate.case_boards.has(id) and candidate.get("scene") == task_scene[id]:
 					current_save = current_save.duplicate(true)
 					current_save.case_boards.erase(id)
+		# Old cards and radio buttons have no equivalent position on an instrument.
+		# Keep the journal, hints, scores and any other work in this room.
+		for field: String in ["case_boards", "puzzle_drafts"]:
+			if not candidate.get(field) is Dictionary:
+				continue
+			for id: Variant in candidate[field]:
+				if not id is String or not task_index.has(id) or task_scene[id] != candidate.get("scene") \
+						or task_index[id].get("type") != "instrument":
+					continue
+				var old_draft: Variant = candidate[field][id]
+				var old_key := "placements" if field == "case_boards" else "values"
+				if old_draft is Dictionary and old_draft.get(old_key) is Array and not old_draft.has("controls"):
+					current_save = current_save.duplicate(true)
+					current_save[field].erase(id)
 		return current_save
 	if source_version not in ["campaign-1", "campaign-2"]:
 		return candidate
@@ -666,6 +695,8 @@ func validate(candidate: Variant) -> String:
 func _valid_puzzle_draft(task_id: String, draft: Variant) -> bool:
 	if not task_index.has(task_id) or not draft is Dictionary:
 		return false
+	if task_index[task_id].get("type") == "instrument":
+		return draft.size() == 1 and INSTRUMENT.valid(task_index[task_id].puzzle, draft.get("controls"))
 	for key: Variant in draft:
 		if key not in ["values", "offset"]:
 			return false

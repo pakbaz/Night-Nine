@@ -1,5 +1,5 @@
 extends SceneTree
-## Test-only: capture the case board and settings rows for visual review. Run without --headless.
+## Test-only: capture the instruments, case board and settings for visual review. Run without --headless.
 var game: Node
 var out := ""
 
@@ -55,12 +55,23 @@ func run() -> void:
 	root.add_child(game)
 	game.auto_dialogue = false
 	await frames(10)
-	await reach("c1_pier.bait")
-	await shot(prefix + "pier-bait-board")
+	for id: String in ["c1_pier.bait", "c1_dinner.podcast", "c1_escape.power", "c2_aquarium.plan",
+			"c2_ship.command", "c2_ship.nora", "c3_archive.cycle", "c4_safe.screens", "c4_escape.tube",
+			"c5_station.automation", "c6_iris.alibi", "i2_nora.pump", "c7_swap.bus", "c8_rig.source",
+			"c8_rig.rig", "c9_choir.wick", "c10_station.route"]:
+		await reach(id)
+		var panel := game.interaction.get_node("Instrument") as Control
+		var steps := preload("res://tests/test_case_boards.gd").instrument_steps(panel.puzzle)
+		steps.pop_back()
+		for step: String in steps:
+			panel.find_child(step, true, false).pressed.emit()
+		await shot(prefix + id)
+	await reach("c2_aquarium.intercom")
+	await shot(prefix + "intercom-board")
 	var board: Control = game.case_board
 	var stage: Dictionary = board.stages[0]
 	board.pick(int(stage.answer[1]))
-	await shot(prefix + "pier-bait-selected")
+	await shot(prefix + "intercom-selected")
 	# Two right, the rest swapped, then check.
 	for i: int in stage.answer.size():
 		var tile: int = int(stage.answer[i])
@@ -68,12 +79,12 @@ func run() -> void:
 			tile = int(stage.answer[2 + (i - 1) % (stage.answer.size() - 2)])
 		board.place(tile, i)
 	board.check_step()
-	await shot(prefix + "pier-bait-wrong-check")
+	await shot(prefix + "intercom-wrong-check")
 	await reach("c1_escape.order")
 	await shot(prefix + "escape-order-step1")
-	await reach("c1_escape.power")
+	await reach("c1_dinner.family")
 	var rows: Array = game.puzzle_controls
-	var solution: Array = game.campaign.task_index["c1_escape.power"].puzzle.solution
+	var solution: Array = game.campaign.task_index["c1_dinner.family"].puzzle.solution
 	for i: int in rows.size():
 		var wanted: int = int(solution[i]) if i != 1 else (int(solution[i]) + 1) % rows[i].options.size()
 		if rows[i].has_method("choose"):
@@ -81,11 +92,11 @@ func run() -> void:
 		else:
 			for step: int in wanted + 1:
 				rows[i].shift(1)
-	await shot(prefix + "escape-power-rows")
+	await shot(prefix + "family-rows")
 	for child: Node in game.interaction.get_children():
 		if child is Button and child.text == "Apply settings":
 			child.pressed.emit()
-	await shot(prefix + "escape-power-rows-wrong")
+	await shot(prefix + "family-rows-wrong")
 	root.size = Vector2i(1280, 800)
 	await reach("c1_pier.bait")
 	await shot(prefix + "pier-bait-1280x800")

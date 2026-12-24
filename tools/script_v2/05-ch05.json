@@ -251,7 +251,7 @@
       "task_order": ["automation", "sleeve", "halcyon", "stephen"],
       "tasks": {
         "automation": {
-          "type": "rows",
+          "type": "instrument",
           "difficulty": 2,
           "title": "Unattended console",
           "requires": [],
@@ -262,13 +262,19 @@
             "steve|The maintenance door only unlatches while my ident plays. Twelve seconds. But the walk over there takes fifteen.",
             "steve|And the news cart is locked. It only plays on the hour, and it’s twenty past."
           ],
-          "prompt": "What should Steve queue, and where should he wait?",
-          "instruction": "Queue two carts so Steve is already at the maintenance door when the ident starts. WEATHER lasts 40 seconds, IDENT 12 seconds and NEWS 1 minute 30. NEWS only plays on the hour. The walk from the console to the door takes 15 seconds.",
-          "rows": [
-            {"label": "Play first", "feedback": "I need fifteen seconds to walk there. The ident lasts twelve, and the news cart won't play off the hour.", "options": ["WEATHER", "IDENT", "NEWS"], "answer": 0},
-            {"label": "Play second", "feedback": "The door listens for the station ident. I want it to hear that after I've crossed the room.", "options": ["WEATHER", "IDENT", "NEWS"], "answer": 1},
-            {"label": "Wait at", "feedback": "Automation can run the console without me. Where do I need to be when the ident starts?", "options": ["The console", "The maintenance door"], "answer": 1}
-          ],
+          "prompt": "It takes 15 seconds to walk to the door. Steve needs to be there before the first word of the ident.",
+          "instruction": "Tap two carts in play order. Check the walk against the schedule. Tap a queued cart to take it out.",
+          "instrument": {
+            "mode": "queue",
+            "action": "Start playback and walk",
+            "walk": 15,
+            "carts": [
+              {"name": "WEATHER", "seconds": 40, "opens": false},
+              {"name": "IDENT", "seconds": 12, "opens": true},
+              {"name": "NEWS", "seconds": 90, "opens": false, "locked": "News only plays on the hour. It’s twenty past."}
+            ],
+            "solution": [0, 1]
+          },
           "hints": [
             "Can Steve cross the room before the ident ends?",
             "Something long has to play while he walks, and it can’t be the locked cart.",

@@ -314,6 +314,61 @@ func _check_puzzle_save_state() -> void:
 	check(restored.restore(retry_save) and restored.puzzle_draft(row_id).values==values,
 		"Restore row selections for a retry")
 
+func _check_instrument_progress() -> void:
+	var state := NightCampaign.new()
+	_reach_scene(state, "c1_pier")
+	var id := "c1_pier.bait"
+	var task: Dictionary = state.task_index[id]
+	check(task.puzzle.get("mode") == "trace", "The pier asks for a measured sound, not four card matches")
+	if task.puzzle.get("mode") != "trace":
+		return
+	for prior: Dictionary in state.current().tasks:
+		if prior.id == id:
+			break
+		check(state.choose(prior.id, int(prior.answer), prior.get("puzzle", {}).get("solution", [])).ok,
+			"Reach the pier recording")
+	state.hint(id)
+	var legacy := state.data.duplicate(true)
+	legacy.case_boards[id] = {"stage": 0, "placements": [[0, -1, 2, -1]]}
+	check(state.restore(legacy) and state.available(id) and state.data.done == legacy.done
+		and state.data.case_boards.is_empty() and int(state.data.hints[id]) == 1,
+		"An old card placement never blocks an upgraded case or loses journal progress")
+	check(state.store_puzzle_draft(id, {"controls": [1, 2, -1]}), "Save the first pin on the dock track")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(state.data))
+	check(state.restore(saved) and state.puzzle_draft(id).controls == [1, 2, -1],
+		"One measurement survives a JSON round trip")
+	for bad: Array in [[1, 2], [3, 0, 1], [1, 1.5, -1], [1, 7, 2], [1, -1, 6], [1, 2, 999]]:
+		saved.puzzle_drafts[id].controls = bad
+		check(not state.validate(saved).is_empty(), "Reject a malformed instrument reading " + str(bad))
+
+	_reach_scene(state, "c2_aquarium")
+	id = "c2_aquarium.plan"
+	task = state.task_index[id]
+	legacy = state.data.duplicate(true)
+	legacy.puzzle_drafts[id] = {"values": [1, -1], "offset": 0}
+	check(state.restore(legacy) and state.available(id) and state.puzzle_draft(id).is_empty(),
+		"An earlier settings save can open the new pipe plan")
+	var turns: Array = task.puzzle.solution.duplicate()
+	check(not state.choose(id, int(task.answer), []).ok, "A blank route cannot open the north wing")
+	turns[0] = 99
+	check(not state.choose(id, int(task.answer), turns).ok, "Invalid rotations cannot bypass the route")
+	turns[0] = (int(task.puzzle.solution[0]) + 1) % 2
+	check(state.choose(id, int(task.answer), turns).ok,
+		"A continuous path works even if an unused pipe is turned differently")
+
+	_reach_scene(state, "c6_iris")
+	id = "c6_iris.alibi"
+	task = state.task_index[id]
+	state.switch_actor("stephen")
+	check(state.choose(id, int(task.answer), [14, 7, 12, 0]).reason == task.puzzle.feedback,
+		"The bread slip is wrong while it runs on oven time")
+	check(state.choose(id, int(task.answer), [10, 7, 10, 2]).reason == task.puzzle.feedback,
+		"Turning a true clock to 8:10 does not make an alibi")
+	check(state.choose(id, int(task.answer), [10, 7, 12, 1]).reason == task.puzzle.slips[1].miss,
+		"The bus driver is on radio time but never looks up")
+	check(state.choose(id, int(task.answer), [10, 5, 12, 0]).ok,
+		"Only the errand Stephen runs needs its clock corrected")
+
 func _check_storybook_caption_cleanup() -> void:
 	var STORYBOOK := load("res://ui/storybook.gd")
 	var book = STORYBOOK.new()
@@ -504,6 +559,7 @@ func _initialize() -> void:
 	_check_migration()
 	_check_script_v2_runtime()
 	_check_puzzle_save_state()
+	_check_instrument_progress()
 	_check_storybook_caption_cleanup()
 	_check_storybook_clock_hitch()
 	_check_storybook_narrates_every_caption()

@@ -108,7 +108,7 @@
           "finding": "steve|06:01 was the ident, 06:03 the traffic and 06:05 the bulletin, the one that hands the air to a human. I signed the bulletin as duty host, and KBWR was mine again."
         },
         "route": {
-          "type": "rows",
+          "type": "instrument",
           "difficulty": 1,
           "title": "Tower patch panel",
           "requires": [
@@ -121,34 +121,25 @@
             "steve|Birch was your fixed tester. Ash was the old rehearsal loop. Elm followed Shaw’s hand.",
             "wen|Returns: A is the booth echo, B is a shore camera, and C is measured aboard their ship."
           ],
-          "prompt": "Which jack is the live source, and which return will the fleet accept?",
-          "instruction": "Pick the jack that follows a live hand, and the return the fleet will believe. The fleet trusts only what its own ship measures.",
-          "rows": [
-            {
-              "label": "Which jack carries the live show?",
-              "feedback": "Watch for a change when Shaw moves her hand. A loop or a tester keeps its own time.",
-              "options": [
-                "Elm",
-                "Ash",
-                "Birch"
-              ],
-              "answer": 0
-            },
-            {
-              "label": "Which return will the fleet trust?",
-              "feedback": "Find the measurement taken aboard the ship. Forwarding our shore readings won't convince the fleet.",
-              "options": [
-                "Return C: measured aboard the ship",
-                "Return A: booth echo",
-                "Return B: shore camera"
-              ],
-              "answer": 0
-            }
-          ],
+          "prompt": "Return A is the booth echo. B is the shore camera. C is measured aboard the ship.",
+          "instruction": "Turn the connectors to carry only the live hand to the ship’s own return. Keep the other two returns dark.",
+          "instrument": {
+            "mode": "patch",
+            "action": "Go live",
+            "inputs": ["Birch", "Elm", "Ash"],
+            "outputs": ["Return A", "Return B", "Return C"],
+            "links": [-1, -1, 1],
+            "grid": [
+              ["NE", "NS", "SE", "EW"],
+              ["NW", "EW", "EW", "NS"],
+              ["EW", "NW", "SW", "NS"]
+            ],
+            "solution": [1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 2, 1]
+          },
           "hints": [
-            "A tester and a loop do the same thing every time. Which jack follows a person?",
-            "The fleet does not trust anything measured on the shore or in the booth.",
-            "Steve said which jack followed Shaw’s hand. Wen said which return is measured aboard the ship."
+            "Shaw’s hand changes with the cue. The other two jacks repeat themselves.",
+            "You can work backward too. Start at the return that is measured aboard the ship.",
+            "The live jack opens onto a bend, so its line has to leave that row at once. Only one direction has another bend to catch it."
           ],
           "lines": [
             "c10_station.route.01"

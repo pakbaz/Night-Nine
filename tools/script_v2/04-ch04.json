@@ -7,7 +7,7 @@
       "objective": "Find out whether the man in charge is really Adrian Rook.",
       "changes": ["C21", "C22", "C28 (record and match)", "critic C02", "U-relationships", "U-narration"],
       "notes": [
-        "record becomes a rows puzzle (drop the case board). screens keeps the case board with one stage and decoys.",
+        "record becomes a rows puzzle (drop the case board). screens is a trace instrument: four feeds on one time axis.",
         "The karaoke beat and ‘Adrian hates karaoke’ come from the character bible (the real Rook hates karaoke; the copy is very good at it).",
         "Rook’s notebook question pays off Interlude 1, where the Archivist’s report says ‘Engine details in subject’s notebook’.",
         "Walt Prior on the placements list pays off Chapter 3."
@@ -113,6 +113,7 @@
           "finding": "steve|June’s voicemail and Rook’s voice through the door are one recording, breath for breath, like Nora’s good morning. The man running this house isn’t Adrian Rook."
         },
         "screens": {
+          "type": "instrument",
           "difficulty": 2,
           "title": "Rook’s monitor wall",
           "requires": ["match"],
@@ -125,29 +126,27 @@
             "steve|While he was singing, his office door was open.",
             "steve|In the aquarium, a picture that kept repeating meant nobody was really there."
           ],
-          "prompt": "Which feed is live, and who are the beds for?",
-          "board": {
-            "instruction": "Use the screens and the papers in the drawer to answer each question.",
-            "evidence": [
-              "Feeds 1, 2 and 4 show the same attendant limping past every forty seconds, coughing on the same step.",
-              "On feed 3, the glass lid of a bed cracks open and seals again, and nobody walks past.",
-              "The bed nearest the camera on feed 3 is tagged 41B.",
-              "The roster in the drawer says: Bed 41B, Adrian Rook, FBI.",
-              "A transfer sheet with both governments’ seals says: Bed 42B, President Ward, signing day.",
-              "The placements list starts: Walt Prior, county planner. Taken after the May permit. Placed in Washington in June."
+          "prompt": "The false feeds loop every 40 seconds. The roster lists Adrian Rook in 41B. A transfer sheet reserves 42B for President Ward.",
+          "instruction": "Freeze two frames on the same feed, exactly 40 seconds apart. Find the one pair that changes.",
+          "instrument": {
+            "mode": "trace",
+            "action": "Save both frames",
+            "axis": "Second",
+            "ticks": [0, 10, 20, 30, 40, 50, 60, 70],
+            "legend": ["Still", "Step", "Cough", "Lid lifts"],
+            "tracks": [
+              {"name": "Feed 1", "samples": "01210121", "miss": "The attendant coughs on the very same step, forty seconds later."},
+              {"name": "Feed 2", "samples": "12101210", "miss": "The second walk repeats the first, right down to the cough."},
+              {"name": "Feed 3 · 41B", "samples": "00000030", "miss": ""},
+              {"name": "Feed 4", "samples": "21012101", "miss": "The gap after the cough repeats on this feed."}
             ],
-            "stages": [
-              {"mode": "match", "prompt": "Put one card on each question.",
-               "slots": ["Which feed is live?", "Who is asleep in bed 41B?", "Who is bed 42B waiting for?"],
-               "pieces": ["Feed 3", "Feed 1", "Adrian Rook", "President Ward"],
-               "answer": [0, 2, 3]}
-            ],
-            "wrong_text": "Steve looks again. Something here doesn’t match the screens or the papers yet."
+            "solution": [2, 2, 6],
+            "feedback": "Compare an event with the frame exactly forty seconds earlier. Two still frames prove nothing."
           },
           "hints": [
-            "Which feed never repeats?",
-            "Feeds 1, 2 and 4 loop every forty seconds. Read the bed tag on the feed that doesn’t.",
-            "Match the live feed’s bed tag to the roster. The transfer sheet names the other bed."
+            "Every column is ten seconds. A loop repeats after four columns.",
+            "Three feeds do the same thing again forty seconds later. One of them doesn’t.",
+            "Look for something that happens only once. Compare it with the same feed forty seconds earlier."
           ],
           "lines": [
             {"id": "c4_safe.screens.01", "text": "Adrian Rook, asleep in bed 41B. Both governments’ seals on the transfer. And an empty bed waiting for President Ward on signing day."},
@@ -239,6 +238,7 @@
       "task_order": ["tube", "fault", "van"],
       "tasks": {
         "tube": {
+          "type": "instrument",
           "difficulty": 2,
           "title": "Pneumatic post",
           "requires": [],
@@ -251,17 +251,25 @@
             "steve|The night list says June moved out of OAK, into the room across from the linen cupboard.",
             "steve|Standard capsules stop at Rook’s desk for sorting. The blue maintenance ones go straight through."
           ],
-          "prompt": "Which room, which capsule, and what goes inside?",
-          "instruction": "Send the capsule straight to June’s new room, with something she can hear for herself. The builder’s sketch shows ALDER opposite the linen cupboard and PINE facing the lift.",
-          "rows": [
-            {"label": "Send to", "feedback": "June moved. Use the room facing the linen cupboard on the builder's sketch, not her old room.", "options": ["A: OAK", "B: PINE", "C: ALDER"], "answer": 2},
-            {"label": "Capsule", "feedback": "Anything that goes through the sorting desk goes through Rook. Which capsule skips the desk?", "options": ["Standard", "Blue maintenance"], "answer": 1},
-            {"label": "Put inside", "feedback": "A note asks June to trust me. She needs both takes and something to play them on.", "options": ["Rook’s voicemail only", "Steve’s take only", "Recorder, both takes, note"], "answer": 2}
-          ],
+          "prompt": "Both takes, the recorder and the note are ready. Standard post stops at Rook’s desk. Blue goes straight through. June moved to the room facing the linen cupboard. The plan labels that room ALDER.",
+          "instruction": "Tap the brass bends to turn them. Connect only the direct capsule to June’s room. Keep the other rooms clear.",
+          "instrument": {
+            "mode": "patch",
+            "action": "Send both takes",
+            "inputs": ["Standard", "", "Blue capsule"],
+            "outputs": ["ALDER", "OAK", "PINE"],
+            "links": [2, -1, -1],
+            "grid": [
+              ["EW", "SW", "NW", "NS"],
+              ["NE", "EW", "SW", "SW"],
+              ["SW", "NS", "NE", "EW"]
+            ],
+            "solution": [0, 0, 2, 1, 1, 0, 1, 0, 1, 0, 0, 0]
+          },
           "hints": [
-            "June isn’t in her first room any more.",
-            "Find the linen cupboard on the builder’s sketch. Then think about who opens the standard capsules.",
-            "June won’t act on a note alone. She trusts her own ears, and she needs both takes to compare."
+            "Start with the capsule Rook never handles. June has moved out of OAK.",
+            "You can also work backward from June’s door. Which pieces could carry a capsule up a row?",
+            "The blue tube starts on the bottom row and June’s door is on the top one. It can only turn where there is a bend, so plan around those."
           ],
           "lines": [
             {"id": "c4_escape.tube.01", "text": "I heard both. I’ll keep his attention. You get out. We both know you can’t bluff him in person.", "delivery": "recorded_playback", "direction": "the capsule comes back with Dad’s recorder; June has recorded a reply at the end of the tape"},

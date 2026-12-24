@@ -469,7 +469,7 @@
         "Steve’s incoming memory of Iris freeing Nora triggers a temporary scan hold under the review rule seeded in Interlude 1. Restraints and doors remain closed through the hearing. The second board stage distinguishes Iris’s freely chosen sacrifice from mere drift, which the Choir already knew about through Gus.",
         "Only the verdict ends the scan, suspends Saren aboard Long Patience and releases the remaining Gallery sleepers. Stephen’s failing binding predates this scan. The ruling cannot command the fleet.",
         "Nora speaks through the observation intercom; Iris remains in the Gallery and speaks through its intercom. The register establishes universal non-consent. Independent working-record binding is voluntary, cannot recover losses, and is never a condition of releasing a source.",
-        "wick becomes a rows puzzle; the phrase is given in the shape the player measured at c8_lab.",
+        "wick is a melody instrument: the player sings the phrase back on Helen’s page, then starts it again. Its notes are cut from effect.wick, so nothing new is recorded.",
         "note becomes a non-graded beat.",
         "The Vigil line pays off Interlude 1 (‘Sooner or later, it sends a Vigil to look’)."
       ],
@@ -551,7 +551,7 @@
           "finding": "steve|Nora and Rook replayed old recordings. Iris chose her own words, then chose to free Nora at her own expense. The Choir ruled that those new choices belong to the person who made them. It ended my scan and released the remaining sleepers."
         },
         "wick": {
-          "type": "rows",
+          "type": "instrument",
           "art": "res://assets/illustrated/campaign/inserts/c8_lab-last-notebook-page.webp",
           "difficulty": 2,
           "title": "Row Zero",
@@ -565,15 +565,28 @@
             "helen|That’s the exact phrase on your father’s Reel Eleven, Steven. Two joined notes going up, a brief silence, then one long low note.",
             "helen|I wrote it in my margin, Steven. After the low note, it starts all over again."
           ],
-          "prompt": "Wick sings 220 rising to 330, joined, then a short gap, then a long 165, lower than both. Which page matches, and how does the next phrase begin?",
-          "instruction": "Pick the notebook page with the same shape as Wick’s phrase. Helen’s margin says the phrase starts again after the low note.",
-          "rows": [
-            {"label": "Which page matches Wick?", "feedback": "Trace the two joined notes with your finger. After the gap Wick goes lower, not higher.", "options": ["Page 9: three separate falling strokes", "Page 12: two joined strokes rising, a gap, one long low stroke", "Page 4: one long stroke, a gap, two joined strokes falling"], "answer": 1},
-            {"label": "How does the next phrase begin?", "feedback": "The low note ends the phrase. Read Helen's margin and go back to its first gesture.", "options": ["With the long low stroke", "With a gap", "With two joined strokes"], "answer": 2}
-          ],
+          "prompt": "Wick sings its phrase once, then waits for an answer.",
+          "instruction": "Tap the notes to sing Wick’s phrase back, gap included. Then add the two notes that come next.",
+          "instrument": {
+            "mode": "melody",
+            "action": "Answer Wick",
+            "phrase": 4,
+            "strokes": [
+              {"name": "Highest, long", "sound": "effect.wick_high_ending", "from": 2.4, "to": 4.4},
+              {"name": "High", "sound": "effect.wick", "from": 0.8, "to": 1.9},
+              {"name": "Middle", "sound": "effect.wick", "from": 0, "to": 0.8},
+              {"name": "Low, long", "sound": "effect.wick", "from": 2.4, "to": 4.4},
+              {"name": "Gap"}
+            ],
+            "solution": [2, 1, 4, 3, 2, 1],
+            "feedback": [
+              "Trace the two joined notes with your finger. After the gap Wick goes lower, not higher.",
+              "The low note ends the phrase. Read Helen’s margin and go back to its first gesture."
+            ]
+          },
           "hints": [
-            "Turn the numbers into a shape, the way you did at the lab: up, gap, down.",
-            "220 to 330 climbs, joined. Then a gap, then 165, lower than both. Only one page starts by climbing.",
+            "Listen for the shape, the way you did at the lab: up, gap, down.",
+            "The first note sits in the middle. The second is joined to it and climbs. The last one drops below both.",
             "Helen’s margin says the phrase starts again after the low note. How did it start the first time?"
           ],
           "sounds": ["effect.wick"],

@@ -58,7 +58,7 @@ contain line ids. Resolve each id through top-level `lines`.
 | --- | --- | --- | --- |
 | `id` | string | Stable task key, prefixed by scene id. | `"c2_ship.intake"` |
 | `title` | string | Hotspot/panel title. | `"The flooded intake"` |
-| `type` **new** | enum string | UI contract: `beat`, `choice`, `rows`, `board`, `tape`, `dial`, `receiver`, `desk`, or `compare`. | `"choice"` |
+| `type` **new** | enum string | UI contract: `beat`, `choice`, `rows`, `board`, `tape`, `dial`, `receiver`, `desk`, `instrument`, or `compare`. | `"choice"` |
 | `sound_bank`, `clip_captions` | boolean, array | Send the selected recording to a bedside speaker. Optional captions describe what each clip sounds like without revealing the correct choice in the prompt. | `c9_wake.frank` |
 | `desk` | object | Ordered cue sheet: `channels` are physical patch keys; each cue names the ready lamp and the key to send. A `wait` holds the next lamp; `monitor` waits for the previous sound to finish. | `c10_live.third` |
 | `kind` | string | Story/gameplay semantic retained for specialized behavior. | `"playback"` |
@@ -98,7 +98,7 @@ puzzle panel. A `beat` is one Continue action, not a quiz.
 | `instruction` | string | Specialized puzzle directions. | `"Place each event..."` |
 | `rows` | array<object> | Rows with `label` and `options`. | `{"label":"Date","options":["May 29",...]}` |
 | `solution` | array<int> | Correct option index per row; for boards, flattened stage answers. | `[1,0,2]` |
-| `presentation` | string | Specialized renderer: `case_board` or `tape_alignment`. | `"case_board"` |
+| `presentation` | string | Specialized renderer: `case_board`, `tape_alignment`, `receiver`, `broadcast_desk` or `instrument`. | `"case_board"` |
 | `hints` | array<string> | Same three hints, copied for specialized renderers. | `[...]` |
 | `recording` | string | Tape audio id. | `"recording.greeting"` |
 | `lead_a`, `lead_b` | number | Initial tape alignment positions. | `0.2` |
@@ -110,6 +110,30 @@ A board stage has `mode` (`order`, `match`, or `route`), `prompt`,
 `slots` (1–5 unique labels), `pieces` (unique labels, count at least the slot
 count), and `answer` (one distinct zero-based piece index per slot). Extra
 pieces are decoys. No decoy index appears in `answer`.
+
+### Instrument
+
+An instrument is a panel the player operates. Every one has `mode`, `action`
+(the button that tries the answer; the gate has none), `solution` (one integer
+per control) and `guide` (the answer in words, generated from `solution`). The
+rules are in `game/core/instrument.gd` and the panels in `game/ui/instrument.gd`.
+Saves keep the controls as `{"controls": [...]}`, with `-1` for a control that
+is not set yet.
+
+| Mode | The player | Fields | `solution` |
+| --- | --- | --- | --- |
+| `trace` | Marks two points on one strip. | `axis`, `ticks` (numbers or clock labels), `legend`, `tracks` (`name`, `samples` with one legend index per tick, `miss`), `feedback` | strip, first tick, last tick |
+| `patch` | Turns pieces until a line connects. | `inputs`, `outputs`, `grid` (two of `N`, `E`, `S`, `W` per piece), `links` (input for each output, or `-1` for silent) | quarter turns per piece |
+| `meter` | Runs two tests, then picks a channel. | `tests`, `channels` (`name`, two `readings` from 0 to 8, `miss`) | `1`, `1`, channel |
+| `calendar` | Spaces rings over dates and picks the next one. | `dates`, `recorded` | nights between rings, date |
+| `queue` | Lines up two carts against a walk. | `walk`, `carts` (`name`, `seconds`, `opens`, optional `locked` reason) | first cart, second cart |
+| `clocks` | Turns clocks to the right time and picks one. | `hour`, `slips` (`name`, `printed` minute, `clock`, `witness`, `miss`), `feedback` | minute per clock, errand |
+| `melody` | Sings a phrase back and starts it again. | `phrase` (its length), `strokes` (`name`, and `sound`, `from`, `to` in seconds unless it is a gap), `feedback` (wrong phrase, wrong start) | stroke per place |
+| `gate` | Holds a pad while switching power. | Uses the task's `rows` for its labels and feedback. | selector, pad, selector |
+
+Some panels accept more than the listed solution. `patch` follows the line, so
+any route to the right output works and unused pieces can face any way. `clocks`
+checks only the clock of the chosen errand.
 
 ## Line
 
