@@ -464,7 +464,7 @@ def instrument_guide(p):
             raise ValueError('the answer must start the phrase again')
         if len(p['feedback']) != 2 or any('sound' in s and not 0 <= s['from'] < s['to'] for s in p['strokes']):
             raise ValueError('a melody needs two reasons and a span for each note')
-        return 'Play ' + ' → '.join(p['strokes'][i]['name'] for i in solution) + '.'
+        return 'Play ' + ' › '.join(p['strokes'][i]['name'] for i in solution) + '.'
     raise ValueError(f'unknown instrument {mode}')
 
 

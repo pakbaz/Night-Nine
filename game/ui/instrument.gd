@@ -214,7 +214,7 @@ func _build_patch() -> void:
 		source.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		source.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		if not source.text.is_empty():
-			source.text += "  →"
+			source.text += "  ›"
 		for col: int in puzzle.grid[row].size():
 			var index := keys.size()
 			var tile := _key(grid, "", "Turn%d" % index, _turn.bind(index))
@@ -255,7 +255,7 @@ func _show_patch() -> void:
 		output.add_theme_color_override("font_color", LINES[feed] if feed >= 0 else MUTED)
 		if feed >= 0:
 			output.text += "\n  " + str(puzzle.inputs[feed])
-			connections.append("%s → %s" % [puzzle.inputs[feed], puzzle.outputs[i]])
+			connections.append("%s › %s" % [puzzle.inputs[feed], puzzle.outputs[i]])
 	for i: int in keys.size():
 		var source: int = path.sources[i]
 		var pipe: Vector2i = path.ports[i]

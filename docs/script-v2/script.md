@@ -4556,7 +4556,7 @@ Legend: **NEW** new line, **REV** rewritten, **MOV** moved from another place, u
 
 **Instruction:** Tap the notes to sing Wick’s phrase back, gap included. Then add the two notes that come next.
 
-**Instrument (melody):** Play Middle → High → Gap → Low, long → Middle → High.
+**Instrument (melody):** Play Middle › High › Gap › Low, long › Middle › High.
 
 **Hints:**
 1. Listen for the shape, the way you did at the lab: up, gap, down.
